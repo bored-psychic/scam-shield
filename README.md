@@ -22,17 +22,17 @@ Reputation sites such as ScamAdviser answer "is this website trustworthy?". This
 2. Explain every flag: rule and link-check evidence plus **tactic tags** (authority impersonation, urgency, isolation, payment redirection). Token-level attributions were planned; the code exists but the UI does not show them.
 3. Beat a rule-based baseline, measured with precision, recall, F1 and **false-positive rate on legitimate bank/OTP SMS**.
 4. Measure **adversarial robustness** (paraphrase, typos, homoglyphs, code-switching, URL obfuscation), then retrain with augmentation and show recovery.
-5. Create a small, documented **India-specific scam message dataset** (English, Hinglish, Kannada), anonymized, with a datasheet and inter-annotator agreement.
-6. Validate with people: a **user study (15-20 participants)** comparing scam-spotting accuracy with and without the explanations, plus at least one stakeholder conversation (bank or cyber cell contact).
+5. Create a small, documented **India-specific scam message dataset** (English, Hinglish, Kannada; the final checker is English only, D31, D32), anonymized, with a datasheet and inter-annotator agreement.
+6. Validate with people: a **user study (15-20 participants)** comparing scam-spotting accuracy with and without the explanations, plus at least one stakeholder conversation (bank or cyber cell contact). Not run yet.
 7. Ship a minimal web UI (paste text or a link, get a score and reasons) and a reproducible repo where one command regenerates every table.
 
 ## Scope
 
 **In scope:** scam taxonomy (digital arrest, fake KYC, parcel/customs, job offer, lottery, benign); text and URL models; fusion and calibration; explanations; adversarial evaluation; user study.
 
-**Out of scope / cut first if time is short:** malicious-app (APK) analysis, Kannada samples, character-level URL CNN (keep gradient boosting).
+**Not built or dropped:** Hindi, Kannada and Hinglish checking (English only is final, D31, D32), the character-level URL CNN (gradient boosting was kept) and the Android app. The APK static-analysis levels were built as a separate research track.
 
-**Never cut:** the India-specific dataset, the adversarial results, the user study.
+**Core deliverables:** the India-specific dataset, the adversarial results and the user study. The dataset and the adversarial suite exist (see Status; the adversarial results are not summarised in this README). The user study has not been run.
 
 ## Architecture
 
@@ -165,10 +165,27 @@ This table is the original plan. The dated timeline that is actually being follo
 ## Repo layout
 
 ```
+src/shield/         # the app: api/ (FastAPI), core/ (router, verdicts, report, the one network module), messages/, links/, apps/ (APK and app checks), transactions/ (UPI and payments), email/, ocr/
+src/*.py            # data and training scripts, run by hand (a selection is listed below)
+frontend/           # React + Vite web page
+extension/          # Chrome MV3 extension: local API only (D41-D44, D47, D52)
+tests/              # pytest suites
+docs/               # decisions/README.md (the decision log), ARCHITECTURE.md, plans/
+reports/            # evaluation reports and their logs
+notebooks/          # kaggle_finetune.ipynb (GPU fine-tuning on Kaggle)
+scripts/, tools/    # the Mac app builder, APK level scripts, evaluation helpers
+deploy/             # hosting files (a Hugging Face Docker setup, a VM compose file)
+models/calibration/ # fitted calibration files; the model weights are not in the repository
+data/               # git-ignored, except sources.yaml, final/split_map.csv, eval_live/ and probe/
+```
+
+Data and training scripts (a selection, in `src/`):
+
+```
 data/sources.yaml   # registry of every dataset: access method, licence, verified date
 data/raw/           # dated URL feed pulls only (build_urls.py globs it) (gitignored)
 data/external/      # other pulls, by module: text/, indic/, urls/, apps/ (gitignored)
-data/final/         # combined, deduped, split tables (gitignored)
+data/final/         # combined, deduped, split tables (gitignored; split_map.csv is tracked)
 src/
   pull_urls.py      # fetch URLhaus / OpenPhish / Tranco
   build_urls.py     # combine (+ ISCX if present), dedupe, split, domain age, shortcut check
@@ -199,7 +216,7 @@ only), rebuilds the site if the frontend changed, refreshes day-old link lists, 
 ## Setup
 
 ```bash
-python3 -m venv .venv
+python3.13 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e .
@@ -217,7 +234,19 @@ python src/build_apps.py
 python src/baseline.py
 ```
 
-Add a `.gitignore` containing `.venv/` and `data/`.
+The repository's `.gitignore` already excludes `.venv/`, `data/` and the model weights.
+
+### Models and data (not in this repository)
+
+The trained model files and the datasets are git-ignored, so a fresh clone cannot start the app until they are rebuilt or copied in. They are not published for download. The app needs:
+
+| File | What it is | How it is made |
+|---|---|---|
+| `models/finetune/roberta_len128_b64_20261117T121457883495Z/` | The default text head (weights in `model/model.safetensors`, plus `shield_meta.json`) | Fine-tuned with `src/finetune.py` (on Kaggle: `notebooks/kaggle_finetune.ipynb`), then calibrated with `src/calibrate_text_head.py` |
+| `models/url_head.joblib` | The URL head | `python src/url_head.py`, after the URL data above is built |
+| `models/text_baseline.joblib` | The TF-IDF head, only for `SHIELD_TEXT_HEAD=baseline` | `python src/baseline.py --save models/text_baseline.joblib` |
+
+The fitted calibration files are tracked in `models/calibration/`. The message datasets, the link lists (`python src/update_link_lists.py`) and the gambling lookup (`src/gambling_lookup.py`) are also git-ignored under `data/`. Real messages from family phones stay on the author's machine and are never published (see Ethics and data handling).
 
 ### Chrome extension
 
@@ -284,6 +313,10 @@ python tests/test_ocr.py                                     # draws its own tes
 - Malicious URLs are stored as strings only and never visited from a personal machine.
 - Respect each source's terms of service and robots.txt.
 - API keys live in environment variables, not in the repo.
+
+## Repository history
+
+This repository starts from a single import commit (December 2026) of the project's earlier private repository. Commit hashes cited in `docs/` and `reports/` (for example the APK Lv7 candidate and the earlier freeze records) refer to that earlier history, which the author keeps privately. The code, data tables and reports are the same.
 
 ## Related work
 
