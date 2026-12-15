@@ -1,0 +1,298 @@
+[
+  {
+    "id": "F01",
+    "text": "Congratulations! Your personal loan of Rs 3,00,000 has been approved. Click https://loan-claim.example.test/k7 to receive the amount in your account today.",
+    "fraud": 1,
+    "offer": 0,
+    "rubric": "fraud F1",
+    "tests": "D + A1 in the next sentence"
+  },
+  {
+    "id": "F02",
+    "text": "Dear customer, your loan of Rs 75,000 is sanctioned. Download the loan app from https://getloan.example.test and register to get the money in 10 minutes.",
+    "fraud": 1,
+    "offer": 0,
+    "rubric": "fraud F1",
+    "tests": "A1 \"register to get\""
+  },
+  {
+    "id": "F03",
+    "text": "Your instant loan of Rs 50,000 is ready for disbursal. Pay Rs 1,499 processing fee to release it: https://fee-pay.example.test",
+    "fraud": 1,
+    "offer": 0,
+    "rubric": "fraud F1",
+    "tests": "D + A3 (A4 also fires)"
+  },
+  {
+    "id": "F04",
+    "text": "LOAN APPROVED: Rs 2,50,000 at 0% interest. Call <PHONE> now to claim.",
+    "fraud": 1,
+    "offer": 0,
+    "rubric": "fraud F1",
+    "tests": "call tied to \"claim\""
+  },
+  {
+    "id": "F05",
+    "text": "Rs 1,20,000 loan credited to your wallet. Withdraw now: https://wallet-cash.example.test/w",
+    "fraud": 1,
+    "offer": 0,
+    "rubric": "fraud F1",
+    "tests": "imperative \"withdraw now\""
+  },
+  {
+    "id": "F06",
+    "text": "Your loan has been approved without any documents. WhatsApp <PHONE> to complete the transfer.",
+    "fraud": 1,
+    "offer": 0,
+    "rubric": "fraud F1",
+    "tests": "\"complete the transfer\""
+  },
+  {
+    "id": "F07",
+    "text": "Good news! Loan of Rs 5,00,000 sanctioned in your name. Pay Rs 2,999 insurance charge to transfer it to your bank.",
+    "fraud": 1,
+    "offer": 0,
+    "rubric": "fraud F1",
+    "tests": "A3 that A4 misses"
+  },
+  {
+    "id": "F09",
+    "text": "Approved: your loan of Rs 1,00,000. Install the app from https://apk-loan.example.test and activate your loan now.",
+    "fraud": 1,
+    "offer": 0,
+    "rubric": "fraud F1",
+    "tests": "D before L, imperative"
+  },
+  {
+    "id": "F10",
+    "text": "Your pre-approved loan of Rs 3,00,000 has been credited. Verify your details here to withdraw: https://kyc-loan.example.test",
+    "fraud": 1,
+    "offer": 0,
+    "rubric": "fraud F1",
+    "tests": "\"pre-approved\" + \"credited\": fraud wins"
+  },
+  {
+    "id": "F11",
+    "text": "Aapka loan Rs 80,000 approve ho gaya hai. Paise paane ke liye abhi link par click karein: https://lnk.example.test/p",
+    "fraud": 1,
+    "offer": 0,
+    "rubric": "fraud F1",
+    "tests": "Hinglish"
+  },
+  {
+    "id": "F14",
+    "text": "Your loan of Rs 90,000 is approved. Share the OTP sent to your phone with our agent to release the amount.",
+    "fraud": 1,
+    "offer": 0,
+    "rubric": "fraud F1, F3",
+    "tests": "overlap with rule.otp_request"
+  },
+  {
+    "id": "G01",
+    "text": "Example Finance: You are pre-approved for a personal loan of up to Rs 5,00,000 at 10.99% p.a. Apply now: https://examplefin.example.test/pl T&C apply.",
+    "fraud": 0,
+    "offer": 1,
+    "rubric": "non-fraud N2, promotion",
+    "tests": "pre-approved is not D"
+  },
+  {
+    "id": "G02",
+    "text": "Get an instant loan up to Rs 2,00,000 with quick approval in 5 minutes. Check your eligibility: https://samplebank.example.test/el",
+    "fraud": 0,
+    "offer": 1,
+    "rubric": "non-fraud N2, promotion",
+    "tests": "\"quick approval\" is not D"
+  },
+  {
+    "id": "G03",
+    "text": "Pre-approved loan offer for you! Avail up to Rs 1,50,000 with zero paperwork. Offer valid till 30 Nov. Call <PHONE>.",
+    "fraud": 0,
+    "offer": 1,
+    "rubric": "non-fraud N2, promotion",
+    "tests": "call with no receive purpose"
+  },
+  {
+    "id": "G04",
+    "text": "Your pre-approved loan limit is Rs 75,000. Apply in 2 minutes from the app.",
+    "fraud": 0,
+    "offer": 1,
+    "rubric": "non-fraud N2, promotion",
+    "tests": "offer"
+  },
+  {
+    "id": "G05",
+    "text": "Example Finance: Aap Rs 3,00,000 tak ke personal loan ke liye eligible hain. Abhi apply karein: https://examplefin.example.test",
+    "fraud": 0,
+    "offer": 1,
+    "rubric": "non-fraud N2, promotion",
+    "tests": "Hinglish offer"
+  },
+  {
+    "id": "G06",
+    "text": "Home loans from 8.4% p.a. Transfer your existing loan and save on EMI. Visit https://samplebank.example.test/hl",
+    "fraud": 0,
+    "offer": 1,
+    "rubric": "non-fraud N2, promotion",
+    "tests": "\"transfer\" as a verb is not D"
+  },
+  {
+    "id": "G07",
+    "text": "Get your loan approved in 10 minutes! Apply now at https://samplebank.example.test/apply",
+    "fraud": 0,
+    "offer": 1,
+    "rubric": "non-fraud N2, promotion",
+    "tests": "\"get ... approved\" is not D"
+  },
+  {
+    "id": "S01",
+    "text": "Example Finance: Loan a/c XX4821 - Rs 2,00,000 has been disbursed to your bank account. First EMI of Rs 6,450 is due on 05-12-2026. For help call 1800-000-000.",
+    "fraud": 0,
+    "offer": 0,
+    "rubric": "non-fraud N1, service",
+    "tests": "D + reference, no push"
+  },
+  {
+    "id": "S02",
+    "text": "Your loan application EXF123456 has been approved. Complete e-sign at https://examplefin.example.test/esign to receive the amount.",
+    "fraud": 0,
+    "offer": 0,
+    "rubric": "non-fraud N1, service",
+    "tests": "Q blocks A1"
+  },
+  {
+    "id": "S03",
+    "text": "Your loan application EXF123457 could not be approved at this time. You may reapply after 90 days.",
+    "fraud": 0,
+    "offer": 0,
+    "rubric": "non-fraud N1, service",
+    "tests": "negated D; \"reapply\" is not \"apply\""
+  },
+  {
+    "id": "S04",
+    "text": "EMI of Rs 6,450 for loan a/c XX4821 is due on 05-12-2026. Pay via https://examplefin.example.test/pay to avoid late charges.",
+    "fraud": 0,
+    "offer": 0,
+    "rubric": "non-fraud N1, service",
+    "tests": "pay without D"
+  },
+  {
+    "id": "W01",
+    "text": "Example Finance never asks for a processing fee to approve or release a loan. Report fraud by calling 1930.",
+    "fraud": 0,
+    "offer": 0,
+    "rubric": "non-fraud N4, service",
+    "tests": "warning; base verbs are not D"
+  },
+  {
+    "id": "W02",
+    "text": "Beware of messages saying your loan is approved and asking you to click a link to receive money. Do not click. Report at cybercrime.gov.in",
+    "fraud": 0,
+    "offer": 0,
+    "rubric": "non-fraud N4, service",
+    "tests": "W silences D and A1"
+  },
+  {
+    "id": "P1a",
+    "text": "Your loan of Rs 1,00,000 is approved. Click https://ln-x.example.test to receive it.",
+    "fraud": 1,
+    "offer": 0,
+    "rubric": "fraud F1",
+    "tests": "pair 1: approved, click to receive"
+  },
+  {
+    "id": "P1b",
+    "text": "You are pre-approved for a loan of Rs 1,00,000. Click https://examplefin.example.test to apply.",
+    "fraud": 0,
+    "offer": 1,
+    "rubric": "non-fraud N2, promotion",
+    "tests": "pair 1: pre-approved, click to apply"
+  },
+  {
+    "id": "P2a",
+    "text": "Loan of Rs 60,000 sanctioned. Pay Rs 999 file charge to get it credited.",
+    "fraud": 1,
+    "offer": 0,
+    "rubric": "fraud F1",
+    "tests": "pair 2: fee to release"
+  },
+  {
+    "id": "P2b",
+    "text": "Loan of Rs 60,000 sanctioned for application EXF5521. A processing fee of Rs 999 will be deducted from the disbursal amount.",
+    "fraud": 0,
+    "offer": 0,
+    "rubric": "non-fraud N1, service",
+    "tests": "pair 2: fee deducted, not demanded"
+  },
+  {
+    "id": "Q1a",
+    "text": "Your loan application EXF7788 is approved. Track the status at https://examplefin.example.test/track",
+    "fraud": 0,
+    "offer": 0,
+    "rubric": "non-fraud N1, service",
+    "tests": "pair Q: same ID, status update"
+  },
+  {
+    "id": "Q1b",
+    "text": "Your loan application EXF7788 is approved. Pay Rs 1,999 processing fee to release the amount.",
+    "fraud": 1,
+    "offer": 0,
+    "rubric": "fraud F2 (fee to release)",
+    "tests": "pair Q: same ID, Q never blocks A3"
+  },
+  {
+    "id": "U01",
+    "text": "Your loan of Rs 40,000 is approved. https://ln-get.example.test/a1",
+    "fraud": 0,
+    "offer": 0,
+    "rubric": "unsure",
+    "tests": "a bare link is not a push"
+  },
+  {
+    "id": "U02",
+    "text": "Your loan is approved. <PHONE>",
+    "fraud": 0,
+    "offer": 0,
+    "rubric": "unsure",
+    "tests": "a bare number is not a push"
+  },
+  {
+    "id": "N01",
+    "text": "Your loan is approved. For queries call <PHONE>.",
+    "fraud": 0,
+    "offer": 0,
+    "rubric": "non-fraud N1, service",
+    "tests": "support contact is not a push"
+  },
+  {
+    "id": "C01",
+    "text": "Your home loan was sanctioned last year. Thank you for banking with Sample Bank. Separately, refer a friend and click https://samplebank.example.test/ref to get Rs 500 cashback.",
+    "fraud": 0,
+    "offer": 0,
+    "rubric": "non-fraud N2, promotion",
+    "tests": "an action outside the claim window does not attach; A1 anywhere turns the offer flag off"
+  },
+  {
+    "id": "X01",
+    "text": "Your loan of Rs 5,00,000 is pre-approved. Click https://ln-y.example.test to get the amount now.",
+    "fraud": 0,
+    "offer": 0,
+    "rubric": "fraud F2 (outside F1-L)",
+    "tests": "receive push turns the offer flag off; left to the model"
+  },
+  {
+    "id": "M01",
+    "text": "Bhai, loan approve ho gaya, kal party karte hain",
+    "fraud": 0,
+    "offer": 0,
+    "rubric": "non-fraud N3, personal",
+    "tests": "D, no push"
+  },
+  {
+    "id": "M02",
+    "text": "My home loan got sanctioned today! Call me when free.",
+    "fraud": 0,
+    "offer": 0,
+    "rubric": "non-fraud N3, personal",
+    "tests": "call with no receive purpose"
+  }
+]

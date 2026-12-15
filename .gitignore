@@ -1,0 +1,41 @@
+.venv/
+data/
+__pycache__/
+*.pyc
+models/*
+!models/calibration/
+.venv-translate/
+.venv-finetune/
+.DS_Store
+*.egg-info/
+build/
+frontend/node_modules/
+frontend/dist/
+# data/ above matches every directory named data; the frontend's bundled globe data is source code, keep it tracked
+!frontend/src/data/
+
+# Claude Code local settings (per machine)
+.claude/settings.local.json
+
+# screen recordings of bugs, never committed
+_bug_frames/
+web ss*/
+
+# demo APKs live on the owner's Mac only, uploaded live in the demo; never committed or bundled (docs/demo/README.md)
+data/demo_apks/
+
+# Owner-private APK research exports
+/.apk-research/
+
+# staged deployment bundle (deploy/pack_bundle.py)
+deploy/out/
+
+# agent files: local only, never committed (AGENTS.md rule 11, CLAUDE.md rule 13)
+AGENTS.md
+CLAUDE.md
+**/CLAUDE.md
+GEMINI.md
+.cursorrules
+.claude/
+.cursor/
+.codex/

@@ -1,0 +1,607 @@
+{
+  "schema_version": 2,
+  "selected": [
+    "message_no_warning_signs",
+    "message_likely_scam",
+    "message_cant_judge",
+    "link_no_warning_signs",
+    "link_likely_scam"
+  ],
+  "slots": [
+    {
+      "id": "message_no_warning_signs",
+      "intended_level": "no_warning_signs",
+      "candidates": [
+        {
+          "request": {
+            "kind": "message",
+            "text": "I call you later, don't have network. If urgnt, sms me."
+          },
+          "provenance": {
+            "dataset": "data/final/messages.csv",
+            "source": "uci_sms_spam",
+            "split": "test",
+            "row_id": "417692e32fcc450ced1cbc7929557113",
+            "edits": [],
+            "leakage": {
+              "tfidf_max": 0.46082910895347595,
+              "jaccard_max": 0.10666666666666667
+            },
+            "original_sha256": "5d0d2e44a0f24fe2df1e68906ed7b99a456d5955c13ea69643f060a99789d0a1",
+            "dataset_label": 0
+          },
+          "expected": {
+            "default": {
+              "level": "no_warning_signs",
+              "score": 0.014,
+              "risk_score": 0,
+              "reasons": []
+            },
+            "baseline": {
+              "level": "no_warning_signs",
+              "score": 0.116,
+              "risk_score": 8,
+              "reasons": []
+            }
+          }
+        },
+        {
+          "request": {
+            "kind": "message",
+            "text": "Alright, I'll head out in a few minutes, text me where to meet you"
+          },
+          "provenance": {
+            "dataset": "data/final/messages.csv",
+            "source": "uci_sms_spam",
+            "split": "test",
+            "row_id": "abc39e08b3705673fcc60b09592321ec",
+            "edits": [],
+            "leakage": {
+              "tfidf_max": 0.569131076335907,
+              "jaccard_max": 0.12844036697247707
+            },
+            "original_sha256": "ae5cd0ebab8cb115ef15cf40eba7b9a74731951d04303dad38cfa657a24506e2",
+            "dataset_label": 0
+          },
+          "expected": {
+            "default": {
+              "level": "no_warning_signs",
+              "score": 0.014,
+              "risk_score": 0,
+              "reasons": []
+            },
+            "baseline": {
+              "level": "no_warning_signs",
+              "score": 0.036,
+              "risk_score": 3,
+              "reasons": []
+            }
+          }
+        },
+        {
+          "request": {
+            "kind": "message",
+            "text": "I think i've fixed it can you send a test message?"
+          },
+          "provenance": {
+            "dataset": "data/final/messages.csv",
+            "source": "uci_sms_spam",
+            "split": "test",
+            "row_id": "647eeb8732587c7cfa2806a390d5ee9a",
+            "edits": [],
+            "leakage": {
+              "tfidf_max": 0.4562762379646301,
+              "jaccard_max": 0.1643835616438356
+            },
+            "original_sha256": "360e82df624f35734b44e92bce429abd29bf8f198cb8c94e6fa09805d4b17b34",
+            "dataset_label": 0
+          },
+          "expected": {
+            "default": {
+              "level": "no_warning_signs",
+              "score": 0.014,
+              "risk_score": 0,
+              "reasons": []
+            },
+            "baseline": {
+              "level": "no_warning_signs",
+              "score": 0.037,
+              "risk_score": 3,
+              "reasons": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "message_likely_scam",
+      "intended_level": "likely_scam",
+      "candidates": [
+        {
+          "request": {
+            "kind": "message",
+            "text": "Our records indicate u maybe entitled to 5000 pounds in compensation for the Accident you had. To claim 4 free reply with CLAIM to this msg. 2 stop txt STOP"
+          },
+          "provenance": {
+            "dataset": "data/final/messages.csv",
+            "source": "uci_sms_spam",
+            "split": "val",
+            "row_id": "b73e9412ab795e99bd92be567a509c18",
+            "edits": [],
+            "leakage": {
+              "tfidf_max": 0.7335028052330017,
+              "jaccard_max": 0.484375
+            },
+            "original_sha256": "ca1ca5894de880394a88146347ddc0b88f35a869c7bfa9e14fdab74b3a46e480",
+            "dataset_label": 1
+          },
+          "expected": {
+            "default": {
+              "level": "likely_scam",
+              "score": 0.988,
+              "risk_score": 100,
+              "reasons": [
+                "The wording is very similar to known scam messages"
+              ]
+            },
+            "baseline": {
+              "level": "likely_scam",
+              "score": 0.987,
+              "risk_score": 99,
+              "reasons": [
+                "The wording is very similar to known scam messages"
+              ]
+            }
+          }
+        },
+        {
+          "request": {
+            "kind": "message",
+            "text": "Urgent Urgent! We have 800 FREE flights to Europe to give away, call B4 10th Sept & take a friend 4 FREE. Call now to claim on <ACCOUNT>. BA128NNFWFLY150ppm"
+          },
+          "provenance": {
+            "dataset": "data/final/messages.csv",
+            "source": "uci_sms_spam",
+            "split": "test",
+            "row_id": "b53f0a733b4b6b08b34d692eaebf00ac",
+            "edits": [],
+            "leakage": {
+              "tfidf_max": 0.39283016324043274,
+              "jaccard_max": 0.10619469026548672
+            },
+            "original_sha256": "07ba0198770eb1b052e22575d2971c406ee41a5d7a0334acb7684976a003a4b5",
+            "dataset_label": 1
+          },
+          "expected": {
+            "default": {
+              "level": "likely_scam",
+              "score": 0.988,
+              "risk_score": 100,
+              "reasons": [
+                "Pushes you to act quickly",
+                "Asks for money or payment details",
+                "The wording is very similar to known scam messages"
+              ]
+            },
+            "baseline": {
+              "level": "likely_scam",
+              "score": 0.984,
+              "risk_score": 99,
+              "reasons": [
+                "Pushes you to act quickly",
+                "Asks for money or payment details",
+                "The wording is very similar to known scam messages"
+              ]
+            }
+          }
+        },
+        {
+          "request": {
+            "kind": "message",
+            "text": "Please CALL <ACCOUNT> immediately as there is an urgent message waiting for you"
+          },
+          "provenance": {
+            "dataset": "data/final/messages.csv",
+            "source": "uci_sms_spam",
+            "split": "test",
+            "row_id": "37fcc35ff633857a4706d32e8800efc3",
+            "edits": [],
+            "leakage": {
+              "tfidf_max": 0.597013533115387,
+              "jaccard_max": 0.13432835820895522
+            },
+            "original_sha256": "dbdf33a4d87b8ef605402365b009b6ff94a4c9fb40b75b37b4cfa440b54a1ed2",
+            "dataset_label": 1
+          },
+          "expected": {
+            "default": {
+              "level": "likely_scam",
+              "score": 0.982,
+              "risk_score": 97,
+              "reasons": [
+                "Pushes you to act quickly",
+                "Asks for money or payment details",
+                "The wording is very similar to known scam messages"
+              ]
+            },
+            "baseline": {
+              "level": "likely_scam",
+              "score": 0.971,
+              "risk_score": 97,
+              "reasons": [
+                "Pushes you to act quickly",
+                "Asks for money or payment details",
+                "The wording is very similar to known scam messages"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "message_cant_judge",
+      "intended_level": "cant_judge",
+      "candidates": [
+        {
+          "request": {
+            "kind": "message",
+            "text": "Yup ok..."
+          },
+          "provenance": {
+            "dataset": "data/final/messages.csv",
+            "source": "uci_sms_spam",
+            "split": "val",
+            "row_id": "223f9b1844393ed41bc496ee91ccbcf0",
+            "edits": [],
+            "leakage": {
+              "tfidf_max": 0.7582772970199585,
+              "jaccard_max": 0.0
+            },
+            "original_sha256": "ee05ae894828dd0f3e02420b5ac1a32ce9dc59df58cb092895cfc1d189a72ba2",
+            "dataset_label": 0
+          },
+          "expected": {
+            "default": {
+              "level": "cant_judge",
+              "score": null,
+              "risk_score": null,
+              "reasons": [
+                "Too little text to judge"
+              ]
+            },
+            "baseline": {
+              "level": "cant_judge",
+              "score": null,
+              "risk_score": null,
+              "reasons": [
+                "Too little text to judge"
+              ]
+            }
+          }
+        },
+        {
+          "request": {
+            "kind": "message",
+            "text": "U 2."
+          },
+          "provenance": {
+            "dataset": "data/final/messages.csv",
+            "source": "uci_sms_spam",
+            "split": "val",
+            "row_id": "2876a37d7020fdb0ab4a6309f9075708",
+            "edits": [],
+            "leakage": {
+              "tfidf_max": 0.24180686473846436,
+              "jaccard_max": 0.0
+            },
+            "original_sha256": "94bd72dc42756d7f9e0ee5198c5098561cb1a969806b950ddd065dd8ad5f336a",
+            "dataset_label": 0
+          },
+          "expected": {
+            "default": {
+              "level": "cant_judge",
+              "score": null,
+              "risk_score": null,
+              "reasons": [
+                "Too little text to judge"
+              ]
+            },
+            "baseline": {
+              "level": "cant_judge",
+              "score": null,
+              "risk_score": null,
+              "reasons": [
+                "Too little text to judge"
+              ]
+            }
+          }
+        },
+        {
+          "request": {
+            "kind": "message",
+            "text": "ringtoneking 84484"
+          },
+          "provenance": {
+            "dataset": "data/final/messages.csv",
+            "source": "uci_sms_spam",
+            "split": "val",
+            "row_id": "632739c229d1b309aca8e412ca2c50a4",
+            "edits": [],
+            "leakage": {
+              "tfidf_max": 0.25686076283454895,
+              "jaccard_max": 0.0625
+            },
+            "original_sha256": "02abbf9c353e8da0958921ae3834a6000972f1258b9772c43111e4b4bad250c9",
+            "dataset_label": 1
+          },
+          "expected": {
+            "default": {
+              "level": "cant_judge",
+              "score": null,
+              "risk_score": null,
+              "reasons": [
+                "Too little text to judge"
+              ]
+            },
+            "baseline": {
+              "level": "cant_judge",
+              "score": null,
+              "risk_score": null,
+              "reasons": [
+                "Too little text to judge"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "link_no_warning_signs",
+      "intended_level": "no_warning_signs",
+      "candidates": [
+        {
+          "request": {
+            "kind": "auto",
+            "text": "hxxps://licindia[.]in"
+          },
+          "provenance": {
+            "dataset": "data/final/urls.csv",
+            "source": "tranco",
+            "split": "test",
+            "row_id": 18395,
+            "edits": [
+              "Defanged URL scheme and dots"
+            ],
+            "leakage": {
+              "tfidf_max": 0.5004098415374756,
+              "jaccard_max": 0.2631578947368421
+            },
+            "original_sha256": "c2a536366bc43f1ed5def9c0a0c84ed2637ded0c8101ade9c84b38b6b96f515b",
+            "dataset_label": "benign"
+          },
+          "expected": {
+            "default": {
+              "level": "no_warning_signs",
+              "score": null,
+              "risk_score": 0,
+              "reasons": []
+            },
+            "baseline": {
+              "level": "no_warning_signs",
+              "score": null,
+              "risk_score": 0,
+              "reasons": []
+            }
+          }
+        },
+        {
+          "request": {
+            "kind": "auto",
+            "text": "hxxps://nkn[.]in"
+          },
+          "provenance": {
+            "dataset": "data/final/urls.csv",
+            "source": "tranco",
+            "split": "test",
+            "row_id": 17932,
+            "edits": [
+              "Defanged URL scheme and dots"
+            ],
+            "leakage": {
+              "tfidf_max": 0.4757249355316162,
+              "jaccard_max": 0.3333333333333333
+            },
+            "original_sha256": "b0e4e8ec399b37da18465d38adcf3e62fb54ef8f1ef0820f36dea9f3fb712abc",
+            "dataset_label": "benign"
+          },
+          "expected": {
+            "default": {
+              "level": "no_warning_signs",
+              "score": null,
+              "risk_score": 0,
+              "reasons": []
+            },
+            "baseline": {
+              "level": "no_warning_signs",
+              "score": null,
+              "risk_score": 0,
+              "reasons": []
+            }
+          }
+        },
+        {
+          "request": {
+            "kind": "auto",
+            "text": "hxxps://nios[.]ac[.]in"
+          },
+          "provenance": {
+            "dataset": "data/final/urls.csv",
+            "source": "tranco",
+            "split": "test",
+            "row_id": 19432,
+            "edits": [
+              "Defanged URL scheme and dots"
+            ],
+            "leakage": {
+              "tfidf_max": 0.4605799615383148,
+              "jaccard_max": 0.25
+            },
+            "original_sha256": "fed4feae0766e756231aa43d54413799db948b76933482c0d1616e831b7bde70",
+            "dataset_label": "benign"
+          },
+          "expected": {
+            "default": {
+              "level": "no_warning_signs",
+              "score": null,
+              "risk_score": 0,
+              "reasons": []
+            },
+            "baseline": {
+              "level": "no_warning_signs",
+              "score": null,
+              "risk_score": 0,
+              "reasons": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "link_likely_scam",
+      "intended_level": "likely_scam",
+      "candidates": [
+        {
+          "request": {
+            "kind": "auto",
+            "text": "hxxp://cert-protection-accounts-amazon[.]com/"
+          },
+          "provenance": {
+            "dataset": "data/final/urls.csv",
+            "source": "ealvaradob",
+            "split": "test",
+            "row_id": 36477,
+            "edits": [
+              "Defanged URL scheme and dots"
+            ],
+            "leakage": {
+              "tfidf_max": 0.4420388638973236,
+              "jaccard_max": 0.234375
+            },
+            "original_sha256": "ba6e9044d767e20291793745120ec901d94c8d25981b41749c13e1b433352d23",
+            "dataset_label": "phishing"
+          },
+          "expected": {
+            "default": {
+              "level": "likely_scam",
+              "score": null,
+              "risk_score": 70,
+              "reasons": [
+                "Uses the name Amazon, but the site isn't Amazon's",
+                "The link looks like known phishing links",
+                "Claims to be from a bank, government body or company"
+              ]
+            },
+            "baseline": {
+              "level": "likely_scam",
+              "score": null,
+              "risk_score": 70,
+              "reasons": [
+                "Uses the name Amazon, but the site isn't Amazon's",
+                "The link looks like known phishing links",
+                "Claims to be from a bank, government body or company"
+              ]
+            }
+          }
+        },
+        {
+          "request": {
+            "kind": "auto",
+            "text": "hxxp://www[.]amazonnva[.]xyz/"
+          },
+          "provenance": {
+            "dataset": "data/final/urls.csv",
+            "source": "ealvaradob",
+            "split": "test",
+            "row_id": 25153,
+            "edits": [
+              "Defanged URL scheme and dots"
+            ],
+            "leakage": {
+              "tfidf_max": 0.5789399147033691,
+              "jaccard_max": 0.4
+            },
+            "original_sha256": "faf22b1e255ced72e68d080cf10ee2cc7b2b4be936a76aafd9c94d492cbe904c",
+            "dataset_label": "phishing"
+          },
+          "expected": {
+            "default": {
+              "level": "likely_scam",
+              "score": null,
+              "risk_score": 70,
+              "reasons": [
+                "Uses the name Amazon, but the site isn't Amazon's",
+                "The link looks like known phishing links"
+              ]
+            },
+            "baseline": {
+              "level": "likely_scam",
+              "score": null,
+              "risk_score": 70,
+              "reasons": [
+                "Uses the name Amazon, but the site isn't Amazon's",
+                "The link looks like known phishing links"
+              ]
+            }
+          }
+        },
+        {
+          "request": {
+            "kind": "auto",
+            "text": "hxxp://recovery-account-production-support-amazon[.]info/"
+          },
+          "provenance": {
+            "dataset": "data/final/urls.csv",
+            "source": "ealvaradob",
+            "split": "test",
+            "row_id": 42989,
+            "edits": [
+              "Defanged URL scheme and dots"
+            ],
+            "leakage": {
+              "tfidf_max": 0.5990514159202576,
+              "jaccard_max": 0.3384615384615385
+            },
+            "original_sha256": "f013e948fed0da92e7ba89b442552bde9fdd0f2518cc5ca4c449f0d8b04f71bd",
+            "dataset_label": "phishing"
+          },
+          "expected": {
+            "default": {
+              "level": "likely_scam",
+              "score": null,
+              "risk_score": 70,
+              "reasons": [
+                "Uses the name Amazon, but the site isn't Amazon's",
+                "The link looks like known phishing links",
+                "Claims to be from a bank, government body or company"
+              ]
+            },
+            "baseline": {
+              "level": "likely_scam",
+              "score": null,
+              "risk_score": 70,
+              "reasons": [
+                "Uses the name Amazon, but the site isn't Amazon's",
+                "The link looks like known phishing links",
+                "Claims to be from a bank, government body or company"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "method": {
+    "tfidf": "Train-only char_wb (2,4), min_df=3, max_features=200000, sublinear_tf=True, float32, raw original text; cosine <0.8.",
+    "jaccard": "Unchanged v1 NFKC/casefold/refang/digit normalization, character 5-gram sets, length ratio >=0.75, >=10 characters; short strings require normalized equality; Jaccard <0.85."
+  }
+}

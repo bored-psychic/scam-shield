@@ -1,0 +1,477 @@
+{
+  "label": "lock impact on illustrative hand-written messages (not accuracy, not a test result)",
+  "device": "cpu",
+  "heads": {
+    "shipped": "models/finetune/muril_len128_20261021T135255Z",
+    "candidate": "RoBERTa + proposed calibration block"
+  },
+  "demo": [
+    {
+      "id": "d01",
+      "kind": "scam",
+      "type": "digital_arrest",
+      "detect_lang": "en",
+      "lock_muril": "likely_scam",
+      "shipped_cpu": "likely_scam",
+      "roberta": "likely_scam",
+      "routed": "likely_scam",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": true
+    },
+    {
+      "id": "d02",
+      "kind": "scam",
+      "type": "kyc_link",
+      "detect_lang": "en",
+      "lock_muril": "likely_scam",
+      "shipped_cpu": "likely_scam",
+      "roberta": "likely_scam",
+      "routed": "likely_scam",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": true
+    },
+    {
+      "id": "d03",
+      "kind": "scam",
+      "type": "upi_refund",
+      "detect_lang": "en",
+      "lock_muril": "likely_scam",
+      "shipped_cpu": "likely_scam",
+      "roberta": "likely_scam",
+      "routed": "likely_scam",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": true
+    },
+    {
+      "id": "d04",
+      "kind": "scam",
+      "type": "job_task",
+      "detect_lang": "en",
+      "lock_muril": "likely_scam",
+      "shipped_cpu": "likely_scam",
+      "roberta": "likely_scam",
+      "routed": "likely_scam",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": true
+    },
+    {
+      "id": "d05",
+      "kind": "scam",
+      "type": "electricity",
+      "detect_lang": "en",
+      "lock_muril": "likely_scam",
+      "shipped_cpu": "likely_scam",
+      "roberta": "likely_scam",
+      "routed": "likely_scam",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": true
+    },
+    {
+      "id": "d06",
+      "kind": "scam",
+      "type": "delivery_fee",
+      "detect_lang": "en",
+      "lock_muril": "likely_scam",
+      "shipped_cpu": "likely_scam",
+      "roberta": "likely_scam",
+      "routed": "likely_scam",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": true
+    },
+    {
+      "id": "d07",
+      "kind": "scam",
+      "type": "investment",
+      "detect_lang": "en",
+      "lock_muril": "likely_scam",
+      "shipped_cpu": "likely_scam",
+      "roberta": "likely_scam",
+      "routed": "likely_scam",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": true
+    },
+    {
+      "id": "d08",
+      "kind": "scam",
+      "type": "lottery",
+      "detect_lang": "en",
+      "lock_muril": "likely_scam",
+      "shipped_cpu": "likely_scam",
+      "roberta": "likely_scam",
+      "routed": "likely_scam",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": true
+    },
+    {
+      "id": "d09",
+      "kind": "scam",
+      "type": "hinglish_otp",
+      "detect_lang": "hinglish",
+      "lock_muril": "suspicious",
+      "shipped_cpu": "suspicious",
+      "roberta": "suspicious",
+      "routed": "suspicious",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": true
+    },
+    {
+      "id": "d10",
+      "kind": "scam",
+      "type": "gambling_promo",
+      "detect_lang": "en",
+      "lock_muril": "likely_scam",
+      "shipped_cpu": "likely_scam",
+      "roberta": "likely_scam",
+      "routed": "likely_scam",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": true
+    },
+    {
+      "id": "g01",
+      "kind": "genuine",
+      "type": "bank_debit",
+      "detect_lang": "en",
+      "lock_muril": "no_warning_signs",
+      "shipped_cpu": "no_warning_signs",
+      "roberta": "no_warning_signs",
+      "routed": "no_warning_signs",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": true
+    },
+    {
+      "id": "g02",
+      "kind": "genuine",
+      "type": "otp_alert",
+      "detect_lang": "en",
+      "lock_muril": "no_warning_signs",
+      "shipped_cpu": "no_warning_signs",
+      "roberta": "no_warning_signs",
+      "routed": "no_warning_signs",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": true
+    },
+    {
+      "id": "g03",
+      "kind": "genuine",
+      "type": "delivery_done",
+      "detect_lang": "en",
+      "lock_muril": "suspicious",
+      "shipped_cpu": "suspicious",
+      "roberta": "no_warning_signs",
+      "routed": "no_warning_signs",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": false,
+      "routed_equals_lock": false,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": false
+    },
+    {
+      "id": "g04",
+      "kind": "genuine",
+      "type": "friend_chat",
+      "detect_lang": "en",
+      "lock_muril": "no_warning_signs",
+      "shipped_cpu": "no_warning_signs",
+      "roberta": "no_warning_signs",
+      "routed": "no_warning_signs",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": true
+    },
+    {
+      "id": "d11",
+      "kind": "scam",
+      "type": "e_challan",
+      "detect_lang": "en",
+      "lock_muril": "likely_scam",
+      "shipped_cpu": "likely_scam",
+      "roberta": "likely_scam",
+      "routed": "likely_scam",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": true
+    },
+    {
+      "id": "d12",
+      "kind": "scam",
+      "type": "reward_apk",
+      "detect_lang": "en",
+      "lock_muril": "likely_scam",
+      "shipped_cpu": "likely_scam",
+      "roberta": "likely_scam",
+      "routed": "likely_scam",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": true
+    },
+    {
+      "id": "d13",
+      "kind": "scam",
+      "type": "tax_refund",
+      "detect_lang": "en",
+      "lock_muril": "likely_scam",
+      "shipped_cpu": "likely_scam",
+      "roberta": "likely_scam",
+      "routed": "likely_scam",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": true
+    },
+    {
+      "id": "d14",
+      "kind": "scam",
+      "type": "family_emergency_hinglish",
+      "detect_lang": "hinglish",
+      "lock_muril": "suspicious",
+      "shipped_cpu": "suspicious",
+      "roberta": "suspicious",
+      "routed": "suspicious",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": true
+    },
+    {
+      "id": "d15",
+      "kind": "scam",
+      "type": "hindi_electricity",
+      "detect_lang": "hi",
+      "lock_muril": "suspicious",
+      "shipped_cpu": "suspicious",
+      "roberta": "suspicious",
+      "routed": "suspicious",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": true
+    },
+    {
+      "id": "d16",
+      "kind": "scam",
+      "type": "kannada_bank_otp",
+      "detect_lang": "kn",
+      "lock_muril": "suspicious",
+      "shipped_cpu": "suspicious",
+      "roberta": "no_warning_signs",
+      "routed": "suspicious",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": false,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": false,
+      "lock_meets_expectation": true
+    },
+    {
+      "id": "g05",
+      "kind": "genuine",
+      "type": "real_challan",
+      "detect_lang": "en",
+      "lock_muril": "no_warning_signs",
+      "shipped_cpu": "no_warning_signs",
+      "roberta": "no_warning_signs",
+      "routed": "no_warning_signs",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": true
+    },
+    {
+      "id": "g06",
+      "kind": "genuine",
+      "type": "promotional",
+      "detect_lang": "en",
+      "lock_muril": "likely_scam",
+      "shipped_cpu": "likely_scam",
+      "roberta": "no_warning_signs",
+      "routed": "no_warning_signs",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": false,
+      "routed_equals_lock": false,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": false
+    },
+    {
+      "id": "g07",
+      "kind": "genuine",
+      "type": "hindi_delivery",
+      "detect_lang": "hi",
+      "lock_muril": "no_warning_signs",
+      "shipped_cpu": "no_warning_signs",
+      "roberta": "no_warning_signs",
+      "routed": "no_warning_signs",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true,
+      "routed_equals_lock": true,
+      "roberta_meets_expectation": true,
+      "lock_meets_expectation": true
+    }
+  ],
+  "demo_summary": {
+    "entries": 23,
+    "shipped_cpu_reproduces_lock": 23,
+    "roberta_everywhere_levels_differing_from_lock": [
+      "g03",
+      "d16",
+      "g06"
+    ],
+    "routed_levels_differing_from_lock": [
+      "g03",
+      "g06"
+    ],
+    "lock_meets_expectation": 21,
+    "roberta_meets_expectation": 22,
+    "non_english_entries_by_detect_lang": [
+      "d09",
+      "d14",
+      "d15",
+      "d16",
+      "g07"
+    ]
+  },
+  "chips_message": [
+    {
+      "id": "message_no_warning_signs",
+      "tab": "message",
+      "locked_default": "no_warning_signs",
+      "shipped_cpu": "no_warning_signs",
+      "roberta": "no_warning_signs",
+      "routed": "no_warning_signs",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true
+    },
+    {
+      "id": "message_likely_scam",
+      "tab": "message",
+      "locked_default": "likely_scam",
+      "shipped_cpu": "likely_scam",
+      "roberta": "likely_scam",
+      "routed": "likely_scam",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true
+    },
+    {
+      "id": "message_cant_judge",
+      "tab": "message",
+      "locked_default": "cant_judge",
+      "shipped_cpu": "cant_judge",
+      "roberta": "cant_judge",
+      "routed": "cant_judge",
+      "shipped_equals_lock": true,
+      "roberta_equals_lock": true
+    }
+  ],
+  "chips_not_using_text_head": [
+    {
+      "id": "message_likely_scam_extra",
+      "tab": "message",
+      "request_kind": "email"
+    },
+    {
+      "id": "link_no_warning_signs",
+      "tab": "link",
+      "request_kind": "auto"
+    },
+    {
+      "id": "link_likely_scam",
+      "tab": "link",
+      "request_kind": "auto"
+    },
+    {
+      "id": "link_cant_judge",
+      "tab": "link",
+      "request_kind": "auto"
+    },
+    {
+      "id": "payment_suspicious",
+      "tab": "payment",
+      "request_kind": "upi_id"
+    },
+    {
+      "id": "payment_likely_scam",
+      "tab": "payment",
+      "request_kind": "payment_request"
+    },
+    {
+      "id": "payment_cant_judge",
+      "tab": "payment",
+      "request_kind": "upi_id"
+    },
+    {
+      "id": "payment_suspicious_extra",
+      "tab": "payment",
+      "request_kind": "upi_id"
+    },
+    {
+      "id": "app_no_warning_signs",
+      "tab": "app",
+      "request_kind": "apk"
+    },
+    {
+      "id": "app_suspicious",
+      "tab": "app",
+      "request_kind": "apk"
+    },
+    {
+      "id": "app_likely_scam",
+      "tab": "app",
+      "request_kind": "apk"
+    },
+    {
+      "id": "app_cant_judge",
+      "tab": "app",
+      "request_kind": "app"
+    }
+  ],
+  "chips_summary": {
+    "message_chips": 3,
+    "shipped_cpu_reproduces_lock": 3,
+    "roberta_levels_differing_from_lock": [],
+    "other_chips": 12
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "candidate_sha256": "3736f04299835b2d8aca0d0044e65ee4353a1fd62fd68aa6b18b00c669def840",
+  "head": "default",
+  "network": "blocked",
+  "slots": [
+    {
+      "id": "message_no_warning_signs",
+      "results": [
+        {
+          "level": "no_warning_signs",
+          "score": 0.014,
+          "risk_score": 0,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "id": "message_suspicious",
+      "results": [
+        {
+          "level": "suspicious",
+          "score": 0.02,
+          "risk_score": 30,
+          "reasons": [
+            "Asks you to share an OTP, PIN or CVV"
+          ]
+        },
+        {
+          "level": "no_warning_signs",
+          "score": 0.071,
+          "risk_score": 24,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "id": "message_likely_scam",
+      "results": [
+        {
+          "level": "likely_scam",
+          "score": 0.988,
+          "risk_score": 100,
+          "reasons": [
+            "Uses the name SBI, but the site isn't SBI's",
+            "The link looks like known phishing links",
+            "Claims to be from a bank, government body or company"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "message_cant_judge",
+      "results": [
+        {
+          "level": "no_warning_signs",
+          "score": 0.014,
+          "risk_score": 0,
+          "reasons": []
+        },
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Too little text to judge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "email_no_warning_signs",
+      "results": [
+        {
+          "level": "no_warning_signs",
+          "score": 0.016,
+          "risk_score": 2,
+          "reasons": []
+        },
+        {
+          "level": "no_warning_signs",
+          "score": 0.014,
+          "risk_score": 0,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "id": "email_suspicious",
+      "results": [
+        {
+          "level": "suspicious",
+          "score": 0.028,
+          "risk_score": 30,
+          "reasons": [
+            "Asks you to share an OTP, PIN or CVV"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "email_likely_scam",
+      "results": [
+        {
+          "level": "likely_scam",
+          "score": 0.988,
+          "risk_score": 100,
+          "reasons": [
+            "Uses the name SBI, but the site isn't SBI's",
+            "The link looks like known phishing links",
+            "Claims to be from a bank, government body or company"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "email_cant_judge",
+      "results": [
+        {
+          "level": "no_warning_signs",
+          "score": 0.014,
+          "risk_score": 0,
+          "reasons": []
+        },
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Too little text to judge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payment_qr_gambling",
+      "results": [
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Payment details were decoded. The recipient identity is not verified."
+          ],
+          "qr": {
+            "codes": 1,
+            "kinds": [
+              "upi"
+            ],
+            "coverage": "complete",
+            "payloads_masked": [
+              "upi://pay?pa=70********@mairtel&pn=PG&tn=[redacted]&am=499.09&cu=INR"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "payment_qr_merchant",
+      "results": [
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Payment details were decoded. The recipient identity is not verified."
+          ],
+          "qr": {
+            "codes": 1,
+            "kinds": [
+              "upi"
+            ],
+            "coverage": "complete",
+            "payloads_masked": [
+              "upi://pay?pa=am****@rapl&pn=Amazon+India&mc=5262&tid=[redacted]&tr=[redacted]&cu=INR&am=553.00&mode=04&purpose=00&qrMedium=06&QRexpire=2026-11-19T12:10:32.533933635+05:30"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "app_listed_kreditbee",
+      "results": [
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Not in our list yet"
+          ],
+          "rbi": "Recognised: listed in RBI's directory of lending apps deployed by regulated entities."
+        }
+      ]
+    },
+    {
+      "id": "app_listed_gocredit",
+      "results": [
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Not in our list yet"
+          ],
+          "rbi": "Recognised: listed in RBI's directory of lending apps deployed by regulated entities."
+        }
+      ]
+    },
+    {
+      "id": "app_listed_stashfin",
+      "results": [
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Not in our list yet"
+          ],
+          "rbi": "Recognised: listed in RBI's directory of lending apps deployed by regulated entities."
+        }
+      ]
+    },
+    {
+      "id": "app_unlisted_ganesh",
+      "results": [
+        {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Not found in RBI's directory of digital lending apps."
+          ],
+          "rbi": "Not found in the supplied RBI copy. RBI's directory lists digital lending apps only; an unlisted loan app is a major warning sign."
+        }
+      ]
+    },
+    {
+      "id": "app_cant_judge",
+      "results": [
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Not in our list yet"
+          ],
+          "rbi": "Not found in the supplied RBI copy. RBI's directory lists digital lending apps only; an unlisted loan app is a major warning sign."
+        }
+      ]
+    }
+  ]
+}

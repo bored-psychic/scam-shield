@@ -1,0 +1,2755 @@
+[
+  {
+    "label": "mapped",
+    "text": "testuser@ybl",
+    "report": {
+      "schema_version": "6",
+      "module": "transactions",
+      "input": "upi_id",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "rule.upi_owner_unknown",
+          "module": "transactions",
+          "effect": "unknown",
+          "title": "Nothing in this ID looks wrong, but only your payment app can show who owns it.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Owner not known",
+          "source": null,
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Nothing in this ID looks wrong, but only your payment app can show who owns it."
+      ],
+      "advice": [
+        "Before you pay, check the registered name your payment app shows. Receiving money never needs your UPI PIN, a QR scan or an approved request.",
+        "Paste the whole message, including any link.",
+        "If you're unsure, verify with the sender through an official channel."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "payment",
+        "title": "Payment details",
+        "facts": [
+          {
+            "key": "type",
+            "label": "Type",
+            "value": "UPI ID",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "upi_id",
+            "label": "UPI ID",
+            "value": "testuser@ybl",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "handle",
+            "label": "Payment app (inferred from handle)",
+            "value": "PhonePe",
+            "effect": "unknown",
+            "why": "Local handle mapping for @ybl — unverified. This association does not identify the linked bank.",
+            "status": "ok",
+            "source": "Based on a built-in list of common handles, not the official NPCI list.",
+            "sent": null
+          },
+          {
+            "key": "linked_bank",
+            "label": "Linked bank",
+            "value": "Not verified",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "recipient_type",
+            "label": "Recipient type",
+            "value": "Unknown",
+            "effect": "unknown",
+            "why": "No recipient-type evidence is available from the existing fields.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "qr_name",
+            "label": "QR name",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No QR name was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "mcc",
+            "label": "MCC",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No merchant code was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "registered_name",
+            "label": "Registered name",
+            "value": "Not retrieved. Check the registered name in your UPI app's Pay to UPI ID screen and stop before paying.",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "Nothing in this sheet was fetched or looked up. The checks ran on this device, and no bank, registry or website was contacted. A registered name or merchant status does not prove legitimacy. Scammers may use mule accounts."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "unknown-handle",
+    "text": "testuser@zzbank",
+    "report": {
+      "schema_version": "6",
+      "module": "transactions",
+      "input": "upi_id",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "rule.upi_handle_unlisted",
+          "module": "transactions",
+          "effect": "unknown",
+          "title": "@zzbank is not on this checker's short list of well-known handles. It may still be valid; only your payment app can conf",
+          "detail": "In the UPI ID. Based on a built-in list of common handles, not the official NPCI list.",
+          "quote": null,
+          "span": null,
+          "tag": "Handle not listed",
+          "source": null,
+          "sent": null
+        },
+        {
+          "id": "rule.upi_owner_unknown",
+          "module": "transactions",
+          "effect": "unknown",
+          "title": "Nothing in this ID looks wrong, but only your payment app can show who owns it.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Owner not known",
+          "source": null,
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Nothing in this ID looks wrong, but only your payment app can show who owns it."
+      ],
+      "advice": [
+        "Before you pay, check the registered name your payment app shows. Receiving money never needs your UPI PIN, a QR scan or an approved request.",
+        "Paste the whole message, including any link.",
+        "If you're unsure, verify with the sender through an official channel."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "payment",
+        "title": "Payment details",
+        "facts": [
+          {
+            "key": "type",
+            "label": "Type",
+            "value": "UPI ID",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "upi_id",
+            "label": "UPI ID",
+            "value": "testuser@zzbank",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "handle",
+            "label": "Payment app (inferred from handle)",
+            "value": "Unknown",
+            "effect": "unknown",
+            "why": "No association is available in the existing local handle mapping.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "linked_bank",
+            "label": "Linked bank",
+            "value": "Not verified",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "recipient_type",
+            "label": "Recipient type",
+            "value": "Unknown",
+            "effect": "unknown",
+            "why": "No recipient-type evidence is available from the existing fields.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "qr_name",
+            "label": "QR name",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No QR name was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "mcc",
+            "label": "MCC",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No merchant code was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "registered_name",
+            "label": "Registered name",
+            "value": "Not retrieved. Check the registered name in your UPI app's Pay to UPI ID screen and stop before paying.",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "Nothing in this sheet was fetched or looked up. The checks ran on this device, and no bank, registry or website was contacted. A registered name or merchant status does not prove legitimacy. Scammers may use mule accounts."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "bank-looking-suffix",
+    "text": "testuser@okhdfcbank",
+    "report": {
+      "schema_version": "6",
+      "module": "transactions",
+      "input": "upi_id",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "rule.upi_owner_unknown",
+          "module": "transactions",
+          "effect": "unknown",
+          "title": "Nothing in this ID looks wrong, but only your payment app can show who owns it.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Owner not known",
+          "source": null,
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Nothing in this ID looks wrong, but only your payment app can show who owns it."
+      ],
+      "advice": [
+        "Before you pay, check the registered name your payment app shows. Receiving money never needs your UPI PIN, a QR scan or an approved request.",
+        "Paste the whole message, including any link.",
+        "If you're unsure, verify with the sender through an official channel."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "payment",
+        "title": "Payment details",
+        "facts": [
+          {
+            "key": "type",
+            "label": "Type",
+            "value": "UPI ID",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "upi_id",
+            "label": "UPI ID",
+            "value": "testuser@okhdfcbank",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "handle",
+            "label": "Payment app (inferred from handle)",
+            "value": "Google Pay",
+            "effect": "unknown",
+            "why": "Local handle mapping for @okhdfcbank — unverified. This association does not identify the linked bank.",
+            "status": "ok",
+            "source": "Based on a built-in list of common handles, not the official NPCI list.",
+            "sent": null
+          },
+          {
+            "key": "linked_bank",
+            "label": "Linked bank",
+            "value": "Not verified",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "recipient_type",
+            "label": "Recipient type",
+            "value": "Unknown",
+            "effect": "unknown",
+            "why": "No recipient-type evidence is available from the existing fields.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "qr_name",
+            "label": "QR name",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No QR name was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "mcc",
+            "label": "MCC",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No merchant code was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "registered_name",
+            "label": "Registered name",
+            "value": "Not retrieved. Check the registered name in your UPI app's Pay to UPI ID screen and stop before paying.",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "Nothing in this sheet was fetched or looked up. The checks ran on this device, and no bank, registry or website was contacted. A registered name or merchant status does not prove legitimacy. Scammers may use mule accounts."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "bank-mapping",
+    "text": "testuser@sbi",
+    "report": {
+      "schema_version": "6",
+      "module": "transactions",
+      "input": "upi_id",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "rule.upi_owner_unknown",
+          "module": "transactions",
+          "effect": "unknown",
+          "title": "Nothing in this ID looks wrong, but only your payment app can show who owns it.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Owner not known",
+          "source": null,
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Nothing in this ID looks wrong, but only your payment app can show who owns it."
+      ],
+      "advice": [
+        "Before you pay, check the registered name your payment app shows. Receiving money never needs your UPI PIN, a QR scan or an approved request.",
+        "Paste the whole message, including any link.",
+        "If you're unsure, verify with the sender through an official channel."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "payment",
+        "title": "Payment details",
+        "facts": [
+          {
+            "key": "type",
+            "label": "Type",
+            "value": "UPI ID",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "upi_id",
+            "label": "UPI ID",
+            "value": "testuser@sbi",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "handle",
+            "label": "handle suffix (inferred from handle)",
+            "value": "State Bank of India",
+            "effect": "unknown",
+            "why": "This suffix is associated with a bank name. It does not show the linked bank.",
+            "status": "ok",
+            "source": "Based on a built-in list of common handles, not the official NPCI list.",
+            "sent": null
+          },
+          {
+            "key": "linked_bank",
+            "label": "Linked bank",
+            "value": "Not verified",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "recipient_type",
+            "label": "Recipient type",
+            "value": "Unknown",
+            "effect": "unknown",
+            "why": "No recipient-type evidence is available from the existing fields.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "qr_name",
+            "label": "QR name",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No QR name was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "mcc",
+            "label": "MCC",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No merchant code was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "registered_name",
+            "label": "Registered name",
+            "value": "Not retrieved. Check the registered name in your UPI app's Pay to UPI ID screen and stop before paying.",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "Nothing in this sheet was fetched or looked up. The checks ran on this device, and no bank, registry or website was contacted. A registered name or merchant status does not prove legitimacy. Scammers may use mule accounts."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "person",
+    "text": "9000000000@ybl",
+    "report": {
+      "schema_version": "6",
+      "module": "transactions",
+      "input": "upi_id",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "rule.upi_phone_number",
+          "module": "transactions",
+          "effect": "neutral",
+          "title": "This ID is linked to a phone number, so it belongs to a person's account.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Phone-number ID",
+          "source": null,
+          "sent": null
+        },
+        {
+          "id": "rule.upi_owner_unknown",
+          "module": "transactions",
+          "effect": "unknown",
+          "title": "Nothing in this ID looks wrong, but only your payment app can show who owns it.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Owner not known",
+          "source": null,
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Nothing in this ID looks wrong, but only your payment app can show who owns it."
+      ],
+      "advice": [
+        "Before you pay, check the registered name your payment app shows. Receiving money never needs your UPI PIN, a QR scan or an approved request.",
+        "Paste the whole message, including any link.",
+        "If you're unsure, verify with the sender through an official channel."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "payment",
+        "title": "Payment details",
+        "facts": [
+          {
+            "key": "type",
+            "label": "Type",
+            "value": "UPI ID",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "upi_id",
+            "label": "UPI ID",
+            "value": "9000000000@ybl",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "handle",
+            "label": "Payment app (inferred from handle)",
+            "value": "PhonePe",
+            "effect": "unknown",
+            "why": "Local handle mapping for @ybl — unverified. This association does not identify the linked bank.",
+            "status": "ok",
+            "source": "Based on a built-in list of common handles, not the official NPCI list.",
+            "sent": null
+          },
+          {
+            "key": "linked_bank",
+            "label": "Linked bank",
+            "value": "Not verified",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "recipient_type",
+            "label": "Recipient type",
+            "value": "Appears to be a person",
+            "effect": "unknown",
+            "why": "Mobile-number-style value before @; no business evidence found — unverified. This does not establish ownership or that the holder is an individual.",
+            "status": "ok",
+            "source": "UPI ID local part",
+            "sent": null
+          },
+          {
+            "key": "qr_name",
+            "label": "QR name",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No QR name was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "mcc",
+            "label": "MCC",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No merchant code was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "registered_name",
+            "label": "Registered name",
+            "value": "Not retrieved. Check the registered name in your UPI app's Pay to UPI ID screen and stop before paying.",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "Nothing in this sheet was fetched or looked up. The checks ran on this device, and no bank, registry or website was contacted. A registered name or merchant status does not prove legitimacy. Scammers may use mule accounts."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "malformed",
+    "text": "@@",
+    "report": {
+      "schema_version": "6",
+      "module": "transactions",
+      "input": "upi_id",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "rule.upi_malformed",
+          "module": "transactions",
+          "effect": "unknown",
+          "title": "This does not look like a UPI ID. A UPI ID has the form name@bank.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Cannot judge",
+          "source": null,
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "This does not look like a UPI ID. A UPI ID has the form name@bank."
+      ],
+      "advice": [
+        "Before you pay, check the registered name your payment app shows. Receiving money never needs your UPI PIN, a QR scan or an approved request.",
+        "Paste the whole message, including any link.",
+        "If you're unsure, verify with the sender through an official channel."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "payment",
+        "title": "Payment details",
+        "facts": [
+          {
+            "key": "type",
+            "label": "Type",
+            "value": "UPI ID",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "upi_id",
+            "label": "UPI ID",
+            "value": "@@",
+            "effect": "unknown",
+            "why": "It is not in the name@handle form.",
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "handle",
+            "label": "Payment app (inferred from handle)",
+            "value": "Unknown",
+            "effect": "unknown",
+            "why": "There is no valid UPI ID to read a handle from.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "linked_bank",
+            "label": "Linked bank",
+            "value": "Not verified",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "recipient_type",
+            "label": "Recipient type",
+            "value": "Unknown",
+            "effect": "unknown",
+            "why": "No recipient-type evidence is available from the existing fields.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "qr_name",
+            "label": "QR name",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No QR name was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "mcc",
+            "label": "MCC",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No merchant code was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "registered_name",
+            "label": "Registered name",
+            "value": "Not retrieved. Check the registered name in your UPI app's Pay to UPI ID screen and stop before paying.",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "Nothing in this sheet was fetched or looked up. The checks ran on this device, and no bank, registry or website was contacted. A registered name or merchant status does not prove legitimacy. Scammers may use mule accounts."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "empty",
+    "text": "",
+    "report": {
+      "schema_version": "6",
+      "module": "transactions",
+      "input": "upi_id",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "rule.upi_empty",
+          "module": "transactions",
+          "effect": "unknown",
+          "title": "Enter a UPI ID or the details of the payment request to check.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Cannot judge",
+          "source": null,
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Enter a UPI ID or the details of the payment request to check."
+      ],
+      "advice": [
+        "Before you pay, check the registered name your payment app shows. Receiving money never needs your UPI PIN, a QR scan or an approved request.",
+        "Paste the whole message, including any link.",
+        "If you're unsure, verify with the sender through an official channel."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "payment",
+        "title": "Payment details",
+        "facts": [
+          {
+            "key": "type",
+            "label": "Type",
+            "value": "UPI ID",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "handle",
+            "label": "Payment app (inferred from handle)",
+            "value": "Unknown",
+            "effect": "unknown",
+            "why": "There is no valid UPI ID to read a handle from.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "linked_bank",
+            "label": "Linked bank",
+            "value": "Not verified",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "recipient_type",
+            "label": "Recipient type",
+            "value": "Unknown",
+            "effect": "unknown",
+            "why": "No recipient-type evidence is available from the existing fields.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "qr_name",
+            "label": "QR name",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No QR name was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "mcc",
+            "label": "MCC",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No merchant code was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "registered_name",
+            "label": "Registered name",
+            "value": "Not retrieved. Check the registered name in your UPI app's Pay to UPI ID screen and stop before paying.",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "Nothing in this sheet was fetched or looked up. The checks ran on this device, and no bank, registry or website was contacted. A registered name or merchant status does not prove legitimacy. Scammers may use mule accounts."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "text-name-unextracted",
+    "text": "Test Traders is requesting Rs 100 from testuser@ybl",
+    "report": {
+      "schema_version": "6",
+      "module": "transactions",
+      "input": "payment_request",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "rule.upi_owner_unknown",
+          "module": "transactions",
+          "effect": "unknown",
+          "title": "Nothing in this ID looks wrong, but only your payment app can show who owns it.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Owner not known",
+          "source": null,
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Nothing in this ID looks wrong, but only your payment app can show who owns it."
+      ],
+      "advice": [
+        "Before you pay, check the registered name your payment app shows. Receiving money never needs your UPI PIN, a QR scan or an approved request.",
+        "Paste the whole message, including any link.",
+        "If you're unsure, verify with the sender through an official channel."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "payment",
+        "title": "Payment details",
+        "facts": [
+          {
+            "key": "type",
+            "label": "Type",
+            "value": "Payment request",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "upi_id",
+            "label": "UPI ID",
+            "value": "testuser@ybl",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "handle",
+            "label": "Payment app (inferred from handle)",
+            "value": "PhonePe",
+            "effect": "unknown",
+            "why": "Local handle mapping for @ybl — unverified. This association does not identify the linked bank.",
+            "status": "ok",
+            "source": "Based on a built-in list of common handles, not the official NPCI list.",
+            "sent": null
+          },
+          {
+            "key": "linked_bank",
+            "label": "Linked bank",
+            "value": "Not verified",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "recipient_type",
+            "label": "Recipient type",
+            "value": "Unknown",
+            "effect": "unknown",
+            "why": "No recipient-type evidence is available from the existing fields.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "qr_name",
+            "label": "QR name",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No QR name was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "mcc",
+            "label": "MCC",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No merchant code was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "registered_name",
+            "label": "Registered name",
+            "value": "Not retrieved. Check the registered name in your UPI app's Pay to UPI ID screen and stop before paying.",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "Nothing in this sheet was fetched or looked up. The checks ran on this device, and no bank, registry or website was contacted. A registered name or merchant status does not prove legitimacy. Scammers may use mule accounts."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "uri-unparsed",
+    "text": "upi://pay?pa=9000000000@ybl&pn=Test%20Traders&mc=5411&am=100",
+    "report": {
+      "schema_version": "6",
+      "module": "transactions",
+      "input": "qr",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "qr.unassessed",
+          "module": "transactions",
+          "effect": "unknown",
+          "title": "Payment details were decoded. The recipient identity is not verified.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "QR information",
+          "source": null,
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Payment details were decoded. The recipient identity is not verified."
+      ],
+      "advice": [
+        "Before you pay, check the registered name your payment app shows. Receiving money never needs your UPI PIN, a QR scan or an approved request.",
+        "Decoded information does not verify recipient identity or payment receipt."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "payment",
+        "title": "UPI payment QR",
+        "facts": [
+          {
+            "key": "upi_id",
+            "label": "UPI address",
+            "value": "[masked number]@ybl",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Decoded QR content; identity not verified",
+            "sent": null
+          },
+          {
+            "key": "qr_name",
+            "label": "Name written in QR",
+            "value": "Test Traders",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Decoded QR content; identity not verified",
+            "sent": null
+          },
+          {
+            "key": "amount",
+            "label": "Prefilled amount",
+            "value": "₹100",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Decoded QR content; identity not verified",
+            "sent": null
+          },
+          {
+            "key": "currency",
+            "label": "Currency",
+            "value": "Not specified",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Decoded QR content; identity not verified",
+            "sent": null
+          },
+          {
+            "key": "note",
+            "label": "Payment note",
+            "value": "Not specified",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Decoded QR content; identity not verified",
+            "sent": null
+          },
+          {
+            "key": "reference",
+            "label": "Transaction reference",
+            "value": "Not specified",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Decoded QR content; identity not verified",
+            "sent": null
+          },
+          {
+            "key": "bank",
+            "label": "Account-holding bank",
+            "value": "Cannot determine from this QR",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Decoded QR content; identity not verified",
+            "sent": null
+          },
+          {
+            "key": "identity",
+            "label": "Recipient identity",
+            "value": "Not verified",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Decoded QR content; identity not verified",
+            "sent": null
+          },
+          {
+            "key": "additional",
+            "label": "Additional fields",
+            "value": "Additional fields are present and are not interpreted.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Decoded QR content; identity not verified",
+            "sent": null
+          },
+          {
+            "key": "handle",
+            "label": "Payment app (inferred from handle)",
+            "value": "Unknown",
+            "effect": "unknown",
+            "why": "Handle association was not verified for this QR.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "linked_bank",
+            "label": "Linked bank",
+            "value": "Not verified",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "recipient_type",
+            "label": "Recipient type",
+            "value": "Unknown",
+            "effect": "unknown",
+            "why": "No recipient-type evidence is available from the existing fields.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "mcc",
+            "label": "MCC",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No merchant code was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "registered_name",
+            "label": "Registered name",
+            "value": "Not retrieved. Check the registered name in your UPI app's Pay to UPI ID screen and stop before paying.",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "The name and payment details were written by the QR creator. No payment was initiated. A registered name or merchant status does not prove legitimacy. Scammers may use mule accounts."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "proof",
+    "text": "",
+    "report": {
+      "schema_version": "6",
+      "module": "transactions",
+      "input": "payment_proof",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "rule.upi_payment_proof",
+          "module": "transactions",
+          "effect": "unknown",
+          "title": "A screenshot cannot prove a payment.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "No proof",
+          "source": null,
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "A screenshot cannot prove a payment."
+      ],
+      "advice": [
+        "A screenshot cannot prove a payment. Check your own bank or UPI app before you hand over anything.",
+        "Do not send back 'extra' money someone says they sent. Ask your bank instead."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "payment",
+        "title": "Payment details",
+        "facts": [
+          {
+            "key": "handle",
+            "label": "Payment app (inferred from handle)",
+            "value": "Unknown",
+            "effect": "unknown",
+            "why": "There is no valid UPI ID to read a handle from.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "linked_bank",
+            "label": "Linked bank",
+            "value": "Not verified",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "recipient_type",
+            "label": "Recipient type",
+            "value": "Unknown",
+            "effect": "unknown",
+            "why": "No recipient-type evidence is available from the existing fields.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "qr_name",
+            "label": "QR name",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No QR name was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "mcc",
+            "label": "MCC",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No merchant code was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "registered_name",
+            "label": "Registered name",
+            "value": "Not retrieved. Check the registered name in your UPI app's Pay to UPI ID screen and stop before paying.",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "Nothing in this sheet was fetched or looked up. The checks ran on this device, and no bank, registry or website was contacted. A registered name or merchant status does not prove legitimacy. Scammers may use mule accounts."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "started",
+    "text": "Test Shop is requesting Rs 100",
+    "report": {
+      "schema_version": "6",
+      "module": "transactions",
+      "input": "payment_request",
+      "level": "no_warning_signs",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "rule.upi_started",
+          "module": "transactions",
+          "effect": "reassuring",
+          "title": "You started this request. Nothing else in it looks wrong.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "You started it",
+          "source": null,
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "You started this request. Nothing else in it looks wrong."
+      ],
+      "advice": [
+        "Before you pay, check the registered name your payment app shows. Receiving money never needs your UPI PIN, a QR scan or an approved request.",
+        "Still never share an OTP, PIN or CVV, even with senders that look genuine.",
+        "If something feels off later, check it again."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": 0,
+      "lowered": null,
+      "details": {
+        "kind": "payment",
+        "title": "Payment details",
+        "facts": [
+          {
+            "key": "type",
+            "label": "Type",
+            "value": "Payment request",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "handle",
+            "label": "Payment app (inferred from handle)",
+            "value": "Unknown",
+            "effect": "unknown",
+            "why": "There is no valid UPI ID to read a handle from.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "linked_bank",
+            "label": "Linked bank",
+            "value": "Not verified",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "recipient_type",
+            "label": "Recipient type",
+            "value": "Unknown",
+            "effect": "unknown",
+            "why": "No recipient-type evidence is available from the existing fields.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "qr_name",
+            "label": "QR name",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No QR name was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "mcc",
+            "label": "MCC",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No merchant code was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "registered_name",
+            "label": "Registered name",
+            "value": "Not retrieved. Check the registered name in your UPI app's Pay to UPI ID screen and stop before paying.",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "Nothing in this sheet was fetched or looked up. The checks ran on this device, and no bank, registry or website was contacted. A registered name or merchant status does not prove legitimacy. Scammers may use mule accounts."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "not-started",
+    "text": "Test Shop is requesting Rs 100",
+    "report": {
+      "schema_version": "6",
+      "module": "transactions",
+      "input": "payment_request",
+      "level": "suspicious",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "rule.upi_not_started",
+          "module": "transactions",
+          "effect": "caution",
+          "title": "You did not start this request. Decline it: approving sends money from your account.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Not started by you",
+          "source": null,
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "You did not start this request. Decline it: approving sends money from your account."
+      ],
+      "advice": [
+        "Before you pay, check the registered name your payment app shows. Receiving money never needs your UPI PIN, a QR scan or an approved request.",
+        "Don't click the link or share any code yet.",
+        "Contact the company through its official app or the number on your card, not the one in the message.",
+        "Do not pay, share details or install anything the message asks for."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": 30,
+      "lowered": null,
+      "details": {
+        "kind": "payment",
+        "title": "Payment details",
+        "facts": [
+          {
+            "key": "type",
+            "label": "Type",
+            "value": "Payment request",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "handle",
+            "label": "Payment app (inferred from handle)",
+            "value": "Unknown",
+            "effect": "unknown",
+            "why": "There is no valid UPI ID to read a handle from.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "linked_bank",
+            "label": "Linked bank",
+            "value": "Not verified",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "recipient_type",
+            "label": "Recipient type",
+            "value": "Unknown",
+            "effect": "unknown",
+            "why": "No recipient-type evidence is available from the existing fields.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "qr_name",
+            "label": "QR name",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No QR name was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "mcc",
+            "label": "MCC",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No merchant code was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "registered_name",
+            "label": "Registered name",
+            "value": "Not retrieved. Check the registered name in your UPI app's Pay to UPI ID screen and stop before paying.",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "Nothing in this sheet was fetched or looked up. The checks ran on this device, and no bank, registry or website was contacted. A registered name or merchant status does not prove legitimacy. Scammers may use mule accounts."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "money-in",
+    "text": "Collect request Rs 1 from testuser@ybl. Approve to receive money",
+    "report": {
+      "schema_version": "6",
+      "module": "transactions",
+      "input": "payment_request",
+      "level": "likely_scam",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "rule.upi_money_in_request",
+          "module": "transactions",
+          "effect": "danger",
+          "title": "Approving a payment request sends money from your account. It never receives money.",
+          "detail": "Matched: collect request.",
+          "quote": "Collect request",
+          "span": [
+            0,
+            15
+          ],
+          "tag": "Money-in promise",
+          "source": null,
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Approving a payment request sends money from your account. It never receives money."
+      ],
+      "advice": [
+        "Before you pay, check the registered name your payment app shows. Receiving money never needs your UPI PIN, a QR scan or an approved request.",
+        "Don't reply, click the link or call back.",
+        "Never share an OTP, PIN or CVV. No bank, police or company will ask for it.",
+        "If you paid or shared details, call 1930 now."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": 70,
+      "lowered": null,
+      "details": {
+        "kind": "payment",
+        "title": "Payment details",
+        "facts": [
+          {
+            "key": "type",
+            "label": "Type",
+            "value": "Payment request",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "upi_id",
+            "label": "UPI ID",
+            "value": "testuser@ybl",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "handle",
+            "label": "Payment app (inferred from handle)",
+            "value": "PhonePe",
+            "effect": "unknown",
+            "why": "Local handle mapping for @ybl — unverified. This association does not identify the linked bank.",
+            "status": "ok",
+            "source": "Based on a built-in list of common handles, not the official NPCI list.",
+            "sent": null
+          },
+          {
+            "key": "linked_bank",
+            "label": "Linked bank",
+            "value": "Not verified",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "recipient_type",
+            "label": "Recipient type",
+            "value": "Unknown",
+            "effect": "unknown",
+            "why": "No recipient-type evidence is available from the existing fields.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "qr_name",
+            "label": "QR name",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No QR name was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "mcc",
+            "label": "MCC",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No merchant code was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "registered_name",
+            "label": "Registered name",
+            "value": "Not retrieved. Check the registered name in your UPI app's Pay to UPI ID screen and stop before paying.",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "Nothing in this sheet was fetched or looked up. The checks ran on this device, and no bank, registry or website was contacted. A registered name or merchant status does not prove legitimacy. Scammers may use mule accounts."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "business-pvt",
+    "text": "9000000000@ybl",
+    "report": {
+      "schema_version": "6",
+      "module": "transactions",
+      "input": "payment_request",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "rule.upi_phone_number",
+          "module": "transactions",
+          "effect": "neutral",
+          "title": "This ID is linked to a phone number, so it belongs to a person's account.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Phone-number ID",
+          "source": null,
+          "sent": null
+        },
+        {
+          "id": "rule.upi_owner_unknown",
+          "module": "transactions",
+          "effect": "unknown",
+          "title": "Nothing in this ID looks wrong, but only your payment app can show who owns it.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Owner not known",
+          "source": null,
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Nothing in this ID looks wrong, but only your payment app can show who owns it."
+      ],
+      "advice": [
+        "Before you pay, check the registered name your payment app shows. Receiving money never needs your UPI PIN, a QR scan or an approved request.",
+        "Paste the whole message, including any link.",
+        "If you're unsure, verify with the sender through an official channel."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "payment",
+        "title": "Payment details",
+        "facts": [
+          {
+            "key": "type",
+            "label": "Type",
+            "value": "Payment request",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "upi_id",
+            "label": "UPI ID",
+            "value": "9000000000@ybl",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "handle",
+            "label": "Payment app (inferred from handle)",
+            "value": "PhonePe",
+            "effect": "unknown",
+            "why": "Local handle mapping for @ybl — unverified. This association does not identify the linked bank.",
+            "status": "ok",
+            "source": "Based on a built-in list of common handles, not the official NPCI list.",
+            "sent": null
+          },
+          {
+            "key": "linked_bank",
+            "label": "Linked bank",
+            "value": "Not verified",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "recipient_type",
+            "label": "Recipient type",
+            "value": "Appears to be a business",
+            "effect": "unknown",
+            "why": "Business word 'Pvt' in the supplied payee name — unverified. A business word does not establish business registration.",
+            "status": "ok",
+            "source": "Supplied payee name",
+            "sent": null
+          },
+          {
+            "key": "payee_name",
+            "label": "Supplied payee name",
+            "value": "Test Pvt",
+            "effect": "unknown",
+            "why": "Supplied with the payment details; not independently verified.",
+            "status": "ok",
+            "source": "Supplied payment metadata",
+            "sent": null
+          },
+          {
+            "key": "qr_name",
+            "label": "QR name",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No QR name was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "mcc",
+            "label": "MCC",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No merchant code was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "registered_name",
+            "label": "Registered name",
+            "value": "Not retrieved. Check the registered name in your UPI app's Pay to UPI ID screen and stop before paying.",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "Nothing in this sheet was fetched or looked up. The checks ran on this device, and no bank, registry or website was contacted. A registered name or merchant status does not prove legitimacy. Scammers may use mule accounts."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "business-ltd",
+    "text": "9000000000@ybl",
+    "report": {
+      "schema_version": "6",
+      "module": "transactions",
+      "input": "payment_request",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "rule.upi_phone_number",
+          "module": "transactions",
+          "effect": "neutral",
+          "title": "This ID is linked to a phone number, so it belongs to a person's account.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Phone-number ID",
+          "source": null,
+          "sent": null
+        },
+        {
+          "id": "rule.upi_owner_unknown",
+          "module": "transactions",
+          "effect": "unknown",
+          "title": "Nothing in this ID looks wrong, but only your payment app can show who owns it.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Owner not known",
+          "source": null,
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Nothing in this ID looks wrong, but only your payment app can show who owns it."
+      ],
+      "advice": [
+        "Before you pay, check the registered name your payment app shows. Receiving money never needs your UPI PIN, a QR scan or an approved request.",
+        "Paste the whole message, including any link.",
+        "If you're unsure, verify with the sender through an official channel."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "payment",
+        "title": "Payment details",
+        "facts": [
+          {
+            "key": "type",
+            "label": "Type",
+            "value": "Payment request",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "upi_id",
+            "label": "UPI ID",
+            "value": "9000000000@ybl",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "handle",
+            "label": "Payment app (inferred from handle)",
+            "value": "PhonePe",
+            "effect": "unknown",
+            "why": "Local handle mapping for @ybl — unverified. This association does not identify the linked bank.",
+            "status": "ok",
+            "source": "Based on a built-in list of common handles, not the official NPCI list.",
+            "sent": null
+          },
+          {
+            "key": "linked_bank",
+            "label": "Linked bank",
+            "value": "Not verified",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "recipient_type",
+            "label": "Recipient type",
+            "value": "Appears to be a business",
+            "effect": "unknown",
+            "why": "Business word 'Ltd' in the supplied payee name — unverified. A business word does not establish business registration.",
+            "status": "ok",
+            "source": "Supplied payee name",
+            "sent": null
+          },
+          {
+            "key": "payee_name",
+            "label": "Supplied payee name",
+            "value": "Test Ltd",
+            "effect": "unknown",
+            "why": "Supplied with the payment details; not independently verified.",
+            "status": "ok",
+            "source": "Supplied payment metadata",
+            "sent": null
+          },
+          {
+            "key": "qr_name",
+            "label": "QR name",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No QR name was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "mcc",
+            "label": "MCC",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No merchant code was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "registered_name",
+            "label": "Registered name",
+            "value": "Not retrieved. Check the registered name in your UPI app's Pay to UPI ID screen and stop before paying.",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "Nothing in this sheet was fetched or looked up. The checks ran on this device, and no bank, registry or website was contacted. A registered name or merchant status does not prove legitimacy. Scammers may use mule accounts."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "business-llp",
+    "text": "9000000000@ybl",
+    "report": {
+      "schema_version": "6",
+      "module": "transactions",
+      "input": "payment_request",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "rule.upi_phone_number",
+          "module": "transactions",
+          "effect": "neutral",
+          "title": "This ID is linked to a phone number, so it belongs to a person's account.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Phone-number ID",
+          "source": null,
+          "sent": null
+        },
+        {
+          "id": "rule.upi_owner_unknown",
+          "module": "transactions",
+          "effect": "unknown",
+          "title": "Nothing in this ID looks wrong, but only your payment app can show who owns it.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Owner not known",
+          "source": null,
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Nothing in this ID looks wrong, but only your payment app can show who owns it."
+      ],
+      "advice": [
+        "Before you pay, check the registered name your payment app shows. Receiving money never needs your UPI PIN, a QR scan or an approved request.",
+        "Paste the whole message, including any link.",
+        "If you're unsure, verify with the sender through an official channel."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "payment",
+        "title": "Payment details",
+        "facts": [
+          {
+            "key": "type",
+            "label": "Type",
+            "value": "Payment request",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "upi_id",
+            "label": "UPI ID",
+            "value": "9000000000@ybl",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "handle",
+            "label": "Payment app (inferred from handle)",
+            "value": "PhonePe",
+            "effect": "unknown",
+            "why": "Local handle mapping for @ybl — unverified. This association does not identify the linked bank.",
+            "status": "ok",
+            "source": "Based on a built-in list of common handles, not the official NPCI list.",
+            "sent": null
+          },
+          {
+            "key": "linked_bank",
+            "label": "Linked bank",
+            "value": "Not verified",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "recipient_type",
+            "label": "Recipient type",
+            "value": "Appears to be a business",
+            "effect": "unknown",
+            "why": "Business word 'LLP' in the supplied payee name — unverified. A business word does not establish business registration.",
+            "status": "ok",
+            "source": "Supplied payee name",
+            "sent": null
+          },
+          {
+            "key": "payee_name",
+            "label": "Supplied payee name",
+            "value": "Test LLP",
+            "effect": "unknown",
+            "why": "Supplied with the payment details; not independently verified.",
+            "status": "ok",
+            "source": "Supplied payment metadata",
+            "sent": null
+          },
+          {
+            "key": "qr_name",
+            "label": "QR name",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No QR name was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "mcc",
+            "label": "MCC",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No merchant code was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "registered_name",
+            "label": "Registered name",
+            "value": "Not retrieved. Check the registered name in your UPI app's Pay to UPI ID screen and stop before paying.",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "Nothing in this sheet was fetched or looked up. The checks ran on this device, and no bank, registry or website was contacted. A registered name or merchant status does not prove legitimacy. Scammers may use mule accounts."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "business-enterprises",
+    "text": "9000000000@ybl",
+    "report": {
+      "schema_version": "6",
+      "module": "transactions",
+      "input": "payment_request",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "rule.upi_phone_number",
+          "module": "transactions",
+          "effect": "neutral",
+          "title": "This ID is linked to a phone number, so it belongs to a person's account.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Phone-number ID",
+          "source": null,
+          "sent": null
+        },
+        {
+          "id": "rule.upi_owner_unknown",
+          "module": "transactions",
+          "effect": "unknown",
+          "title": "Nothing in this ID looks wrong, but only your payment app can show who owns it.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Owner not known",
+          "source": null,
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Nothing in this ID looks wrong, but only your payment app can show who owns it."
+      ],
+      "advice": [
+        "Before you pay, check the registered name your payment app shows. Receiving money never needs your UPI PIN, a QR scan or an approved request.",
+        "Paste the whole message, including any link.",
+        "If you're unsure, verify with the sender through an official channel."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "payment",
+        "title": "Payment details",
+        "facts": [
+          {
+            "key": "type",
+            "label": "Type",
+            "value": "Payment request",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "upi_id",
+            "label": "UPI ID",
+            "value": "9000000000@ybl",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "handle",
+            "label": "Payment app (inferred from handle)",
+            "value": "PhonePe",
+            "effect": "unknown",
+            "why": "Local handle mapping for @ybl — unverified. This association does not identify the linked bank.",
+            "status": "ok",
+            "source": "Based on a built-in list of common handles, not the official NPCI list.",
+            "sent": null
+          },
+          {
+            "key": "linked_bank",
+            "label": "Linked bank",
+            "value": "Not verified",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "recipient_type",
+            "label": "Recipient type",
+            "value": "Appears to be a business",
+            "effect": "unknown",
+            "why": "Business word 'Enterprises' in the supplied payee name — unverified. A business word does not establish business registration.",
+            "status": "ok",
+            "source": "Supplied payee name",
+            "sent": null
+          },
+          {
+            "key": "payee_name",
+            "label": "Supplied payee name",
+            "value": "Test Enterprises",
+            "effect": "unknown",
+            "why": "Supplied with the payment details; not independently verified.",
+            "status": "ok",
+            "source": "Supplied payment metadata",
+            "sent": null
+          },
+          {
+            "key": "qr_name",
+            "label": "QR name",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No QR name was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "mcc",
+            "label": "MCC",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No merchant code was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "registered_name",
+            "label": "Registered name",
+            "value": "Not retrieved. Check the registered name in your UPI app's Pay to UPI ID screen and stop before paying.",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "Nothing in this sheet was fetched or looked up. The checks ran on this device, and no bank, registry or website was contacted. A registered name or merchant status does not prove legitimacy. Scammers may use mule accounts."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "business-traders",
+    "text": "9000000000@ybl",
+    "report": {
+      "schema_version": "6",
+      "module": "transactions",
+      "input": "payment_request",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "rule.upi_phone_number",
+          "module": "transactions",
+          "effect": "neutral",
+          "title": "This ID is linked to a phone number, so it belongs to a person's account.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Phone-number ID",
+          "source": null,
+          "sent": null
+        },
+        {
+          "id": "rule.upi_owner_unknown",
+          "module": "transactions",
+          "effect": "unknown",
+          "title": "Nothing in this ID looks wrong, but only your payment app can show who owns it.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Owner not known",
+          "source": null,
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Nothing in this ID looks wrong, but only your payment app can show who owns it."
+      ],
+      "advice": [
+        "Before you pay, check the registered name your payment app shows. Receiving money never needs your UPI PIN, a QR scan or an approved request.",
+        "Paste the whole message, including any link.",
+        "If you're unsure, verify with the sender through an official channel."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "payment",
+        "title": "Payment details",
+        "facts": [
+          {
+            "key": "type",
+            "label": "Type",
+            "value": "Payment request",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "upi_id",
+            "label": "UPI ID",
+            "value": "9000000000@ybl",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "handle",
+            "label": "Payment app (inferred from handle)",
+            "value": "PhonePe",
+            "effect": "unknown",
+            "why": "Local handle mapping for @ybl — unverified. This association does not identify the linked bank.",
+            "status": "ok",
+            "source": "Based on a built-in list of common handles, not the official NPCI list.",
+            "sent": null
+          },
+          {
+            "key": "linked_bank",
+            "label": "Linked bank",
+            "value": "Not verified",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "recipient_type",
+            "label": "Recipient type",
+            "value": "Appears to be a business",
+            "effect": "unknown",
+            "why": "Business word 'Traders' in the supplied payee name — unverified. A business word does not establish business registration.",
+            "status": "ok",
+            "source": "Supplied payee name",
+            "sent": null
+          },
+          {
+            "key": "payee_name",
+            "label": "Supplied payee name",
+            "value": "Test Traders",
+            "effect": "unknown",
+            "why": "Supplied with the payment details; not independently verified.",
+            "status": "ok",
+            "source": "Supplied payment metadata",
+            "sent": null
+          },
+          {
+            "key": "qr_name",
+            "label": "QR name",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No QR name was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "mcc",
+            "label": "MCC",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No merchant code was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "registered_name",
+            "label": "Registered name",
+            "value": "Not retrieved. Check the registered name in your UPI app's Pay to UPI ID screen and stop before paying.",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "Nothing in this sheet was fetched or looked up. The checks ran on this device, and no bank, registry or website was contacted. A registered name or merchant status does not prove legitimacy. Scammers may use mule accounts."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "business-stores",
+    "text": "9000000000@ybl",
+    "report": {
+      "schema_version": "6",
+      "module": "transactions",
+      "input": "payment_request",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "rule.upi_phone_number",
+          "module": "transactions",
+          "effect": "neutral",
+          "title": "This ID is linked to a phone number, so it belongs to a person's account.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Phone-number ID",
+          "source": null,
+          "sent": null
+        },
+        {
+          "id": "rule.upi_owner_unknown",
+          "module": "transactions",
+          "effect": "unknown",
+          "title": "Nothing in this ID looks wrong, but only your payment app can show who owns it.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Owner not known",
+          "source": null,
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Nothing in this ID looks wrong, but only your payment app can show who owns it."
+      ],
+      "advice": [
+        "Before you pay, check the registered name your payment app shows. Receiving money never needs your UPI PIN, a QR scan or an approved request.",
+        "Paste the whole message, including any link.",
+        "If you're unsure, verify with the sender through an official channel."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "payment",
+        "title": "Payment details",
+        "facts": [
+          {
+            "key": "type",
+            "label": "Type",
+            "value": "Payment request",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "upi_id",
+            "label": "UPI ID",
+            "value": "9000000000@ybl",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "handle",
+            "label": "Payment app (inferred from handle)",
+            "value": "PhonePe",
+            "effect": "unknown",
+            "why": "Local handle mapping for @ybl — unverified. This association does not identify the linked bank.",
+            "status": "ok",
+            "source": "Based on a built-in list of common handles, not the official NPCI list.",
+            "sent": null
+          },
+          {
+            "key": "linked_bank",
+            "label": "Linked bank",
+            "value": "Not verified",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "recipient_type",
+            "label": "Recipient type",
+            "value": "Appears to be a business",
+            "effect": "unknown",
+            "why": "Business word 'Stores' in the supplied payee name — unverified. A business word does not establish business registration.",
+            "status": "ok",
+            "source": "Supplied payee name",
+            "sent": null
+          },
+          {
+            "key": "payee_name",
+            "label": "Supplied payee name",
+            "value": "Test Stores",
+            "effect": "unknown",
+            "why": "Supplied with the payment details; not independently verified.",
+            "status": "ok",
+            "source": "Supplied payment metadata",
+            "sent": null
+          },
+          {
+            "key": "qr_name",
+            "label": "QR name",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No QR name was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "mcc",
+            "label": "MCC",
+            "value": "Unavailable",
+            "effect": "unknown",
+            "why": "No merchant code was extracted.",
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "registered_name",
+            "label": "Registered name",
+            "value": "Not retrieved. Check the registered name in your UPI app's Pay to UPI ID screen and stop before paying.",
+            "effect": "unknown",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "Nothing in this sheet was fetched or looked up. The checks ran on this device, and no bank, registry or website was contacted. A registered name or merchant status does not prove legitimacy. Scammers may use mule accounts."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  }
+]

@@ -1,0 +1,1186 @@
+/* Scam Shield styles, ported from the approved prototype (docs/design/prototype-globe.html, spec docs/design/README.md).
+   Rules keep the prototype's order, values and selectors. Changed only where React state replaces the prototype's body.checking /
+   body.checked classes (screens are rendered or not, the globe gets .dim), plus the few lines marked "new".
+
+   Tailwind v4 is imported WITHOUT Preflight (its CSS reset). The prototype was built on browser defaults (content-box sizing, the 8px
+   body margin, default heading, list and button styles), and the reset would move the layout: e.g. main's 80px of padding would count
+   inside its min-height and shift the centred column. Theme and utilities work as usual; the design tokens are also Tailwind colours
+   (text-ink, text-muted, bg-bg, ...). Without Preflight, a new <ul>, <h2> or <button> keeps its browser default look until styled.
+   Keyframe names: the prototype's pulse/ping (part 2) differ from Tailwind's animate-pulse/animate-ping; don't use those utilities. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-green: var(--green);
+  --color-amber: var(--amber);
+  --color-red: var(--red);
+  --color-orange: var(--orange);
+  --color-grey: var(--grey);
+  --color-blue: var(--blue);
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+}
+
+@layer base {
+  /* Design tokens (docs/design/README.md). Two themes: dark (the approved design, the default) and light. EVERY colour the page draws comes
+     from a token here, including the globe's (Globe.tsx reads the --globe-* and --arc-* tokens with getComputedStyle) and the radar's (the
+     level colours below, mixed with transparent in Radar.tsx). The theme is the data-theme attribute on <html>: set before the first paint by
+     the inline script in index.html (the stored choice, else the system setting), then by the sun/moon button (lib/theme.ts).
+     The dark values are the design's own literals, moved here unchanged (2026-10-18). */
+  :root {
+    color-scheme: dark;
+    --bg: #04060A; --ink: #EDF1F7; --muted: #9AA5B8; --faint: #8590A3; --line: rgba(255,255,255,.10); --glass: rgba(14,18,26,.62);
+    /* Shared optical material. Components set transmission locally. */
+    --lens-white: #fff; --lens-pearl: 224 246 255; --lens-ice: 168 221 255;
+    --lens-ink: 21 44 70; --lens-deep: 8 24 46; --lens-violet: 139 165 224;
+    --lens-text: #f9fcff; --lens-subtext: #edf4fc; --lens-focus: #bde7ff;
+    --lens-action: #be3047; --lens-action-hover: #a82a3d;
+    --lens-action-idle: #643747ab; --lens-action-pale: #ffebee; --lens-error: #ffd1d4;
+    --lens-rim: linear-gradient(142deg, #fff, #b9eaff99 16%, #6da8cd28 39%, #c1b8ff48 64%, #d3fcffdc 86%, #fff);
+    --lens-shadow: inset 1px 1px 2px #ffffff80, inset -1px -2px 4px #a8ddff80, 0 11px 30px -12px #08152f85;
+    --lens-pill: linear-gradient(155deg, #aecbe83b, #a1bed009 49%, #8798bd27), #10253caa;
+    --lens-thumb: linear-gradient(165deg, #fff, #e0edf5e8 55%, #c6dce8ef);
+    --lens-shoulder-tint: .59 .81 1; --lens-rim-tint: .99 1 1; --lens-dispersion: .052;
+    --result-help-fill: rgba(237,241,247,.94); --result-help-ink: #111821; --result-help-label: #485361;
+    --result-help-action: #171c24; --result-dialog-backdrop: rgba(4,6,10,.6);
+    --apk-surface: #0C1017; --apk-lab: #070A10;
+    --red: #FF3B3B; --amber: #F2B13B; --green: #3DD68C; --grey: #98A2B3; --accent: #FF4D4D;
+    --orange: #FF8A3B;   /* DDoS-source arcs (a literal in the prototype) */
+    --blue: #5AB0FF;     /* new (D22): the Promotional verdict, a calm colour that is neither the green of "no warning signs" nor the amber of "suspicious" */
+    /* D24 contrast: --faint is #8590A3 (was #4A5363, 2.6:1 on the stage), --muted #9AA5B8 (was #8A94A6) and --grey #98A2B3 (was #7C8696) are lighter,
+       and panels are tinted darker (--box-fill), so text passes WCAG AA over the globe (e2e/contrast.mjs measures it). */
+    --sub: #C3CBD8; --halo-hero: 0 2px 28px #04060A, 0 0 2px #04060A;
+    --halo-sub: 0 0 2px rgba(4,6,10,.95), 0 0 10px rgba(4,6,10,.95), 0 0 22px rgba(4,6,10,.9);   /* tabs-home.html: the sub-line lies over the globe's bright India */
+    --paste-red: var(--red);   /* the accent word of the home headline (D29.15) */
+    --on-color: #04060A;   /* text and icons drawn on a solid verdict / tick colour */
+    --on-ink: #0B0D12; --go-hover: #FF6262;
+    --go-fill: var(--accent);   /* the Check button (D29.15, docs/design/tabs-home.html): the accent red, its text --on-color */
+    --go-shadow: 0 6px 18px rgba(255,77,77,.22);
+    /* the tabs' box (D29.15): the fields and toggles inside the glass */
+    --field-fill: rgba(4,6,10,.38); --field-line: rgba(255,255,255,.12);
+    --seg-fill: rgba(4,6,10,.30); --seg-line: rgba(255,255,255,.12); --seg-thumb: rgba(237,241,247,.92);
+    --dropbtn-fill: rgba(4,6,10,.22); --dropbtn-line: rgba(255,255,255,.22);
+    /* the pointer light on the glass (lib/pointerLight.ts): the highlight's centre and middle, and the spot on the edge, at most +.15 over the static rim */
+    --light-core: rgba(255,255,255,.08); --light-mid: rgba(255,255,255,.02); --rim-spot: rgba(255,255,255,.15);
+    /* the lift: a deeper shadow while a clickable is raised, per kind; the selected pill's and toggle thumb's own */
+    --lift-glass: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.04), 0 16px 34px rgba(0,0,0,.5), 0 4px 10px rgba(0,0,0,.3);
+    --lift-soft: 0 8px 20px rgba(0,0,0,.4); --lift-go: 0 12px 26px rgba(255,77,77,.38);
+    --thumb-shadow: 0 6px 20px rgba(237,241,247,.16); --thumb-lift: 0 12px 26px rgba(237,241,247,.22); --segthumb-lift: 0 4px 10px rgba(0,0,0,.35);
+    --dropbtn-hover: rgba(255,255,255,.38);
+    --page-dots: none;     /* the light theme's dot grid; none here */
+    --vignette: radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(4,6,10,.55) 70%, var(--bg) 100%);
+    /* glass panels, chips and buttons (the "iOS-style glass finish" rule in components) */
+    --glass-sheen: radial-gradient(120% 60% at 50% -10%, rgba(255,255,255,.05), transparent 50%),
+                   linear-gradient(160deg, rgba(255,255,255,.03), transparent 45%, rgba(255,255,255,.015));
+    --glass-fill: rgba(8,11,17,.05); --glass-blur: blur(4px) saturate(140%); --glass-border: rgba(255,255,255,.03);
+    --glass-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(255,255,255,.03), 0 12px 40px rgba(0,0,0,.35), 0 2px 8px rgba(0,0,0,.2);
+    --glass-rim: linear-gradient(145deg, rgba(255,255,255,.28), rgba(255,255,255,.05) 30%, rgba(255,255,255,.01) 55%, rgba(255,255,255,.07) 85%, rgba(255,255,255,.16));
+    --box-fill: rgba(8,11,17,.42);
+    --box-shadow-old: 0 20px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.05);
+    --box-focus-old: 0 20px 60px rgba(0,0,0,.5), 0 0 0 4px rgba(255,59,59,.10);
+    --box-focus-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 12px 40px rgba(0,0,0,.45), 0 0 0 4px rgba(255,59,59,.12);
+    --focus-border: rgba(255,77,77,.45);
+    --hover-fill: rgba(20,26,38,.28); --hover-border: rgba(255,255,255,.08);
+    --local-fill: rgba(10,13,19,.5); --ex-fill: rgba(10,13,19,.55); --chip-fill: rgba(255,255,255,.04); --soft-fill: rgba(255,255,255,.05);
+    --step-fill: rgba(255,255,255,.07); --strong-border: rgba(255,255,255,.25); --reason-hover-border: rgba(255,255,255,.22);
+    --vicon-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 6px 16px rgba(0,0,0,.35);
+    --tip-solid: #12161E; --tip-fill: rgba(10,13,20,.72); --tip-shadow: 0 10px 30px rgba(0,0,0,.5);
+    /* evidence tints (marks, the owner part of a link) */
+    --tint-danger-strong: rgba(255,59,59,.18); --tint-danger: rgba(255,59,59,.16); --tint-caution: rgba(242,177,59,.16);
+    --tint-quiet: rgba(124,134,150,.18); --tint-quiet-soft: rgba(124,134,150,.12); --pulse-ring: rgba(255,255,255,.12);
+    /* screenshot box */
+    --scan: rgba(255,77,77,.45); --drop-border: rgba(255,77,77,.5); --drop-dash: rgba(255,77,77,.6); --drop-fill: rgba(4,6,10,.78);
+    --sender-fill: rgba(90,176,255,.06); --sender-border: rgba(90,176,255,.2);
+    /* radar */
+    --radar-border: rgba(255,255,255,.12); --radar-ring: rgba(255,255,255,.07); --radar-axis: rgba(255,255,255,.06);
+    --label-fill: rgba(4,6,10,.78); --label-border: rgba(255,255,255,.14);
+    /* footer pill and its popover */
+    --src-fill: rgba(8,11,17,.55); --pop-fill: rgba(8,11,17,.82); --pop-border: rgba(255,255,255,.1);
+    --pop-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 20px 50px rgba(0,0,0,.6);
+    /* D24 "Lowered from..." note and the risk meter */
+    --lowered-ink: #C9D1DE; --lowered-fill: rgba(124,134,150,.10); --lowered-border: rgba(124,134,150,.30);
+    --meter-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 0 18px rgba(0,0,0,.35); --knob-shadow: 0 2px 10px rgba(0,0,0,.6);
+    /* the globe (Globe.tsx). Colours as #rrggbb or rgb(% % %); --globe-blend is additive (light on dark) or normal (ink on paper). */
+    --globe-rim: #4D6BFF; --globe-rim-gain: .55; --globe-blend: additive;
+    --globe-style: flat;
+    --arc-wci: #FF353B; --arc-ddos: #FF8C38; --arc-opacity: .57;
+    --impact-wci: #FF9096; --impact-ddos: #FFB875;
+    --landing-core: #05070D; --landing-ocean: #4F6FD6; --landing-land: #C7D4FF; --landing-india: #FFFFFF;
+    --landing-warm: #FF5A4D; --landing-impact: #FF170F; --landing-mesh: #7F9CFF; --landing-orbit: #8EA6FF;
+    --landing-halo-warm: #FF574D;
+    --landing-vignette: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(4,6,10,.55) 75%, var(--bg) 100%);
+    --landing-check-edge: rgba(255,74,69,.38); --landing-field-edge: rgba(255,74,69,.25);
+    /* the theme switch's effects (lib/themeSwitch.ts; the values of the approved prototype docs/design/theme-switch.html). The same in both
+       themes: the comet always flies on the dark page, the black hole always drains the light one. "r, g, b" triplets: the canvas adds its own alpha. */
+    --fx-white: 255, 255, 255; --fx-light: 255, 246, 236;   /* the shock front and the light streaks */
+    --fx-shock-mid: 255, 200, 165; --fx-shock-end: 255, 170, 130; --fx-shock-glow: 255, 190, 150;
+    --fx-warm-glow: 255, 214, 180; --fx-layer-end: 255, 150, 110;   /* the hot layer at the comet's nose; the glow of the black hole's lit edge */
+    --fx-tail-1: 255, 190, 120; --fx-tail-2: 255, 90, 60; --fx-tail-3: 255, 60, 60; --fx-spark: 255, 200, 170; --fx-spark-hot: 255, 240, 230;
+    --fx-head: 255, 243, 230; --fx-head-mid: 255, 190, 140; --fx-head-edge: 255, 120, 80;
+    --fx-edge: 255, 244, 232; --fx-streak-warm: 255, 210, 176; --fx-halo: 255, 170, 110; --fx-halo-red: 220, 60, 50;
+    --fx-ring-hot: 255, 248, 236; --fx-ring: 255, 150, 80; --fx-ring-red: 200, 40, 40; --fx-ring-glow: 255, 200, 150;
+    --fx-void: 0, 0, 0; --fx-void-glow: 255, 120, 70; --fx-flash: 255, 236, 220;
+    --fx-shield-dark: 255, 120, 110; --fx-shield-light: 200, 60, 70;   /* the globe's shield, round a dark / a light globe */
+    /* Fonts (2026-10-18, chosen by the user), bundled from @fontsource (main.tsx). Body and UI: Lexend. Headings (--display): Libre Baskerville,
+       400 and 700 only, for the logo, the hero, the verdict word, the risk score number, the panel titles and the "Lowered from..." lead-in;
+       buttons, chips, reasons, the message and the advice stay in Lexend. Codes, link addresses and data: Geist Mono (tabular figures).
+       Hindi / Kannada letters are not in Lexend, so the browser falls through --sans to the Noto faces per character.
+       Type scale: Lexend's large x-height reads about one size bigger than Geist at the same px, so body text is 15px (was 16 in Geist) and the
+       message 17px (was 18); the paste box stays 16px (below that iOS zooms into the field). The serif keeps light tracking (-.01em). */
+    --sans: "Lexend Variable", "Noto Sans Devanagari", "Noto Sans Kannada", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+    --display: "Libre Baskerville", Georgia, "Times New Roman", serif; --display-track: -.01em;
+    --fs-body: 15px; --fs-small: 14px; --fs-label: 14px; --fs-title: 22px;
+    --fs-hero: clamp(31px, 6.6vw, 54px); --fs-verdict: 40px; --fs-score: 52px;
+  }
+  :root[data-theme="dark"] {
+    @media (min-width: 1050px) {
+      .app-ui[role="alert"] > .app-help { --muted: #A7B1C1; }
+    }
+    --lens-pearl: 242 242 242; --lens-ice: 213 213 213;
+    --lens-ink: 42 42 42; --lens-deep: 23 23 23; --lens-violet: 164 164 164;
+    --lens-text: #FCFCFC; --lens-subtext: #F4F4F4; --lens-focus: #E2E2E2;
+    --lens-rim: linear-gradient(142deg, #fff, #e1e1e199 16%, #9e9e9e28 39%, #c0c0c048 64%, #f2f2f2dc 86%, #fff);
+    --lens-shadow: inset 1px 1px 2px #ffffff80, inset -1px -2px 4px #d4d4d480, 0 11px 30px -12px #14141485;
+    --lens-pill: linear-gradient(155deg, #c8c8c83b, #b8b8b809 49%, #97979727), #232323aa;
+    --lens-thumb: linear-gradient(165deg, #fff, #ebebebe8 55%, #d8d8d8ef);
+    --lens-shoulder-tint: .77647 .77647 .77647; --lens-rim-tint: 1 1 1; --lens-dispersion: 0;
+  }
+  :root[data-theme="dark"] :is(.col.home, #root:has(.col.home) > header, #root:has(.col.home) .srcbtn) {
+    --ink: #F1F1F1; --muted: #A4A4A4; --sub: #CACACA; --faint: #8F8F8F;
+    --halo-hero: 0 2px 28px #060606, 0 0 2px #060606;
+    --glass-fill: rgba(11,11,11,.05); --local-fill: rgba(13,13,13,.5); --src-fill: rgba(11,11,11,.55);
+    color: var(--ink);
+  }
+  /* Light theme (reworked 2026-10-18 to docs/design/light-landing.html and light-result.html): a cool grey page with a faint dot grid, a shaded
+     grey globe with a red glow, solid panels with subtle tinted fills on top (text never sits on the dots inside a panel), darker verdict
+     colours so every one of them passes WCAG AA as text on white (4.5:1 and up; e2e/contrast.mjs and e2e/axe.mjs check it). No warm tones. */
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #F2F3F5; --ink: #15181D; --muted: #4B5361; --faint: #535A67; --line: rgba(17,20,24,.10); --glass: #FFFFFF;
+    --apk-surface: #FFFFFF; --apk-lab: #FAFBFC;
+    --red: #C62828; --amber: #9A5B00; --green: #18794A; --grey: #5F6978; --accent: #D93030; --orange: #C2560F; --blue: #1F66B8;
+    /* Darker text where the light result and App form sit over the globe: from 1050 px since 5 Dec, every width since D53 (11 Dec; the
+       phone audits read 3.1-4.5:1 for the severity markers, the gauge note and the App mode buttons). */
+    .rv-gauge, .rv-hint { --muted: #484F5D; }
+    .app-mode:not([aria-pressed="true"]) { --field-fill: rgb(var(--lens-deep) / .51); }
+    .rv-severity { --amber: #734400; --red: #991F1F; --grey: #49505C; }
+    --green-ink: #15683F;
+    --verdict-chip-caution: #8A5000;
+    --sub: #3A414C; --halo-hero: 0 0 2px var(--bg), 0 0 5px var(--bg); --halo-sub: 0 0 2px var(--bg), 0 0 10px var(--bg), 0 0 22px var(--bg);
+    /* darker than --red (#C62828): that measured 4.31-4.49:1 over the light globe on desktop sizes (AA needs 4.5). #B91C1C (user's choice, 2026-10-18) measured 4.46:1 for the
+       headline's accent word, which sits on the globe's dark dots (D29.15); this one keeps 4.5:1 there. */
+    --paste-red: #A81818;
+    --light-hero-edge: #151C26; --light-hero-emphasis: #FF6269;
+    --light-hero-desktop-shadow: drop-shadow(0 1px 1px rgba(0,0,0,.96)) drop-shadow(0 1px 3px rgba(0,0,0,.9));
+    --on-color: #FFFFFF;
+    --on-ink: #FFFFFF; --go-hover: #C62828;
+    --go-fill: var(--accent);
+    --go-shadow: 0 6px 16px rgba(217,48,48,.22);
+    --field-fill: #F7F8FA; --field-line: rgba(17,20,24,.14);
+    --seg-fill: rgba(17,20,24,.045); --seg-line: rgba(17,20,24,.10); --seg-thumb: #15181D;
+    --dropbtn-fill: #F7F8FA; --dropbtn-line: rgba(17,20,24,.26);
+    --light-core: rgba(17,20,24,.055); --light-mid: rgba(17,20,24,.016); --rim-spot: rgba(17,20,24,.15);   /* white panels cannot get brighter: a soft darker tint */
+    --lift-glass: 0 2px 4px rgba(17,20,24,.07), 0 14px 30px rgba(17,20,24,.14);
+    --lift-soft: 0 6px 16px rgba(17,20,24,.14); --lift-go: 0 12px 26px rgba(217,48,48,.32);
+    --thumb-shadow: 0 6px 18px rgba(17,20,24,.22); --thumb-lift: 0 12px 26px rgba(17,20,24,.30); --segthumb-lift: 0 4px 10px rgba(17,20,24,.28);
+    --dropbtn-hover: rgba(17,20,24,.45);
+    /* the dot grid: a 1 px ink dot every --dot-gap at 7% (texture, never noise) */
+    --dot-gap: 22px;
+    --page-dots: radial-gradient(rgba(22,24,29,.07) 1px, transparent 1.2px);
+    --vignette: none;
+    --glass-sheen: none;   /* solid white panels: no sheen layers (and so axe can read their background) */
+    --glass-fill: #FFFFFF; --glass-blur: none; --glass-border: rgba(17,20,24,.09);
+    --glass-shadow: 0 1px 2px rgba(17,20,24,.05), 0 8px 24px rgba(17,20,24,.07);
+    --glass-rim: none;
+    --box-fill: #FFFFFF;
+    --box-shadow-old: 0 1px 2px rgba(17,20,24,.05), 0 8px 24px rgba(17,20,24,.07);
+    --box-focus-old: 0 1px 2px rgba(17,20,24,.05), 0 0 0 4px rgba(198,40,40,.14);
+    --box-focus-shadow: 0 1px 2px rgba(17,20,24,.05), 0 8px 24px rgba(17,20,24,.08), 0 0 0 4px rgba(198,40,40,.14);
+    --focus-border: rgba(198,40,40,.5);
+    --hover-fill: #F6F6F4; --hover-border: rgba(17,20,24,.18);
+    --local-fill: #FFFFFF; --ex-fill: #FFFFFF; --chip-fill: #F4F4F2; --soft-fill: rgba(17,20,24,.045);
+    --step-fill: rgba(17,20,24,.05); --strong-border: rgba(17,20,24,.28); --reason-hover-border: rgba(17,20,24,.18);
+    --vicon-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 4px 12px rgba(17,20,24,.16);
+    --tip-solid: #FFFFFF; --tip-fill: #FFFFFF; --tip-shadow: 0 10px 30px rgba(17,20,24,.18);
+    --tint-danger-strong: rgba(198,40,40,.12); --tint-danger: rgba(198,40,40,.10); --tint-caution: rgba(154,91,0,.12);
+    --tint-quiet: rgba(95,105,120,.14); --tint-quiet-soft: rgba(95,105,120,.10); --pulse-ring: rgba(17,20,24,.10);
+    --scan: rgba(198,40,40,.35); --drop-border: rgba(198,40,40,.5); --drop-dash: rgba(198,40,40,.6); --drop-fill: rgba(255,255,255,.94);
+    --sender-fill: rgba(31,102,184,.06); --sender-border: rgba(31,102,184,.24);
+    --radar-border: rgba(17,20,24,.14); --radar-ring: rgba(17,20,24,.08); --radar-axis: rgba(17,20,24,.07);
+    --label-fill: rgba(255,255,255,.94); --label-border: rgba(17,20,24,.16);
+    --src-fill: #FFFFFF; --pop-fill: #FFFFFF; --pop-border: rgba(17,20,24,.10); --pop-shadow: 0 20px 50px rgba(17,20,24,.18);
+    --lowered-ink: #3A414C; --lowered-fill: rgba(255,255,255,.7); --lowered-border: rgba(95,105,120,.28);
+    --meter-shadow: inset 0 0 0 1px rgba(17,20,24,.10); --knob-shadow: 0 2px 8px rgba(17,20,24,.28);
+    /* the shaded globe (Globe.tsx): evenly spaced black land dots, India in solid red, no outline, a grey sphere darkening to its edge
+       (--globe-sphere-0 in the middle, -1 at 70%, -2 at 93%, -3 at the rim) with an extra --globe-shade band along the top rim, and a red
+       glow from --globe-rim-gain at the rim through --globe-rim-mid a third of the way out to nothing at --globe-rim-reach x the radius */
+    --globe-style: shaded; --globe-outline-show: 0;
+    --globe-core: #F1F3F6; --globe-land: #111317; --globe-land-opacity: 1; --globe-india: #C1121F;
+    --globe-sphere-0: #F1F3F6; --globe-sphere-1: #E4E7EC; --globe-sphere-2: #CDD2DA; --globe-sphere-3: #B8BEC8;
+    --globe-shade: #78808E; --globe-shade-alpha: .42;
+    --globe-outline: #D93030; --globe-rim: #C8222A; --globe-rim-gain: .34; --globe-rim-mid: .14; --globe-rim-reach: 1.28; --globe-blend: normal;
+    --earth-caption-fill: rgba(248, 249, 250, .94);
+    --arc-wci: #C52232; --arc-ddos: #BC580D; --arc-opacity: .55;
+    --impact-wci: #A41C2A; --impact-ddos: #8F4008;
+    /* result panels: subtle fills, each a few percent off white (the verdict's is mixed with its level colour, --lvl, set by VerdictPanel) */
+    --verdict-paper: #FBFBFC;
+    --fill-why: #F6F7F9; --line-why: #E3E6EB;      /* cool grey */
+    --fill-msg: #FFFFFF;                           /* white: the message itself stays plain */
+    --fill-link: #F3F6FA; --line-link: #DFE5EE;    /* cool grey-blue */
+    --fill-todo: #F3F7F4; --line-todo: #DCE7DF;    /* green-grey */
+  }
+  /* The page background lives on <html> (the light theme's dot grid sits there, under the globe); body is transparent over it. */
+  html { background-color: var(--bg); background-image: var(--page-dots); background-size: var(--dot-gap, 22px) var(--dot-gap, 22px); background-attachment: fixed; }
+  html, body { height: 100%; }
+  html:has(.qr-result):not(:has(.result)) { background-image: none; }
+  html:has(.qr-result):not(:has(.result)) #root::before { content: ""; position: fixed; inset: 0; z-index: 1; background: var(--bg); pointer-events: none; }
+  body { color: var(--ink); font-family: var(--sans); font-size: var(--fs-body); line-height: 1.55; overflow-x: hidden; }
+  #root { display: contents; }   /* new: React's mount point adds no box, so the page lays out exactly like the prototype's <body> */
+}
+
+@layer components {
+  /* Layout: full-bleed dark stage, WebGL dotted globe behind; one centred glass input column. */
+  .stage { position: fixed; inset: 0; z-index: 0; transition: opacity .6s ease, filter .6s ease; }
+  /* touch-action is new: on phones a vertical swipe still scrolls the page and a sideways drag turns the globe */
+  .stage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+  .stage.dim { opacity: .7; }
+  .vignette { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: var(--vignette); }
+
+  header { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding-inline: 20px; padding-block: 18px; }
+  .mark { display: flex; align-items: center; gap: 10px; font: 700 17px var(--display); letter-spacing: var(--display-track); }
+  .mark svg { width: 22px; height: 22px; }
+  .local { font: 500 11.5px var(--mono); color: var(--muted); display: flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; background: var(--local-fill); }
+  .local i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+  /* new (2026-10-18): the theme button beside the pill; it wears the same glass finish (listed in the glass rule below) */
+  .hright { display: flex; align-items: center; gap: 8px; }
+  .themebtn { width: 34px; height: 34px; padding: 0; border-radius: 999px; display: grid; place-items: center; color: var(--muted); cursor: pointer; }
+  .themebtn:hover { color: var(--ink); }
+  .themebtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .themebtn svg { width: 18px; height: 18px; animation: turnin .45s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes turnin { from { opacity: 0; transform: rotate(-70deg) scale(.6); } }
+
+  main { pointer-events: none; position: relative; z-index: 2; min-height: calc(100% - 64px); display: grid; place-items: center; padding-inline: 16px; padding-block: 8px 72px; }
+  .col { pointer-events: auto; width: 100%; max-width: 660px; display: grid; gap: 18px; }
+
+  .hero { display: grid; gap: 18px; transition: opacity .35s ease, transform .35s ease; }
+  h1 { margin: 0; text-align: center; font-family: var(--display); font-size: var(--fs-hero); line-height: 1.14; letter-spacing: var(--display-track); font-weight: 700; text-wrap: balance; text-shadow: var(--halo-hero); }
+  h1 em { font-style: italic; color: var(--paste-red); }   /* the accent word of the home headline (D29.15), --paste-red: AA over the light globe too */
+  .sub { text-shadow: var(--halo-sub); margin: 0; text-align: center; color: var(--sub); font-size: clamp(16px, 2.2vw, 21px); line-height: 1.5; text-wrap: balance; }
+  .missing-page { position: fixed; inset: 0; min-height: 0; padding-block: 16px; }
+  .missing-page a { justify-self: center; color: var(--ink); text-underline-offset: .2em; }
+
+  .box { background: var(--glass); border: 1px solid var(--line); border-radius: 18px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: var(--box-shadow-old); transition: border-color .25s, box-shadow .25s; }
+  .box:focus-within { border-color: var(--focus-border); box-shadow: var(--box-focus-old); }
+  textarea { display: block; width: 100%; box-sizing: border-box; resize: none; border: 0; outline: 0; background: transparent; color: var(--ink);
+    font: 400 16px/1.55 var(--sans); padding: 18px 18px 6px; min-height: 92px; max-height: 260px; }
+  textarea::placeholder { color: var(--faint); }
+  .boxfoot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .found { display: flex; flex-wrap: wrap; gap: 6px; min-height: 26px; align-items: center; min-width: 0; flex: 1 1 220px; }
+  /* new: the quiet length counter (shown past 18,000 of the API's 20,000 characters), right next to the Check button */
+  .count { font: 500 14px var(--mono); color: var(--faint); margin-left: auto; font-variant-numeric: tabular-nums; }
+  .count.full { color: var(--muted); }
+  .fchip { font: 500 14px var(--mono); color: var(--ink); border: 1px solid var(--line); background: var(--chip-fill); border-radius: 999px;
+    padding: 4px 9px; display: inline-flex; gap: 6px; align-items: center; animation: pop .25s ease both; }
+  .fchip b { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+  .fchip.warn b { background: var(--red); }
+  @keyframes pop { from { opacity: 0; transform: translateY(4px) scale(.96); } to { opacity: 1; transform: none; } }
+  .go { font: 600 16px var(--sans); color: var(--on-color); background: var(--ink); border: 0; border-radius: 13px; min-height: 46px; padding: 0 24px; cursor: pointer;
+    display: inline-flex; gap: 10px; align-items: center; }
+  .go:hover:not(:disabled) { background: var(--go-hover); }
+  .go:disabled { opacity: .35; cursor: default; }
+  .go:focus-visible, .ex button:focus-visible, .ghost:focus-visible, .reason:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .ex { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .ex span { font: 400 14px var(--sans); color: var(--faint); align-self: center; margin-right: 2px; text-shadow: var(--halo-sub); }
+  :root[data-theme="light"] .ex > span { color: var(--ink); }
+  .ex button { font: 400 14px var(--sans); color: var(--sub); background: var(--ex-fill); border: 1px solid var(--line); border-radius: 999px;
+    min-height: 32px; padding: 0 12px; cursor: pointer; }
+  .ex button:hover { color: var(--ink); border-color: var(--strong-border); }
+
+  /* checking (rendered only on the checking screen, so no display toggle) */
+  .steps { display: grid; gap: 10px; padding: 18px; }
+  .step { display: flex; align-items: center; gap: 10px; font: 500 15px var(--sans); color: var(--faint); transition: color .25s; }
+  .step i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--faint); display: grid; place-items: center; font-style: normal; font-size: 11px; transition: all .25s; }
+  .step.on { color: var(--ink); } .step.on i { border-color: var(--ink); animation: spin 1s linear infinite; border-top-color: transparent; }
+  .step.done { color: var(--muted); } .step.done i { border-color: var(--green); background: var(--green); color: var(--on-color); animation: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* result. The prototype's bar meter and gauge rules are not ported: the radar (8b) was chosen. */
+  .result { display: grid; gap: 14px; }
+  .verdict { padding: 18px 18px 16px; display: grid; gap: 16px; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .vtop { display: flex; align-items: center; gap: 12px; }
+  .vicon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+  .vicon svg { width: 22px; height: 22px; }
+  .vword { font-family: var(--display); font-size: 28px; font-weight: 700; letter-spacing: var(--display-track); line-height: 1.12; text-wrap: balance; }
+  .vword { margin: 0; text-align: start; text-shadow: none; }
+  .vword:focus { outline: none; }   /* the verdict heading takes focus when the result opens */
+  .vline { color: var(--muted); font-size: var(--fs-body); line-height: 1.45; margin-top: 4px; }
+
+  .msg { padding: 16px 18px; line-height: 1.7; font-size: 15.5px; }
+  .msg .lab, .sect { font: 700 var(--fs-title)/1.3 var(--display); letter-spacing: var(--display-track); color: var(--ink); margin-bottom: 8px; display: block; }
+  /* new (2026-10-18): panel titles are serif headings now; the hint after "Your message" stays a small Lexend note */
+  .msg .lab small { font: 400 var(--fs-small) var(--sans); letter-spacing: 0; color: var(--muted); }
+  mark { color: inherit; background: transparent; border-radius: 4px; padding: 1px 2px; cursor: help; position: relative;
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: background .2s; }
+  mark.danger { text-decoration-color: var(--red); } mark.danger:hover, mark.danger.pulse { background: var(--tint-danger-strong); }
+  mark.caution { text-decoration-color: var(--amber); } mark.caution:hover, mark.caution.pulse { background: var(--tint-caution); }
+  mark.neutral { text-decoration-color: var(--grey); text-decoration-style: dotted; }
+  /* new: unknown evidence (a hidden or unreadable link) is a solid grey line; marks get a hover tint and a focus ring like the buttons */
+  mark.unknown { text-decoration-color: var(--grey); } mark.unknown:hover, mark.unknown.pulse { background: var(--tint-quiet); }
+  mark.neutral:hover, mark.neutral.pulse { background: var(--tint-quiet-soft); }
+  mark:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  mark.pulse { animation: pulse 1.2s ease 2; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 4px var(--pulse-ring); } }
+  .tip { position: fixed; z-index: 10; max-width: 260px; background: var(--tip-solid); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;
+    font-size: 14px; line-height: 1.4; color: var(--ink); pointer-events: none; box-shadow: var(--tip-shadow); opacity: 0; transition: opacity .15s; }
+  .tip.show { opacity: 1; }
+  /* new: the message keeps its line breaks, long links wrap, and a long message scrolls inside its panel; the tooltip lists every
+     piece of evidence of the underlined part, one line each */
+  .mtext { white-space: pre-wrap; overflow-wrap: anywhere; max-height: min(480px, 60vh); overflow-y: auto; }
+  .msg .note { margin-top: 10px; }
+  .tip .tl { display: flex; gap: 7px; } .tip .tl + .tl { margin-top: 4px; }
+  .tip .tl i, .checks i { font-style: normal; flex: none; width: 1em; text-align: center; }
+
+  .reasons { display: grid; gap: 8px; }
+  .reason { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; padding: 12px 14px; cursor: pointer; color: var(--ink); font: 400 var(--fs-body)/1.5 var(--sans);
+    background: var(--glass); border: 1px solid var(--line); border-radius: 14px; }
+  .reason:hover { border-color: var(--reason-hover-border); }
+  .reason .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 7px; flex: none; }
+  .reason small { display: block; color: var(--muted); font-size: var(--fs-small); margin-top: 2px; }
+  .reason.nospan { cursor: default; }   /* new: a reason with nothing to point at in the message (e.g. the wording model's) */
+
+  .link { padding: 14px 16px; display: grid; gap: 8px; }
+  .url { font: 500 15px var(--mono); overflow-wrap: anywhere; color: var(--muted); }
+  .url b { color: var(--ink); font-weight: 500; background: var(--tint-danger); border-radius: 4px; padding: 0 3px; }
+  /* new: the owner part is tinted by the link's most severe evidence; label dots are faint; a disguised link is written in words */
+  .url b.caution { background: var(--tint-caution); } .url b.quiet { background: var(--tint-quiet); }
+  .url i { font-style: normal; color: var(--faint); margin: 0 1px; } .url b i { color: var(--muted); }
+  .url.disguised { font: 500 14px var(--sans); color: var(--ink); }
+  .lblock { display: grid; gap: 6px; } .lblock + .lblock { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 2px; }
+  .checks { display: grid; gap: 6px; font-size: 14.5px; color: var(--muted); }
+  .checks div { display: flex; gap: 8px; }
+  .todo { padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  /* D24: What to do now is a numbered list (the tick boxes are gone). A real <ol>; the numbers are CSS counters. */
+  .steplist { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 12px; counter-reset: step; }
+  .steplist li { counter-increment: step; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 16px; line-height: 1.5; }
+  .steplist li::before { content: counter(step); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font: 600 13px var(--mono);
+    font-variant-numeric: tabular-nums; color: var(--ink); background: var(--step-fill); border: 1px solid var(--line); }
+  /* Helpline row (2026-10-23): the one place for 1930 / cybercrime.gov.in, under the steps in What to do now on Suspicious and Likely scam. A head line
+     (the label) and the two buttons below it, which wrap. Tokens only. */
+  .helprow { box-sizing: border-box; display: grid; gap: 10px; width: 100%; min-width: 0; margin-top: 8px; padding: 14px 0 0; border-top: 1px solid var(--line); }
+  .helphead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; min-width: 0; }
+  .helplabel { flex: 1 1 140px; min-width: 0; font: 500 var(--fs-label)/1.35 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); overflow-wrap: anywhere; }
+  .helplink .arrow { margin-inline-start: 5px; }   /* a small gap before the arrow, inline so it stays with the last word when the label wraps */
+  .helpbtns { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+  .callbtn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px; border-radius: 10px;
+    font: 600 var(--fs-body) var(--sans); color: var(--on-color); background: var(--go-fill); box-shadow: var(--go-shadow); text-decoration: none; text-align: center; }
+  .callbtn:hover { background: var(--go-hover); }
+  .callbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .helprow .helplink { box-sizing: border-box; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px; font-size: var(--fs-body); text-align: start; min-width: 0; overflow-wrap: anywhere; }   /* .ghost comes later: same size 13px otherwise */
+  .ghost { font: 500 14px var(--sans); color: var(--ink); background: var(--soft-fill); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; text-decoration: none; }
+  .ghost.screenshot-read { min-height: 44px; margin: 0 16px 12px; background: transparent; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+  .ghost:hover { border-color: var(--strong-border); }
+  .note { font-size: var(--fs-small); color: var(--muted); line-height: 1.5; }
+
+  footer { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding-inline: 20px; padding-block: 12px calc(12px + env(safe-area-inset-bottom, 0px)); font: 500 11px var(--mono); color: var(--faint); pointer-events: none; }
+  @keyframes blink { 50% { opacity: .3; } }
+  @media (max-width: 560px) {
+    .local span { display: none; }
+    footer { font-size: 10px; }
+  }
+  /* new (2026-10-18, phones; every width since 2026-11-03, when the home box with its five sample chips got taller): the footer is part of the page instead of a bar floating over it. Fixed to
+     the bottom of the screen it sat on the sample chips whenever the screen was short or the tab's box tall (at 1280x800 its button and its feed both covered them). In the flow it follows the content, and
+     still rests at the bottom of the screen when the content is short: the page is a full-height column and main takes the free space. `relative`
+     rather than `static` keeps its z-index, so the vignette (fixed, z-index 1) does not paint over it. main's 72px of bottom padding was the room
+     reserved for the floating footer. The feed's four lines have their room from the start (its min-height), so nothing moves as they arrive, and the button keeps to the footer's bottom. */
+  /* body keeps its default 8px margin (the prototype's layout); the page is exactly one screen tall when the content is short, and the footer cancels the margin so it spans the screen as it did when fixed */
+  body { display: flex; flex-direction: column; height: auto; min-height: calc(100vh - 16px); min-height: calc(100dvh - 16px); }
+  main { flex: 1 0 auto; min-height: 0; padding-block: 8px 24px; }
+  footer { position: relative; margin: auto -8px -8px; align-items: flex-end; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+
+  /* iOS-style glass finish: strong frosted blur with boosted colour, a bright specular rim that fades round the edge,
+     a soft sheen across the top and a deep floating shadow. One recipe, applied to every panel, chip and button.
+     This rule's position: relative overrides the prototype's .tip { position: fixed } (a prototype bug: its hidden tooltip sits in
+     the page flow and adds 18px of scroll), so the tooltip is declared fixed again after this rule. */
+  .box, .reason, .tab, .rtab, .ex button, .ghost, .local, .themebtn, .fchip, .tip, .shot.on {
+    position: relative;
+    background: var(--glass-sheen);
+    background-color: var(--glass-fill);
+    -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+  .box::before, .reason::before, .tab::before, .rtab::before, .ex button::before, .ghost::before, .local::before, .themebtn::before, .shot.on::before {
+    content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+    background: var(--glass-rim);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .box, .tab, .rtab, .ex button { background-color: var(--box-fill); }
+  .box { border-radius: 26px; }   /* new (D24): a darker tint under the glass, so text keeps AA contrast over the globe's glow */
+  .reason { border-radius: 22px; }
+  .box:focus-within { box-shadow: var(--box-focus-shadow); }
+  .reason:hover, .tab:not([aria-selected="true"]):hover, .ex button:hover, .ghost:hover { background-color: var(--hover-fill); border-color: var(--hover-border); }
+  .tip { background-color: var(--tip-fill); border-radius: 14px; }
+  .go { background: var(--go-fill); box-shadow: var(--go-shadow); }
+  .vicon { border-radius: 14px; box-shadow: var(--vicon-shadow); }
+
+  /* the prototype's tooltip bug, fixed: fixed again after the glass rule, out of the page flow, so a hidden tooltip adds no scroll
+     (it is also rendered into <body>, outside the panels, whose backdrop-filter would otherwise become its containing block) */
+  .tip { position: fixed; left: 0; top: 0; }
+
+  /* new: screenshot input (D19, part B). The card above the box (thumbnail, what is happening, its controls) speaks the checking
+     screen's language: an 18px ring per state, green with a tick when done, no spinner (the ring breathes and a light passes down the
+     thumbnail, both still with reduced motion). Its status line is always in the page as an aria-live region; empty, the card takes
+     no space, so the column's spacing is unchanged until a screenshot is added. */
+  .paste { display: flex; flex-direction: column; }
+  .shot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .shot.on { padding: 10px 12px; margin-bottom: 10px; border-radius: 20px; animation: rise .35s cubic-bezier(.2,.7,.2,1) both; }
+  .thumb { position: relative; flex: none; width: 44px; height: 56px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--chip-fill); }
+  .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .thumb.scan::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 40%; transform: translateY(-100%);
+    background: linear-gradient(transparent, var(--scan), transparent); animation: scan 1.3s ease-in-out infinite alternate; }
+  @keyframes scan { to { transform: translateY(250%); } }
+  .sline { flex: 1 1 220px; min-width: 0; display: flex; gap: 10px; align-items: flex-start; }
+  .sline i { flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; border: 1.5px solid var(--faint); display: grid; place-items: center;
+    font: 600 11px var(--sans); font-style: normal; }
+  .sline i.on { border-color: var(--ink); animation: breathe 1.2s ease-in-out infinite; }
+  .sline i.done { border-color: var(--green); background: var(--green); color: var(--on-color); }
+  .sline i.warn { border-color: var(--amber); color: var(--amber); }
+  .sline i.bad { border-color: var(--red); color: var(--red); }
+  @keyframes breathe { 50% { opacity: .35; } }
+  .shotmsg { margin: 0; font: 400 15px/1.45 var(--sans); color: var(--ink); overflow-wrap: anywhere; }
+  .shot.reading .shotmsg { font-weight: 500; }
+  .sacts { display: flex; gap: 8px; margin-left: auto; }
+  .shot-choices { flex: 1 1 100%; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .shot-choices li { min-width: 0; max-width: 100%; }
+  .shot-choices button { min-height: 44px; max-width: 100%; font-family: var(--mono); overflow-wrap: anywhere; }
+  .acts { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .box.drop { border-color: var(--drop-border); }
+  .dropzone { position: absolute; inset: 8px; z-index: 2; display: grid; place-items: center; text-align: center; padding: 12px; pointer-events: none;
+    border: 1.5px dashed var(--drop-dash); border-radius: 20px; background: var(--drop-fill); font: 500 13px var(--mono); color: var(--ink); animation: pop .2s ease both; }
+  @media (max-width: 560px) { .shot.on { align-items: flex-start; } }   /* the notice runs to several lines: thumbnail and tick stay at its top */
+  @media (prefers-reduced-motion: reduce) {
+    .thumb.scan::after { display: none; }
+    .sline i.on { animation: none; }
+  }
+
+  /* new (D22): the "check who sent it" tip in What to do. Sender IDs in it never break at their hyphens (.nobr). The sender input, its hint,
+     the TRAI explainer and the sender chip under the verdict were removed on 2026-10-18 (product decision), with their styles. */
+  .nobr { white-space: nowrap; }
+  .sendertip { margin: 4px 0 0; padding: 10px 12px; border-radius: 14px; font: 400 14.5px/1.5 var(--sans); color: var(--muted);
+    background: var(--sender-fill); border: 1px solid var(--sender-border); }
+  .sendertip b { font: 500 14px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--blue); margin-right: 8px; }
+  /* The investment card (2026-10-25): the one SEBI advice line the API adds when an investment-scam rule fired (lib/investment.ts), above the steps. */
+  .investcard { margin: 2px 0 4px; padding: 10px 12px; border-radius: 14px; background: var(--sender-fill); border: 1px solid var(--sender-border); }
+  .investcard b { display: block; font: 500 14px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
+  .investcard p { margin: 4px 0 0; font: 400 var(--fs-body)/1.5 var(--sans); color: var(--ink); }
+
+  /* result: two columns on wide screens, one column on phones. new (2026-10-18): the message panel used to span two grid rows and was
+     stretched to the height of the verdict and why panels, leaving a large empty area under a short message. Now each column is its own
+     stack (Result.tsx renders the DOM in the matching order) and every panel is as tall as its content; a long message still scrolls
+     inside its panel (.mtext). The breakpoint is the same 901px as useMedia("(min-width: 901px)") in Result.tsx. */
+  .col.wide { max-width: 1280px; align-self: start; }   /* the prototype's body.checked .col; new: top-aligned, so a short result is not centred lower than a long one */
+  .rtop { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .rmeta { font: 400 14px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+  /* plan 6.3: the one calm line above the verdict when the checker read the input as something else than the tab said; a note, not an alert */
+  .routed { margin: 0 0 12px; font-size: 15.5px; line-height: 1.5; color: var(--muted); text-align: center; }
+  .bento { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+  .result > .g-verdict { padding: 24px 26px; display: grid; gap: 14px; }
+  .verdict-signs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 500 14px var(--mono); color: var(--muted); }
+  .verdict-chip { color: var(--chip-ink); border: 1px solid currentColor; border-radius: 999px; padding: 6px 10px; background: var(--soft-fill); font: 500 14px var(--mono); }
+  :root[data-theme="light"] .verdict-chip[data-effect="caution"] { color: var(--verdict-chip-caution); }
+  button.verdict-chip { cursor: pointer; }
+  button.verdict-chip:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .verdict-heading, .verdict-copy { display: grid; gap: 14px; min-width: 0; }
+  @media (min-width: 901px) {
+    .verdict-heading:has(.score) { grid-template-columns: minmax(0, 1fr) minmax(350px, max-content); align-items: start; gap: 24px; }
+  }
+  .result-input, .result-details { padding: 20px; min-width: 0; }
+  .result-input > .g-msg, .result-details .box { background: transparent; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; border-radius: 0; min-height: 0; }
+  .result-input > .g-msg { padding: 0; }
+  .result-input > .g-why { --why-inset: 10px; padding: 10px 0; border: 0; border-radius: 14px; background: var(--soft-fill); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .result-input > :not(.g-why) + .g-why { margin-top: 18px; }
+  .result-input > .g-msg::before, .result-input > .g-why::before,
+  .result-input > :is(.g-msg, .g-why) > :is(.light, .rimspot) { display: none; }
+  .result-input .g-why .sect { margin: 0 var(--why-inset) 6px; }
+  .result-input .g-why .note { margin-inline: var(--why-inset); }
+  .result-input .g-why .reason { box-sizing: border-box; padding-inline: var(--why-inset); }
+  .result-input .g-why .finding-group h3 { margin-inline: var(--why-inset); }
+  .reason-number { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding-inline: 2px; border: 1px solid currentColor; border-radius: 50%; font: 500 14px/1 var(--mono); }
+  mark:has(.reason-number) { padding-inline: 0; }
+  mark .reason-number { margin-left: 4px; vertical-align: super; }
+  mark.unnumbered { background: var(--soft-fill); text-decoration-style: dotted; }
+  .details-toggle { min-height: 44px; }
+  .result-details > div[hidden] { display: none; }
+  .result-footer { margin: 0; }
+  @media (min-width: 601px) {
+    .result .bento { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; gap: 24px; }
+  }
+  @media (max-width: 600px) {
+    .result-input, .result-details { padding: 16px; }
+    .result .bento { grid-template-columns: minmax(0, 1fr); }
+  }
+  .bento > * { min-width: 0; }
+  .bcol { display: grid; gap: 14px; align-content: start; }
+  .bcol > * { min-width: 0; }
+  /* the approved columns and box heights (tabs-result.html, one set per tab; min-heights: a longer content makes the box taller, nothing is clipped) */
+  @media (min-width: 901px) {
+    .result .bento { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+    .bento { --h-verdict: 514px; --h-why: 315px; --h-input: 196px; --h-details: 294px; --h-todo: 324px; }
+    .bento[data-tab="link"] { --h-input: 140px; --h-details: 345px; --h-todo: 329px; }
+    .bento[data-tab="payment"] { --h-input: 164px; --h-details: 316px; --h-todo: 342px; }
+    .bento[data-tab="app"] { --h-verdict: 510px; --h-why: 330px; --h-input: 193px; --h-details: 400px; }
+    .bcol { gap: 22px; }
+    .bcol > .box { box-sizing: border-box; padding: 24px 26px; border-radius: 28px; }
+    .bcol > .g-verdict { min-height: var(--h-verdict); align-content: start; gap: 18px; }
+    .bcol > .g-why { min-height: var(--h-why); }
+    .bcol > .g-msg { min-height: var(--h-input); }
+    .bcol > .g-link { min-height: var(--h-details); align-content: start; }
+    .bcol > .g-todo { min-height: var(--h-todo); align-content: start; }
+  }
+  .bcol .vtop { gap: 14px; }
+  .bcol .vline { font-size: 15.5px; }
+  .bcol .g-verdict .vicon { width: 46px; height: 46px; border-radius: 13px; }
+  .g-msg { font-size: 17px; line-height: 1.75; padding: 22px 24px; }
+  .mtext.linktext { font: 500 20px/1.5 var(--mono); }   /* the Link tab: the address itself */
+  .g-why { padding: 14px; display: grid; gap: 4px; align-content: start; }
+  .g-why .sect { margin: 2px 4px 6px; }
+  .g-why .reasons { gap: 2px; }
+  .g-why .reason { font-size: 16.5px; background: transparent; background-color: transparent; box-shadow: none; border: 0; border-radius: 14px; padding: 10px 10px;
+    -webkit-backdrop-filter: none; backdrop-filter: none; animation: none; }
+  .g-why .reason::before { display: none; }
+  .g-why .reason:hover { background-color: var(--soft-fill); }
+  .g-why .reason.nospan:hover { background-color: transparent; }   /* new */
+  .g-why > .note { margin: 0 4px 4px; }   /* new: the no-reasons line */
+  .g-verdict .vword { font-size: var(--fs-verdict); }
+  .g-verdict .vicon { width: 52px; height: 52px; border-radius: 16px; }
+  .g-verdict .vicon svg { width: 28px; height: 28px; }
+  /* new: the verdict word takes focus when the result opens (for screen readers); that is not the user focusing the panel, so no ring */
+  .g-verdict:has(.vword:focus) { border-color: var(--glass-border); box-shadow: var(--glass-shadow); }
+  @media (max-width: 900px) {
+    .g-msg { font-size: 16px; padding: 16px 18px; }
+    .g-verdict .vword { font-size: 32px; }
+  }
+
+  /* radar meter (option 8b): one labelled blip per warning sign; calm green sweep with no blips when nothing was found */
+  .rwrap { display: grid; justify-items: center; gap: 6px; padding-block: 6px 2px; }
+  .radar { width: 230px; height: 230px; border-radius: 50%; position: relative; border: 1px solid var(--radar-border);
+    background: radial-gradient(circle, transparent 32%, var(--radar-ring) 33%, transparent 34%, transparent 65%, var(--radar-ring) 66%, transparent 67%),
+                linear-gradient(transparent 49.7%, var(--radar-axis) 50%, transparent 50.3%), linear-gradient(90deg, transparent 49.7%, var(--radar-axis) 50%, transparent 50.3%); }
+  .radar .sweep { position: absolute; inset: 0; border-radius: 50%; animation: spin 2.6s linear infinite; }
+  .radar .sweep.still { animation: none; }   /* new: Can't judge, and reduced motion */
+  .radar .core { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 10px var(--ink); }
+  .radar .blip { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 50%; }
+  .radar .blip::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1.5px solid currentColor; opacity: 0; animation: ping 2.2s ease-out infinite; }
+  @keyframes ping { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(2.2); opacity: 0; } }
+  .radar .lbl { position: absolute; box-sizing: border-box; display: inline-flex; align-items: center; min-height: 28px; font: 500 14px var(--mono); white-space: nowrap; padding: 3px 7px; border-radius: 8px; cursor: pointer;   /* >= 24px tall: WCAG 2.5.8 */
+    background: var(--label-fill); border: 1px solid var(--label-border); color: inherit; transition: border-color .2s; }
+  .radar .lbl:hover, .radar .lbl:focus-visible { border-color: currentColor; outline: none; }
+  /* new: a tag with nothing to point at. Not "static": Tailwind's utility of that name would set position: static */
+  .radar .lbl.nopoint { cursor: default; } .radar .lbl.nopoint:hover { border-color: var(--label-border); }
+  .rcap { font: 500 14px var(--mono); color: var(--muted); text-align: center; }
+
+  /* data source button + popover, and the simulated event feed */
+  footer .srcwrap { position: relative; pointer-events: auto; }
+  .srcbtn { font: 500 11px var(--mono); color: var(--muted); background: var(--src-fill); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; cursor: pointer;
+    display: inline-flex; gap: 8px; align-items: center; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .srcbtn i { width: 6px; height: 6px; border-radius: 50%; background: var(--red); box-shadow: 0 0 8px var(--red); animation: blink 1.6s ease infinite; }
+  .srcbtn b { font-weight: 500; color: var(--ink); }
+  .srcbtn:hover { color: var(--ink); }
+  .srcpop { position: absolute; left: 0; bottom: calc(100% + 10px); box-sizing: border-box; width: min(454px, calc(100vw - 40px)); padding: 14px 16px; border-radius: 18px; font: 400 13px/1.5 var(--sans); color: var(--muted);
+    background: var(--pop-fill); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid var(--pop-border); box-shadow: var(--pop-shadow); }
+  /* new: border-box, so the 100vw - 40px cap includes the padding and border (it was 34px wider than the cap and ran 14px off the edge of a phone); 454px = the 420px content width + padding + border it had on a desktop */
+  .srcpop p { margin: 0 0 8px; } .srcpop p:last-child { margin: 0; }
+  .srcpop b { color: var(--ink); font-weight: 600; }
+  .srcpop a { color: var(--ink); }
+  .srcpop { max-height: min(65dvh, 520px); overflow-y: auto; }
+  .src-scenarios { margin: 12px 0; padding-block: 10px; border-block: 1px solid var(--pop-border); }
+  .src-scenarios h2 { margin: 0 0 5px; color: var(--ink); font: 600 14px/1.4 var(--sans); }
+  .src-scenarios ul { list-style: none; margin: 0; padding: 0; }
+  .src-scenarios button { width: 100%; min-height: 44px; padding: 5px 7px; display: grid; gap: 2px; border: 0; border-radius: 7px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .src-scenarios button b { text-decoration: underline; text-underline-offset: 3px; }
+  .src-scenarios button:hover { background: var(--soft-fill); }
+  .src-scenarios button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .k { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 7px; vertical-align: middle; }
+  .k.wci { background: var(--arc-wci); box-shadow: 0 0 6px var(--arc-wci); } .k.ddos { background: var(--arc-ddos); box-shadow: 0 0 6px var(--arc-ddos); }
+  .impact-label {
+    --impact-color: var(--impact-wci);
+    position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none;
+    width: max-content; padding: 5px 12px 5px 14px;
+    font: 500 11px/16px var(--mono); white-space: nowrap; color: var(--impact-color);
+    border-left: 1px solid currentColor;
+    background: linear-gradient(to right, var(--label-fill) 65%, transparent);
+  }
+  .impact-label.ddos { --impact-color: var(--impact-ddos); }
+  .impact-label::before {
+    content: ""; position: absolute; left: -4px; top: 50%; translate: 0 -50%;
+    width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor;
+  }
+  .impact-label[data-side="left"] {
+    padding: 5px 14px 5px 12px;
+    border-left: 0; border-right: 1px solid currentColor;
+    background: linear-gradient(to left, var(--label-fill) 65%, transparent);
+  }
+  .impact-label[data-side="left"]::before { left: auto; right: -4px; }
+
+}
+
+/* D23 "Website details": a link's background facts (registry, DNS, certificate logs, lists, popularity, owner), the short-link button and
+   what was sent off the device. Rows stack label over value on phones; a pending value pulses unless motion is reduced. */
+@layer components {
+  .facts { border-top: 1px dashed var(--line); padding-top: 8px; }
+  .facts summary { cursor: pointer; font: 700 15px/1.3 var(--display); letter-spacing: var(--display-track); color: var(--ink); list-style-position: inside; padding: 2px 0; }
+  .facts summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .facts[open] summary { margin-bottom: 6px; }
+  .facts dl { display: grid; gap: 7px; margin: 0; }
+  .frow { display: grid; grid-template-columns: minmax(96px, 30%) 1fr; gap: 10px; font-size: 15.5px; font-variant-numeric: tabular-nums; }
+  .frow dt { color: var(--muted); }
+  .frow dd { margin: 0; min-width: 0; color: var(--ink); overflow-wrap: anywhere; }
+  .fval { display: flex; gap: 8px; }
+  .fval i { font-style: normal; flex: none; width: 1em; text-align: center; }
+  /* Reassuring checkmarks need darker ink on light dialog glass. */
+  :root[data-theme="light"] :is(.fval > i, .rv-linkfacts dd > i, .checks > div > i, .tip .tl > i) { --reassuring-ink: var(--green-ink); }
+  .frow small { display: block; color: var(--muted); font-size: 14px; line-height: 1.45; margin: 2px 0 0 calc(1em + 8px); }
+  .frow small.src { color: var(--faint); }
+  .frow.failed .fval span, .frow.skipped .fval span { color: var(--muted); }
+  .expand { display: grid; gap: 6px; margin: 2px 0 10px; }
+  .expand .ghost { justify-self: start; }
+  .expand .ghost:disabled { opacity: .7; cursor: progress; }
+  .facts .sent { margin-top: 8px; font-size: 14px; overflow-wrap: anywhere; }
+  .facts.sheet { border-top: 0; padding-top: 0; }   /* Report.details: the sheet is the panel's content, so no dashed rule above it */
+  .vraised { margin-top: 6px; font: 500 14px var(--sans); color: var(--amber); }
+  @media (max-width: 560px) {
+    .frow { grid-template-columns: 1fr; gap: 1px; }
+    .frow dt { font-size: 14px; }
+  }
+}
+
+/* D24: the verdict's "Lowered from..." line and the compact risk score with its two band edges (30, 70). */
+@layer components {
+  .vlowered { margin: 0; display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 14px; font: 400 15px/1.45 var(--sans);
+    color: var(--lowered-ink); background: var(--lowered-fill); border: 1px solid var(--lowered-border); }
+  .vlowered b { font: 700 15px/1.45 var(--display); letter-spacing: var(--display-track); color: var(--ink); }   /* the "Lowered from <level>:" lead-in */
+  .vlowered i { font-style: normal; flex: none; width: 1.2em; text-align: center; font-weight: 600; color: var(--ink); }
+  .score { display: grid; gap: 6px; }
+  .sline2 { font: 600 16px/1.35 var(--sans); }
+  .snum { font-variant-numeric: tabular-nums; }
+  .snum span { color: var(--muted); }
+  .meter { position: relative; height: 6px; margin: 3px 7px; border-radius: 999px;
+    background: linear-gradient(90deg, var(--green) 0%, var(--green) 22%, var(--amber) 36%, var(--amber) 64%, var(--red) 78%, var(--red) 100%);
+    box-shadow: var(--meter-shadow); }
+  .meter .tick { position: absolute; inset-block: 0; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--ink); opacity: .8; }
+  .meter .knob { position: absolute; top: 50%; width: 8px; height: 8px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--bg);
+    border: 2px solid var(--ink); box-shadow: var(--knob-shadow); }
+  .mnote { margin: 0; font: 400 var(--fs-small)/1.45 var(--sans); color: var(--muted); }
+
+  /* Phones (2026-10-23, user: the result page was far too big on a phone): the result screen at 390x844, every panel tighter. Sizes only, no
+     colour, no content; desktop (> 640px) is untouched. Body text stays 14-15px, panel titles 16px, and every tappable control keeps a 40-44px target. */
+  @media (max-width: 640px) {
+    .result-input > .g-why { --why-inset: 6px; }
+    .result, .bento, .bcol { gap: 10px; }
+    .sect, .msg .lab { font-size: 16px; margin-bottom: 6px; }
+    .verdict { padding: 14px 14px 12px; gap: 10px; }
+    .g-verdict .vicon { width: 40px; height: 40px; border-radius: 12px; }
+    .g-verdict .vicon svg { width: 22px; height: 22px; }
+    .g-verdict .vword { font-size: 28px; }
+    .vline { font-size: 14px; line-height: 1.4; margin-top: 2px; }
+    .vlowered, .vlowered b { font-size: 14px; }
+    .score { gap: 4px; }
+    .rwrap { gap: 4px; padding-block: 2px 0; }
+    .radar { width: 168px; height: 168px; }
+    .g-msg { font-size: 15.5px; line-height: 1.65; padding: 14px; }
+    .g-why { padding: 12px 12px 8px; }
+    .g-why .sect { margin: 0 2px 4px; }
+    .g-why .reason { padding: 8px 6px; gap: 10px; font-size: 14.5px; line-height: 1.4; }
+    .g-why .reason .dot { margin-top: 6px; }
+    .reason small { margin-top: 0; }
+    .todo { padding: 12px 14px; gap: 6px; }
+    .steplist { gap: 8px; margin-top: 2px; }
+    .steplist li { grid-template-columns: 24px minmax(0, 1fr); gap: 10px; font-size: 14.5px; line-height: 1.4; }
+    .mtext.linktext { font-size: 16px; }
+    .steplist li::before { width: 24px; height: 24px; font-size: 12px; }
+    .investcard { padding: 8px 10px; }
+    .investcard p { font-size: 14.5px; line-height: 1.4; }
+    .helprow { padding: 10px 0 0; gap: 8px; }
+    .helprow .helplink, .callbtn { min-height: 40px; padding: 8px 14px; font-size: 14px; }
+    .radar .lbl { white-space: normal; max-width: 108px; line-height: 1.2; min-height: 24px; }   /* the tags keep 14 px: a long one wraps, inside the panel */
+  }
+}
+
+/* Light theme, result panels (2026-10-18, docs/design/light-result.html): each panel gets its own subtle fill; the verdict's is 5% of its level
+   colour on near-white with a 24% border. Light only: the dark theme keeps --box-fill. */
+@layer components {
+  :root[data-theme="light"] .result .g-verdict { background-color: color-mix(in srgb, var(--lvl) 5%, var(--verdict-paper));
+    border-color: color-mix(in srgb, var(--lvl) 24%, transparent); }
+  :root[data-theme="light"] .result .g-why { background-color: var(--fill-why); border-color: var(--line-why); }
+  :root[data-theme="light"] .result .g-link { background-color: var(--fill-link); border-color: var(--line-link); }
+  :root[data-theme="light"] .result .g-todo { background-color: var(--fill-todo); border-color: var(--line-todo); }
+}
+
+/* The home screen's tabs and box (D29.15; docs/design/tabs-home.html: its preview sliders' scale baked into real sizes, no CSS zoom; plan 6.1 for phones). The column is top-aligned, so the
+   headline stays where it is when the box changes height. The globe is not scaled or moved: the theme switch draws it through a stencil in screen coordinates. */
+@layer components {
+  /* the headline's place in tabs-home.html (60vh - 278px), but never so low that the SMS box's chips reach the footer: 657 px = everything from the page's top to the footer's bottom without this margin */
+  .col.home { max-width: 714px; gap: 14px; align-self: start; margin-top: max(0px, min(60vh - 278px, 100vh - 657px)); grid-template-columns: minmax(0, 1fr); }
+  .col.home > .hero { grid-template-columns: minmax(0, 1fr); }
+  .col.home > [role="tabpanel"], .paste { min-width: 0; }
+  .hero h1 { line-height: 1.14; }
+  .hline { display: block; text-wrap: balance; }
+  .hw, .hwi { display: inline-block; }
+  .hw { padding: .1em .08em .22em; margin: -.1em -.08em -.22em; }   /* room for the descenders and the italic overhang when the words are masked */
+  .masking .hw { clip-path: inset(0); }   /* clip-path, not overflow: an inline-block with overflow would move its baseline */
+  .hero { gap: 10px; }
+  /* the five sample chips stay on one line where they fit: the row may be wider than the box, as in tabs-home.html */
+  .col.home .ex { gap: 8px; justify-self: center; width: max-content; max-width: calc(100vw - 64px); }
+
+  /* a label as wide as its bold self: choosing a tab or a toggle does not move its neighbours */
+  .wgt { display: inline-grid; }
+  .wgt::after { content: attr(data-label); height: 0; overflow: hidden; visibility: hidden; font-weight: 500; }
+
+  .tabs { --thumb-top: 0px; position: relative; min-width: 0; display: flex; gap: 8px; justify-content: safe center; }
+  .tabthumb { position: absolute; left: 0; top: var(--thumb-top); height: 42px; width: 0; border-radius: 999px; background: var(--ink); box-shadow: var(--thumb-shadow); transition: top .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s; }
+  .tab { z-index: 1; flex: none; box-sizing: border-box; height: 42px; padding: 0 17px; border-radius: 999px; color: var(--muted); font: 400 15.5px var(--sans); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; }
+  .tab:hover { color: var(--ink); }
+  .tab[aria-selected="true"] { --lifted: none; color: var(--on-ink); font-weight: 500; background: transparent; background-color: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .tab[aria-selected="true"]::before { display: none; }
+  .tab:focus-visible, .segbtn:focus-visible, .dropbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .box.entry { box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 30px; overflow-clip-margin: 2px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 8px 10px; flex-wrap: wrap; }
+  .lbl { font-size: 15px; color: var(--muted); }
+  .hintc { margin: 0; font-size: 14px; line-height: 1.45; color: var(--faint); }
+  .notbuilt { color: var(--muted); }
+  .explain { margin: 0; padding: 12px 14px; border-radius: 14px; background: var(--field-fill); border: 1px solid var(--field-line); font: 400 16px/1.5 var(--sans); color: var(--ink); }
+
+  .field { box-sizing: border-box; display: block; width: 100%; min-height: 46px; padding: 11px 14px; border-radius: 14px; background: var(--field-fill); border: 1px solid var(--field-line); color: var(--ink); font: 400 16px/1.5 var(--sans); outline: 0; transition: border-color .2s; }
+  .field:focus { border-color: var(--focus-border); }
+  .field::placeholder { color: var(--faint); }
+  .field.mono { font-family: var(--mono); }
+  textarea.field { resize: none; min-height: 96px; max-height: 260px; padding: 11px 14px; }
+  textarea#upi { min-height: 72px; }
+  textarea#em-head { min-height: 72px; }
+  select.field { cursor: pointer; }
+  .more { display: grid; gap: 8px; }
+  .more summary { cursor: pointer; font-size: 15px; color: var(--sub); padding: 2px 0; }
+  .more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .more summary span { color: var(--faint); }
+  .more .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .seg { position: relative; display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--seg-fill); border: 1px solid var(--seg-line); max-width: 100%; box-sizing: border-box; }
+  .segbtn { position: relative; z-index: 1; min-height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 400 14.5px/1.2 var(--sans); cursor: pointer; }
+  .segbtn:hover { color: var(--ink); }
+  .segbtn[aria-pressed="true"] { color: var(--on-ink); font-weight: 500; }
+  .segthumb { position: absolute; left: 0; top: 3px; width: 0; height: 32px; border-radius: 999px; background: var(--seg-thumb); transition: top .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s; }
+
+  .dropbtn { box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 10px 14px; border-radius: 14px; color: var(--muted); font: 400 14px/1.4 var(--sans); text-align: left; cursor: pointer; border: 1.5px dashed var(--dropbtn-line); background: var(--dropbtn-fill); }
+  .dropbtn svg { flex: none; }
+  .dropbtn b { display: block; color: var(--ink); font-weight: 500; font-size: 15px; }
+
+  @media (max-width: 640px) {
+    .col.home { margin-top: max(0px, calc(24vh - 150px)); }
+    .hero h1 { display: grid; align-items: end; min-height: 2.28em; }   /* two lines reserved: a one-line headline does not pull the tabs up */
+    .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tab { min-width: 0; min-height: 44px; height: auto; padding: 6px 8px; font-size: 14px; gap: 6px; justify-content: center; white-space: normal; text-align: center; }
+    .tab > svg { flex: none; }
+    .tab .wgt { min-width: 0; }
+    .bar { align-items: stretch; }
+    .seg { display: flex; width: 100%; }
+    .segbtn { flex: 1 1 auto; min-height: 40px; padding: 2px 10px; font-size: 14px; }
+    .box.entry { padding: 12px; border-radius: 24px; }
+    .more .two { grid-template-columns: 1fr; }
+    .ex button { min-height: 40px; }
+    .acts { margin-left: auto; }
+  }
+}
+
+/* The result page's top bar (tabs-result.html, D29.15): the way back, the four tabs showing what was checked, and the privacy line. */
+@layer components {
+  .rtop { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; }
+  .ghost.back { justify-self: start; box-sizing: border-box; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; font: 500 15.5px var(--sans); }
+  .rmeta { justify-self: end; text-align: end; }
+  .rtabs { display: flex; gap: 6px; min-width: 0; }
+  .rtab { box-sizing: border-box; flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 999px; color: var(--muted); font: 400 14px var(--sans); white-space: nowrap; cursor: pointer; }
+  .rtab:hover { color: var(--ink); background-color: var(--hover-fill); border-color: var(--hover-border); }
+  .rtab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .rtab[aria-pressed="true"] { --lifted: var(--thumb-lift); color: var(--on-ink); font-weight: 500; background: var(--ink); background-color: var(--ink); border-color: transparent; box-shadow: var(--thumb-shadow); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .rtab[aria-pressed="true"]:hover { color: var(--on-ink); }
+  .rtab[aria-pressed="true"]::before, .rtab[aria-pressed="true"] .light, .rtab[aria-pressed="true"] .rimspot { display: none; }
+  @media (max-width: 1100px) { .rtop { grid-template-columns: 1fr; } .rtabs { justify-self: start; max-width: 100%; } .rmeta { justify-self: start; text-align: start; } }
+  @media (max-width: 640px) {
+    .rtabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 8px; }
+    .rtab { min-width: 0; min-height: 44px; height: auto; padding: 6px 8px; justify-content: center; white-space: normal; text-align: center; }
+  }
+}
+
+/* The lift: every clickable rises 2 px on hover and on keyboard focus, with a deeper shadow, and settles in 60 ms when pressed. By `translate`, which nothing else on these controls uses. The selected
+   tab's pill and a toggle's selected thumb sit behind their button and rise with it: GSAP moves them with a transform and pins `translate` inline, so they lift by `top`. Each :has() rule is written
+   on its own and differs from its neighbour (the focus ones add outline: 0): the CSS minifier merges identical rules into :is(...), and Chrome ignores :has() inside :is(). Reduced motion: no lift at
+   all. A touch screen has no hover (a tapped control would stay raised). Underlined text and disclosure titles keep their own styles. */
+@layer components {
+  .tab, .segbtn, .ex button, .go, .ghost, .rtab, .callbtn, .dropbtn, .srcbtn, .themebtn, .reason:not(.nospan), .radar button.lbl, .apk-risk { --lifted: var(--lift-soft); transition: translate .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s ease, background-color .18s ease, border-color .2s ease, color .25s ease, opacity .2s ease; }
+  .tab, .ex button, .ghost, .themebtn, .rtab:not([aria-pressed="true"]) { --lifted: var(--lift-glass); }
+  .go, .callbtn { --lifted: var(--lift-go); }
+  .tab[aria-selected="true"] { --lifted: none; }
+  .dropbtn:hover, .dropbtn:focus-visible { border-color: var(--dropbtn-hover); }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.tab, .segbtn, .ex button, .go, .ghost, .rtab, .callbtn, .dropbtn, .srcbtn, .themebtn, .reason:not(.nospan), .radar button.lbl):not(:disabled):focus-visible { translate: 0 -2px; box-shadow: var(--lifted); }
+    .tabs:has(.tab[aria-selected="true"]:focus-visible) .tabthumb { top: calc(var(--thumb-top) - 2px); box-shadow: var(--thumb-lift); outline: 0; }
+    .seg:has(.segbtn[aria-pressed="true"]:focus-visible) .segthumb { top: 1px; box-shadow: var(--segthumb-lift); outline: 0; }
+    @media (hover: hover) {
+      :is(.tab, .segbtn, .ex button, .go, .ghost, .rtab, .callbtn, .dropbtn, .srcbtn, .themebtn, .reason:not(.nospan), .radar button.lbl, .apk-risk):not(:disabled):hover { translate: 0 -2px; box-shadow: var(--lifted); }
+      .tabs:has(.tab[aria-selected="true"]:hover) .tabthumb { top: calc(var(--thumb-top) - 2px); box-shadow: var(--thumb-lift); }
+      .seg:has(.segbtn[aria-pressed="true"]:hover) .segthumb { top: 1px; box-shadow: var(--segthumb-lift); }
+    }
+    :is(.tab, .segbtn, .ex button, .go, .ghost, .rtab, .callbtn, .dropbtn, .srcbtn, .themebtn, .reason:not(.nospan), .radar button.lbl):not(:disabled):active { translate: 0 0; transition-duration: .06s; }
+    .tabs:has(.tab[aria-selected="true"]:active) .tabthumb { top: var(--thumb-top); transition-duration: .06s; }
+    .seg:has(.segbtn[aria-pressed="true"]:active) .segthumb { top: 3px; transition-duration: .06s; }
+  }
+}
+
+/* The pointer light (lib/pointerLight.ts). Its own layers under the widget's content, moved only with a transform: nothing about the glass changes when the pointer moves. .light is the widget's shape,
+   .lightspot the gradient (the demo's 380 px circle with its stops, cut where it reaches nothing: 247 px); .rimspot a 1 px ring (the same mask as the glass's static rim) with a 40 degree wedge inside.
+   Hidden until the pointer comes near; off on phones (no pointer) and during the theme switch (the switch's GPU budget does not change). */
+@layer components {
+  .box, .tab, .ex button, .ghost, .rtab, .rv-tile { isolation: isolate; }
+  .light, .rimspot { position: absolute; inset: -1px; border-radius: inherit; overflow: hidden; pointer-events: none; }
+  .light { z-index: -1; }
+  .lightspot { position: absolute; left: -247px; top: -247px; width: 494px; height: 494px; visibility: hidden;
+    background: radial-gradient(circle closest-side, var(--light-core), var(--light-mid) 61.5%, transparent 100%); }
+  .rimspot { box-sizing: border-box; padding: 1px; visibility: hidden;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  .rimspot i { position: absolute; left: 50%; top: 50%; background: conic-gradient(var(--rim-spot), transparent 20deg, transparent 340deg, var(--rim-spot)); }
+  .tab[aria-selected="true"] .light, .tab[aria-selected="true"] .rimspot { display: none; }
+  :root.ss-switch .light, :root.ss-switch .rimspot { display: none; }
+  @media (hover: none), (max-width: 640px) { .light, .rimspot { display: none; } }
+}
+
+/* The theme switch (2026-10-18, lib/themeSwitch.ts; replaces the 0.3 s colour cross-fade). While it runs, <html> has .ss-switch and .ss-comet
+   (dark -> light) or .ss-hole (light -> dark). The View Transition's default cross-fade is off: the script clips the snapshots every frame along
+   one polygon (the light side). The page is split into snapshot groups, bottom to top (z-index below; the order in lib/themeSwitch.ts):
+   root (only the page background: the comet clips the new, light one, hidden until its first frame; the black hole puts the old, light one on
+   top), the globe's stage (its live new view only: Globe.tsx draws both themes through a stencil, so it keeps turning), the vignette, the glass
+   panes (.ss-pane: one per glass panel over the globe, wearing its backdrop-filter, so the dark glass blurs the live globe), main, header and
+   footer, the tooltip, the effects canvas (.ss-fx), and the switch, in its new state from the first frame. The vignette, main, header, footer
+   and tooltip have both views clipped (the light one to the polygon, the dark one to the rest, each cut to the layer's own reach), each new view hidden until the first frame;
+   the vignette's views are hidden instead and both its looks are painted on .ss-vigc (fewer clip masks: GPU tile memory at deviceScaleFactor 2). No transition
+   runs during the switch, so the new page is snapshotted in its final colours. Reduced motion never gets here (the switch is instant). */
+@layer components {
+  :root.ss-switch::view-transition-group(*) { animation: none; }
+  :root.ss-switch::view-transition-old(*), :root.ss-switch::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+  :root.ss-comet::view-transition-new(root) { clip-path: polygon(0 0, 0 0, 0 0); }
+  :root.ss-hole::view-transition-old(root) { z-index: 1; }
+  :root.ss-switch .stage { view-transition-name: ss-globe; }
+  :root.ss-switch .vignette { view-transition-name: ss-vig; }
+  :root.ss-switch #root > main { view-transition-name: ss-main; }
+  :root.ss-switch #root > header { view-transition-name: ss-head; }
+  :root.ss-switch #root > footer { view-transition-name: ss-foot; }
+  :root.ss-switch .tip { view-transition-name: ss-tip; }
+  :root.ss-switch .themebtn { view-transition-name: ss-btn; }
+  :root.ss-switch::view-transition-group(ss-globe) { z-index: 1; }
+  :root.ss-switch::view-transition-group(ss-vig), :root.ss-switch::view-transition-group(ss-vigc) { z-index: 2; }
+  :root.ss-vigpaint::view-transition-old(ss-vig), :root.ss-vigpaint::view-transition-new(ss-vig) { display: none; }   /* painted on .ss-vigc instead */
+  :root.ss-switch::view-transition-group(.ss-pane) { z-index: 3; }
+  :root.ss-switch::view-transition-group(ss-main) { z-index: 4; }
+  :root.ss-switch::view-transition-group(ss-head), :root.ss-switch::view-transition-group(ss-foot) { z-index: 5; }
+  :root.ss-switch::view-transition-group(ss-tip) { z-index: 6; }
+  :root.ss-switch::view-transition-group(ss-fx) { z-index: 7; }
+  :root.ss-switch::view-transition-group(ss-btn) { z-index: 8; }
+  :root.ss-switch::view-transition-old(ss-globe), :root.ss-switch::view-transition-old(ss-fx), :root.ss-switch::view-transition-old(ss-btn) { display: none; }
+  :root.ss-switch::view-transition-new(ss-vig), :root.ss-switch::view-transition-new(ss-main), :root.ss-switch::view-transition-new(ss-head),
+  :root.ss-switch::view-transition-new(ss-foot), :root.ss-switch::view-transition-new(ss-tip) { clip-path: polygon(0 0, 0 0, 0 0); }
+  :root.ss-hole .themebtn { background-color: var(--bg); }   /* the dark switch's glass has no backdrop in its own snapshot: solid over the lit page */
+  :root.ss-switch, :root.ss-switch *, :root.ss-switch *::before, :root.ss-switch *::after { transition: none !important; }
+  .ss-fx { position: fixed; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; view-transition-name: ss-fx; }
+  .ss-pane { position: fixed; pointer-events: none; view-transition-class: ss-pane; }
+  .ss-vigc { position: fixed; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; view-transition-name: ss-vigc; }
+  /* a glass panel with a pane: the pane wears its backdrop-filter. The will-change keeps what the filter gave the panel (a stacking context, the
+     containing block of fixed children, the backdrop root of glass inside it), without drawing it */
+  :root.ss-switch .ss-glassed { -webkit-backdrop-filter: none; backdrop-filter: none; will-change: backdrop-filter; }
+}
+
+html[data-theme="light"] .col.home .hero h1 {
+  color: var(--on-color);
+  -webkit-text-stroke: 2px var(--light-hero-edge);
+  paint-order: stroke fill;
+  text-shadow: 0 1px 3px var(--light-hero-edge);
+}
+html[data-theme="light"] .col.home .hero h1 em { color: var(--light-hero-emphasis); }
+
+@media (max-width: 1049px) {
+  html[data-theme="light"] .col.home .hero .hline {
+    justify-self: center;
+    width: fit-content;
+    max-width: 100%;
+    padding-inline: .22em;
+    border-radius: 12px;
+    background: var(--light-hero-edge);
+  }
+}
+
+@media (min-width: 1050px) {
+  html[data-theme="light"] .col.home .hero h1 {
+    -webkit-text-stroke: 0;
+    paint-order: normal;
+    text-shadow: none;
+  }
+  html[data-theme="light"] .col.home .hero .hline { filter: var(--light-hero-desktop-shadow); }
+  html[data-theme="light"] .col.home .sub,
+  html[data-theme="light"] .col.home .ex > span {
+    background-color: var(--earth-caption-fill);
+    border-radius: 1em;
+    box-shadow: 0 0 0 4px var(--earth-caption-fill);
+    justify-self: center;
+  }
+  /* Dark: the red accent word can cross India's bright dots (3.22:1 for "safe", 3.27:1 for "real" at 1440 px). Its dark halo
+     (--halo-hero) is a text-shadow; this is the same halo as a real layer under the word, in the page colour (D53, 11 Dec). */
+  html[data-theme="dark"] .col.home .hero h1 em { position: relative; isolation: isolate; }
+  html[data-theme="dark"] .col.home .hero h1 em::before {
+    content: "";
+    position: absolute;
+    inset: -.06em -.18em -.08em;
+    border-radius: .35em;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    filter: blur(6px);
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+/* The live globe supplies the refracted colour. The optical face, controls and
+   text stay in the DOM so selection, focus and the file picker remain native. */
+.col.home .box.entry {
+  --density: var(--inbox-opacity, .2);
+  --frost: min(1, calc(var(--density) / .72));
+  --ink: var(--lens-text); --sub: var(--lens-subtext); --muted: var(--lens-subtext); --faint: var(--lens-subtext);
+  --bg: rgb(var(--lens-ink)); --box-fill: rgb(var(--lens-ink)); --glass-fill: rgb(var(--lens-ink));
+  --field-fill: rgb(var(--lens-deep) / .48); --field-line: rgb(var(--lens-pearl) / .34);
+  --seg-fill: rgb(var(--lens-deep) / .60); --seg-line: rgb(var(--lens-pearl) / .4);
+  --seg-thumb: rgb(var(--lens-pearl) / .93); --on-ink: rgb(var(--lens-deep));
+  --dropbtn-fill: var(--field-fill); --dropbtn-line: rgb(var(--lens-pearl) / .77);
+  --go-fill: var(--lens-action); --go-hover: var(--lens-action-hover); --on-color: var(--lens-white);
+  --glass-rim: var(--lens-rim); --glass-blur: blur(calc(2.4px * var(--frost))) saturate(calc(1 + .23 * var(--frost)));
+  color: var(--ink);
+  background: linear-gradient(156deg, rgb(var(--lens-pearl) / calc(.21 * var(--frost))), transparent 47%, rgb(var(--lens-violet) / calc(.12 * var(--frost)))),
+              rgb(var(--lens-ink) / var(--density));
+  border: 1px solid rgb(var(--lens-pearl) / calc(.62 * var(--frost)));
+  box-shadow: var(--lens-shadow);
+  --box-focus-shadow: var(--lens-shadow), 0 0 0 2px var(--lens-focus);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+}
+.col.home .entry:focus-within { box-shadow: var(--box-focus-shadow); }
+.col.home .entry .field, .col.home .entry .dropbtn {
+  color: var(--ink);
+  background: linear-gradient(135deg, rgb(var(--lens-pearl) / .05), transparent 60%), var(--field-fill);
+  box-shadow: inset 0 1px 3px rgb(var(--lens-deep) / .28), 0 1px 1px rgb(var(--lens-pearl) / .25);
+  text-shadow: 0 1px 3px rgb(var(--lens-deep) / .44);
+}
+.col.home .entry .field:focus-visible { outline: 2px solid var(--lens-focus); outline-offset: 1px; }
+.col.home .entry .field option { background: rgb(var(--lens-ink)); color: var(--lens-white); }
+.col.home .entry .seg { box-shadow: inset 0 1px 2px rgb(var(--lens-deep) / .33), 0 1px 1px rgb(var(--lens-pearl) / .25); }
+.col.home .entry .segthumb, .col.home .tabthumb {
+  background: var(--lens-thumb);
+  box-shadow: inset 0 1px 1px var(--lens-white), 0 2px 5px rgb(var(--lens-deep) / .27);
+}
+@media (width > 640px) and (prefers-reduced-motion: no-preference) and (hover: hover) {
+  /* Keep the focus outline reset so the minifier keeps hover and focus selectors separate. */
+  .col.home .tabs:has(.tab[aria-selected="true"]:focus-visible) .tabthumb { box-shadow: var(--thumb-lift); outline: 0; }
+  .col.home .entry .seg:has(.segbtn[aria-pressed="true"]:focus-visible) .segthumb { box-shadow: var(--segthumb-lift); outline: 0; }
+  .col.home .tabs:has(.tab[aria-selected="true"]:hover) .tabthumb { box-shadow: var(--thumb-lift); }
+  .col.home .entry .seg:has(.segbtn[aria-pressed="true"]:hover) .segthumb { box-shadow: var(--segthumb-lift); }
+}
+.col.home .entry .go { box-shadow: inset 0 1px 1px rgb(var(--lens-pearl) / .46), 0 3px 8px rgb(var(--lens-deep) / .24); }
+.col.home .entry .go:disabled { background: var(--lens-action-idle); color: var(--lens-action-pale); opacity: .86; }
+.col.home .entry :is(.hintc,.lbl,.more summary,.app-help) { text-shadow: 0 1px 4px rgb(var(--lens-deep)), 0 0 8px rgb(var(--lens-ink)); }
+/* Back only the exposed copy. A separate blurred layer keeps its tint when
+   the glyphs are transparent and leaves the adjustable glass face alone.
+   Light: every width (from 1050 px since 5 Dec; phones since D53, 11 Dec, where the white lens copy ran past the globe onto the light page
+   at 1.4-3.2:1). Dark: from 1050 px only (the dark phone audits pass without it). */
+html[data-theme="light"] .col.home .entry :is(.bar > .lbl, .app-heading, .app-drop > label, .app-extra > summary),
+html[data-theme="light"] .col.home .entry .app-field:has(> select[required]) > label,
+html[data-theme="light"] .col.home .entry > .app-help:has(+ .app-questions) {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -2px -4px;
+    border-radius: .55em;
+    background: rgb(var(--lens-deep) / .76);
+    filter: blur(4px);
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+@media (min-width: 1050px) {
+  html[data-theme="dark"] .col.home .entry .app-field:has(> select[required]) > label > span {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -2px -4px;
+      border-radius: .55em;
+      background: rgb(var(--lens-deep) / .76);
+      filter: blur(4px);
+      z-index: -1;
+      pointer-events: none;
+    }
+  }
+}
+
+/* The disclosure needs only a slight tint within its padded hit area. */
+html[data-theme="light"] .col.home .entry .app-extra > summary::before {
+  inset-block: 10px;
+  background: rgb(var(--lens-deep) / .16);
+}
+
+/* Retain the full original click targets around the fit-content copy. */
+html[data-theme="light"] .col.home .entry :is(.app-field:has(> select[required]), .app-drop, .app-extra) {
+  container-type: inline-size;
+}
+html[data-theme="light"] .col.home .entry :is(.app-field:has(> select[required]) > label, .app-drop > label, .app-extra > summary)::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 100cqi;
+}
+.col.home .entry .fchip { background: rgb(var(--lens-ink) / .87); }
+.col.home .entry .ghost { color: var(--ink); background: var(--seg-fill); }
+.col.home .entry .app-error { color: var(--lens-error); }
+.col.home :is(.tab:not([aria-selected="true"]), .ex button),
+html[data-theme] .col.home :is(.hero .sub, .ex > span) {
+  background: var(--lens-pill); color: var(--lens-text);
+  border: 1px solid rgb(var(--lens-pearl) / .63); border-radius: 999px;
+  box-shadow: inset 0 1px 1px rgb(var(--lens-pearl) / .5), inset 0 -1px 2px rgb(var(--lens-ice) / .32), 0 3px 12px rgb(var(--lens-deep) / .15);
+  backdrop-filter: blur(7px) saturate(125%); -webkit-backdrop-filter: blur(7px) saturate(125%);
+  text-shadow: 0 1px 3px rgb(var(--lens-deep) / .63);
+}
+html[data-theme] .col.home .hero .sub { justify-self: center; padding: 1px .65em; }
+html[data-theme] .col.home .ex > span { padding: 4px 9px; }
+.col.home .tab[aria-selected="true"] { color: rgb(var(--lens-ink)); }
+.col.home :is(.tab:not([aria-selected="true"]), .ex button):hover { background-color: rgb(var(--lens-ink) / .91); }
+/* The home glass rules are unlayered, so their resting shadows beat the shared lift styles. */
+@media (width > 640px) and (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .col.home :is(.ex button, .tab[aria-selected="false"], .entry .go, .entry .dropbtn):not(:disabled):is(:hover, :focus-visible) {
+    box-shadow: var(--lifted);
+  }
+}
+.inbox-glass { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; border-radius: inherit; pointer-events: none; }
+@media (forced-colors: active) {
+  .inbox-glass { display: none; }
+  .col.home .tab[aria-selected="true"], .col.home .segbtn[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -3px; }
+}
+html[data-theme="dark"] .stage:not(.dim) + .vignette { background: var(--landing-vignette); }
+
+.layout-controls { position: relative; font: 500 13px var(--sans); color: var(--ink); }
+.layout-controls summary, .layout-controls button { cursor: pointer; border: 1px solid var(--line); border-radius: 20px; padding: 7px 12px; background: var(--bg); color: inherit; font: inherit; }
+.layout-controls summary { list-style: none; }
+.layout-controls summary::-webkit-details-marker { display: none; }
+.layout-controls[open] summary { border-color: var(--sub); }
+.layout-controls:not([open]) .layout-panel { display: none; }
+.layout-panel { position: absolute; right: 0; top: calc(100% + 8px); width: min(284px, calc(100vw - 80px)); max-height: 75vh; overflow: auto; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); box-shadow: var(--box-shadow-old); }
+.layout-panel fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+.layout-panel legend { margin-bottom: 4px; font-weight: 700; }
+.layout-panel label { display: grid; grid-template-columns: 30px 1fr 54px; gap: 8px; align-items: center; min-height: 30px; }
+.layout-panel input { width: 100%; accent-color: var(--ink); }
+.layout-panel output { text-align: right; font-variant-numeric: tabular-nums; }
+.layout-panel .layout-opacity {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  margin-bottom: 16px;
+  padding: 10px 12px 4px;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  background: linear-gradient(var(--glass-fill), var(--bg));
+  box-shadow: inset 0 1px var(--glass-fill), var(--glass-shadow);
+}
+.layout-opacity output { color: var(--sub); }
+.layout-opacity-glass {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  visibility: hidden;
+}
+.layout-opacity input {
+  grid-column: 1 / -1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 36px;
+  margin: 0;
+  border-radius: 18px;
+  cursor: ew-resize;
+  background: linear-gradient(to right, var(--sub) var(--slider-progress), var(--line) var(--slider-progress)) center / 100% 6px no-repeat;
+  --thumb-width: 32px;
+  --thumb-fill: linear-gradient(var(--glass-fill) 25%, var(--bg));
+  --thumb-edge: 1px solid var(--glass-border);
+  --thumb-finish: inset 0 1px var(--glass-fill), 0 2px 6px var(--strong-border);
+}
+.layout-opacity input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--thumb-width);
+  height: 20px;
+  border: var(--thumb-edge);
+  border-radius: 12px;
+  background: var(--thumb-fill);
+  box-shadow: var(--thumb-finish);
+}
+.layout-opacity input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb-width);
+  height: 20px;
+  border: var(--thumb-edge);
+  border-radius: 12px;
+  background: var(--thumb-fill);
+  box-shadow: var(--thumb-finish);
+}
+.layout-opacity[data-glass] .layout-opacity-glass { visibility: visible; }
+.layout-opacity[data-glass] input { background: none; }
+.layout-opacity[data-glass] input::-webkit-slider-thumb { opacity: 0; }
+.layout-opacity[data-glass] input::-moz-range-thumb { opacity: 0; }
+@media (forced-colors: active) {
+  .layout-opacity[data-glass] .layout-opacity-glass { visibility: hidden; }
+  .layout-opacity[data-glass] input { appearance: auto; }
+  .layout-opacity[data-glass] input::-webkit-slider-thumb { opacity: 1; }
+  .layout-opacity[data-glass] input::-moz-range-thumb { opacity: 1; }
+}
+.layout-opacity input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.skip-checker {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  transform: translateY(calc(-100% - 12px));
+  padding: 10px 16px;
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--bg);
+}
+.skip-checker:focus { transform: none; outline: 2px solid var(--accent); }

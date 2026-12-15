@@ -1,0 +1,586 @@
+{
+  "zip_path": "/Users/kiyo/Downloads/roberta_len128_b64_20261117T121457883495Z.zip",
+  "zip_bytes": 459600203,
+  "zip_sha256": "3dae9e4bdde048f183e98c534d7d7849b0a06f3a2d8f73c92ce388c575fa0ef6",
+  "members": [
+    {
+      "name": "roberta_len128_b64_20261117T121457883495Z/model/config.json",
+      "bytes": 690,
+      "compressed": 355,
+      "crc32": "77deedf8",
+      "zip_date_time": [
+        2026,
+        11,
+        17,
+        12,
+        30,
+        48
+      ]
+    },
+    {
+      "name": "roberta_len128_b64_20261117T121457883495Z/model/model.safetensors",
+      "bytes": 498612824,
+      "compressed": 458703393,
+      "crc32": "f7ec06bd",
+      "zip_date_time": [
+        2026,
+        11,
+        17,
+        12,
+        30,
+        56
+      ]
+    },
+    {
+      "name": "roberta_len128_b64_20261117T121457883495Z/model/tokenizer.json",
+      "bytes": 3558895,
+      "compressed": 755696,
+      "crc32": "487a0b49",
+      "zip_date_time": [
+        2026,
+        11,
+        17,
+        12,
+        30,
+        56
+      ]
+    },
+    {
+      "name": "roberta_len128_b64_20261117T121457883495Z/model/tokenizer_config.json",
+      "bytes": 388,
+      "compressed": 195,
+      "crc32": "bc97e884",
+      "zip_date_time": [
+        2026,
+        11,
+        17,
+        12,
+        30,
+        56
+      ]
+    },
+    {
+      "name": "roberta_len128_b64_20261117T121457883495Z/predictions_val.csv",
+      "bytes": 273004,
+      "compressed": 135531,
+      "crc32": "afa6400d",
+      "zip_date_time": [
+        2026,
+        11,
+        17,
+        12,
+        31,
+        18
+      ]
+    },
+    {
+      "name": "roberta_len128_b64_20261117T121457883495Z/shield_meta.json",
+      "bytes": 3343,
+      "compressed": 1567,
+      "crc32": "0ff0dae8",
+      "zip_date_time": [
+        2026,
+        11,
+        17,
+        12,
+        31,
+        20
+      ]
+    },
+    {
+      "name": "roberta_len128_b64_20261117T121457883495Z/train_log.txt",
+      "bytes": 3986,
+      "compressed": 1443,
+      "crc32": "62e75c27",
+      "zip_date_time": [
+        2026,
+        11,
+        17,
+        12,
+        31,
+        20
+      ]
+    },
+    {
+      "name": "roberta_len128_b64_20261117T121457883495Z/val_metrics.csv",
+      "bytes": 901,
+      "compressed": 421,
+      "crc32": "3be010c7",
+      "zip_date_time": [
+        2026,
+        11,
+        17,
+        12,
+        31,
+        18
+      ]
+    }
+  ],
+  "files": {
+    "model/config.json": {
+      "bytes": 690,
+      "sha256": "066aad7a8369b147b1a1e765ff5834e2adb21a6ec342bccb1b9dc54796a75ff3"
+    },
+    "model/model.safetensors": {
+      "bytes": 498612824,
+      "sha256": "e3df7bfdc468b7cbed68df1ab5be650c5f7f3af389a497f28aad150fff02bb21"
+    },
+    "model/tokenizer.json": {
+      "bytes": 3558895,
+      "sha256": "93f8057d63d5c9940810b86a78ea0560ee6c1222ad855f1eddb2b8ea4a28334f"
+    },
+    "model/tokenizer_config.json": {
+      "bytes": 388,
+      "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+    },
+    "predictions_val.csv": {
+      "bytes": 273004,
+      "sha256": "4331963524eae2802c3d61c0afbe0870a70b25ad42f6b37280aaaeabc4d6d29c"
+    },
+    "shield_meta.json": {
+      "bytes": 3343,
+      "sha256": "9d60716d8b0a523e32635b8ab051cc327c16c54a7b7af08c00281414035963ed"
+    },
+    "train_log.txt": {
+      "bytes": 3986,
+      "sha256": "580c67e632274db9ffb8b353814fb27f2575af0533d998f08e9dab2bdb716591"
+    },
+    "val_metrics.csv": {
+      "bytes": 901,
+      "sha256": "e46f7271d466afb115f4f0e7dfacc7cd5b3373e67c4254faf44c70ce9ba685b5"
+    }
+  },
+  "config_json": {
+    "add_cross_attention": false,
+    "architectures": [
+      "RobertaForSequenceClassification"
+    ],
+    "attention_probs_dropout_prob": 0.1,
+    "bos_token_id": 0,
+    "classifier_dropout": null,
+    "dtype": "float32",
+    "eos_token_id": 2,
+    "hidden_act": "gelu",
+    "hidden_dropout_prob": 0.1,
+    "hidden_size": 768,
+    "initializer_range": 0.02,
+    "intermediate_size": 3072,
+    "is_decoder": false,
+    "layer_norm_eps": 1e-05,
+    "max_position_embeddings": 514,
+    "model_type": "roberta",
+    "num_attention_heads": 12,
+    "num_hidden_layers": 12,
+    "pad_token_id": 1,
+    "tie_word_embeddings": true,
+    "transformers_version": "5.20.2",
+    "type_vocab_size": 1,
+    "use_cache": true,
+    "vocab_size": 50265
+  },
+  "tokenizer_config_json": {
+    "add_prefix_space": false,
+    "backend": "tokenizers",
+    "bos_token": "<s>",
+    "cls_token": "<s>",
+    "eos_token": "</s>",
+    "errors": "replace",
+    "is_local": false,
+    "local_files_only": false,
+    "mask_token": "<mask>",
+    "model_max_length": 512,
+    "pad_token": "<pad>",
+    "sep_token": "</s>",
+    "tokenizer_class": "RobertaTokenizer",
+    "trim_offsets": true,
+    "unk_token": "<unk>"
+  },
+  "shield_meta_json": {
+    "model_name": "FacebookAI/roberta-base",
+    "short_name": "roberta-base",
+    "textprep": {
+      "url_token": "<URL>",
+      "max_chars": 2000
+    },
+    "mask_version": "v2",
+    "split_map_sha256": "8263df1c304de7154290f57f648387ddc396cab303630753aa40200619bd4e6c",
+    "data_sha256": {
+      "messages.csv": "d013e93cfc8058c36cf4e6617aa2e1a77b2dadd95c2b4e56b5275426711b5f07",
+      "build_meta.json": "5c10bc7d911c6fbef485ce98bf6d2eaf6c05a8e3254888bec98b9f128e0e88e5"
+    },
+    "git_commit": "unknown",
+    "git_dirty": null,
+    "threshold_suspicious": 0.3741382420063062,
+    "threshold_likely": 0.8723811852931983,
+    "thresholds_chosen_on": "val (likely = max F1; suspicious = highest with scam recall >= 0.95)",
+    "score": "softmax P(scam) of the best epoch; uncalibrated (class-weighted loss)",
+    "best_epoch": 3,
+    "selected_by": "val F1 at 0.5",
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.215,
+        "val_f1_at_0.5": 0.9436,
+        "val_auroc": 0.9951,
+        "seconds": 281
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.0744,
+        "val_f1_at_0.5": 0.953,
+        "val_auroc": 0.9954,
+        "seconds": 282
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.0387,
+        "val_f1_at_0.5": 0.9582,
+        "val_auroc": 0.9966,
+        "seconds": 281
+      }
+    ],
+    "settings": {
+      "epochs": 3,
+      "batch": 64,
+      "lr": 3e-05,
+      "max_len": 128,
+      "seed": 42,
+      "warmup": 0.06,
+      "weight_decay": 0.01,
+      "grad_clip": 1.0,
+      "optimizer": "AdamW",
+      "schedule": "linear warmup + linear decay",
+      "aug": false,
+      "smoke": false,
+      "limit": null,
+      "score_held_out": false
+    },
+    "rows": {
+      "train": 38953,
+      "train_scam": 9063,
+      "val": 5267,
+      "val_scam": 1061,
+      "test": null,
+      "adv_test": null
+    },
+    "training_seconds": 868,
+    "val_overall": {
+      "slice": "overall",
+      "key": "all",
+      "n": 5267,
+      "scam": 1061,
+      "f1_at_0.5": 0.9582,
+      "f1_at_likely": 0.9573,
+      "precision_at_likely": 0.986,
+      "recall_at_likely": 0.9303,
+      "recall_at_suspicious": 0.9529,
+      "auroc": 0.9966
+    },
+    "class_weights": [
+      0.6516,
+      2.149
+    ],
+    "train_truncated_share_by_source": {
+      "cmu_hinglish_dog": 0.0,
+      "ealvaradob_phishing": 0.004,
+      "fake_job_postings": 0.973,
+      "hinglish_conversations": 0.0,
+      "india_fraud_final": 0.0,
+      "phishing_email": 0.7,
+      "scam_dialogue": 0.942,
+      "scam_ham_india": 0.009,
+      "synth_india": 0.339,
+      "translated_indic": 0.884,
+      "uci_sms_spam": 0.001,
+      "web_scams": 0.0
+    },
+    "device": "Tesla T4",
+    "gpu_name": "Tesla T4",
+    "gpu_compute_capability": "7.5",
+    "precision": "fp16",
+    "precision_requested": "fp16",
+    "dtype": "fp16 autocast + GradScaler, fp32 weights",
+    "fp16_final_loss_scale": 8192.0,
+    "versions": {
+      "python": "3.13.16",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "transformers": "5.20.2",
+      "tokenizers": "0.23.3",
+      "tldextract": "5.4.0",
+      "scikit-learn": "1.6.1",
+      "pandas": "2.2.3",
+      "numpy": "2.4.6"
+    },
+    "checkpoint_mb": {
+      "epoch_1": 502.2,
+      "epoch_2": 502.2,
+      "epoch_3": 502.2
+    },
+    "created_utc": "20261117T121525Z",
+    "command": "src/finetune.py --model FacebookAI/roberta-base --device cuda --precision fp16 --max-len 128 --batch 64 --lr 3e-5 --epochs 3 --seed 42 --data-dir /content --out /content/scam_shield_colab/runs/roberta_len128_b64_20261117T121457883495Z"
+  },
+  "code_hooks": {
+    "auto_map_in_config": false,
+    "custom_code_keys_in_config": [
+      "is_decoder"
+    ],
+    "tokenizer_class": "RobertaTokenizer"
+  },
+  "val_metrics_csv": [
+    {
+      "slice": "overall",
+      "key": "all",
+      "n": "5267",
+      "scam": "1061",
+      "f1_at_0.5": "0.9582",
+      "f1_at_likely": "0.9573",
+      "precision_at_likely": "0.986",
+      "recall_at_likely": "0.9303",
+      "recall_at_suspicious": "0.9529",
+      "auroc": "0.9966"
+    },
+    {
+      "slice": "source",
+      "key": "cmu_hinglish_dog",
+      "n": "47",
+      "scam": "0",
+      "f1_at_0.5": "0.0",
+      "f1_at_likely": "0.0",
+      "precision_at_likely": "0.0",
+      "recall_at_likely": "0.0",
+      "recall_at_suspicious": "",
+      "auroc": ""
+    },
+    {
+      "slice": "source",
+      "key": "ealvaradob_phishing",
+      "n": "67",
+      "scam": "48",
+      "f1_at_0.5": "0.9451",
+      "f1_at_likely": "0.8837",
+      "precision_at_likely": "1.0",
+      "recall_at_likely": "0.7917",
+      "recall_at_suspicious": "0.8958",
+      "auroc": "0.9967"
+    },
+    {
+      "slice": "source",
+      "key": "fake_job_postings",
+      "n": "2042",
+      "scam": "56",
+      "f1_at_0.5": "0.6731",
+      "f1_at_likely": "0.6742",
+      "precision_at_likely": "0.9091",
+      "recall_at_likely": "0.5357",
+      "recall_at_suspicious": "0.625",
+      "auroc": "0.9499"
+    },
+    {
+      "slice": "source",
+      "key": "hinglish_conversations",
+      "n": "55",
+      "scam": "0",
+      "f1_at_0.5": "0.0",
+      "f1_at_likely": "0.0",
+      "precision_at_likely": "0.0",
+      "recall_at_likely": "0.0",
+      "recall_at_suspicious": "",
+      "auroc": ""
+    },
+    {
+      "slice": "source",
+      "key": "india_fraud_final",
+      "n": "350",
+      "scam": "155",
+      "f1_at_0.5": "0.9935",
+      "f1_at_likely": "0.9902",
+      "precision_at_likely": "1.0",
+      "recall_at_likely": "0.9806",
+      "recall_at_suspicious": "0.9935",
+      "auroc": "1.0"
+    },
+    {
+      "slice": "source",
+      "key": "phishing_email",
+      "n": "1811",
+      "scam": "657",
+      "f1_at_0.5": "0.9823",
+      "f1_at_likely": "0.976",
+      "precision_at_likely": "0.9921",
+      "recall_at_likely": "0.9604",
+      "recall_at_suspicious": "0.9741",
+      "auroc": "0.9994"
+    },
+    {
+      "slice": "source",
+      "key": "scam_dialogue",
+      "n": "164",
+      "scam": "90",
+      "f1_at_0.5": "1.0",
+      "f1_at_likely": "1.0",
+      "precision_at_likely": "1.0",
+      "recall_at_likely": "1.0",
+      "recall_at_suspicious": "1.0",
+      "auroc": "1.0"
+    },
+    {
+      "slice": "source",
+      "key": "scam_ham_india",
+      "n": "223",
+      "scam": "16",
+      "f1_at_0.5": "0.7742",
+      "f1_at_likely": "0.7742",
+      "precision_at_likely": "0.8",
+      "recall_at_likely": "0.75",
+      "recall_at_suspicious": "0.75",
+      "auroc": "0.9447"
+    },
+    {
+      "slice": "source",
+      "key": "uci_sms_spam",
+      "n": "508",
+      "scam": "39",
+      "f1_at_0.5": "0.8046",
+      "f1_at_likely": "0.8947",
+      "precision_at_likely": "0.9189",
+      "recall_at_likely": "0.8718",
+      "recall_at_suspicious": "0.9487",
+      "auroc": "0.9951"
+    },
+    {
+      "slice": "language",
+      "key": "english",
+      "n": "5165",
+      "scam": "1061",
+      "f1_at_0.5": "0.9582",
+      "f1_at_likely": "0.9573",
+      "precision_at_likely": "0.986",
+      "recall_at_likely": "0.9303",
+      "recall_at_suspicious": "0.9529",
+      "auroc": "0.9965"
+    },
+    {
+      "slice": "language",
+      "key": "hinglish",
+      "n": "102",
+      "scam": "0",
+      "f1_at_0.5": "0.0",
+      "f1_at_likely": "0.0",
+      "precision_at_likely": "0.0",
+      "recall_at_likely": "0.0",
+      "recall_at_suspicious": "",
+      "auroc": ""
+    },
+    {
+      "slice": "language",
+      "key": "hindi",
+      "n": "0",
+      "scam": "0",
+      "f1_at_0.5": "",
+      "f1_at_likely": "",
+      "precision_at_likely": "",
+      "recall_at_likely": "",
+      "recall_at_suspicious": "",
+      "auroc": ""
+    },
+    {
+      "slice": "language",
+      "key": "kannada",
+      "n": "0",
+      "scam": "0",
+      "f1_at_0.5": "",
+      "f1_at_likely": "",
+      "precision_at_likely": "",
+      "recall_at_likely": "",
+      "recall_at_suspicious": "",
+      "auroc": ""
+    }
+  ],
+  "train_log_txt": [
+    "device cuda (Tesla T4, compute capability 7.5); precision fp16 (requested fp16); fp16 GradScaler on",
+    "data /content -> run /content/scam_shield_colab/runs/roberta_len128_b64_20261117T121457883495Z; mask_version v2 (build_meta.json)",
+    "split_map.csv SHA-256 ok (splits-v2); messages.csv matches it row for row; no cluster_id/template_family/company_key/translation_of/real_group straddles splits",
+    "train 38953 (9063 scam = 23.3%), val 5267 (1061 scam = 20.1%); test and adv_test rows: not loaded, not scored",
+    "val rows by language: english 5165, hinglish 102  (no hindi / kannada rows in val, as expected)",
+    "train inputs longer than 128 tokens: 61.7% (median 231 tokens)",
+    "  epoch 1 step 200/609 loss 0.3754 (85 s)",
+    "  epoch 1 step 400/609 loss 0.2622 (175 s)",
+    "  epoch 1 step 600/609 loss 0.2172 (265 s)",
+    "epoch 1: train loss 0.215, val F1@0.5 0.9436, val AUROC 0.9951, 281 s -> /content/scam_shield_colab/runs/roberta_len128_b64_20261117T121457883495Z/epoch_1",
+    "  epoch 2 step 200/609 loss 0.0726 (89 s)",
+    "  epoch 2 step 400/609 loss 0.0743 (177 s)",
+    "  epoch 2 step 600/609 loss 0.0747 (266 s)",
+    "epoch 2: train loss 0.0744, val F1@0.5 0.953, val AUROC 0.9954, 282 s -> /content/scam_shield_colab/runs/roberta_len128_b64_20261117T121457883495Z/epoch_2",
+    "  epoch 3 step 200/609 loss 0.0396 (88 s)",
+    "  epoch 3 step 400/609 loss 0.0414 (176 s)",
+    "  epoch 3 step 600/609 loss 0.0387 (264 s)",
+    "epoch 3: train loss 0.0387, val F1@0.5 0.9582, val AUROC 0.9966, 281 s -> /content/scam_shield_colab/runs/roberta_len128_b64_20261117T121457883495Z/epoch_3",
+    "best epoch 3 (val F1@0.5 0.9582); val-chosen cut-offs: suspicious >= 0.374, likely scam >= 0.872; training time 868 s (14.5 min)",
+    "val metrics of the best epoch (f1@likely = F1 at the val-chosen max-F1 cut-off, the number comparable with baseline.py's val F1):",
+    "   slice                    key    n  scam f1_at_0.5 f1_at_likely precision_at_likely recall_at_likely recall_at_suspicious   auroc",
+    " overall                    all 5267  1061    0.9582       0.9573               0.986           0.9303               0.9529  0.9966",
+    "  source       cmu_hinglish_dog   47     0       0.0          0.0                 0.0              0.0                             ",
+    "  source    ealvaradob_phishing   67    48    0.9451       0.8837                 1.0           0.7917               0.8958  0.9967",
+    "  source      fake_job_postings 2042    56    0.6731       0.6742              0.9091           0.5357                0.625  0.9499",
+    "  source hinglish_conversations   55     0       0.0          0.0                 0.0              0.0                             ",
+    "  source      india_fraud_final  350   155    0.9935       0.9902                 1.0           0.9806               0.9935     1.0",
+    "  source         phishing_email 1811   657    0.9823        0.976              0.9921           0.9604               0.9741  0.9994",
+    "  source          scam_dialogue  164    90       1.0          1.0                 1.0              1.0                  1.0     1.0",
+    "  source         scam_ham_india  223    16    0.7742       0.7742                 0.8             0.75                 0.75  0.9447",
+    "  source           uci_sms_spam  508    39    0.8046       0.8947              0.9189           0.8718               0.9487  0.9951",
+    "language                english 5165  1061    0.9582       0.9573               0.986           0.9303               0.9529  0.9965",
+    "language               hinglish  102     0       0.0          0.0                 0.0              0.0                             ",
+    "language                  hindi    0     0                                                                                         ",
+    "language                kannada    0     0                                                                                         ",
+    "wrote /content/scam_shield_colab/runs/roberta_len128_b64_20261117T121457883495Z/model, shield_meta.json, val_metrics.csv, predictions_val.csv; copy /content/scam_shield_colab/runs/roberta_len128_b64_20261117T121457883495Z back to the Mac"
+  ],
+  "predictions_val_csv": {
+    "header": [
+      "text_hash",
+      "split",
+      "label",
+      "score"
+    ],
+    "rows": 5267
+  },
+  "safetensors": {
+    "header_bytes": 24136,
+    "metadata": {
+      "format": "pt"
+    },
+    "tensor_count": 201,
+    "parameters": 124647170,
+    "dtype_counts": {
+      "F32": 201
+    },
+    "classifier_shapes": {
+      "classifier.dense.bias": [
+        768
+      ],
+      "classifier.dense.weight": [
+        768,
+        768
+      ],
+      "classifier.out_proj.bias": [
+        2
+      ],
+      "classifier.out_proj.weight": [
+        2,
+        768
+      ]
+    },
+    "embedding_shape": [
+      50265,
+      768
+    ],
+    "position_embedding_shape": [
+      514,
+      768
+    ],
+    "top_level_prefixes": [
+      "classifier",
+      "roberta"
+    ]
+  }
+}

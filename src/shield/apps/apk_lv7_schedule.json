@@ -1,0 +1,7 @@
+{
+  "cutoff_day": "2026-12-02",
+  "freeze_day": "2026-12-03",
+  "first_day": "2026-12-04",
+  "fallback_day": "2026-12-05",
+  "analysis_start_day": "2026-12-05"
+}

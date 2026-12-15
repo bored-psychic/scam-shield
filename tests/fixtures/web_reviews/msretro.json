@@ -1,0 +1,125 @@
+{
+  "status_code": 20000,
+  "tasks": [
+    {
+      "status_code": 20000,
+      "result": [
+        {
+          "items": [
+            {
+              "type": "organic",
+              "title": "Grab your favourite jerseys from msretro.com | Ms retro store",
+              "website_name": "Facebook",
+              "breadcrumb": "4 days ago",
+              "rating": null,
+              "links": [
+                {
+                  "title": "Read more"
+                }
+              ],
+              "url": null,
+              "domain": null
+            },
+            {
+              "type": "ai_overview",
+              "title": null,
+              "website_name": null,
+              "breadcrumb": null,
+              "rating": null,
+              "links": null,
+              "url": null,
+              "domain": null
+            },
+            {
+              "type": "organic",
+              "title": "MS retro scammed me? : r/IndianJerseyCulture",
+              "website_name": "Reddit · r/IndianJerseyCulture",
+              "breadcrumb": "1 comment · 4 months ago",
+              "rating": null,
+              "links": [
+                {
+                  "title": "Is this website legit? ms retro : r/FootballJerseyIndia"
+                },
+                {
+                  "title": "Is MS RETRO PEGIT AND TRUSTWORTHY?"
+                },
+                {
+                  "title": "More results from www.reddit.com"
+                }
+              ],
+              "url": null,
+              "domain": null
+            },
+            {
+              "type": "organic",
+              "title": "Explore your favourite jerseys with msretro.com",
+              "website_name": "Facebook",
+              "breadcrumb": "4 days ago",
+              "rating": null,
+              "links": null,
+              "url": null,
+              "domain": null
+            },
+            {
+              "type": "people_also_ask",
+              "title": null,
+              "website_name": null,
+              "breadcrumb": null,
+              "rating": null,
+              "links": null,
+              "items": [
+                {
+                  "type": "people_also_ask_element",
+                  "title": "Is classicfootballshirts legit?"
+                },
+                {
+                  "type": "people_also_ask_element",
+                  "title": "Is MS Retro Store legit on Reddit?"
+                },
+                {
+                  "type": "people_also_ask_element",
+                  "title": "Where can I buy legit vintage jerseys?"
+                },
+                {
+                  "type": "people_also_ask_element",
+                  "title": "Is all jerseys store legit?"
+                }
+              ],
+              "url": null,
+              "domain": null
+            },
+            {
+              "type": "organic",
+              "title": "Read Customer Service Reviews of myretrojersey.com",
+              "website_name": "Trustpilot",
+              "breadcrumb": "https://ie.trustpilot.com › ... › Sports Memorabilia Store",
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.5,
+                "votes_count": 242,
+                "rating_max": 5
+              },
+              "links": null,
+              "url": null,
+              "domain": null
+            },
+            {
+              "type": "organic",
+              "title": "Read Customer Service Reviews of myretrojersey.com",
+              "website_name": "Trustpilot",
+              "breadcrumb": "https://www.trustpilot.com › review › myretrojersey",
+              "rating": {
+                "value": 4.5,
+                "votes_count": 241,
+                "rating_max": 5
+              },
+              "links": null,
+              "url": null,
+              "domain": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

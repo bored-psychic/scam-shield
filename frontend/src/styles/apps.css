@@ -1,0 +1,81 @@
+/* Hallmark · shape: app screen · scope: App B2a · theme: existing Scam Shield
+ * preserve: shell, globe, typography, tokens, themes · posture: restrained
+ * states: empty, pending, error, result, unavailable · review: in-thread
+ * critique: questions stay separate; optional filename stays secondary · v2.0.0 */
+.app-ui, .app-result-actions {
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  font-family: var(--sans);
+}
+.app-ui .box.entry { gap: var(--space-md); padding: var(--space-lg); }
+.app-modes, .app-actions, .app-result-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.app-mode {
+  min-height: 44px; padding: var(--space-xs) var(--space-md); border: 1px solid var(--muted);
+  border-radius: 14px; background: var(--field-fill); color: var(--ink); font: 400 16px/1.5 var(--sans);
+  cursor: pointer; white-space: nowrap;
+}
+.app-mode[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.app-ui .field { min-height: 48px; border-color: var(--muted); transition: none; }
+.app-ui .field:focus, .app-ui .field:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.app-ui button:focus-visible, .app-result-actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.app-ui .field[aria-invalid="true"] { border-color: var(--red); }
+.app-field { display: flex; flex-direction: column; gap: var(--space-xs); min-width: 0; }
+.app-field label { font: 400 16px/1.5 var(--sans); color: var(--ink); }
+.app-field label span { color: var(--muted); font-size: 14px; }
+.app-help { margin: 0; min-height: 1lh; color: var(--muted); font: 400 14px/1.6 var(--sans); max-width: 65ch; }
+.app-error { color: var(--red); }
+.app-questions { display: grid; gap: var(--space-md); }
+.app-optional { border-top: 1px solid var(--line); padding-top: var(--space-md); }
+.app-heading { margin: 0; color: var(--ink); font: 500 20px/1.5 var(--sans); }
+.app-ui .go, .app-ui .ghost, .app-result-actions button { min-height: 48px; box-sizing: border-box; font-size: 16px; white-space: nowrap; }
+.app-ui .go:disabled, .app-ui .field:disabled { opacity: .55; cursor: not-allowed; }
+.app-ui .go:active, .app-ui .ghost:active, .app-mode:active, .app-result-actions button:active { transform: translateY(1px); }
+@media (hover: hover) {
+  .app-mode:not([aria-pressed="true"]):hover, .app-ui .field:hover { background: var(--seg-fill); }
+}
+@media (max-width: 640px) {
+  .app-ui .box.entry { padding: var(--space-md); }
+  .app-modes { flex-direction: column; }
+  .app-mode { width: 100%; text-align: left; }
+  .app-ui .boxfoot { align-items: stretch; }
+  .app-ui .acts, .app-ui .go { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-ui *, .app-result-actions * { transition: none; animation: none; }
+  .app-ui button:active, .app-result-actions button:active { transform: none; }
+}
+.app-drop { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 2px dashed var(--muted); border-radius: 16px; min-width: 0; }
+.app-drop.dragging { border-color: var(--accent); background: var(--field-fill); }
+.app-drop label { color: var(--ink); font: 400 16px/1.5 var(--sans); }
+.app-ui .app-error { color: var(--paste-red); }
+
+.bento[data-tab="app"] .fval > span { white-space: pre-line; overflow-wrap: anywhere; }
+.app-findings .finding-group { min-width: 0; }
+.app-findings .finding-group h3 { margin: 12px 10px 4px; color: var(--ink); font: 500 16px/1.5 var(--sans); }
+.g-why .app-findings .app-finding-detail { font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.app-hash-option { display: flex; gap: 12px; align-items: center; min-height: 44px; color: var(--ink); font: 400 16px/1.5 var(--sans); }
+.app-hash-option input { width: 20px; height: 20px; flex: none; accent-color: var(--accent); }
+.app-extra { border-top: 1px solid var(--line); padding-top: 8px; }
+.app-extra summary, .app-technical summary {
+  min-height: 44px; box-sizing: border-box; padding: 10px 0;
+  color: var(--ink); font: 400 16px/1.5 var(--sans); cursor: pointer;
+}
+.app-extra summary:focus-visible, .app-technical summary:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px;
+}
+.app-extra[open] > summary { margin-bottom: 12px; }
+.app-extra-content { display: grid; gap: 16px; }
+.app-extra:not([open]) > :not(summary), .app-technical:not([open]) > :not(summary) { display: none; }
+.bento[data-tab="app"] .bcol > .app-technical-panel { min-height: 0; }
+
+.app-gambling { display: grid; gap: 8px; color: var(--ink); font: 400 16px/1.5 var(--sans); }
+.app-gambling h3, .app-gambling p { margin: 0; }
+.app-gambling h3 { font: 500 18px/1.5 var(--sans); }
+.app-gambling ul { margin: 0; padding-left: 22px; }
+.lending-rights { display: grid; gap: 12px; padding: 24px; color: var(--ink); font: 400 15px/1.6 var(--sans); }
+.lending-rights h2 { margin: 0; font: 700 20px/1.35 var(--display); }
+.lending-rights p, .lending-rights ul { margin: 0; }
+.lending-rights ul { padding-left: 22px; display: grid; gap: 8px; }
+.lending-badge { display: grid; gap: 6px; }

@@ -1,0 +1,205 @@
+{
+ "reproduce_quoted": {
+  "overall_F1_at_0.5": 0.9582,
+  "english_F1_at_0.5": 0.9582,
+  "english_AUROC": 0.9965,
+  "english_at_0.5": {
+   "TP": 1009,
+   "FP": 36,
+   "FN": 52,
+   "TN": 4068,
+   "recall": 0.951,
+   "false_alarm_rate": 0.0088,
+   "precision": 0.9656,
+   "F1": 0.9582
+  },
+  "job_posts_at_0.5": {
+   "TP": 35,
+   "FP": 13,
+   "FN": 21,
+   "TN": 1973,
+   "recall": 0.625,
+   "false_alarm_rate": 0.0065,
+   "precision": 0.7292,
+   "F1": 0.6731
+  },
+  "owner_quoted_english_at_0.5": {
+   "TN": 4068,
+   "FP": 36,
+   "FN": 52,
+   "TP": 1009
+  },
+  "owner_quoted_jobs_at_0.5": {
+   "caught": 35,
+   "missed": 21,
+   "genuine_flagged": 13
+  }
+ },
+ "reference_muril_corrected_labels_english": {
+  "F1_at_0.5": 0.9378,
+  "AUROC": 0.9938
+ },
+ "thresholds_recreated": {
+  "saved": [
+   0.3741382420063062,
+   0.8723811852931983
+  ],
+  "float64_scores": [
+   0.37413825200000433,
+   0.8723811850000007
+  ],
+  "float32_scores": [
+   0.3741382420063062,
+   0.8723811852931983
+  ],
+  "float32_equal_saved_exactly": true,
+  "float64_max_abs_diff": 9.993698146804064e-09,
+  "rule": "val (likely = max F1; suspicious = highest with scam recall >= 0.95)"
+ },
+ "temperature": {
+  "all_validation(app procedure)": 1.5221619148695178,
+  "english_label": 1.526618006535079,
+  "router_en": 1.5260571249854362,
+  "router_en_rows": 5178,
+  "from_local_fp32_logits_all_validation": 1.5220823277539988
+ },
+ "cross_fit_temperature": {
+  "fold_T": [
+   1.5386251449492796,
+   1.5022733696347763,
+   1.5610118298885953,
+   1.542343987666532,
+   1.4615630492758847
+  ],
+  "nll_in_sample": 0.05561276809645168,
+  "nll_cross_fit": 0.056015950417360516,
+  "brier_in_sample": 0.013665458692685236,
+  "brier_cross_fit": 0.013696596395655822,
+  "nll_raw": 0.06744142328411974
+ },
+ "calibrated_cutoffs": {
+  "mapped_saved_through_T": [
+   0.4162932394314514,
+   0.7795068989615526
+  ],
+  "rule_on_calibrated_val(float64)": [
+   0.4162737537764253,
+   0.779665041492746
+  ],
+  "rule_on_calibrated_val(float32)": [
+   0.4162737488746673,
+   0.7796650481224067
+  ],
+  "val_levels_differing_vs_raw_pair": 0,
+  "val_levels_differing_after_3dp_rounding": 0
+ },
+ "flag_policy": {
+  "per_slice": {
+   "all_validation": {
+    "baseline": {
+     "cutoffs": [
+      0.42262629170904636,
+      0.656106763620982
+     ],
+     "benign_flag_rate": 0.06039,
+     "benign_flagged": 254,
+     "benign_rows": 4206,
+     "scam_recall_at_suspicious": 0.9519
+    },
+    "roberta_rule_cutoff": {
+     "suspicious": 0.4162737537764253,
+     "benign_flag_rate": 0.01022,
+     "benign_flagged": 43,
+     "scam_recall_at_suspicious": 0.9529
+    }
+   },
+   "english": {
+    "baseline": {
+     "cutoffs": [
+      0.42262629170904636,
+      0.656106763620982
+     ],
+     "benign_flag_rate": 0.06189,
+     "benign_flagged": 254,
+     "benign_rows": 4104,
+     "scam_recall_at_suspicious": 0.9519
+    },
+    "roberta_rule_cutoff": {
+     "suspicious": 0.4162737537764253,
+     "benign_flag_rate": 0.01048,
+     "benign_flagged": 43,
+     "scam_recall_at_suspicious": 0.9529
+    }
+   }
+  },
+  "policy_outcome": "not needed: RoBERTa flags no more val benign messages than the baseline; the rule's cut-off is kept",
+  "cutoffs_used": [
+   0.4162737537764253,
+   0.779665041492746
+  ],
+  "benign_flag_rate_used": 0.01022,
+  "benign_flagged_used": 43,
+  "recall_used": 0.9529,
+  "note": "baseline = models/text_baseline.joblib (splits-v1 fit, original labels) scored on the corrected-label val; its benign set therefore contains the 91 relabelled rows it still calls scam"
+ },
+ "meter": {
+  "meter_p0": 0.0037332754500681983,
+  "meter_p100": 0.9968869324797455,
+  "rule": "1st / 99th percentile of the calibrated val scores",
+  "cutoffs_3dp": [
+   0.416,
+   0.78
+  ],
+  "bands_0_29_30_69_70_100": [
+   4210,
+   56,
+   1001
+  ],
+  "tens_histogram": [
+   3957,
+   205,
+   48,
+   12,
+   19,
+   13,
+   12,
+   31,
+   56,
+   914
+  ],
+  "meter_at_calibrated_p": {
+   "0.01": 6,
+   "0.03": 12,
+   "0.06": 16,
+   "0.1": 19,
+   "0.2": 24,
+   "0.3": 27,
+   "0.4": 30,
+   "0.5": 38,
+   "0.6": 49,
+   "0.8": 71,
+   "0.95": 81,
+   "0.99": 92
+  }
+ },
+ "dev_only_f1_cutoff": {
+  "owner_quoted": 0.5711837,
+  "english_argmax_over_all_unique_scores": 0.5711837,
+  "english_F1_at_argmax": 0.96,
+  "english_F1_at_owner_quoted": 0.96,
+  "candidates_searched": 1617,
+  "note": "argmax of F1 over every distinct English val score = the best of ~1617 in-sample choices: optimistic by construction"
+ },
+ "recommended_pair": {
+  "calibrated": [
+   0.4162737537764253,
+   0.779665041492746
+  ],
+  "raw_equivalent": [
+   0.3741096602745236,
+   0.8725370690021613
+  ],
+  "T": 1.5221619148695178
+ },
+ "recommended_levels_equal_raw_equivalent_rows": 5267
+}

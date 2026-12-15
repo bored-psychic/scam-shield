@@ -1,0 +1,31 @@
+app_name,package_id,developer_on_page,category,source_url,access_date,how_checked
+"PhonePe UPI Payments, Loan App",com.phonepe.app,PhonePe (PHONEPE PRIVATE LIMITED),upi_wallet,https://play.google.com/store/apps/details?id=com.phonepe.app,2026-11-28,page_fetched
+Google Pay: Save and Pay,com.google.android.apps.nbu.paisa.user,Google LLC,upi_wallet,https://play.google.com/store/apps/details?id=com.google.android.apps.nbu.paisa.user,2026-11-28,page_fetched
+Paytm: Secure UPI Payments,net.one97.paytm,Paytm - One97 Communications Ltd.,upi_wallet,https://play.google.com/store/apps/details?id=net.one97.paytm,2026-11-28,page_fetched
+BHIM Bharat's Own Payments App,in.org.npci.upiapp,National Payments Corporation of India (NPCI),upi_wallet,https://play.google.com/store/apps/details?id=in.org.npci.upiapp,2026-11-28,page_fetched
+"Amazon India Shop, Pay, miniTV",in.amazon.mShop.android.shopping,Amazon Mobile LLC,upi_wallet,https://play.google.com/store/apps/details?id=in.amazon.mShop.android.shopping,2026-11-28,page_fetched
+"CRED: Credit Cards, Bills, UPI",com.dreamplug.androidapp,Dreamplug Technologies Private Limited,upi_wallet,https://play.google.com/store/apps/details?id=com.dreamplug.androidapp,2026-11-28,page_fetched
+"Navi: UPI, Payments, Insurance",com.naviapp,Navi (NAVI LIMITED),upi_wallet,https://play.google.com/store/apps/details?id=com.naviapp,2026-11-28,page_fetched
+super.money - UPI by Flipkart,money.super.payments,Super.money (SCAPIC INNOVATIONS PRIVATE LIMITED),upi_wallet,https://play.google.com/store/apps/details?id=money.super.payments,2026-11-28,page_fetched
+WhatsApp,com.whatsapp,"WhatsApp LLC (Meta Platforms, Inc.)",upi_wallet,https://play.google.com/store/apps/details?id=com.whatsapp,2026-11-28,page_fetched
+"MobiKwik: Loans, UPI & Wallet",com.mobikwik_new,One MobiKwik Systems Limited,upi_wallet,https://play.google.com/store/apps/details?id=com.mobikwik_new,2026-11-28,page_fetched
+Freecharge UPI & Bill Payments,com.freecharge.android,FreechargeBiz - An Axis Bank Subsidiary (FREECHARGE BUSINESS AND TECHNOLOGY SERVICES LIMITED),upi_wallet,https://play.google.com/store/apps/details?id=com.freecharge.android,2026-11-28,page_fetched
+"Airtel: Recharge, Bank & Loans",com.myairtelapp,Airtel (XTELIFY LIMITED),upi_wallet,https://play.google.com/store/apps/details?id=com.myairtelapp,2026-11-28,page_fetched
+"YONO SBI: Banking, UPI & Pay",com.sbi.lotusintouch,State Bank of India,bank,https://play.google.com/store/apps/details?id=com.sbi.lotusintouch,2026-11-28,page_fetched
+HDFC Bank App: Banking & Cards,com.hdfcbank.android.now,HDFC BANK,bank,https://play.google.com/store/apps/details?id=com.hdfcbank.android.now,2026-11-30,page_fetched
+"iMobile: Loan, Cards & Banking",com.csam.icici.bank.imobile,ICICI Bank Ltd.,bank,https://play.google.com/store/apps/details?id=com.csam.icici.bank.imobile,2026-11-28,page_fetched
+"Axis Mobile: Pay, Invest & UPI",com.axis.mobile,Axis Bank Ltd.,bank,https://play.google.com/store/apps/details?id=com.axis.mobile,2026-11-28,page_fetched
+Kotak Bank: 811 Mobile App,com.kotak811mobilebankingapp.instantsavingsupiscanandpayrecharge,Kotak Mahindra Bank Ltd.,bank,https://play.google.com/store/apps/details?hl=vi&id=com.kotak811mobilebankingapp.instantsavingsupiscanandpayrecharge,2026-11-28,page_fetched
+Kotak Bank,com.kotak.bank.mobile,Kotak Mahindra Bank Ltd.,bank,https://play.google.com/store/apps/details?hl=en-GB&id=com.kotak.bank.mobile,2026-11-28,page_fetched
+Kotak Bank (Old),com.msf.kbank.mobile,Kotak Mahindra Bank Ltd.,bank,https://play.google.com/store/apps/details?id=com.msf.kbank.mobile,2026-11-28,page_fetched
+PNB ONE,com.Version1,PNB,bank,https://play.google.com/store/apps/details?hl=en-US&id=com.Version1,2026-11-28,page_fetched
+bob World: Banking & Experience,com.bankofbaroda.mconnect,Bank of Baroda,bank,https://play.google.com/store/apps/details?id=com.bankofbaroda.mconnect,2026-11-28,page_fetched
+Canara ai1- Mobile Banking App,com.canarabank.mobility,CANARA BANK,bank,https://play.google.com/store/apps/details?id=com.canarabank.mobility,2026-11-28,page_fetched
+Union ease - Mobile Banking,com.infrasoft.uboi,Union Bank of India,bank,https://play.google.com/store/apps/details?hl=en-US&id=com.infrasoft.uboi,2026-11-28,page_fetched
+IDFC FIRST Bank: MobileBanking,com.idfcfirstbank.optimus,IDFC FIRST Bank Ltd.,bank,https://play.google.com/store/apps/details?id=com.idfcfirstbank.optimus,2026-11-28,page_fetched
+IRIS by YES BANK - Mobile App,in.irisbyyes.app,YES BANK Limited,bank,https://play.google.com/store/apps/details?id=in.irisbyyes.app,2026-11-30,page_fetched
+"IndusInd Bank: Savings A/C, FD",com.indusind.indie,IndusInd Bank Ltd.,bank,https://play.google.com/store/apps/details?id=com.indusind.indie,2026-11-30,page_fetched
+Federal Bank - FedMobile,com.fedmobile,Federal Bank (THE FEDERAL BANK LIMITED),bank,https://play.google.com/store/apps/details?id=com.fedmobile,2026-11-28,page_fetched
+IPPB Mobile Banking,com.iexceed.appzillon.ippbMB,India Post Payments Bank Ltd,bank,https://play.google.com/store/apps/details?hl=hi&id=com.iexceed.appzillon.ippbMB,2026-11-28,page_fetched
+PNB One BIZ,com.pnbcorp.fn,PNB,bank,https://play.google.com/store/apps/details?hl=en_US&id=com.pnbcorp.fn,2026-11-28,page_fetched
+IPPB Merchant,com.fss.indiapostpaymentbank_mpos,India Post Payments Bank Ltd,bank,https://play.google.com/store/apps/details?hl=en_US&id=com.fss.indiapostpaymentbank_mpos,2026-11-28,page_fetched

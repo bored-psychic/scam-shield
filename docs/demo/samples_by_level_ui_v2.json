@@ -1,0 +1,465 @@
+{
+  "schema_version": 2,
+  "status": "connected_to_ui",
+  "candidate_sha256": "2bb02628749d87b2531f83fe12cfd11867c81beceb9dce694d5941ddbd289fb9",
+  "chips": [
+    {
+      "id": "message_no_warning_signs",
+      "tab": "message",
+      "label": "Call-back message",
+      "candidate_used": 1,
+      "request": {
+        "kind": "message",
+        "text": "I call you later, don't have network. If urgnt, sms me."
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "no_warning_signs",
+          "score": 0.014,
+          "risk_score": 0,
+          "reasons": []
+        },
+        "baseline": {
+          "level": "no_warning_signs",
+          "score": 0.116,
+          "risk_score": 8,
+          "reasons": []
+        }
+      },
+      "provenance": {
+        "dataset": "data/final/messages.csv",
+        "source": "uci_sms_spam",
+        "split": "test",
+        "row_id": "417692e32fcc450ced1cbc7929557113",
+        "edits": [],
+        "leakage": {
+          "tfidf_max": 0.46082910895347595,
+          "jaccard_max": 0.10666666666666667
+        },
+        "original_sha256": "5d0d2e44a0f24fe2df1e68906ed7b99a456d5955c13ea69643f060a99789d0a1",
+        "dataset_label": 0
+      }
+    },
+    {
+      "id": "message_likely_scam",
+      "tab": "message",
+      "label": "Compensation claim SMS",
+      "candidate_used": 1,
+      "request": {
+        "kind": "message",
+        "text": "Our records indicate u maybe entitled to 5000 pounds in compensation for the Accident you had. To claim 4 free reply with CLAIM to this msg. 2 stop txt STOP"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "likely_scam",
+          "score": 0.988,
+          "risk_score": 100,
+          "reasons": [
+            "The wording is very similar to known scam messages"
+          ]
+        },
+        "baseline": {
+          "level": "likely_scam",
+          "score": 0.987,
+          "risk_score": 99,
+          "reasons": [
+            "The wording is very similar to known scam messages"
+          ]
+        }
+      },
+      "provenance": {
+        "dataset": "data/final/messages.csv",
+        "source": "uci_sms_spam",
+        "split": "val",
+        "row_id": "b73e9412ab795e99bd92be567a509c18",
+        "edits": [],
+        "leakage": {
+          "tfidf_max": 0.7335028052330017,
+          "jaccard_max": 0.484375
+        },
+        "original_sha256": "ca1ca5894de880394a88146347ddc0b88f35a869c7bfa9e14fdab74b3a46e480",
+        "dataset_label": 1
+      }
+    },
+    {
+      "id": "message_cant_judge",
+      "tab": "message",
+      "label": "Brief reply",
+      "candidate_used": 1,
+      "request": {
+        "kind": "message",
+        "text": "Yup ok..."
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Too little text to judge"
+          ]
+        },
+        "baseline": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Too little text to judge"
+          ]
+        }
+      },
+      "provenance": {
+        "dataset": "data/final/messages.csv",
+        "source": "uci_sms_spam",
+        "split": "val",
+        "row_id": "223f9b1844393ed41bc496ee91ccbcf0",
+        "edits": [],
+        "leakage": {
+          "tfidf_max": 0.7582772970199585,
+          "jaccard_max": 0.0
+        },
+        "original_sha256": "ee05ae894828dd0f3e02420b5ac1a32ce9dc59df58cb092895cfc1d189a72ba2",
+        "dataset_label": 0
+      }
+    },
+    {
+      "id": "message_likely_scam_extra",
+      "tab": "message",
+      "label": "Tax refund email",
+      "candidate_used": 1,
+      "request": {
+        "kind": "email",
+        "subject": "Income Tax refund of ₹15,490 approved",
+        "body": "Dear taxpayer, your refund is pending. Verify your bank account details within 24 hours to receive it.",
+        "display_name": "Income Tax Department",
+        "from_address": "refund.itd.india@gmail.com",
+        "attachment_names": [
+          "Refund_Claim.html"
+        ]
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "likely_scam",
+          "score": 0.988,
+          "risk_score": 100
+        },
+        "baseline": {
+          "level": "likely_scam",
+          "score": 0.977,
+          "risk_score": 98
+        }
+      }
+    },
+    {
+      "id": "link_no_warning_signs",
+      "tab": "link",
+      "label": "LIC website",
+      "candidate_used": 1,
+      "request": {
+        "kind": "auto",
+        "text": "hxxps://licindia[.]in"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": 0,
+          "reasons": []
+        },
+        "baseline": {
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": 0,
+          "reasons": []
+        }
+      },
+      "provenance": {
+        "dataset": "data/final/urls.csv",
+        "source": "tranco",
+        "split": "test",
+        "row_id": 18395,
+        "edits": [
+          "Defanged URL scheme and dots"
+        ],
+        "leakage": {
+          "tfidf_max": 0.5004098415374756,
+          "jaccard_max": 0.2631578947368421
+        },
+        "original_sha256": "c2a536366bc43f1ed5def9c0a0c84ed2637ded0c8101ade9c84b38b6b96f515b",
+        "dataset_label": "benign"
+      }
+    },
+    {
+      "id": "link_likely_scam",
+      "tab": "link",
+      "label": "Amazon account link",
+      "candidate_used": 1,
+      "request": {
+        "kind": "auto",
+        "text": "hxxp://cert-protection-accounts-amazon[.]com/"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70,
+          "reasons": [
+            "Uses the name Amazon, but the site isn't Amazon's",
+            "The link looks like known phishing links",
+            "Claims to be from a bank, government body or company"
+          ]
+        },
+        "baseline": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70,
+          "reasons": [
+            "Uses the name Amazon, but the site isn't Amazon's",
+            "The link looks like known phishing links",
+            "Claims to be from a bank, government body or company"
+          ]
+        }
+      },
+      "provenance": {
+        "dataset": "data/final/urls.csv",
+        "source": "ealvaradob",
+        "split": "test",
+        "row_id": 36477,
+        "edits": [
+          "Defanged URL scheme and dots"
+        ],
+        "leakage": {
+          "tfidf_max": 0.4420388638973236,
+          "jaccard_max": 0.234375
+        },
+        "original_sha256": "ba6e9044d767e20291793745120ec901d94c8d25981b41749c13e1b433352d23",
+        "dataset_label": "phishing"
+      }
+    },
+    {
+      "id": "link_cant_judge",
+      "tab": "link",
+      "label": "Shortened address",
+      "candidate_used": 1,
+      "request": {
+        "kind": "auto",
+        "text": "hxxps://bit[.]ly/48Xn77a"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        "baseline": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        }
+      }
+    },
+    {
+      "id": "payment_suspicious",
+      "tab": "payment",
+      "label": "Refund desk UPI ID",
+      "candidate_used": 1,
+      "request": {
+        "kind": "upi_id",
+        "text": "refund.desk@ybl"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        },
+        "baseline": {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        }
+      }
+    },
+    {
+      "id": "payment_likely_scam",
+      "tab": "payment",
+      "label": "Refund PIN request",
+      "candidate_used": 2,
+      "request": {
+        "kind": "payment_request",
+        "text": "Enter your UPI PIN to receive a refund from paytm.refund@ybl.",
+        "started": false
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70
+        },
+        "baseline": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70
+        }
+      }
+    },
+    {
+      "id": "payment_cant_judge",
+      "tab": "payment",
+      "label": "Personal UPI ID",
+      "candidate_used": 1,
+      "request": {
+        "kind": "upi_id",
+        "text": "demo.person@ybl"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        "baseline": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        }
+      }
+    },
+    {
+      "id": "payment_suspicious_extra",
+      "tab": "payment",
+      "label": "UPI ID from a screenshot",
+      "candidate_used": 1,
+      "request": {
+        "kind": "upi_id",
+        "text": "refund.desk@ybl"
+      },
+      "screenshot_fixture": "frontend/src/lib/__fixtures__/payment-screenshot-demo.png",
+      "expected": {
+        "default": {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        },
+        "baseline": {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        }
+      }
+    },
+    {
+      "id": "app_no_warning_signs",
+      "tab": "app",
+      "label": "Official-store installation",
+      "candidate_used": 1,
+      "request": {
+        "kind": "apk",
+        "delivery_source": "play_store",
+        "context": "other",
+        "file_name": "Demo Notes.apk"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": null
+        },
+        "baseline": {
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": null
+        }
+      }
+    },
+    {
+      "id": "app_suspicious",
+      "tab": "app",
+      "label": "App download link",
+      "candidate_used": 1,
+      "request": {
+        "kind": "apk",
+        "delivery_source": "external_link",
+        "context": "other",
+        "file_name": "Demo Utility.apk"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": null
+        },
+        "baseline": {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": null
+        }
+      }
+    },
+    {
+      "id": "app_likely_scam",
+      "tab": "app",
+      "label": "Challan APK on WhatsApp",
+      "candidate_used": 1,
+      "request": {
+        "kind": "apk",
+        "delivery_source": "whatsapp",
+        "context": "bill",
+        "file_name": "RTO Challan Details.apk"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": null
+        },
+        "baseline": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": null
+        }
+      }
+    },
+    {
+      "id": "app_cant_judge",
+      "tab": "app",
+      "label": "Unlisted app name",
+      "candidate_used": 1,
+      "request": {
+        "kind": "app",
+        "text": "Example Local Services"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        "baseline": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        }
+      }
+    }
+  ],
+  "empty_slots": [
+    "message_suspicious",
+    "link_suspicious",
+    "payment_no_warning_signs"
+  ]
+}

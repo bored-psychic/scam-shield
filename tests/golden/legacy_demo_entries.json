@@ -1,0 +1,38 @@
+[
+  [
+    8,
+    {
+      "id": "d09",
+      "kind": "scam",
+      "type": "hinglish_otp",
+      "text": "Aapka bank account aaj band ho jayega. Abhi apna OTP bata do verify karne ke liye."
+    }
+  ],
+  [
+    17,
+    {
+      "id": "d14",
+      "kind": "scam",
+      "type": "family_emergency_hinglish",
+      "text": "Beta main papa ka dost bol raha hoon. Papa ka accident hua hai, hospital mein turant ₹20,000 bhejo is UPI pe: help.hospital@ybl"
+    }
+  ],
+  [
+    19,
+    {
+      "id": "d16",
+      "kind": "scam",
+      "type": "kannada_bank_otp",
+      "text": "ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆ ಇಂದು ಬ್ಲಾಕ್ ಆಗುತ್ತದೆ. ತಕ್ಷಣ OTP ಕಳುಹಿಸಿ."
+    }
+  ],
+  [
+    22,
+    {
+      "id": "g07",
+      "kind": "genuine",
+      "type": "hindi_delivery",
+      "text": "आपका ऑर्डर कल तक पहुँच जाएगा। -Flipkart"
+    }
+  ]
+]

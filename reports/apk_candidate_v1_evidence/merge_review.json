@@ -1,0 +1,18 @@
+{
+  "product_commit": "cfa1714dcdd7dcd4d963b05cd4ede916ce8c248b",
+  "cutoff_capture_utc": "2026-12-01T19:41:10Z",
+  "latest_build_finish_utc": "2026-12-01T20:37:57Z",
+  "scope": {
+    "Lv4c": {"merge_commit": "3513e200c0918a2dad597eb4572718b7acda9ba5"},
+    "Lv6a": {"merge_commit": "d52932f7f3252959b607f6a6bb7862fc09d975ab"},
+    "Lv6b": {"merge_commit": "549668bbd7a61fcfad98420c15575ce91f4b8c87"},
+    "Lv7b": {"merge_commit": "027cb8e2b65d947ad588dc0e7dbba7c7465ab8bf"}
+  },
+  "additional_files": {},
+  "reference_pins": {
+    "data/reference/rbi_digital_lending_apps.json": "6b3990d614cd6d1045e7c7a216daed7fd7bda45c4d340158dbb325f811fd0b16",
+    "data/reference/rbi_digital_lending_apps.meta.json": "d21367771149c9873d02818bf07d223356f219f2080f2d7c9268ab8b08426556"
+  },
+  "absent": {},
+  "excluded": {}
+}

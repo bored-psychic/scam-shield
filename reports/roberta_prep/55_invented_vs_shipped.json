@@ -1,0 +1,31 @@
+{
+  "label": "invented text, illustration only",
+  "head": "models/finetune/muril_len128_20261021T135255Z",
+  "T": 1.5065782143289785,
+  "thresholds": [
+    0.1031542739774774,
+    0.43649304384109705
+  ],
+  "messages": {
+    "english scam-style": {
+      "score_3dp": 0.988,
+      "level": 2
+    },
+    "english genuine-style": {
+      "score_3dp": 0.014,
+      "level": 0
+    },
+    "hinglish": {
+      "score_3dp": 0.963,
+      "level": 2
+    },
+    "hindi": {
+      "score_3dp": 0.983,
+      "level": 2
+    },
+    "kannada": {
+      "score_3dp": 0.988,
+      "level": 2
+    }
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "zip_sha256": "3dae9e4bdde048f183e98c534d7d7849b0a06f3a2d8f73c92ce388c575fa0ef6",
+  "extracted_directory": "/var/folders/72/hgzth32s2v74vln_ybb4ndw40000gp/T/roberta-prep-wgz5bgs8",
+  "candidate_files": [
+    {
+      "path": "roberta_len128_b64_20261117T121457883495Z/model/config.json",
+      "bytes": 690,
+      "sha256": "066aad7a8369b147b1a1e765ff5834e2adb21a6ec342bccb1b9dc54796a75ff3"
+    },
+    {
+      "path": "roberta_len128_b64_20261117T121457883495Z/model/model.safetensors",
+      "bytes": 498612824,
+      "sha256": "e3df7bfdc468b7cbed68df1ab5be650c5f7f3af389a497f28aad150fff02bb21"
+    },
+    {
+      "path": "roberta_len128_b64_20261117T121457883495Z/model/tokenizer.json",
+      "bytes": 3558895,
+      "sha256": "93f8057d63d5c9940810b86a78ea0560ee6c1222ad855f1eddb2b8ea4a28334f"
+    },
+    {
+      "path": "roberta_len128_b64_20261117T121457883495Z/model/tokenizer_config.json",
+      "bytes": 388,
+      "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+    },
+    {
+      "path": "roberta_len128_b64_20261117T121457883495Z/predictions_val.csv",
+      "bytes": 273004,
+      "sha256": "4331963524eae2802c3d61c0afbe0870a70b25ad42f6b37280aaaeabc4d6d29c"
+    },
+    {
+      "path": "roberta_len128_b64_20261117T121457883495Z/shield_meta.json",
+      "bytes": 3343,
+      "sha256": "9d60716d8b0a523e32635b8ab051cc327c16c54a7b7af08c00281414035963ed"
+    },
+    {
+      "path": "roberta_len128_b64_20261117T121457883495Z/train_log.txt",
+      "bytes": 3986,
+      "sha256": "580c67e632274db9ffb8b353814fb27f2575af0533d998f08e9dab2bdb716591"
+    },
+    {
+      "path": "roberta_len128_b64_20261117T121457883495Z/val_metrics.csv",
+      "bytes": 901,
+      "sha256": "e46f7271d466afb115f4f0e7dfacc7cd5b3373e67c4254faf44c70ce9ba685b5"
+    }
+  ],
+  "data_hashes": {
+    "messages.csv": "d013e93cfc8058c36cf4e6617aa2e1a77b2dadd95c2b4e56b5275426711b5f07",
+    "split_map.csv": "8263df1c304de7154290f57f648387ddc396cab303630753aa40200619bd4e6c",
+    "build_meta.json": "5c10bc7d911c6fbef485ce98bf6d2eaf6c05a8e3254888bec98b9f128e0e88e5"
+  },
+  "rows": 49931,
+  "columns": [
+    "text",
+    "label",
+    "category",
+    "subcategory",
+    "channel",
+    "language",
+    "source",
+    "is_synthetic",
+    "template_id",
+    "template_family",
+    "company_key",
+    "provenance",
+    "note",
+    "translation_of",
+    "script",
+    "text_hash",
+    "dup_sources",
+    "cluster_id",
+    "split",
+    "label_orig",
+    "label_v2"
+  ],
+  "counts": {
+    "source": {
+      "india_fraud_final": 3200,
+      "scam_ham_india": 2240,
+      "web_scams": 17,
+      "uci_sms_spam": 5141,
+      "phishing_email": 17499,
+      "ealvaradob_phishing": 573,
+      "fake_job_postings": 15966,
+      "scam_dialogue": 1598,
+      "synth_india": 1577,
+      "translated_indic": 1142,
+      "cmu_hinglish_dog": 478,
+      "hinglish_conversations": 500
+    },
+    "language": {
+      "english": 46629,
+      "hinglish": 1372,
+      "hindi": 975,
+      "kannada": 955
+    },
+    "is_synthetic": {
+      "False": 42377,
+      "True": 7554
+    },
+    "provenance": {
+      "": 48769,
+      "real_circulating": 5,
+      "illustrative": 13,
+      "generic_script": 2,
+      "unknown": 1142
+    },
+    "split": {
+      "val": 5267,
+      "train": 38953,
+      "test": 5711
+    }
+  },
+  "build_meta": {
+    "csv_sha256": {
+      "messages.csv": "d013e93cfc8058c36cf4e6617aa2e1a77b2dadd95c2b4e56b5275426711b5f07",
+      "messages_adv_test.csv": "d254d17ff0a76f43832e4c5597fedd679636cafdbb1696d57ea2edd1b5476eb0",
+      "messages_aug.csv": "7ad90d06e7afeab76a5d446626bef93fa0f5f4cb0bd6748b5f35a9da1dc248b6",
+      "split_map.csv": "8263df1c304de7154290f57f648387ddc396cab303630753aa40200619bd4e6c"
+    },
+    "direct_changes": 979,
+    "expected_datasets": {
+      "aug_extra": {
+        "fraud": 17620,
+        "rows": 20022
+      },
+      "plain": {
+        "train": {
+          "fraud": 9063,
+          "rows": 38953
+        },
+        "val": {
+          "fraud": 1061,
+          "rows": 5267
+        }
+      }
+    },
+    "historical_build_flags": "Not reconstructed or asserted",
+    "input_sha256": {
+      "messages.csv": "1390562409576bd3bb369bce27d9d6709b856c2809f89f0c3f40d112a1588700",
+      "messages_adv_test.csv": "bf80b7ab1a82dcdf3c2f386b8699c2855384b6af0a13e8c440f8e02853b0dd1c",
+      "messages_aug.csv": "220982fd972373df8490b8fde821b9615255b530bff9820dd652f614306ab5e2",
+      "messages_relabel_v1.csv": "dfc69c488dc5942e2c15873a7ae939df929d794c4b13ec996367f7b2140e93e2",
+      "split_map.csv": "8263df1c304de7154290f57f648387ddc396cab303630753aa40200619bd4e6c"
+    },
+    "lineage": {
+      "messages.csv": {
+        "actual_child_changes": 2,
+        "affected_direct_parents": 1,
+        "affected_immediate_parents": 1,
+        "already_correct_children": 0,
+        "direct_changes": 979,
+        "linked_children": 2,
+        "rows": 49931,
+        "total_label_changes": 981,
+        "transitive_changes": 0,
+        "unresolved_children": 0,
+        "unresolved_reasons": {}
+      },
+      "messages_adv_test.csv": {
+        "actual_child_changes": 141,
+        "affected_direct_parents": 79,
+        "affected_immediate_parents": 79,
+        "already_correct_children": 0,
+        "direct_changes": 0,
+        "linked_children": 141,
+        "rows": 1862,
+        "total_label_changes": 141,
+        "transitive_changes": 0,
+        "unresolved_children": 0,
+        "unresolved_reasons": {}
+      },
+      "messages_aug.csv": {
+        "actual_child_changes": 2402,
+        "affected_direct_parents": 807,
+        "affected_immediate_parents": 809,
+        "already_correct_children": 0,
+        "direct_changes": 0,
+        "linked_children": 2402,
+        "rows": 20022,
+        "total_label_changes": 2402,
+        "transitive_changes": 2,
+        "unresolved_children": 0,
+        "unresolved_reasons": {}
+      }
+    },
+    "main_split_counts": {
+      "test": 5711,
+      "train": 38953,
+      "val": 5267
+    },
+    "mask_version": "v2",
+    "output_label_counts": {
+      "messages.csv": {
+        "0": 38263,
+        "1": 11668
+      },
+      "messages_adv_test.csv": {
+        "0": 141,
+        "1": 1721
+      },
+      "messages_aug.csv": {
+        "0": 2402,
+        "1": 17620
+      }
+    },
+    "packaging_schema_version": 1,
+    "pool_rows": 0,
+    "provenance": {
+      "messages.csv": {
+        "dup_source_origins": {
+          "cmu_hinglish_dog": 478,
+          "ealvaradob_phishing": 19898,
+          "fake_job_postings": 15966,
+          "hinglish_conversations": 500,
+          "india_fraud_final": 3200,
+          "phishing_email": 17499,
+          "scam_dialogue": 1598,
+          "scam_ham_india": 2240,
+          "synth_india": 1577,
+          "translated_indic": 1142,
+          "uci_sms_spam": 5141,
+          "web_scams": 20
+        },
+        "parent_source": {},
+        "phone_derived_rows": 0,
+        "provenance_unknown_rows": 1142,
+        "source": {
+          "cmu_hinglish_dog": 478,
+          "ealvaradob_phishing": 573,
+          "fake_job_postings": 15966,
+          "hinglish_conversations": 500,
+          "india_fraud_final": 3200,
+          "phishing_email": 17499,
+          "scam_dialogue": 1598,
+          "scam_ham_india": 2240,
+          "synth_india": 1577,
+          "translated_indic": 1142,
+          "uci_sms_spam": 5141,
+          "web_scams": 17
+        },
+        "synthetic_rows": 7554,
+        "translated_rows": 1142,
+        "unresolved_public_origin_rows": 0
+      },
+      "messages_adv_test.csv": {
+        "dup_source_origins": {},
+        "parent_source": {
+          "ealvaradob_phishing": 50,
+          "fake_job_postings": 11,
+          "india_fraud_final": 222,
+          "phishing_email": 464,
+          "scam_dialogue": 3,
+          "scam_ham_india": 141,
+          "synth_india": 919,
+          "uci_sms_spam": 50,
+          "web_scams": 2
+        },
+        "phone_derived_rows": 0,
+        "provenance_unknown_rows": 0,
+        "source": {
+          "augmented": 1862
+        },
+        "synthetic_rows": 1862,
+        "translated_rows": 0,
+        "unresolved_public_origin_rows": 0
+      },
+      "messages_aug.csv": {
+        "dup_source_origins": {},
+        "parent_source": {
+          "ealvaradob_phishing": 958,
+          "fake_job_postings": 501,
+          "india_fraud_final": 3867,
+          "phishing_email": 9452,
+          "scam_dialogue": 78,
+          "scam_ham_india": 2225,
+          "synth_india": 1174,
+          "translated_indic": 188,
+          "uci_sms_spam": 1531,
+          "web_scams": 48
+        },
+        "phone_derived_rows": 0,
+        "provenance_unknown_rows": 188,
+        "source": {
+          "augmented": 20022
+        },
+        "synthetic_rows": 20022,
+        "translated_rows": 0,
+        "unresolved_public_origin_rows": 0
+      }
+    },
+    "purpose": "Packaging metadata for stored splits-v2 masked text; no new masking or build_text run.",
+    "real_group_column": false,
+    "rows": 49931,
+    "split_map_rows": 49931,
+    "translation_mapping": {
+      "evidence_sha256": {
+        "data/sources.yaml": "ad4a4d919115c6ba42b573364b8d3f2a67aabfce1278bb8463899da879611849",
+        "src/translate_parents.py": "e0cf0f288a34c4fc6290245d58d4fe10214fc1972cd9db241a347dbbf9369dd6"
+      },
+      "external_origin": "otp_sms_preview: label-0 selection path in translate_parents.py",
+      "external_unique_parents": 544,
+      "files": {
+        "parents": {
+          "columns": [
+            "parent_id",
+            "parent_hash",
+            "label"
+          ],
+          "path": "data/external/indic/translate_in/parents_2026-10-07.csv",
+          "projected_rows": 735,
+          "projected_sha256": "481206421582cc9ae047e0d88efffe15d7b7c9a86381d56f8a12505b28fe1164"
+        },
+        "translated": {
+          "columns": [
+            "text_hash",
+            "parent_id",
+            "parent_hash",
+            "label"
+          ],
+          "path": "data/external/indic/translated/translated_final_2026-10-21.csv",
+          "projected_rows": 1202,
+          "projected_sha256": "93da2a94d029281efc5cde708d74ff9c0d804d7d2699c55eef569456f42f49c6"
+        }
+      },
+      "mapped_translations": 1142,
+      "outcomes": {
+        "existing_main_parent/changed": 2,
+        "existing_main_parent/unchanged": 146,
+        "previously_missing_994/unchanged": 994
+      },
+      "selected_columns_only": true,
+      "unresolved_translations": 0
+    }
+  }
+}

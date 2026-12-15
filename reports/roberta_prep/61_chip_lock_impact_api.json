@@ -1,0 +1,383 @@
+{
+  "label": "chip lock impact, illustrative messages, end to end through /api/check",
+  "head_class_loaded_at_startup": "MurilScorer",
+  "chips": [
+    {
+      "id": "message_no_warning_signs",
+      "tab": "message",
+      "request_kind": "message",
+      "locked": {
+        "level": "no_warning_signs",
+        "score": 0.014,
+        "risk_score": 0
+      },
+      "detect_lang": "en",
+      "shipped": {
+        "status": 200,
+        "level": "no_warning_signs",
+        "score": 0.014,
+        "risk_score": 0
+      },
+      "candidate": {
+        "status": 200,
+        "level": "no_warning_signs",
+        "score": 0.004,
+        "risk_score": 0
+      },
+      "shipped_equals_lock": true,
+      "candidate_same_as_shipped": false
+    },
+    {
+      "id": "message_likely_scam",
+      "tab": "message",
+      "request_kind": "message",
+      "locked": {
+        "level": "likely_scam",
+        "score": 0.988,
+        "risk_score": 100
+      },
+      "detect_lang": "en",
+      "shipped": {
+        "status": 200,
+        "level": "likely_scam",
+        "score": 0.988,
+        "risk_score": 100
+      },
+      "candidate": {
+        "status": 200,
+        "level": "likely_scam",
+        "score": 0.997,
+        "risk_score": 100
+      },
+      "shipped_equals_lock": true,
+      "candidate_same_as_shipped": false
+    },
+    {
+      "id": "message_cant_judge",
+      "tab": "message",
+      "request_kind": "message",
+      "locked": {
+        "level": "cant_judge",
+        "score": null,
+        "risk_score": null
+      },
+      "detect_lang": "en",
+      "shipped": {
+        "status": 200,
+        "level": "cant_judge",
+        "score": null,
+        "risk_score": null
+      },
+      "candidate": {
+        "status": 200,
+        "level": "cant_judge",
+        "score": null,
+        "risk_score": null
+      },
+      "shipped_equals_lock": true,
+      "candidate_same_as_shipped": true
+    },
+    {
+      "id": "message_likely_scam_extra",
+      "tab": "message",
+      "request_kind": "email",
+      "locked": {
+        "level": "likely_scam",
+        "score": 0.988,
+        "risk_score": 100
+      },
+      "detect_lang": "en",
+      "shipped": {
+        "status": 200,
+        "level": "likely_scam",
+        "score": 0.988,
+        "risk_score": 100
+      },
+      "candidate": {
+        "status": 200,
+        "level": "likely_scam",
+        "score": 0.996,
+        "risk_score": 98
+      },
+      "shipped_equals_lock": true,
+      "candidate_same_as_shipped": false
+    },
+    {
+      "id": "link_no_warning_signs",
+      "tab": "link",
+      "request_kind": "auto",
+      "locked": {
+        "level": "no_warning_signs",
+        "score": null,
+        "risk_score": 0
+      },
+      "detect_lang": "unknown",
+      "shipped": {
+        "status": 200,
+        "level": "no_warning_signs",
+        "score": null,
+        "risk_score": 0
+      },
+      "candidate": {
+        "status": 200,
+        "level": "no_warning_signs",
+        "score": null,
+        "risk_score": 0
+      },
+      "shipped_equals_lock": true,
+      "candidate_same_as_shipped": true
+    },
+    {
+      "id": "link_likely_scam",
+      "tab": "link",
+      "request_kind": "auto",
+      "locked": {
+        "level": "likely_scam",
+        "score": null,
+        "risk_score": 70
+      },
+      "detect_lang": "unknown",
+      "shipped": {
+        "status": 200,
+        "level": "likely_scam",
+        "score": null,
+        "risk_score": 70
+      },
+      "candidate": {
+        "status": 200,
+        "level": "likely_scam",
+        "score": null,
+        "risk_score": 70
+      },
+      "shipped_equals_lock": true,
+      "candidate_same_as_shipped": true
+    },
+    {
+      "id": "link_cant_judge",
+      "tab": "link",
+      "request_kind": "auto",
+      "locked": {
+        "level": "cant_judge",
+        "score": null,
+        "risk_score": null
+      },
+      "detect_lang": "unknown",
+      "shipped": {
+        "status": 200,
+        "level": "cant_judge",
+        "score": null,
+        "risk_score": null
+      },
+      "candidate": {
+        "status": 200,
+        "level": "cant_judge",
+        "score": null,
+        "risk_score": null
+      },
+      "shipped_equals_lock": true,
+      "candidate_same_as_shipped": true
+    },
+    {
+      "id": "payment_suspicious",
+      "tab": "payment",
+      "request_kind": "upi_id",
+      "locked": {
+        "level": "suspicious",
+        "score": null,
+        "risk_score": 30
+      },
+      "shipped": {
+        "status": 200,
+        "level": "suspicious",
+        "score": null,
+        "risk_score": 30
+      },
+      "candidate": {
+        "status": 200,
+        "level": "suspicious",
+        "score": null,
+        "risk_score": 30
+      },
+      "shipped_equals_lock": true,
+      "candidate_same_as_shipped": true
+    },
+    {
+      "id": "payment_likely_scam",
+      "tab": "payment",
+      "request_kind": "payment_request",
+      "locked": {
+        "level": "likely_scam",
+        "score": null,
+        "risk_score": 70
+      },
+      "shipped": {
+        "status": 200,
+        "level": "likely_scam",
+        "score": null,
+        "risk_score": 70
+      },
+      "candidate": {
+        "status": 200,
+        "level": "likely_scam",
+        "score": null,
+        "risk_score": 70
+      },
+      "shipped_equals_lock": true,
+      "candidate_same_as_shipped": true
+    },
+    {
+      "id": "payment_cant_judge",
+      "tab": "payment",
+      "request_kind": "upi_id",
+      "locked": {
+        "level": "cant_judge",
+        "score": null,
+        "risk_score": null
+      },
+      "shipped": {
+        "status": 200,
+        "level": "cant_judge",
+        "score": null,
+        "risk_score": null
+      },
+      "candidate": {
+        "status": 200,
+        "level": "cant_judge",
+        "score": null,
+        "risk_score": null
+      },
+      "shipped_equals_lock": true,
+      "candidate_same_as_shipped": true
+    },
+    {
+      "id": "payment_suspicious_extra",
+      "tab": "payment",
+      "request_kind": "upi_id",
+      "locked": {
+        "level": "suspicious",
+        "score": null,
+        "risk_score": 30
+      },
+      "shipped": {
+        "status": 200,
+        "level": "suspicious",
+        "score": null,
+        "risk_score": 30
+      },
+      "candidate": {
+        "status": 200,
+        "level": "suspicious",
+        "score": null,
+        "risk_score": 30
+      },
+      "shipped_equals_lock": true,
+      "candidate_same_as_shipped": true
+    },
+    {
+      "id": "app_no_warning_signs",
+      "tab": "app",
+      "request_kind": "apk",
+      "locked": {
+        "level": "no_warning_signs",
+        "score": null,
+        "risk_score": null
+      },
+      "shipped": {
+        "status": 200,
+        "level": "no_warning_signs",
+        "score": null,
+        "risk_score": null
+      },
+      "candidate": {
+        "status": 200,
+        "level": "no_warning_signs",
+        "score": null,
+        "risk_score": null
+      },
+      "shipped_equals_lock": true,
+      "candidate_same_as_shipped": true
+    },
+    {
+      "id": "app_suspicious",
+      "tab": "app",
+      "request_kind": "apk",
+      "locked": {
+        "level": "suspicious",
+        "score": null,
+        "risk_score": null
+      },
+      "shipped": {
+        "status": 200,
+        "level": "suspicious",
+        "score": null,
+        "risk_score": null
+      },
+      "candidate": {
+        "status": 200,
+        "level": "suspicious",
+        "score": null,
+        "risk_score": null
+      },
+      "shipped_equals_lock": true,
+      "candidate_same_as_shipped": true
+    },
+    {
+      "id": "app_likely_scam",
+      "tab": "app",
+      "request_kind": "apk",
+      "locked": {
+        "level": "likely_scam",
+        "score": null,
+        "risk_score": null
+      },
+      "shipped": {
+        "status": 200,
+        "level": "likely_scam",
+        "score": null,
+        "risk_score": null
+      },
+      "candidate": {
+        "status": 200,
+        "level": "likely_scam",
+        "score": null,
+        "risk_score": null
+      },
+      "shipped_equals_lock": true,
+      "candidate_same_as_shipped": true
+    },
+    {
+      "id": "app_cant_judge",
+      "tab": "app",
+      "request_kind": "app",
+      "locked": {
+        "level": "cant_judge",
+        "score": null,
+        "risk_score": null
+      },
+      "shipped": {
+        "status": 200,
+        "level": "cant_judge",
+        "score": null,
+        "risk_score": null
+      },
+      "candidate": {
+        "status": 200,
+        "level": "cant_judge",
+        "score": null,
+        "risk_score": null
+      },
+      "shipped_equals_lock": true,
+      "candidate_same_as_shipped": true
+    }
+  ],
+  "summary": {
+    "chips": 15,
+    "control_shipped_reproduces_locked_level_score_risk": 15,
+    "candidate_identical_to_shipped_output": 12,
+    "chips_whose_output_changes": [
+      "message_no_warning_signs",
+      "message_likely_scam",
+      "message_likely_scam_extra"
+    ]
+  }
+}

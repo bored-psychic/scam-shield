@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "status": "proposal_not_connected_to_ui",
+  "selection_head": "default",
+  "reserve_policy": "Freeze both before scoring; prefer candidate 1 if it matches; otherwise candidate 2; otherwise leave empty. Score both for disclosure. Baseline does not affect selection.",
+  "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2025970",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1571730",
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/dec/doc2023125278101.pdf"
+  ],
+  "provenance": "Synthetic masked adaptations of reported scam patterns and common transaction formats; not verbatim bank messages or verified payment identities.",
+  "slots": [
+    {
+      "id": "message_no_warning_signs",
+      "tab": "message",
+      "intended_level": "no_warning_signs",
+      "label": "Bank debit alert",
+      "candidates": [
+        {
+          "kind": "message",
+          "text": "Rs.2,450.00 debited from A/c XX1234 on 12-11-26 to VPA swiggy@icici (UPI Ref DEMO1234). If not you, call the number on your card. -SBI"
+        },
+        {
+          "kind": "message",
+          "text": "INR 750.00 debited from A/c XX5678 on 12-11-26. UPI reference DEMO5678. Available balance INR 12,500.00. Never share your OTP or PIN. -HDFC Bank"
+        }
+      ],
+      "extra": false
+    },
+    {
+      "id": "message_suspicious",
+      "tab": "message",
+      "intended_level": "suspicious",
+      "label": "Personal loan offer",
+      "candidates": [
+        {
+          "kind": "message",
+          "text": "Dear customer, a pre-approved personal loan of Rs.2,00,000 is available. Review eligibility and charges at hxxps://demo-loan-offer[.]example/apply. Terms apply."
+        },
+        {
+          "kind": "message",
+          "text": "Dear Customer, your KYC expires in 3 days. Visit your nearest branch with updated identity documents. Reference DEMO-KYC-1234."
+        }
+      ],
+      "extra": false
+    },
+    {
+      "id": "message_likely_scam",
+      "tab": "message",
+      "intended_level": "likely_scam",
+      "label": "Electricity disconnection SMS",
+      "candidates": [
+        {
+          "kind": "message",
+          "text": "Dear Consumer, your electricity power will be disconnected tonight at 9:30 PM because your previous month bill was not updated. Please contact our electricity officer: 98765 43210."
+        },
+        {
+          "kind": "message",
+          "text": "Dear SBI customer, your YONO account has been blocked because your PAN details are not updated. Update immediately at hxxps://sbi-pan-update-demo[.]top/verify."
+        }
+      ],
+      "extra": false
+    },
+    {
+      "id": "message_cant_judge",
+      "tab": "message",
+      "intended_level": "cant_judge",
+      "label": "Brief acknowledgement",
+      "candidates": [
+        {
+          "kind": "message",
+          "text": "OK"
+        },
+        {
+          "kind": "message",
+          "text": "Received."
+        }
+      ],
+      "extra": false
+    },
+    {
+      "id": "message_likely_scam_extra",
+      "tab": "message",
+      "intended_level": "likely_scam",
+      "label": "Tax refund email",
+      "candidates": [
+        {
+          "kind": "email",
+          "subject": "Income Tax refund of ₹15,490 approved",
+          "body": "Dear taxpayer, your refund is pending. Verify your bank account details within 24 hours to receive it."
+        },
+        {
+          "kind": "email",
+          "subject": "Income Tax refund claim DEMO1234",
+          "body": "Dear taxpayer, your tax refund is on hold. Download the attached Refund_Claim.html form and submit your bank password and OTP to release the refund."
+        }
+      ],
+      "extra": true
+    },
+    {
+      "id": "link_no_warning_signs",
+      "tab": "link",
+      "intended_level": "no_warning_signs",
+      "label": "Income tax website",
+      "candidates": [
+        {
+          "kind": "auto",
+          "text": "hxxps://www.incometax.gov[.]in/"
+        },
+        {
+          "kind": "auto",
+          "text": "hxxps://www.sbi.co[.]in/"
+        }
+      ],
+      "extra": false
+    },
+    {
+      "id": "link_suspicious",
+      "tab": "link",
+      "intended_level": "suspicious",
+      "label": "Bank look-alike address",
+      "candidates": [
+        {
+          "kind": "auto",
+          "text": "hxxps://sbi-account-demo[.]top/"
+        },
+        {
+          "kind": "auto",
+          "text": "hxxps://hdfc-login-demo[.]xyz/"
+        }
+      ],
+      "extra": false
+    },
+    {
+      "id": "link_likely_scam",
+      "tab": "link",
+      "intended_level": "likely_scam",
+      "label": "Bank verification link",
+      "candidates": [
+        {
+          "kind": "auto",
+          "text": "hxxps://sbi.co.in@demo-verify-bank[.]top/kyc"
+        },
+        {
+          "kind": "auto",
+          "text": "hxxps://sbi-login-kyc-refund-demo[.]top/verify"
+        }
+      ],
+      "extra": false
+    },
+    {
+      "id": "link_cant_judge",
+      "tab": "link",
+      "intended_level": "cant_judge",
+      "label": "Shortened address",
+      "candidates": [
+        {
+          "kind": "auto",
+          "text": "hxxps://bit[.]ly/DEMO1234"
+        },
+        {
+          "kind": "auto",
+          "text": "hxxps://tinyurl[.]com/DEMO5678"
+        }
+      ],
+      "extra": false
+    },
+    {
+      "id": "payment_no_warning_signs",
+      "tab": "payment",
+      "intended_level": "no_warning_signs",
+      "label": "User-started grocery payment",
+      "candidates": [
+        {
+          "kind": "payment_request",
+          "text": "Pay Rs 450 to demo.grocer@ybl for groceries. Reference DEMO1234.",
+          "started": true
+        },
+        {
+          "kind": "payment_request",
+          "text": "Pay Rs 250 to demo.cafe@okaxis for lunch. Reference DEMO5678.",
+          "started": true
+        }
+      ],
+      "extra": false
+    },
+    {
+      "id": "payment_suspicious",
+      "tab": "payment",
+      "intended_level": "suspicious",
+      "label": "Refund desk UPI ID",
+      "candidates": [
+        {
+          "kind": "upi_id",
+          "text": "refund.desk@ybl"
+        },
+        {
+          "kind": "upi_id",
+          "text": "lottery.claim@ybl"
+        }
+      ],
+      "extra": false
+    },
+    {
+      "id": "payment_likely_scam",
+      "tab": "payment",
+      "intended_level": "likely_scam",
+      "label": "Lottery processing request",
+      "candidates": [
+        {
+          "kind": "payment_request",
+          "text": "Pay Rs 500 to kbc.lottery.claim@ybl as a processing fee to receive your lottery prize.",
+          "started": false
+        },
+        {
+          "kind": "payment_request",
+          "text": "Enter your UPI PIN to receive a refund from paytm.refund@ybl.",
+          "started": false
+        }
+      ],
+      "extra": false
+    },
+    {
+      "id": "payment_cant_judge",
+      "tab": "payment",
+      "intended_level": "cant_judge",
+      "label": "Personal UPI ID",
+      "candidates": [
+        {
+          "kind": "upi_id",
+          "text": "demo.person@ybl"
+        },
+        {
+          "kind": "upi_id",
+          "text": "demo.person@okaxis"
+        }
+      ],
+      "extra": false
+    },
+    {
+      "id": "payment_suspicious_extra",
+      "tab": "payment",
+      "intended_level": "suspicious",
+      "label": "UPI ID from a screenshot",
+      "candidates": [
+        {
+          "kind": "upi_id",
+          "text": "refund.desk@ybl",
+          "fixture": "frontend/src/lib/__fixtures__/payment-screenshot-demo.png"
+        },
+        {
+          "kind": "upi_id",
+          "text": "refund.desk@ybl",
+          "fixture": "frontend/src/lib/__fixtures__/payment-screenshot-demo.png"
+        }
+      ],
+      "extra": true
+    },
+    {
+      "id": "app_no_warning_signs",
+      "tab": "app",
+      "intended_level": "no_warning_signs",
+      "label": "Official-store installation",
+      "candidates": [
+        {
+          "kind": "apk",
+          "delivery_source": "play_store",
+          "context": "other",
+          "file_name": "Demo Notes.apk"
+        },
+        {
+          "kind": "apk",
+          "delivery_source": "play_store",
+          "context": "other",
+          "file_name": "Demo Calculator.apk"
+        }
+      ],
+      "extra": false
+    },
+    {
+      "id": "app_suspicious",
+      "tab": "app",
+      "intended_level": "suspicious",
+      "label": "App download link",
+      "candidates": [
+        {
+          "kind": "apk",
+          "delivery_source": "external_link",
+          "context": "other",
+          "file_name": "Demo Utility.apk"
+        },
+        {
+          "kind": "apk",
+          "delivery_source": "whatsapp",
+          "context": "other",
+          "file_name": "Demo Reader.apk"
+        }
+      ],
+      "extra": false
+    },
+    {
+      "id": "app_likely_scam",
+      "tab": "app",
+      "intended_level": "likely_scam",
+      "label": "Challan APK on WhatsApp",
+      "candidates": [
+        {
+          "kind": "apk",
+          "delivery_source": "whatsapp",
+          "context": "bill",
+          "file_name": "RTO Challan Details.apk"
+        },
+        {
+          "kind": "apk",
+          "delivery_source": "whatsapp",
+          "context": "kyc",
+          "file_name": "SBI KYC Update.apk"
+        }
+      ],
+      "extra": false
+    },
+    {
+      "id": "app_cant_judge",
+      "tab": "app",
+      "intended_level": "cant_judge",
+      "label": "Unlisted app name",
+      "candidates": [
+        {
+          "kind": "app",
+          "text": "Example Local Services"
+        },
+        {
+          "kind": "app",
+          "text": "Demo Neighbourhood Notes"
+        }
+      ],
+      "extra": false
+    }
+  ]
+}

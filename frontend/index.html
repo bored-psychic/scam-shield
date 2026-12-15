@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Scam Shield</title>
+    <meta name="description" content="Check suspicious messages, links, payments, and apps for signs of a scam." />
+    <meta name="theme-color" content="__SHIELD_DARK_BG__" />
+    <link rel="canonical" href="/" vite-ignore />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Scam Shield" />
+    <meta property="og:description" content="Check suspicious messages, links, payments, and apps for signs of a scam." />
+    <meta property="og:url" content="/" />
+    <meta property="og:image" content="/sharing.png" />
+    <meta property="og:image:alt" content="Scam Shield" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Scam Shield" />
+    <meta name="twitter:description" content="Check suspicious messages, links, payments, and apps for signs of a scam." />
+    <meta name="twitter:image" content="/sharing.png" />
+    <meta name="twitter:image:alt" content="Scam Shield" />
+    <!-- The theme, before anything is painted (no flash of the wrong theme): the choice stored by the sun / moon button, else the system
+         setting, dark when the system has none. The same rule as resolveTheme() in src/lib/theme.ts; keep the two in step. Storage may be
+         blocked (the getter throws): then the system setting decides. -->
+    <script>
+      (function () {
+        var t = null;
+        try { t = window.localStorage.getItem("scam-shield-theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+    <!-- the page background before the stylesheet arrives, so there is no flash: the two themes' --bg -->
+    <style>
+      html { background-color: #04060A; }
+      html[data-theme="light"] { background-color: #F2F3F5; }
+      html[data-theme="dark"] { color-scheme: dark; }
+      html[data-theme="light"] { color-scheme: light; }
+      html:not([data-theme]) { color-scheme: light dark; }
+      @media (prefers-color-scheme: light) {
+        html:not([data-theme]) { background-color: __SHIELD_LIGHT_BG__; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <!-- React replaces this out-of-flow fallback in its first commit. -->
+      <main style="position: fixed; inset: 0; min-height: 0; padding: 1rem; display: grid; place-items: center;">
+        <section class="col hero" style="text-align: center;">
+          <h1>Is this message a <em>scam</em>?</h1>
+          <p class="sub">Paste it or add a screenshot.</p>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "status": "PROPOSAL ONLY - not written into any bundle, model directory or config. Fitted on the validation split that also chose the epoch and the saved cut-offs: in-sample development values.",
+  "applies_to": {
+    "run": "roberta_len128_b64_20261117T121457883495Z",
+    "model_safetensors_sha256": "e3df7bfdc468b7cbed68df1ab5be650c5f7f3af389a497f28aad150fff02bb21",
+    "split_map_sha256": "8263df1c304de7154290f57f648387ddc396cab303630753aa40200619bd4e6c"
+  },
+  "procedure": "src/calibrate_text_head.py logic reimplemented without its realguard call (reports/roberta_prep/40_calibration_thresholds.py)",
+  "calibration": {
+    "fit_on": "val",
+    "method": "temperature scaling, score = sigmoid(logit(softmax P(scam)) / T), T minimises val log-loss",
+    "temperature": 1.5221619148695178,
+    "threshold_suspicious": 0.4162737537764253,
+    "threshold_likely": 0.779665041492746,
+    "thresholds_rule": "finetune.thresholds on the calibrated val scores; suspicious capped so val benign flags <= the app baseline's",
+    "suspicious_policy": "not needed: RoBERTa flags no more val benign messages than the baseline; the rule's cut-off is kept",
+    "meter_p0": 0.0037332754500681983,
+    "meter_p100": 0.9968869324797455,
+    "meter_ends_rule": "1st / 99th percentile of the calibrated val scores",
+    "val_rows": 5267,
+    "fitted_utc": "PROPOSAL 2026-11-17 (not applied)",
+    "report": "reports/roberta_prep/40_calibration.json"
+  }
+}

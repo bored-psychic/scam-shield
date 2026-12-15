@@ -1,0 +1,92 @@
+{
+  "report": "reports/muril_relabel_pool_eval_v1.md",
+  "frozen_entries": 45,
+  "match": [
+    "AGENTS.md",
+    "data/kaggle_upload/relabel_v1/build_meta.json",
+    "data/kaggle_upload/relabel_v1/messages.csv",
+    "docs/kaggle_relabel_v1.md",
+    "models/finetune/muril_len128_20261021T135255Z/model/config.json",
+    "models/finetune/muril_len128_20261021T135255Z/model/model.safetensors",
+    "models/finetune/muril_len128_20261021T135255Z/model/tokenizer.json",
+    "models/finetune/muril_len128_20261021T135255Z/model/tokenizer_config.json",
+    "models/finetune/muril_len128_20261021T135255Z/predictions_val.csv",
+    "models/finetune/muril_len128_20261021T135255Z/shield_meta.json",
+    "models/finetune/muril_len128_20261021T135255Z/train_log.txt",
+    "models/finetune/muril_len128_20261021T135255Z/val_metrics.csv",
+    "models/finetune/muril_len128_20261106T224613Z/model/config.json",
+    "models/finetune/muril_len128_20261106T224613Z/model/model.safetensors",
+    "models/finetune/muril_len128_20261106T224613Z/model/tokenizer.json",
+    "models/finetune/muril_len128_20261106T224613Z/model/tokenizer_config.json",
+    "models/finetune/muril_len128_20261106T224613Z/predictions_val.csv",
+    "models/finetune/muril_len128_20261106T224613Z/shield_meta.json",
+    "models/finetune/muril_len128_20261106T224613Z/train_log.txt",
+    "models/finetune/muril_len128_20261106T224613Z/val_metrics.csv",
+    "reports/kaggle_relabel_prep_v1.md",
+    "reports/relabel_retrain_v1.md",
+    "src/baseline_retrain_experiment.py",
+    "src/finetune.py",
+    "src/neardup.py",
+    "src/pii.py",
+    "src/relabel_retrain_experiment.py",
+    "src/score_pool_muril_relabel_v1.py",
+    "src/shield/messages/text_head.py",
+    "src/textprep.py",
+    "src/url_features.py"
+  ],
+  "drifted": {
+    "CLAUDE.md": {
+      "frozen": "3602ea41e02f31256d081d13e7b793e3a32441e248d2b3e2ca3e51a35863f088",
+      "now": "352b54534d15390183c2e2ead84fee180b63dd88c33bfe04350e845a667c1189"
+    },
+    "docs/decisions/README.md": {
+      "frozen": "f885f11a7108dc4974ab6d18cee94fdbc078a690af759963c08ad310c7e8530e",
+      "now": "27f43683144e544f7cead2f83947990c24b50f26cd926a6f089701ec7c36243d"
+    },
+    "tests/test_score_pool_muril_relabel_v1.py": {
+      "frozen": "ba7e6f0f8b79a2a1cb86412464ae4489ac3774f4dce44aa84f36a06c07b2ddd0",
+      "now": "0bed6149740cfa182f7724e13fcb18a2f1c57edfb521d596fe7b90f8710e9ab3"
+    }
+  },
+  "missing": [],
+  "skipped_private": [
+    "data/collected/phones/experiments/baseline_retrain_v1/cohorts.json",
+    "data/collected/phones/experiments/baseline_retrain_v1/folds.json",
+    "data/collected/phones/experiments/baseline_retrain_v1/plan.json",
+    "data/collected/phones/experiments/baseline_retrain_v1/run_started.json",
+    "data/collected/phones/experiments/relabel_retrain_v1/cohorts.json",
+    "data/collected/phones/experiments/relabel_retrain_v1/corrected_run_started.json",
+    "data/collected/phones/experiments/relabel_retrain_v1/execution_amendment.json",
+    "data/collected/phones/experiments/relabel_retrain_v1/folds.json",
+    "data/collected/phones/experiments/relabel_retrain_v1/plan.json",
+    "data/collected/phones/experiments/relabel_retrain_v1/run_started.json",
+    "data/collected/phones/pool.csv"
+  ],
+  "chain_inputs_checked_against_prior_plans": {
+    "src/textprep.py": "unchanged",
+    "src/pii.py": "unchanged",
+    "src/neardup.py": "unchanged",
+    "src/baseline_retrain_experiment.py": "unchanged",
+    "src/relabel_retrain_experiment.py": "unchanged"
+  },
+  "chain_inputs_not_hashed_here": [
+    "data/collected/phones/pool.csv",
+    "data/collected/phones/experiments/*/{plan,cohorts,folds,run_started,...}.json"
+  ],
+  "shipped_bundle_files": {
+    "models/finetune/muril_len128_20261021T135255Z/model/config.json": "unchanged",
+    "models/finetune/muril_len128_20261021T135255Z/model/model.safetensors": "unchanged",
+    "models/finetune/muril_len128_20261021T135255Z/model/tokenizer.json": "unchanged",
+    "models/finetune/muril_len128_20261021T135255Z/model/tokenizer_config.json": "unchanged",
+    "models/finetune/muril_len128_20261021T135255Z/predictions_val.csv": "unchanged",
+    "models/finetune/muril_len128_20261021T135255Z/shield_meta.json": "unchanged",
+    "models/finetune/muril_len128_20261021T135255Z/train_log.txt": "unchanged",
+    "models/finetune/muril_len128_20261021T135255Z/val_metrics.csv": "unchanged"
+  },
+  "run_a_script_and_test": {
+    "src/score_pool_muril_relabel_v1.py": "unchanged",
+    "tests/test_score_pool_muril_relabel_v1.py": "DRIFTED",
+    "src/finetune.py": "unchanged",
+    "src/shield/messages/text_head.py": "unchanged"
+  }
+}

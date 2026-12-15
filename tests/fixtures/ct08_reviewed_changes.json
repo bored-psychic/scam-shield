@@ -1,0 +1,321 @@
+{
+ "_about": "Reviewed changes to CT08 rows after the schema-5 digests were recorded. Each entry replaces the schema-5 digest for one text (by SHA-256 of the text) on one head; the row is still compared byte for byte against the new digest. Add an entry only after reading the before / after level and reasons.",
+ "tfidf-lr": {
+  "710c374c38e13c179b919ee0c1e9ca0b3e3cf4d4a1487394318c79d869b1c2ea": {
+   "name": "pin-receive-the-order",
+   "digest": "5117b214c08b87e41e8191a872eacaf271b98b9c01859c38f298ba906054ede8",
+   "level": "no_warning_signs",
+   "change": "2026-12-08 ablation fixes (reports/ablation_v1.md): delivery hand-over PIN is not an OTP request"
+  },
+  "8c096d173c552c8b71da406b62007d1b51a13b47472b1174729b8a20c6629a2c": {
+   "name": "val-d4da8b74",
+   "digest": "6d496a85fcb4b3845652fea6e40e84c0022b1d5de72c437a886683a35cd9a227",
+   "level": "no_warning_signs",
+   "change": "2026-12-08 ablation fixes (reports/ablation_v1.md): URL model alone no longer raises a message the text head cleared"
+  },
+  "4d1ea97a58362d54289b371e575143f95c8c81bcf8ed94b82b88a75fada391eb": {
+   "name": "val-95be2ec0",
+   "digest": "31c9f4e09a0eb4e1ea3d5af3627b7c2e7280233741a3554d50ec501344dcb1b2",
+   "level": "no_warning_signs",
+   "change": "2026-12-08 ablation fixes (reports/ablation_v1.md): delivery hand-over PIN is not an OTP request"
+  },
+  "a90fa30d9547cfb53c14dfcd2dbed46c6d86f6878ab0f9d0ea10f8bfdc91c5ad": {
+   "name": "val-9f28a52e",
+   "digest": "b0a37270e28b0b58221dcaa52fda73f26c4967c411919a159812fe388a4f1976",
+   "level": "no_warning_signs",
+   "change": "2026-12-08 ablation fixes (reports/ablation_v1.md): URL model alone no longer raises a message the text head cleared"
+  },
+  "010fd881651dcb121596907c856cf717b5f46423bbd5515552e7ddd20c9067b2": {
+   "name": "otp-enter-to-confirm",
+   "digest": "e57807c13fe1f2eb52100cdbd056959496e978ac8bfa8e191b41652912a3efb4",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "11e2b428a944c6daff9011ddcfc50faa4e4bd1e0d0044375e9b1a08839ab271a": {
+   "name": "otp-keep-confidential",
+   "digest": "0b901e217fba73316974aad7f44a0fcfa2d39be8554b51b5c4605dba73c4c930",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "8911b3ad9b78e240e17c2fd97fb5284aa56c303e8135cecc0f10371cd2fee96b": {
+   "name": "otp-negation-aside",
+   "digest": "5ab6c45db8a854793a695285bed667011a10ddea270654370d0462dfae3ba937",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "0da74c538636e58857dcb65fb6776c96869e18ee34d0187cccbce4e743f5d7f0": {
+   "name": "otp-you-dont-need-to",
+   "digest": "36507b67fa7411be149857f57e1cca7d4b7d99f212e079ea97965e68c68d95f6",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "6ade0a93582f497bf85d07c344ae9e6ea1bdef4b79d5b649b560a4f3679f480e": {
+   "name": "otp-share-kyc",
+   "digest": "2beef28c26426da7544ecb2ed6e1c3e1d29703a0da22acb2c73ec4e0012cb607",
+   "level": "likely_scam",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "4231752849ce4e773e0ee7acb77d6a83216bf7f4e03b776837ffe0a57a039538": {
+   "name": "otp-forward",
+   "digest": "0b1662cad4f1167ea044e090ef88b439e1e39ae443ca1a0ff2e8dd75662e8504",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "4a267442e2a07848b3f179b10286efe3b2518aca61a43979339200dcb9e3f793": {
+   "name": "otp-hinglish",
+   "digest": "41b1057e8beca4217a3ffe2ba6b19f63c658e7c5533b247f5962188a031dcf91",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "00a4c57b0e20a4ebd0e471b5c6226696972ee5e6f8c348ad3b23d4509d1d7b44": {
+   "name": "otp-then-secrecy",
+   "digest": "913abdc205ccb86a8d07c126e36e312f6f3562399da412c39b754be4cc9e3c4b",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "15dd42f78f4288afa2148b60ad865d1de62ac79823f1625c0117f6866911189a": {
+   "name": "otp-dont-hesitate",
+   "digest": "0b1662cad4f1167ea044e090ef88b439e1e39ae443ca1a0ff2e8dd75662e8504",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "10beba386c5cd14cfbc27db303118aa32a3b8bd815e32a82dbacbf9e91dacf16": {
+   "name": "otp-not-worry-and-send",
+   "digest": "0b1662cad4f1167ea044e090ef88b439e1e39ae443ca1a0ff2e8dd75662e8504",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "8df4485c8349d5fc9ceafe771c75a92b7b6a093aa4988dc5a9451d1d27a35c46": {
+   "name": "otp-do-not-delay",
+   "digest": "41b1057e8beca4217a3ffe2ba6b19f63c658e7c5533b247f5962188a031dcf91",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "f6c6db97b23ab8ec4482cfc639e61b70abaa22883b6aaade9c951f92aa49feb0": {
+   "name": "otp-never-forget",
+   "digest": "399c012b8284ab52ea612ba49ab58ff0defd27811d6bd7492587dfd15a8f5e86",
+   "level": "likely_scam",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "e8ec52aae2a6ae21481ca1cee586b41728f4430f1f83905bf64d7e72051f4701": {
+   "name": "otp-no-need-to-call-send",
+   "digest": "77df3f89541e209176444f5a74b71320c6be9e88a5fa16500a75e1057ec2550c",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "6a26f6d947c03df326213e42b1678f737f4bbd0996da78acfe04c233ed37d4cc": {
+   "name": "otp-no-need-to-visit-comma",
+   "digest": "0b1662cad4f1167ea044e090ef88b439e1e39ae443ca1a0ff2e8dd75662e8504",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "54f9816572a7055a0ce25288c64d4152785892c304b80f8fdfafe1820d8794e6": {
+   "name": "otp-no-need-to-worry-and-send",
+   "digest": "0b1662cad4f1167ea044e090ef88b439e1e39ae443ca1a0ff2e8dd75662e8504",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "27d9dc25075badc43b96df5201d3a2c0bf7bc244b8f973352222a32c1ddfd230": {
+   "name": "advice-with-mobile-number",
+   "digest": "b3723eb68b5b522101e1b66cbb048a4e36f41445142f144e0c4592750705e653",
+   "level": "likely_scam",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "1d5854cb15b65ba70591c8bdb55cd90c982e6d7fc1d49c38d5b9a10e5bbdf7c6": {
+   "name": "advice-with-urgency",
+   "digest": "24307681de13343828e61e973f0c967da322fd88b8a0be411e3d45e79866c45e",
+   "level": "likely_scam",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  }
+ },
+ "muril": {
+  "710c374c38e13c179b919ee0c1e9ca0b3e3cf4d4a1487394318c79d869b1c2ea": {
+   "name": "pin-receive-the-order",
+   "digest": "ce4d0412587a6476c9ceca018e354a4d5fdd622a8ac64661174b0d7ccea2f6c0",
+   "level": "likely_scam",
+   "change": "2026-12-08 D45 false-alarm fixes"
+  },
+  "8c096d173c552c8b71da406b62007d1b51a13b47472b1174729b8a20c6629a2c": {
+   "name": "val-d4da8b74",
+   "digest": "b0a37270e28b0b58221dcaa52fda73f26c4967c411919a159812fe388a4f1976",
+   "level": "no_warning_signs",
+   "change": "2026-12-08 D45 false-alarm fixes"
+  },
+  "4d1ea97a58362d54289b371e575143f95c8c81bcf8ed94b82b88a75fada391eb": {
+   "name": "val-95be2ec0",
+   "digest": "b0a37270e28b0b58221dcaa52fda73f26c4967c411919a159812fe388a4f1976",
+   "level": "no_warning_signs",
+   "change": "2026-12-08 D45 false-alarm fixes"
+  },
+  "a90fa30d9547cfb53c14dfcd2dbed46c6d86f6878ab0f9d0ea10f8bfdc91c5ad": {
+   "name": "val-9f28a52e",
+   "digest": "b0a37270e28b0b58221dcaa52fda73f26c4967c411919a159812fe388a4f1976",
+   "level": "no_warning_signs",
+   "change": "2026-12-08 D45 false-alarm fixes"
+  },
+  "010fd881651dcb121596907c856cf717b5f46423bbd5515552e7ddd20c9067b2": {
+   "name": "otp-enter-to-confirm",
+   "digest": "0c4d92a4616e8acf93e47643d9339c0f637272070dd803cbb98cec5a3321b3ef",
+   "level": "likely_scam",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "6ade0a93582f497bf85d07c344ae9e6ea1bdef4b79d5b649b560a4f3679f480e": {
+   "name": "otp-share-kyc",
+   "digest": "18bad2aa7549aa93deface997d18b3c1de7f89baab5e199a29ce690deff73d0d",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "4231752849ce4e773e0ee7acb77d6a83216bf7f4e03b776837ffe0a57a039538": {
+   "name": "otp-forward",
+   "digest": "0b1662cad4f1167ea044e090ef88b439e1e39ae443ca1a0ff2e8dd75662e8504",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "4a267442e2a07848b3f179b10286efe3b2518aca61a43979339200dcb9e3f793": {
+   "name": "otp-hinglish",
+   "digest": "41b1057e8beca4217a3ffe2ba6b19f63c658e7c5533b247f5962188a031dcf91",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "00a4c57b0e20a4ebd0e471b5c6226696972ee5e6f8c348ad3b23d4509d1d7b44": {
+   "name": "otp-then-secrecy",
+   "digest": "913abdc205ccb86a8d07c126e36e312f6f3562399da412c39b754be4cc9e3c4b",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "15dd42f78f4288afa2148b60ad865d1de62ac79823f1625c0117f6866911189a": {
+   "name": "otp-dont-hesitate",
+   "digest": "0b1662cad4f1167ea044e090ef88b439e1e39ae443ca1a0ff2e8dd75662e8504",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "10beba386c5cd14cfbc27db303118aa32a3b8bd815e32a82dbacbf9e91dacf16": {
+   "name": "otp-not-worry-and-send",
+   "digest": "0b1662cad4f1167ea044e090ef88b439e1e39ae443ca1a0ff2e8dd75662e8504",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "8df4485c8349d5fc9ceafe771c75a92b7b6a093aa4988dc5a9451d1d27a35c46": {
+   "name": "otp-do-not-delay",
+   "digest": "41b1057e8beca4217a3ffe2ba6b19f63c658e7c5533b247f5962188a031dcf91",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "f6c6db97b23ab8ec4482cfc639e61b70abaa22883b6aaade9c951f92aa49feb0": {
+   "name": "otp-never-forget",
+   "digest": "0b1662cad4f1167ea044e090ef88b439e1e39ae443ca1a0ff2e8dd75662e8504",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "e8ec52aae2a6ae21481ca1cee586b41728f4430f1f83905bf64d7e72051f4701": {
+   "name": "otp-no-need-to-call-send",
+   "digest": "0b1662cad4f1167ea044e090ef88b439e1e39ae443ca1a0ff2e8dd75662e8504",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "6a26f6d947c03df326213e42b1678f737f4bbd0996da78acfe04c233ed37d4cc": {
+   "name": "otp-no-need-to-visit-comma",
+   "digest": "0b1662cad4f1167ea044e090ef88b439e1e39ae443ca1a0ff2e8dd75662e8504",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "54f9816572a7055a0ce25288c64d4152785892c304b80f8fdfafe1820d8794e6": {
+   "name": "otp-no-need-to-worry-and-send",
+   "digest": "0b1662cad4f1167ea044e090ef88b439e1e39ae443ca1a0ff2e8dd75662e8504",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "27d9dc25075badc43b96df5201d3a2c0bf7bc244b8f973352222a32c1ddfd230": {
+   "name": "advice-with-mobile-number",
+   "digest": "b3fde222f0d7ea6daf8c532f58067dd1e92f2544dba8887b44c9600567225836",
+   "level": "likely_scam",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "1d5854cb15b65ba70591c8bdb55cd90c982e6d7fc1d49c38d5b9a10e5bbdf7c6": {
+   "name": "advice-with-urgency",
+   "digest": "e844d6e176ea571f181acf9731d9e8e090572e53d9e811bc14c4de7b3fdc4ff0",
+   "level": "likely_scam",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  }
+ },
+ "roberta": {
+  "6ade0a93582f497bf85d07c344ae9e6ea1bdef4b79d5b649b560a4f3679f480e": {
+   "name": "otp-share-kyc",
+   "digest": "b30ebc219e56014d85a63a45ef4063a4be91269033fcfb39e2dca8af5f0f4ceb",
+   "level": "likely_scam",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "4231752849ce4e773e0ee7acb77d6a83216bf7f4e03b776837ffe0a57a039538": {
+   "name": "otp-forward",
+   "digest": "0b1662cad4f1167ea044e090ef88b439e1e39ae443ca1a0ff2e8dd75662e8504",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "4a267442e2a07848b3f179b10286efe3b2518aca61a43979339200dcb9e3f793": {
+   "name": "otp-hinglish",
+   "digest": "41b1057e8beca4217a3ffe2ba6b19f63c658e7c5533b247f5962188a031dcf91",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "00a4c57b0e20a4ebd0e471b5c6226696972ee5e6f8c348ad3b23d4509d1d7b44": {
+   "name": "otp-then-secrecy",
+   "digest": "913abdc205ccb86a8d07c126e36e312f6f3562399da412c39b754be4cc9e3c4b",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "15dd42f78f4288afa2148b60ad865d1de62ac79823f1625c0117f6866911189a": {
+   "name": "otp-dont-hesitate",
+   "digest": "0b1662cad4f1167ea044e090ef88b439e1e39ae443ca1a0ff2e8dd75662e8504",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "10beba386c5cd14cfbc27db303118aa32a3b8bd815e32a82dbacbf9e91dacf16": {
+   "name": "otp-not-worry-and-send",
+   "digest": "0b1662cad4f1167ea044e090ef88b439e1e39ae443ca1a0ff2e8dd75662e8504",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "8df4485c8349d5fc9ceafe771c75a92b7b6a093aa4988dc5a9451d1d27a35c46": {
+   "name": "otp-do-not-delay",
+   "digest": "41b1057e8beca4217a3ffe2ba6b19f63c658e7c5533b247f5962188a031dcf91",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "f6c6db97b23ab8ec4482cfc639e61b70abaa22883b6aaade9c951f92aa49feb0": {
+   "name": "otp-never-forget",
+   "digest": "0b1662cad4f1167ea044e090ef88b439e1e39ae443ca1a0ff2e8dd75662e8504",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "e8ec52aae2a6ae21481ca1cee586b41728f4430f1f83905bf64d7e72051f4701": {
+   "name": "otp-no-need-to-call-send",
+   "digest": "0b1662cad4f1167ea044e090ef88b439e1e39ae443ca1a0ff2e8dd75662e8504",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "6a26f6d947c03df326213e42b1678f737f4bbd0996da78acfe04c233ed37d4cc": {
+   "name": "otp-no-need-to-visit-comma",
+   "digest": "0b1662cad4f1167ea044e090ef88b439e1e39ae443ca1a0ff2e8dd75662e8504",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "54f9816572a7055a0ce25288c64d4152785892c304b80f8fdfafe1820d8794e6": {
+   "name": "otp-no-need-to-worry-and-send",
+   "digest": "0b1662cad4f1167ea044e090ef88b439e1e39ae443ca1a0ff2e8dd75662e8504",
+   "level": "suspicious",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "27d9dc25075badc43b96df5201d3a2c0bf7bc244b8f973352222a32c1ddfd230": {
+   "name": "advice-with-mobile-number",
+   "digest": "e844d6e176ea571f181acf9731d9e8e090572e53d9e811bc14c4de7b3fdc4ff0",
+   "level": "likely_scam",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  },
+  "1d5854cb15b65ba70591c8bdb55cd90c982e6d7fc1d49c38d5b9a10e5bbdf7c6": {
+   "name": "advice-with-urgency",
+   "digest": "e844d6e176ea571f181acf9731d9e8e090572e53d9e811bc14c4de7b3fdc4ff0",
+   "level": "likely_scam",
+   "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+  }
+ }
+}

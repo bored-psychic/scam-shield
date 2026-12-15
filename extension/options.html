@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Scam Shield settings</title><link rel="stylesheet" href="ui.css">
+<main><h1>Scam Shield settings</h1><label for="port">Local API port</label>
+<input id="port" type="number" min="1" max="65535" required><label for="provider">Chat provider</label><select id="provider">
+<option value="templates">Templates only</option><option value="helper">Helper (Gemini or Ollama)</option>
+<option value="builtin">Chrome built-in model</option></select>
+<label for="helperPort">Local helper port</label><input id="helperPort" type="number" min="1" max="65535" required>
+<p>The helper uses http://127.0.0.1:<span id="preview"></span>/chat. Use invented examples only with Gemini.</p>
+<label for="appUrl">Web app address</label><input id="appUrl" type="url" spellcheck="false" required>
+<label><input id="lookupRegistrationAge" type="checkbox" aria-describedby="registration-age-help"> Look up the site's registration age</label>
+<p id="registration-age-help">Sends only the site's registered domain (for example example.com) to registry and DNS services through your local Scam Shield API. The site itself is never opened.</p>
+<button id="save">Save settings</button><p id="status" role="status"></p></main>
+<script type="module" src="options.js"></script></html>

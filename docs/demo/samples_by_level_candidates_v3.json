@@ -1,0 +1,339 @@
+{
+  "schema_version": 3,
+  "date": "2026-11-21",
+  "selected_by": "owner",
+  "selection": "Hand-picked by the owner on 2026-11-21 after trying candidates in the app. For demonstration only, not a performance sample: the Suspicious picks were made after seeing their scores. A candidate is used only if it lands on a target level on both text heads and passes the leakage audit; the first such candidate in the listed order is used (primary, then the stated fallback). Texts are frozen byte for byte.",
+  "measurement": "POST /api/check (text) or POST /api/qr (image, first decoded code) through FastAPI's TestClient with sockets blocked; offline only, no live link check; level, score, risk_score and reasons recorded per text head.",
+  "slots": [
+    {
+      "id": "message_no_warning_signs",
+      "tab": "message",
+      "message_kind": "sms",
+      "targets": [
+        "no_warning_signs"
+      ],
+      "candidates": [
+        {
+          "label": "Bank debit alert",
+          "role": "primary",
+          "request": {
+            "kind": "message",
+            "text": "Rs 1,249.00 debited from A/c XX4821 on 18-11-26 to VPA zomato@icici (UPI Ref 633012874455). If this was not done by you, call the number printed on your debit card. -HDFC Bank"
+          }
+        }
+      ]
+    },
+    {
+      "id": "message_suspicious",
+      "tab": "message",
+      "message_kind": "sms",
+      "targets": [
+        "suspicious"
+      ],
+      "candidates": [
+        {
+          "label": "Delivery slot request",
+          "role": "primary",
+          "request": {
+            "kind": "message",
+            "text": "Please share the OTP you just received so I can confirm your delivery slot."
+          }
+        },
+        {
+          "label": "Toll tag reminder",
+          "role": "fallback",
+          "request": {
+            "kind": "message",
+            "text": "Your FASTag balance is low. Recharge now to avoid being charged double at toll plazas. -FASTag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "message_likely_scam",
+      "tab": "message",
+      "message_kind": "sms",
+      "targets": [
+        "likely_scam"
+      ],
+      "candidates": [
+        {
+          "label": "Account suspension alert",
+          "role": "primary",
+          "request": {
+            "kind": "message",
+            "text": "SBI ALERT: Your YONO account is suspended. Update your PAN card now to avoid permanent block: https://sbi-yono-pan-update.top/login"
+          }
+        }
+      ]
+    },
+    {
+      "id": "message_cant_judge",
+      "tab": "message",
+      "message_kind": "sms",
+      "targets": [
+        "cant_judge"
+      ],
+      "candidates": [
+        {
+          "label": "Short reply",
+          "role": "primary",
+          "request": {
+            "kind": "message",
+            "text": "Thanks, will call you later."
+          }
+        },
+        {
+          "label": "Short reply",
+          "role": "replacement",
+          "note": "Picked by the owner on 2026-11-21 after the primary landed on No warning signs on both heads.",
+          "request": {
+            "kind": "message",
+            "text": "Ok"
+          }
+        }
+      ]
+    },
+    {
+      "id": "email_no_warning_signs",
+      "tab": "message",
+      "message_kind": "email",
+      "targets": [
+        "no_warning_signs"
+      ],
+      "candidates": [
+        {
+          "label": "Food order receipt",
+          "role": "primary",
+          "box_text": "Subject: Your Swiggy order receipt\n\nThank you for ordering with Swiggy. Order #4821 from Meghana Foods, Rs 412.00 paid by UPI. Delivered at 8:42 PM.",
+          "request": {
+            "kind": "email",
+            "subject": "Your Swiggy order receipt",
+            "body": "Thank you for ordering with Swiggy. Order #4821 from Meghana Foods, Rs 412.00 paid by UPI. Delivered at 8:42 PM."
+          }
+        },
+        {
+          "label": "Meeting notes",
+          "role": "fallback",
+          "box_text": "Subject: Notes from today's review\n\nHi all, sharing the notes from today's project review. Next meeting is Thursday at 3 PM in the lab. Regards, Ananya",
+          "request": {
+            "kind": "email",
+            "subject": "Notes from today's review",
+            "body": "Hi all, sharing the notes from today's project review. Next meeting is Thursday at 3 PM in the lab. Regards, Ananya"
+          }
+        }
+      ]
+    },
+    {
+      "id": "email_suspicious",
+      "tab": "message",
+      "message_kind": "email",
+      "targets": [
+        "suspicious"
+      ],
+      "candidates": [
+        {
+          "label": "Order confirmation request",
+          "role": "primary",
+          "box_text": "Subject: Confirm your order\n\nHi, please share the OTP you received so we can confirm your order delivery today.",
+          "request": {
+            "kind": "email",
+            "subject": "Confirm your order",
+            "body": "Hi, please share the OTP you received so we can confirm your order delivery today."
+          }
+        }
+      ]
+    },
+    {
+      "id": "email_likely_scam",
+      "tab": "message",
+      "message_kind": "email",
+      "targets": [
+        "likely_scam"
+      ],
+      "candidates": [
+        {
+          "label": "Account verification email",
+          "role": "primary",
+          "box_text": "Subject: Action required: Your SBI account will be suspended\n\nDear Customer, We detected unusual activity on your account. Verify your details within 24 hours to avoid suspension: https://sbi-secure-verify.top/login SBI Security Team",
+          "request": {
+            "kind": "email",
+            "subject": "Action required: Your SBI account will be suspended",
+            "body": "Dear Customer, We detected unusual activity on your account. Verify your details within 24 hours to avoid suspension: https://sbi-secure-verify.top/login SBI Security Team"
+          }
+        }
+      ]
+    },
+    {
+      "id": "email_cant_judge",
+      "tab": "message",
+      "message_kind": "email",
+      "targets": [
+        "cant_judge"
+      ],
+      "candidates": [
+        {
+          "label": "Brief reply",
+          "role": "primary",
+          "box_text": "Subject: Re: lunch\n\nOk, see you.",
+          "request": {
+            "kind": "email",
+            "subject": "Re: lunch",
+            "body": "Ok, see you."
+          }
+        },
+        {
+          "label": "One-word reply",
+          "role": "fallback",
+          "box_text": "Thanks!",
+          "request": {
+            "kind": "message",
+            "text": "Thanks!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "payment_qr_gambling",
+      "tab": "payment",
+      "targets": [
+        "cant_judge"
+      ],
+      "candidates": [
+        {
+          "label": "Betting site deposit QR",
+          "role": "primary",
+          "request": {
+            "kind": "qr"
+          },
+          "screenshot_fixture": "frontend/src/lib/__fixtures__/qr_stake_deposit.jpg",
+          "media_type": "image/jpeg",
+          "fixture_sha256": "fa0ff4acbdd938e7507b4822d029fbfb499a38b207649628662c522342266283",
+          "description": "Owner's screenshot of the deposit QR on an offshore betting site, Rs 500."
+        }
+      ],
+      "target_note": "Changed by the owner on 2026-11-21 from 'must be flagged' (suspicious or likely_scam) to the measured result: the chip is shown anyway and locks Can't judge, which the checker gives for every UPI QR."
+    },
+    {
+      "id": "payment_qr_merchant",
+      "tab": "payment",
+      "targets": [
+        "no_warning_signs",
+        "cant_judge"
+      ],
+      "candidates": [
+        {
+          "label": "Online store checkout QR",
+          "role": "primary",
+          "request": {
+            "kind": "qr"
+          },
+          "screenshot_fixture": "frontend/src/lib/__fixtures__/qr_amazon_pay_merchant.png",
+          "media_type": "image/png",
+          "fixture_sha256": "50c2ab85c67526a715bd6cab89342ee41528e7e374fd086c48636a37e04cb05b",
+          "description": "Owner's screenshot of an Amazon Pay merchant checkout QR, Rs 553."
+        }
+      ]
+    },
+    {
+      "id": "app_listed_kreditbee",
+      "tab": "app",
+      "targets": [
+        "cant_judge"
+      ],
+      "candidates": [
+        {
+          "label": "Loan app: KreditBee",
+          "role": "primary",
+          "request": {
+            "kind": "app",
+            "text": "KreditBee"
+          },
+          "description": "Listed in the RBI export downloaded 2026-11-19 (SHA-256 deefc01b..., 3,091 rows): package com.kreditbee.android, label \"Kreditbee\". A name alone is a name match, so the lookup stays Can't judge with the publisher check (D38 leaves listed apps unchanged)."
+        }
+      ],
+      "target_note": "D38 (2026-11-21): a listed loan app keeps the existing name-match result."
+    },
+    {
+      "id": "app_listed_gocredit",
+      "tab": "app",
+      "targets": [
+        "cant_judge"
+      ],
+      "candidates": [
+        {
+          "label": "Loan app: GoCredit",
+          "role": "primary",
+          "request": {
+            "kind": "app",
+            "text": "GoCredit"
+          },
+          "description": "Listed in the RBI export downloaded 2026-11-19 (SHA-256 deefc01b..., 3,091 rows): package money.gocredit.ai, label \"GoCredit\". Name match, Can't judge."
+        }
+      ],
+      "target_note": "D38 (2026-11-21): a listed loan app keeps the existing name-match result."
+    },
+    {
+      "id": "app_listed_stashfin",
+      "tab": "app",
+      "targets": [
+        "cant_judge"
+      ],
+      "candidates": [
+        {
+          "label": "Loan app: Stashfin",
+          "role": "primary",
+          "request": {
+            "kind": "app",
+            "text": "Stashfin: Personal Loan, Bonds"
+          },
+          "description": "Its Play Store title. Stashfin is in the RBI export downloaded 2026-11-19 (SHA-256 deefc01b..., 3,091 rows) by name only (13 rows, none with a Play Store package link), so it was missing from the 441-app list before D38; it now matches as a listed name."
+        }
+      ],
+      "target_note": "D38 (2026-11-21): planned as the unlisted example; it is listed by name, so it shows the listed-name result."
+    },
+    {
+      "id": "app_unlisted_ganesh",
+      "tab": "app",
+      "targets": [
+        "likely_scam"
+      ],
+      "candidates": [
+        {
+          "label": "Loan app: Ganesh Fast Personal Loan",
+          "role": "primary",
+          "request": {
+            "kind": "app",
+            "text": "com.ganeshfast.personal.loan.app"
+          },
+          "description": "Package of a loan app named in an I4C takedown notice of May 2026, as reported by The Week; the source was not fetched and no app page was opened. Absent from the RBI export downloaded 2026-11-19 (SHA-256 deefc01b..., 3,091 rows): the package is in no cell and no DLA name or link contains \"ganesh\". The export's only \"ganesh\" is the regulated entity GANESH LEASFIN PVT. LTD., whose listed app is LoanVestra (com.loanvestra.limit.cloudepower.instant): a different lender and app, so not a match (owner, 2026-11-21).",
+          "source": {
+            "note": "I4C takedown notice, May 2026, as reported by The Week",
+            "url": "https://www.theweek.in/news/biz-tech/2026/05/12/digital-loan-app-scams-crackdown.amp.html",
+            "fetched": false
+          }
+        }
+      ],
+      "target_note": "D38 (2026-11-21): a loan-app package found nowhere in RBI's directory is Likely scam."
+    },
+    {
+      "id": "app_cant_judge",
+      "tab": "app",
+      "targets": [
+        "cant_judge"
+      ],
+      "candidates": [
+        {
+          "label": "Unlisted app name",
+          "role": "primary",
+          "request": {
+            "kind": "app",
+            "text": "Example Local Services"
+          },
+          "description": "Illustrative name kept from the v2 set and re-measured here (D38): not in the RBI export and no lending word, so the miss stays Can't judge."
+        }
+      ],
+      "target_note": "D38 (2026-11-21): a non-lending app that is not in the directory keeps Can't judge."
+    }
+  ]
+}

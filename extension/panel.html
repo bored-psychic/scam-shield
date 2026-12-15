@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scam Shield</title><link rel="stylesheet" href="ui.css"></head>
+<body class="panel"><header><svg width="30" height="34" viewBox="0 0 30 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 2 27 7v9c0 8-7 13-12 16C10 29 3 24 3 16V7Z"/><path d="m9 16 4 4 8-9"/></svg><div><h1>Scam Shield</h1><small>Local check · 127.0.0.1</small></div><button id="new" aria-label="New check" title="New check">＋</button><button id="options" aria-label="Options" title="Options">⚙︎</button></header>
+<main><section id="empty"><h2>Check it before you act.</h2><p>Scam Shield reads only what you hand over, and only when you ask.</p><ol><li>Select text and right-click “Check this text with Scam Shield”.</li><li>Right-click a link and choose “Check this link”. The link is not opened.</li><li>In Gmail, choose “Check this email”.</li><li><span id="page-how-to">Right-click any page, then Check this page with Scam Shield.</span></li></ol><button id="page" disabled>Check this page</button></section>
+<section aria-live="polite"><aside id="stale" class="glass" hidden><p id="stale-message"></p><p id="page-access" class="note" hidden></p><div class="stale-actions"><button id="check-current" class="primary">Check this page</button><button id="show-anyway">Show anyway</button></div></aside>
+<div id="result" hidden><div id="exhibit" class="exhibit"><small id="stamp"></small><div id="excerpt"><div id="excerpt-title" hidden></div><div id="excerpt-source" hidden></div><div id="excerpt-body" hidden></div></div></div>
+<div id="reading" hidden><small>●　<span id="reading-label">Reading the page text</span></small><i></i><i></i><i></i></div>
+<article class="glass" id="verdict" hidden>
+<div id="verdict-summary"><div class="meta"><strong id="level"></strong><small id="checked-on" hidden></small></div><h2 id="sentence"></h2>
+<p id="page-scope" hidden>Page checks look at the site address and the shop's refund and delivery terms.</p>
+<p id="registration-age" class="note" hidden>Registration age was looked up for this site.</p>
+<div id="risk" hidden title="Higher means more warning signs; not a percentage.">
+<label for="risk-meter">Risk score</label> <strong id="risk-value"></strong>
+<meter id="risk-meter" min="0" max="100" low="29" high="69" optimum="0"></meter>
+<span>Out of 100 · counts signs</span>
+</div><small id="found" hidden></small></div>
+<button id="retry" hidden>Retry</button>
+<footer id="actions" hidden><div class="verdict-actions">
+<button id="full-result" hidden>Open full result</button>
+<button id="copy" class="icon-button" aria-label="Copy result" title="Copy result"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+<button id="again" class="icon-button" aria-label="Check again" title="Check again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v5h-5m5 0a8 8 0 1 0 0 6"/></svg></button>
+</div><p id="full-status" role="status" hidden></p></footer>
+</article>
+<div id="details"></div><div id="tools" hidden>
+<button id="matches" aria-expanded="false" aria-controls="evidence"></button><ul id="evidence" hidden></ul>
+</div></div></section>
+<p class="note">Scam Shield checks what you selected. It cannot confirm that something is safe.</p>
+<section id="chat" hidden><small>Ask about this check</small><div id="history" role="log" aria-live="polite"></div></section></main>
+<footer>
+<div id="quick-questions" role="group" aria-label="Suggested questions" hidden>
+<button type="button" id="ask-why">Why was it flagged?</button>
+<button type="button" id="ask-next">What should I do now?</button>
+<button type="button" id="ask-paid">I already paid or shared details</button>
+</div>
+<form id="follow" class="glass"><textarea id="paste" aria-label="Text to check" placeholder="Paste text to check…" rows="2" maxlength="20000" autocomplete="off"></textarea><textarea id="question" aria-label="Your question" placeholder="Ask about this check" rows="2" maxlength="1000" autocomplete="off" hidden disabled></textarea><div class="controls"><div role="group" aria-label="Composer mode"><button id="check-mode" type="button" aria-pressed="true">Check</button><button id="ask-mode" type="button" aria-pressed="false" aria-describedby="hint" disabled>Ask</button></div><button type="button" id="payment">As payment</button><button type="button" class="send primary" id="submit" aria-label="Check pasted text">↑</button><button class="send primary" id="ask" aria-label="Send question" hidden disabled>↑</button></div></form><p id="hint">Run a check to ask a question.</p></footer>
+<script type="module" src="panel.js"></script></body></html>

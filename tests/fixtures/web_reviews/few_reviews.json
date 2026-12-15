@@ -1,0 +1,28 @@
+{
+  "status_code": 20000,
+  "tasks": [
+    {
+      "status_code": 20000,
+      "result": [
+        {
+          "items": [
+            {
+              "type": "organic",
+              "title": "Read Customer Service Reviews of msretro.com",
+              "website_name": "Trustpilot",
+              "breadcrumb": "https://trustpilot.com › review › msretro.com",
+              "rating": {
+                "value": 1,
+                "votes_count": 4,
+                "rating_max": 5
+              },
+              "links": null,
+              "url": null,
+              "domain": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

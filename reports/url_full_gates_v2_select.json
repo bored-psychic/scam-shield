@@ -1,0 +1,241 @@
+{
+ "host_val": {
+  "threshold(0.662)": 0.662,
+  "benign tranco": 0.043052837573385516,
+  "benign ealvaradob": 0.0558891454965358,
+  "recall ealvaradob phishing": 0.5366726296958855,
+  "val AUROC": 0.8447877613535919
+ },
+ "candidates": [
+  {
+   "candidate": "C1",
+   "detail": "round-1 model, per-source threshold",
+   "threshold": 0.737,
+   "benign tranco": 0.016634050880626222,
+   "benign ealvaradob": 0.04942263279445727,
+   "recall ealvaradob phishing": 0.7018485390578414,
+   "val AUROC": 0.9438902184928142
+  },
+  {
+   "candidate": "C2",
+   "detail": "path-shape features",
+   "threshold": 0.739,
+   "benign tranco": 0.015655577299412915,
+   "benign ealvaradob": 0.04988452655889145,
+   "recall ealvaradob phishing": 0.6768038163387,
+   "val AUROC": 0.922036261847961
+  },
+  {
+   "candidate": "C3",
+   "detail": "C2, benign weight x1.5",
+   "threshold": 0.679,
+   "benign tranco": 0.014187866927592954,
+   "benign ealvaradob": 0.04988452655889145,
+   "recall ealvaradob phishing": 0.6636851520572451,
+   "val AUROC": 0.9230587888944568
+  },
+  {
+   "candidate": "C3",
+   "detail": "C2, benign weight x2",
+   "threshold": 0.626,
+   "benign tranco": 0.015166340508806261,
+   "benign ealvaradob": 0.04942263279445727,
+   "recall ealvaradob phishing": 0.6660703637447823,
+   "val AUROC": 0.9222209329951875
+  },
+  {
+   "candidate": "C3",
+   "detail": "C2, benign weight x3",
+   "threshold": 0.515,
+   "benign tranco": 0.01614481409001957,
+   "benign ealvaradob": 0.04988452655889145,
+   "recall ealvaradob phishing": 0.667262969588551,
+   "val AUROC": 0.9220614088588032
+  },
+  {
+   "candidate": "C4",
+   "detail": "C3 x3.0 + leaves 31, min leaf 20, l2 1.0 (CV)",
+   "threshold": 0.547,
+   "benign tranco": 0.013209393346379647,
+   "benign ealvaradob": 0.04849884526558892,
+   "recall ealvaradob phishing": 0.654144305307096,
+   "val AUROC": 0.9222363045482939
+  }
+ ],
+ "c4_cv": [
+  {
+   "leaves": 7,
+   "min_samples_leaf": 20,
+   "l2": 1.0,
+   "threshold": 0.559,
+   "benign tranco": 0.008778840742824985,
+   "benign ealvaradob": 0.049916897506925205,
+   "recall ealvaradob phishing": 0.6321716824125634,
+   "oof AUROC": 0.908197717612652
+  },
+  {
+   "leaves": 7,
+   "min_samples_leaf": 50,
+   "l2": 1.0,
+   "threshold": 0.547,
+   "benign tranco": 0.009791783905458639,
+   "benign ealvaradob": 0.049806094182825486,
+   "recall ealvaradob phishing": 0.6399924920227742,
+   "oof AUROC": 0.9091699590921439
+  },
+  {
+   "leaves": 7,
+   "min_samples_leaf": 100,
+   "l2": 1.0,
+   "threshold": 0.541,
+   "benign tranco": 0.010185706246482837,
+   "benign ealvaradob": 0.0481994459833795,
+   "recall ealvaradob phishing": 0.6410561221297628,
+   "oof AUROC": 0.9091188535292227
+  },
+  {
+   "leaves": 15,
+   "min_samples_leaf": 20,
+   "l2": 1.0,
+   "threshold": 0.592,
+   "benign tranco": 0.008441193021947102,
+   "benign ealvaradob": 0.04997229916897507,
+   "recall ealvaradob phishing": 0.6363636363636364,
+   "oof AUROC": 0.9110556685140722
+  },
+  {
+   "leaves": 15,
+   "min_samples_leaf": 50,
+   "l2": 1.0,
+   "threshold": 0.59,
+   "benign tranco": 0.008328643781654474,
+   "benign ealvaradob": 0.049916897506925205,
+   "recall ealvaradob phishing": 0.6366764687480448,
+   "oof AUROC": 0.9103747602710067
+  },
+  {
+   "leaves": 15,
+   "min_samples_leaf": 100,
+   "l2": 1.0,
+   "threshold": 0.593,
+   "benign tranco": 0.008497467642093416,
+   "benign ealvaradob": 0.04969529085872576,
+   "recall ealvaradob phishing": 0.6381154977163236,
+   "oof AUROC": 0.9111294295345143
+  },
+  {
+   "leaves": 31,
+   "min_samples_leaf": 20,
+   "l2": 1.0,
+   "threshold": 0.606,
+   "benign tranco": 0.008103545301069218,
+   "benign ealvaradob": 0.049806094182825486,
+   "recall ealvaradob phishing": 0.643621347681912,
+   "oof AUROC": 0.9115436451131617
+  },
+  {
+   "leaves": 31,
+   "min_samples_leaf": 50,
+   "l2": 1.0,
+   "threshold": 0.611,
+   "benign tranco": 0.008328643781654474,
+   "benign ealvaradob": 0.04975069252077562,
+   "recall ealvaradob phishing": 0.6401801914534193,
+   "oof AUROC": 0.9113602495295026
+  },
+  {
+   "leaves": 31,
+   "min_samples_leaf": 100,
+   "l2": 1.0,
+   "threshold": 0.608,
+   "benign tranco": 0.008610016882386044,
+   "benign ealvaradob": 0.04997229916897507,
+   "recall ealvaradob phishing": 0.6381154977163236,
+   "oof AUROC": 0.9111000301024753
+  },
+  {
+   "leaves": 7,
+   "min_samples_leaf": 50,
+   "l2": 5.0,
+   "threshold": 0.554,
+   "benign tranco": 0.009172763083849183,
+   "benign ealvaradob": 0.04797783933518006,
+   "recall ealvaradob phishing": 0.6341738096727774,
+   "oof AUROC": 0.9086135427671912
+  },
+  {
+   "leaves": 15,
+   "min_samples_leaf": 50,
+   "l2": 5.0,
+   "threshold": 0.604,
+   "benign tranco": 0.007709622960045019,
+   "benign ealvaradob": 0.04997229916897507,
+   "recall ealvaradob phishing": 0.6336107113808421,
+   "oof AUROC": 0.9101992833116621
+  },
+  {
+   "leaves": 31,
+   "min_samples_leaf": 50,
+   "l2": 5.0,
+   "threshold": 0.614,
+   "benign tranco": 0.008441193021947102,
+   "benign ealvaradob": 0.04986149584487535,
+   "recall ealvaradob phishing": 0.6371770005630983,
+   "oof AUROC": 0.9112174522881707
+  }
+ ],
+ "chosen": {
+  "candidate": "C1",
+  "detail": "round-1 model, per-source threshold",
+  "threshold": 0.737,
+  "features": "C1",
+  "benign_mult": null,
+  "hgb_overrides": {}
+ },
+ "top_tld": [
+  "com",
+  "org",
+  "net",
+  "cn",
+  "ru",
+  "uk",
+  "edu",
+  "ca",
+  "top",
+  "de",
+  "br",
+  "jp",
+  "io",
+  "",
+  "info",
+  "gov",
+  "in",
+  "au",
+  "xyz",
+  "fr",
+  "pl",
+  "it",
+  "shop",
+  "co",
+  "icu",
+  "nl",
+  "us",
+  "club",
+  "eu",
+  "tv",
+  "mx",
+  "es",
+  "cc",
+  "ci",
+  "tk",
+  "me",
+  "za",
+  "biz",
+  "cz",
+  "asia"
+ ],
+ "n": {
+  "train": 45917,
+  "val": 5886
+ }
+}

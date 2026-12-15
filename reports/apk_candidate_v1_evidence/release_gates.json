@@ -1,0 +1,100 @@
+{
+  "backend": {
+    "baseline": {
+      "count": 3114,
+      "environment": {
+        "offline": true,
+        "text_head": "baseline"
+      },
+      "exit_code": 0,
+      "path": "data/reference/apk_benchmark/cache_lv7/freeze_evidence/backend-baseline.log",
+      "sha256": "0874d718e824d984b8fbfa527cadf705729f051c80e47b4f76d2a02a6bd36899",
+      "tested_commit": "cfa1714dcdd7dcd4d963b05cd4ede916ce8c248b"
+    },
+    "default": {
+      "count": 3114,
+      "environment": {
+        "offline": true,
+        "text_head": "default"
+      },
+      "exit_code": 0,
+      "path": "data/reference/apk_benchmark/cache_lv7/freeze_evidence/backend-default.log",
+      "sha256": "36a26d6c7173c874dfd241c29b43dc38bc6b3a20153e7969022563098ef29021",
+      "tested_commit": "cfa1714dcdd7dcd4d963b05cd4ede916ce8c248b"
+    }
+  },
+  "first_authorization": {
+    "reason": "First assessment of the frozen apk-candidate-v1 on the registered A family holdout",
+    "uid": 502
+  },
+  "frontend": {
+    "apps": {
+      "exit_code": 0,
+      "path": "data/reference/apk_benchmark/cache_lv7/freeze_evidence/frontend-apps.log",
+      "sha256": "7661b7245a8523fb961ddd397bb3b07721c6f819b1d3dced7c8a843e5d2ea905",
+      "tested_commit": "cfa1714dcdd7dcd4d963b05cd4ede916ce8c248b"
+    },
+    "axe": {
+      "exit_code": 0,
+      "path": "data/reference/apk_benchmark/cache_lv7/freeze_evidence/frontend-axe.log",
+      "sha256": "6c753ab8d77b40eec26b86455a2c6a9f71d31ca79f18e5ef33d91548d3754c6d",
+      "tested_commit": "cfa1714dcdd7dcd4d963b05cd4ede916ce8c248b"
+    },
+    "build": {
+      "exit_code": 0,
+      "path": "data/reference/apk_benchmark/cache_lv7/freeze_evidence/frontend-build.log",
+      "sha256": "a6738bde63dbb50fd744e70b7c98b4a865d3fb820a1da3bce50a2182ae5050e0",
+      "tested_commit": "cfa1714dcdd7dcd4d963b05cd4ede916ce8c248b"
+    },
+    "contrast": {
+      "exit_code": 0,
+      "path": "data/reference/apk_benchmark/cache_lv7/freeze_evidence/frontend-contrast.log",
+      "sha256": "7a570c166477b69b214e612ba1e7778f75522ac6252b9209d50b8cb361eaa9da",
+      "tested_commit": "cfa1714dcdd7dcd4d963b05cd4ede916ce8c248b"
+    },
+    "test": {
+      "exit_code": 0,
+      "path": "data/reference/apk_benchmark/cache_lv7/freeze_evidence/frontend-test.log",
+      "sha256": "9eb256e5726aba8898ed5ff70406f23966bd0793f138a1c337654f65627581a2",
+      "tested_commit": "cfa1714dcdd7dcd4d963b05cd4ede916ce8c248b"
+    }
+  },
+  "frontend_applicable": true,
+  "goldens": {
+    "baseline": {
+      "approved_apk_differences": [],
+      "count": 69,
+      "environment": {
+        "offline": true,
+        "text_head": "baseline"
+      },
+      "exit_code": 0,
+      "message_link_count": 69,
+      "message_link_differences": 0,
+      "network_attempts": 0,
+      "path": "data/reference/apk_benchmark/cache_lv7/freeze_evidence/message-link-baseline.log",
+      "sha256": "75f54cd4ed0b411cd6ad9184addd3be76725fd5a8c39175747ca0f95f0be6219",
+      "tested_commit": "cfa1714dcdd7dcd4d963b05cd4ede916ce8c248b"
+    },
+    "default": {
+      "approved_apk_differences": [],
+      "count": 69,
+      "environment": {
+        "offline": true,
+        "text_head": "default"
+      },
+      "exit_code": 0,
+      "message_link_count": 69,
+      "message_link_differences": 0,
+      "network_attempts": 0,
+      "path": "data/reference/apk_benchmark/cache_lv7/freeze_evidence/message-link-default.log",
+      "sha256": "36b7b6aaba8a227cd6add1630e5db6547d8c5a2e536fdeeedd8089a384830200",
+      "tested_commit": "cfa1714dcdd7dcd4d963b05cd4ede916ce8c248b"
+    }
+  },
+  "proof_exit_codes": {
+    "india": 0,
+    "upload_api": 0,
+    "wiring": 0
+  }
+}

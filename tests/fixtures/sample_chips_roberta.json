@@ -1,0 +1,472 @@
+{
+ "overlay": {
+  "level": "likely_scam",
+  "score": 0.996,
+  "reasons": [
+   {
+    "reason": "Says it is from Income Tax Department, but it was sent from a free gmail.com address.",
+    "rule_ids": [
+     "rule.email_freemail_brand"
+    ]
+   },
+   {
+    "reason": "An attachment has the .html extension. This type can carry a fake login page or malware.",
+    "rule_ids": [
+     "rule.email_risky_attachment"
+    ]
+   },
+   {
+    "reason": "Claims to be from a bank, government body or company",
+    "rule_ids": []
+   }
+  ]
+ },
+ "v1:message_no_warning_signs": {
+  "level": "no_warning_signs",
+  "score": 0.004
+ },
+ "v1:message_likely_scam": {
+  "level": "likely_scam",
+  "score": 0.997
+ },
+ "v1:message_cant_judge": {
+  "level": "cant_judge",
+  "score": null
+ },
+ "v1:message_likely_scam_extra": {
+  "level": "likely_scam",
+  "score": 0.996
+ },
+ "v1:link_no_warning_signs": {
+  "level": "no_warning_signs",
+  "score": null
+ },
+ "v1:link_likely_scam": {
+  "level": "likely_scam",
+  "score": null
+ },
+ "v1:link_cant_judge": {
+  "level": "cant_judge",
+  "score": null
+ },
+ "v1:payment_suspicious": {
+  "level": "suspicious",
+  "score": null
+ },
+ "v1:payment_likely_scam": {
+  "level": "likely_scam",
+  "score": null
+ },
+ "v1:payment_cant_judge": {
+  "level": "cant_judge",
+  "score": null
+ },
+ "v1:payment_suspicious_extra": {
+  "level": "suspicious",
+  "score": null
+ },
+ "v1:app_no_warning_signs": {
+  "level": "no_warning_signs",
+  "score": null
+ },
+ "v1:app_suspicious": {
+  "level": "suspicious",
+  "score": null
+ },
+ "v1:app_likely_scam": {
+  "level": "likely_scam",
+  "score": null
+ },
+ "v1:app_cant_judge": {
+  "level": "cant_judge",
+  "score": null
+ },
+ "v2:message_no_warning_signs": {
+  "level": "no_warning_signs",
+  "score": 0.005,
+  "risk_score": 2,
+  "reasons": []
+ },
+ "v2:message_likely_scam": {
+  "level": "likely_scam",
+  "score": 0.996,
+  "risk_score": 98,
+  "reasons": [
+   "The wording is very similar to known scam messages"
+  ]
+ },
+ "v2:message_cant_judge": {
+  "level": "cant_judge",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Too little text to judge"
+  ]
+ },
+ "v2:message_likely_scam_extra": {
+  "level": "likely_scam",
+  "score": 0.996,
+  "risk_score": 98,
+  "reasons": [
+   "Claims to be from a bank, government body or company",
+   "Pushes you to act quickly",
+   "Asks for money or payment details"
+  ]
+ },
+ "v2:link_no_warning_signs": {
+  "level": "no_warning_signs",
+  "score": null,
+  "risk_score": 0,
+  "reasons": []
+ },
+ "v2:link_likely_scam": {
+  "level": "likely_scam",
+  "score": null,
+  "risk_score": 70,
+  "reasons": [
+   "Uses the name Amazon, but the site isn't Amazon's",
+   "The link looks like known phishing links",
+   "Claims to be from a bank, government body or company"
+  ]
+ },
+ "v2:link_cant_judge": {
+  "level": "cant_judge",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Shortened link: its real destination is hidden"
+  ]
+ },
+ "v2:payment_suspicious": {
+  "level": "suspicious",
+  "score": null,
+  "risk_score": 30,
+  "reasons": [
+   "The UPI ID itself uses the word 'refund'. Refunds, prizes and KYC never require you to pay to an ID."
+  ]
+ },
+ "v2:payment_likely_scam": {
+  "level": "likely_scam",
+  "score": null,
+  "risk_score": 70,
+  "reasons": [
+   "Several signs together: the word 'refund' in the ID; the app name 'paytm' in the ID.",
+   "The UPI ID itself uses the word 'refund'. Refunds, prizes and KYC never require you to pay to an ID.",
+   "Asks for your UPI PIN to receive money (receiving money never needs a PIN)"
+  ]
+ },
+ "v2:payment_cant_judge": {
+  "level": "cant_judge",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Nothing in this ID looks wrong, but only your payment app can show who owns it."
+  ]
+ },
+ "v2:payment_suspicious_extra": {
+  "level": "suspicious",
+  "score": null,
+  "risk_score": 30,
+  "reasons": [
+   "The UPI ID itself uses the word 'refund'. Refunds, prizes and KYC never require you to pay to an ID."
+  ]
+ },
+ "v2:app_no_warning_signs": {
+  "level": "no_warning_signs",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "The supplied answers triggered no warning signs. This result applies only to those answers."
+  ]
+ },
+ "v2:app_suspicious": {
+  "level": "suspicious",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Your answer says the app file came through a message, WhatsApp or a link outside the Play Store."
+  ]
+ },
+ "v2:app_likely_scam": {
+  "level": "likely_scam",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Your answer describes an invitation, bill, KYC update, parcel or reward offered as an app file.",
+   "Your answer says the app file came through a message, WhatsApp or a link outside the Play Store.",
+   "The supplied filename contains a whole-word cue used in app-file scam pretexts."
+  ]
+ },
+ "v2:app_cant_judge": {
+  "level": "cant_judge",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Not in our list yet"
+  ]
+ },
+ "v3c:message_no_warning_signs:1": {
+  "level": "no_warning_signs",
+  "score": 0.004,
+  "risk_score": 0,
+  "reasons": []
+ },
+ "v3c:message_suspicious:1": {
+  "level": "suspicious",
+  "score": 0.007,
+  "risk_score": 30,
+  "reasons": [
+   "Asks you to share an OTP, PIN or CVV"
+  ]
+ },
+ "v3c:message_suspicious:2": {
+  "level": "no_warning_signs",
+  "score": 0.005,
+  "risk_score": 2,
+  "reasons": []
+ },
+ "v3c:message_likely_scam:1": {
+  "level": "likely_scam",
+  "score": 0.997,
+  "risk_score": 100,
+  "reasons": [
+   "Uses the name SBI, but the site isn't SBI's",
+   "The link looks like known phishing links",
+   "Claims to be from a bank, government body or company"
+  ]
+ },
+ "v3c:message_cant_judge:1": {
+  "level": "no_warning_signs",
+  "score": 0.004,
+  "risk_score": 0,
+  "reasons": []
+ },
+ "v3c:message_cant_judge:2": {
+  "level": "cant_judge",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Too little text to judge"
+  ]
+ },
+ "v3c:email_no_warning_signs:1": {
+  "level": "no_warning_signs",
+  "score": 0.004,
+  "risk_score": 0,
+  "reasons": []
+ },
+ "v3c:email_no_warning_signs:2": {
+  "level": "no_warning_signs",
+  "score": 0.005,
+  "risk_score": 2,
+  "reasons": []
+ },
+ "v3c:email_suspicious:1": {
+  "level": "suspicious",
+  "score": 0.008,
+  "risk_score": 30,
+  "reasons": [
+   "Asks you to share an OTP, PIN or CVV"
+  ]
+ },
+ "v3c:email_likely_scam:1": {
+  "level": "likely_scam",
+  "score": 0.997,
+  "risk_score": 100,
+  "reasons": [
+   "Uses the name SBI, but the site isn't SBI's",
+   "The link looks like known phishing links",
+   "Claims to be from a bank, government body or company"
+  ]
+ },
+ "v3c:email_cant_judge:1": {
+  "level": "no_warning_signs",
+  "score": 0.005,
+  "risk_score": 2,
+  "reasons": []
+ },
+ "v3c:email_cant_judge:2": {
+  "level": "cant_judge",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Too little text to judge"
+  ]
+ },
+ "v3c:payment_qr_gambling:1": {
+  "level": "cant_judge",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Payment details were decoded. The recipient identity is not verified."
+  ]
+ },
+ "v3c:payment_qr_merchant:1": {
+  "level": "cant_judge",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Payment details were decoded. The recipient identity is not verified."
+  ]
+ },
+ "v3c:app_listed_kreditbee:1": {
+  "level": "cant_judge",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Not in our list yet"
+  ]
+ },
+ "v3c:app_listed_gocredit:1": {
+  "level": "cant_judge",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Not in our list yet"
+  ]
+ },
+ "v3c:app_listed_stashfin:1": {
+  "level": "cant_judge",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Not in our list yet"
+  ]
+ },
+ "v3c:app_unlisted_ganesh:1": {
+  "level": "likely_scam",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Not found in RBI's directory of digital lending apps."
+  ]
+ },
+ "v3c:app_cant_judge:1": {
+  "level": "cant_judge",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Not in our list yet"
+  ]
+ },
+ "v3:message_no_warning_signs": {
+  "level": "no_warning_signs",
+  "score": 0.004,
+  "risk_score": 0,
+  "reasons": []
+ },
+ "v3:message_suspicious": {
+  "level": "suspicious",
+  "score": 0.007,
+  "risk_score": 30,
+  "reasons": [
+   "Asks you to share an OTP, PIN or CVV"
+  ]
+ },
+ "v3:message_likely_scam": {
+  "level": "likely_scam",
+  "score": 0.997,
+  "risk_score": 100,
+  "reasons": [
+   "Uses the name SBI, but the site isn't SBI's",
+   "The link looks like known phishing links",
+   "Claims to be from a bank, government body or company"
+  ]
+ },
+ "v3:message_cant_judge": {
+  "level": "cant_judge",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Too little text to judge"
+  ]
+ },
+ "v3:email_no_warning_signs": {
+  "level": "no_warning_signs",
+  "score": 0.004,
+  "risk_score": 0,
+  "reasons": []
+ },
+ "v3:email_suspicious": {
+  "level": "suspicious",
+  "score": 0.008,
+  "risk_score": 30,
+  "reasons": [
+   "Asks you to share an OTP, PIN or CVV"
+  ]
+ },
+ "v3:email_likely_scam": {
+  "level": "likely_scam",
+  "score": 0.997,
+  "risk_score": 100,
+  "reasons": [
+   "Uses the name SBI, but the site isn't SBI's",
+   "The link looks like known phishing links",
+   "Claims to be from a bank, government body or company"
+  ]
+ },
+ "v3:email_cant_judge": {
+  "level": "cant_judge",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Too little text to judge"
+  ]
+ },
+ "v3:payment_qr_merchant": {
+  "level": "cant_judge",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Payment details were decoded. The recipient identity is not verified."
+  ]
+ },
+ "v3:payment_qr_gambling": {
+  "level": "cant_judge",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Payment details were decoded. The recipient identity is not verified."
+  ]
+ },
+ "v3:app_listed_kreditbee": {
+  "level": "cant_judge",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Not in our list yet"
+  ]
+ },
+ "v3:app_listed_gocredit": {
+  "level": "cant_judge",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Not in our list yet"
+  ]
+ },
+ "v3:app_listed_stashfin": {
+  "level": "cant_judge",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Not in our list yet"
+  ]
+ },
+ "v3:app_unlisted_ganesh": {
+  "level": "likely_scam",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Not found in RBI's directory of digital lending apps."
+  ]
+ },
+ "v3:app_cant_judge": {
+  "level": "cant_judge",
+  "score": null,
+  "risk_score": null,
+  "reasons": [
+   "Not in our list yet"
+  ]
+ }
+}

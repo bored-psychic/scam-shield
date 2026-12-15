@@ -1,0 +1,12 @@
+# HTTPS for the site; the certificate is fetched and renewed automatically. Uploads (screenshots, APKs) pass through unchanged.
+{$SITE_HOST} {
+	encode gzip
+	reverse_proxy app:7860
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	log {
+		output discard
+	}
+}

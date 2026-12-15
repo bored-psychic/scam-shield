@@ -1,0 +1,895 @@
+[
+  {
+    "label": "miss",
+    "provenance": "Synthetic inputs; B1a pure engine output, no model inference",
+    "request": {
+      "kind": "app",
+      "text": "com.example.synthetic"
+    },
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "app",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.catalog_miss",
+          "module": "apps",
+          "effect": "unknown",
+          "title": "Not in our list yet",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Catalog lookup",
+          "source": "Local catalog",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Not in our list yet"
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App lookup",
+        "facts": [
+          {
+            "key": "catalog",
+            "label": "Catalog lookup",
+            "value": "Not in our list yet",
+            "effect": "unknown",
+            "why": null,
+            "status": "ok",
+            "source": "This app is not in the list held on this device",
+            "sent": null
+          },
+          {
+            "key": "query_type",
+            "label": "Lookup input type",
+            "value": "package",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "rbi",
+            "label": "Local RBI list",
+            "value": "RBI list not checked",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "takedown_list",
+            "label": "Loan-app takedown list",
+            "value": "Not on the list",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Local takedown list, reviewed 2026-12-10",
+            "sent": null
+          }
+        ],
+        "note": "Only the supplied lookup string was checked against the local app list and any readable supplied RBI copy. No file was analysed. Names can be copied. The app has not been verified."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "suspicious",
+    "provenance": "Synthetic inputs; B1a pure engine output, no model inference",
+    "request": {
+      "kind": "apk",
+      "delivery_source": "whatsapp",
+      "context": "other"
+    },
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "apk",
+      "level": "suspicious",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.delivery",
+          "module": "apps",
+          "effect": "caution",
+          "title": "Your answer says the app file came through a message, WhatsApp or a link outside the Play Store.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "File delivery",
+          "source": "Supplied answers",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Your answer says the app file came through a message, WhatsApp or a link outside the Play Store."
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation.",
+        "Do not install a file received through a message or an unfamiliar link.",
+        "If you installed an unexpected app and shared payment details, disconnect from the internet, contact your bank and call 1930."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App questionnaire",
+        "facts": [],
+        "note": "No file was analysed. This check uses only the supplied answers and optional filename. It does not verify the app, package, manifest or certificate."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "likely",
+    "provenance": "Synthetic inputs; B1a pure engine output, no model inference",
+    "request": {
+      "kind": "apk",
+      "delivery_source": "whatsapp",
+      "context": "kyc",
+      "file_name": "Example KYC.apk"
+    },
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "apk",
+      "level": "likely_scam",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.ap11_context",
+          "module": "apps",
+          "effect": "danger",
+          "title": "Your answer describes an invitation, bill, KYC update, parcel or reward offered as an app file.",
+          "detail": "This supplied purpose matches a known app-file scam pretext; no file contents were examined.",
+          "quote": null,
+          "span": null,
+          "tag": "App-file pretext",
+          "source": "Supplied answers",
+          "sent": null
+        },
+        {
+          "id": "apps.delivery",
+          "module": "apps",
+          "effect": "caution",
+          "title": "Your answer says the app file came through a message, WhatsApp or a link outside the Play Store.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "File delivery",
+          "source": "Supplied answers",
+          "sent": null
+        },
+        {
+          "id": "apps.ap11_filename",
+          "module": "apps",
+          "effect": "caution",
+          "title": "The supplied filename contains a whole-word cue used in app-file scam pretexts.",
+          "detail": "A filename is only a warning sign; it does not establish what a file contains.",
+          "quote": null,
+          "span": null,
+          "tag": "Filename cue",
+          "source": "Supplied answers",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Your answer describes an invitation, bill, KYC update, parcel or reward offered as an app file.",
+        "Your answer says the app file came through a message, WhatsApp or a link outside the Play Store.",
+        "The supplied filename contains a whole-word cue used in app-file scam pretexts."
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation.",
+        "Do not install a file received through a message or an unfamiliar link.",
+        "If you installed an unexpected app and shared payment details, disconnect from the internet, contact your bank and call 1930."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App questionnaire",
+        "facts": [],
+        "note": "No file was analysed. This check uses only the supplied answers and optional filename. It does not verify the app, package, manifest or certificate."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "no-warning",
+    "provenance": "Synthetic inputs; B1a pure engine output, no model inference",
+    "request": {
+      "kind": "apk",
+      "delivery_source": "play_store",
+      "context": "other"
+    },
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "apk",
+      "level": "no_warning_signs",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.answers_only",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "The supplied answers triggered no warning signs. This result applies only to those answers.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Supplied answers",
+          "source": "Supplied answers",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "The supplied answers triggered no warning signs. This result applies only to those answers."
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App questionnaire",
+        "facts": [],
+        "note": "No file was analysed. This check uses only the supplied answers and optional filename. It does not verify the app, package, manifest or certificate."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "unknown",
+    "provenance": "Synthetic inputs; B1a pure engine output, no model inference",
+    "request": {
+      "kind": "apk",
+      "delivery_source": "unknown",
+      "context": "unknown"
+    },
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "apk",
+      "level": "no_warning_signs",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.answers_only",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "The supplied answers triggered no warning signs. This result applies only to those answers.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Supplied answers",
+          "source": "Supplied answers",
+          "sent": null
+        },
+        {
+          "id": "apps.source_unknown",
+          "module": "apps",
+          "effect": "unknown",
+          "title": "The delivery source is unknown. Neither the source nor the app has been verified.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Unknown source",
+          "source": "Supplied answers",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "The supplied answers triggered no warning signs. This result applies only to those answers.",
+        "The delivery source is unknown. Neither the source nor the app has been verified."
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App questionnaire",
+        "facts": [],
+        "note": "No file was analysed. This check uses only the supplied answers and optional filename. It does not verify the app, package, manifest or certificate."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "rbi-listed",
+    "provenance": "Synthetic local RBI copy; pure engine output",
+    "request": {
+      "kind": "app",
+      "text": "Example Lender"
+    },
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "app",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.catalog_miss",
+          "module": "apps",
+          "effect": "unknown",
+          "title": "Not in our list yet",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Catalog lookup",
+          "source": "Local catalog",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Not in our list yet"
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation.",
+        "Confirm that the publisher name on the Play Store matches the lender before installing.",
+        "Entering the package name gives a stronger check than the app name alone."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App lookup",
+        "facts": [
+          {
+            "key": "catalog",
+            "label": "Catalog lookup",
+            "value": "Not in our list yet",
+            "effect": "unknown",
+            "why": null,
+            "status": "ok",
+            "source": "This app is not in the list held on this device",
+            "sent": null
+          },
+          {
+            "key": "query_type",
+            "label": "Lookup input type",
+            "value": "name",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "rbi",
+            "label": "Local RBI list",
+            "value": "Recognised: listed in RBI's directory of lending apps deployed by regulated entities.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Source: RBI directory copy",
+            "sent": null
+          },
+          {
+            "key": "takedown_list",
+            "label": "Loan-app takedown list",
+            "value": "Not on the list",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Local takedown list, reviewed 2026-12-10",
+            "sent": null
+          }
+        ],
+        "note": "Only the supplied lookup string was checked against the local app list and any readable supplied RBI copy. No file was analysed. Names can be copied. The app has not been verified."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "rbi-unlisted",
+    "provenance": "Synthetic local RBI copy; pure engine output",
+    "request": {
+      "kind": "app",
+      "text": "Other Example"
+    },
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "app",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.catalog_miss",
+          "module": "apps",
+          "effect": "unknown",
+          "title": "Not in our list yet",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Catalog lookup",
+          "source": "Local catalog",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Not in our list yet"
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App lookup",
+        "facts": [
+          {
+            "key": "catalog",
+            "label": "Catalog lookup",
+            "value": "Not in our list yet",
+            "effect": "unknown",
+            "why": null,
+            "status": "ok",
+            "source": "This app is not in the list held on this device",
+            "sent": null
+          },
+          {
+            "key": "query_type",
+            "label": "Lookup input type",
+            "value": "name",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "rbi",
+            "label": "Local RBI list",
+            "value": "Not found in the supplied RBI copy. RBI's directory lists digital lending apps only; an unlisted loan app is a major warning sign.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Source: RBI directory copy",
+            "sent": null
+          },
+          {
+            "key": "takedown_list",
+            "label": "Loan-app takedown list",
+            "value": "Not on the list",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Local takedown list, reviewed 2026-12-10",
+            "sent": null
+          }
+        ],
+        "note": "Only the supplied lookup string was checked against the local app list and any readable supplied RBI copy. No file was analysed. Names can be copied. The app has not been verified."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "rbi-unlisted-lending",
+    "provenance": "Synthetic local RBI copy; pure engine output",
+    "request": {
+      "kind": "app",
+      "text": "Example Instant Loan"
+    },
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "app",
+      "level": "likely_scam",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.rbi_unlisted_lending",
+          "module": "apps",
+          "effect": "danger",
+          "title": "Not found in RBI's directory of digital lending apps.",
+          "detail": "RBI asks borrowers to check this directory before using a loan app; an unlisted loan app is a major warning sign.",
+          "quote": null,
+          "span": null,
+          "tag": "RBI directory",
+          "source": "Source: RBI directory copy",
+          "sent": null
+        },
+        {
+          "id": "apps.catalog_miss",
+          "module": "apps",
+          "effect": "unknown",
+          "title": "Not in our list yet",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Catalog lookup",
+          "source": "Local catalog",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Not found in RBI's directory of digital lending apps."
+      ],
+      "advice": [
+        "Do not borrow through this app, or share documents, contacts or photos with it, unless you find it in RBI's directory of digital lending apps.",
+        "Install apps only from the Play Store, and check the publisher name before installation.",
+        "Do not install a file received through a message or an unfamiliar link.",
+        "If you installed an unexpected app and shared payment details, disconnect from the internet, contact your bank and call 1930."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App lookup",
+        "facts": [
+          {
+            "key": "catalog",
+            "label": "Catalog lookup",
+            "value": "Not in our list yet",
+            "effect": "unknown",
+            "why": null,
+            "status": "ok",
+            "source": "This app is not in the list held on this device",
+            "sent": null
+          },
+          {
+            "key": "query_type",
+            "label": "Lookup input type",
+            "value": "name",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "rbi",
+            "label": "Local RBI list",
+            "value": "Not found in the supplied RBI copy. RBI's directory lists digital lending apps only; an unlisted loan app is a major warning sign.",
+            "effect": "danger",
+            "why": null,
+            "status": "ok",
+            "source": "Source: RBI directory copy",
+            "sent": null
+          },
+          {
+            "key": "lending_words",
+            "label": "Lending wording",
+            "value": "loan",
+            "effect": "caution",
+            "why": "Whole words only: loan, cash, credit, rupee, lend and their plural or -er / -ing forms, udhaar, karz.",
+            "status": "ok",
+            "source": "Supplied lookup string",
+            "sent": null
+          },
+          {
+            "key": "takedown_list",
+            "label": "Loan-app takedown list",
+            "value": "Not on the list",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Local takedown list, reviewed 2026-12-10",
+            "sent": null
+          }
+        ],
+        "note": "Only the supplied lookup string was checked against the local app list and any readable supplied RBI copy. No file was analysed. Names can be copied. The app has not been verified."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "rbi-package",
+    "provenance": "Synthetic local RBI copy; pure engine output",
+    "request": {
+      "kind": "app",
+      "text": "org.example.lender"
+    },
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "app",
+      "level": "no_warning_signs",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.rbi_package",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "No warning signs found",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "RBI package lookup",
+          "source": "Supplied RBI copy",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "No warning signs found"
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App lookup",
+        "facts": [
+          {
+            "key": "catalog",
+            "label": "Catalog lookup",
+            "value": "Not in our list yet",
+            "effect": "unknown",
+            "why": null,
+            "status": "ok",
+            "source": "This app is not in the list held on this device",
+            "sent": null
+          },
+          {
+            "key": "query_type",
+            "label": "Lookup input type",
+            "value": "package",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "rbi",
+            "label": "Local RBI list",
+            "value": "Recognised: listed in RBI's directory of lending apps deployed by regulated entities.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Source: RBI directory copy",
+            "sent": null
+          },
+          {
+            "key": "takedown_list",
+            "label": "Loan-app takedown list",
+            "value": "Not on the list",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Local takedown list, reviewed 2026-12-10",
+            "sent": null
+          }
+        ],
+        "note": "Only the supplied lookup string was checked against the local app list and any readable supplied RBI copy. No file was analysed. Names can be copied. The app has not been verified."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "rbi-dated",
+    "provenance": "Synthetic local RBI copy; pure engine output",
+    "request": {
+      "kind": "app",
+      "text": "Example Lender"
+    },
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "app",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.catalog_miss",
+          "module": "apps",
+          "effect": "unknown",
+          "title": "Not in our list yet",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Catalog lookup",
+          "source": "Local catalog",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Not in our list yet"
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation.",
+        "Confirm that the publisher name on the Play Store matches the lender before installing.",
+        "Entering the package name gives a stronger check than the app name alone."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App lookup",
+        "facts": [
+          {
+            "key": "catalog",
+            "label": "Catalog lookup",
+            "value": "Not in our list yet",
+            "effect": "unknown",
+            "why": null,
+            "status": "ok",
+            "source": "This app is not in the list held on this device",
+            "sent": null
+          },
+          {
+            "key": "query_type",
+            "label": "Lookup input type",
+            "value": "name",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "rbi",
+            "label": "Local RBI list",
+            "value": "Recognised: listed in RBI's directory of lending apps deployed by regulated entities.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Source: RBI directory, updated 2026-11-07",
+            "sent": null
+          },
+          {
+            "key": "takedown_list",
+            "label": "Loan-app takedown list",
+            "value": "Not on the list",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Local takedown list, reviewed 2026-12-10",
+            "sent": null
+          }
+        ],
+        "note": "Only the supplied lookup string was checked against the local app list and any readable supplied RBI copy. No file was analysed. Names can be copied. The app has not been verified."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  }
+]

@@ -1,0 +1,19 @@
+{
+ "manifest_bytes": 83093,
+ "evidence_files": 46,
+ "protected_files_hashed": 43,
+ "branch": "roberta-prep",
+ "head": "9bc3dcffbac5e13eeeaadb71bf10ea5a4f621c42",
+ "tracked_files_modified_outside_frontend": [],
+ "diff_stat_protected": "(empty)",
+ "tests": {
+  "passed_line": "25 passed in 199.45s (0:03:19)",
+  "pytest_exit": 0,
+  "denied_events": "['socket.bind']"
+ },
+ "tests_baseline": {
+  "passed_line": "25 passed in 90.74s (0:01:30)",
+  "pytest_exit": 0,
+  "denied_events": "['socket.bind']"
+ }
+}

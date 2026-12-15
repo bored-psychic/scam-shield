@@ -1,0 +1,1204 @@
+{
+  "method": "Whole-field exact; NFKC/casefold/defang/digit-run normalization; normalized character 5-gram Jaccard >= 0.85 (minimum 10 characters); short strings require normalized equality. Counts are matching fields, including duplicated exports; no source content leaves this Mac.",
+  "excluded": "data/real pruned before traversal; symlinks not followed",
+  "scope": "CSV, TSV, parquet, JSON, JSONL named text/URL fields under data plus docs/demo/demo_set.json; split-bearing final corpora include training, validation and test. No model evaluation on these corpora.",
+  "scanned_cells": 1099581,
+  "scanned_files": [
+    {
+      "path": "data/collected/decodeinternet_in/collected.csv",
+      "cells": 8
+    },
+    {
+      "path": "data/collected/double_label_sample.csv",
+      "cells": 50
+    },
+    {
+      "path": "data/collected/inbox/pilot2/a2/typed.csv",
+      "cells": 5
+    },
+    {
+      "path": "data/collected/inbox/pilot2/batch/sources.csv",
+      "cells": 9
+    },
+    {
+      "path": "data/collected/inbox/pilot_quotes.csv",
+      "cells": 7
+    },
+    {
+      "path": "data/collected/latestly_com/collected.csv",
+      "cells": 1
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V1_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261106_0_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261106_0_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261106_1_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261106_1_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261106_2_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261106_2_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261106_3_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261106_3_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261106_4_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261106_4_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261107_0_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261107_0_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261107_1_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261107_1_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261107_2_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261107_2_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261107_3_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261107_3_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261107_4_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261107_4_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261108_0_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261108_0_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261108_1_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261108_1_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261108_2_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261108_2_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261108_3_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261108_3_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261108_4_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w1_20261108_4_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261106_0_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261106_0_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261106_1_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261106_1_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261106_2_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261106_2_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261106_3_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261106_3_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261106_4_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261106_4_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261107_0_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261107_0_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261107_1_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261107_1_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261107_2_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261107_2_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261107_3_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261107_3_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261107_4_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261107_4_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261108_0_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261108_0_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261108_1_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261108_1_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261108_2_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261108_2_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261108_3_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261108_3_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261108_4_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V2-w3_20261108_4_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261106_0_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261106_0_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261106_1_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261106_1_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261106_2_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261106_2_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261106_3_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261106_3_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261106_4_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261106_4_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261107_0_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261107_0_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261107_1_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261107_1_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261107_2_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261107_2_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261107_3_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261107_3_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261107_4_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261107_4_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261108_0_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261108_0_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261108_1_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261108_1_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261108_2_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261108_2_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261108_3_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261108_3_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261108_4_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/V3_20261108_4_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/aggregates.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/cohorts.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/folds.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/initial_validation.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/manifest.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/plan.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/references.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/regression_candidate_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/regression_control_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/regression_predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/baseline_retrain_v1/run_started.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/muril_relabel_pool_eval_v1/aggregates.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/muril_relabel_pool_eval_v1/plan.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/muril_relabel_pool_eval_v1/predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/muril_relabel_pool_eval_v1/preflight_success.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/muril_relabel_pool_eval_v1/run_started.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/muril_relabel_pool_eval_v1/run_success.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/muril_relabel_pool_eval_v1/verify_started.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/muril_relabel_pool_eval_v1/verify_success.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/V1_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/V4_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/V5_20261106_0_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/V5_20261106_1_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/V5_20261106_2_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/V5_20261106_3_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/V5_20261106_4_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/V5_20261107_0_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/V5_20261107_1_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/V5_20261107_2_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/V5_20261107_3_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/V5_20261107_4_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/V5_20261108_0_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/V5_20261108_1_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/V5_20261108_2_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/V5_20261108_3_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/V5_20261108_4_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/V5_validation_fit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/aggregates.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/cohorts.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/completion.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/corrected_run_started.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/execution_amendment.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/folds.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/independent_verification.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/manifest.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/plan.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/predictions.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/relabel_retrain_v1/run_started.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/sms_v2_cv_v1/embedding_plan.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/experiments/sms_v2_cv_v1/fold_audit.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/pool.csv",
+      "cells": 985
+    },
+    {
+      "path": "data/collected/phones/review/gambling_prajval.jsonl",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/review/labels_adjudicated.jsonl",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/review/labels_prajval.backup_2026-11-10.jsonl",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/review/labels_prajval.jsonl",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/review/labels_reviewer2.jsonl",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/review/labels_reviewer3.jsonl",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/review/sample_second.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/review/session_prajval.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/review/session_reviewer2.json",
+      "cells": 0
+    },
+    {
+      "path": "data/collected/phones/review/session_reviewer3.json",
+      "cells": 0
+    },
+    {
+      "path": "data/eval_live/resolved_2026-10-22.json",
+      "cells": 0
+    },
+    {
+      "path": "data/eval_live/sample_info_2026-10-22.json",
+      "cells": 0
+    },
+    {
+      "path": "data/eval_live/verify_official_2026-10-23.json",
+      "cells": 0
+    },
+    {
+      "path": "data/eval_live/verify_official_calls_2026-10-23.json",
+      "cells": 0
+    },
+    {
+      "path": "data/external/indic/cmu_hinglish_dog/cmu_hinglish_dog_2026-10-06.parquet",
+      "cells": 0
+    },
+    {
+      "path": "data/external/indic/translate_in/parents_2026-10-07.csv",
+      "cells": 735
+    },
+    {
+      "path": "data/external/indic/translated/download_1B.json",
+      "cells": 0
+    },
+    {
+      "path": "data/external/indic/translated/retranslated_raw_2026-10-21_p00312.csv",
+      "cells": 2
+    },
+    {
+      "path": "data/external/indic/translated/timing_test_2026-10-07.csv",
+      "cells": 87
+    },
+    {
+      "path": "data/external/indic/translated/translated_dropped_2026-10-07.csv",
+      "cells": 89
+    },
+    {
+      "path": "data/external/indic/translated/translated_final_2026-10-07.csv",
+      "cells": 1202
+    },
+    {
+      "path": "data/external/indic/translated/translated_final_2026-10-21.csv",
+      "cells": 1202
+    },
+    {
+      "path": "data/external/indic/translated/translated_raw_2026-10-07.csv",
+      "cells": 1291
+    },
+    {
+      "path": "data/external/text/ealvaradob_phishing/ealvaradob_phishing_2026-10-06.json",
+      "cells": 77676
+    },
+    {
+      "path": "data/external/text/fake_job_postings/fake_job_postings_2026-10-06.csv",
+      "cells": 35759
+    },
+    {
+      "path": "data/external/text/mendeley_smishing/Dataset_5971.csv",
+      "cells": 11942
+    },
+    {
+      "path": "data/external/text/mendeley_smishing/dl/extracted/SMS PHISHING DATASET FOR MACHINE LEARNING AND PATTERN RECOGNITION/ds/Dataset_5971.csv",
+      "cells": 11942
+    },
+    {
+      "path": "data/external/text/otp_sms_preview/otp_sms_preview_2026-10-07.csv",
+      "cells": 9992
+    },
+    {
+      "path": "data/external/text/synth_india/synth_india.csv",
+      "cells": 1580
+    },
+    {
+      "path": "data/external/text/uci_sms_spam/uci_sms_spam_2026-10-06.parquet",
+      "cells": 5574
+    },
+    {
+      "path": "data/external/urls/whois_cache.json",
+      "cells": 0
+    },
+    {
+      "path": "data/extracted/manual/batch_01.json",
+      "cells": 4
+    },
+    {
+      "path": "data/extracted/manual/batch_02.json",
+      "cells": 1
+    },
+    {
+      "path": "data/extracted/manual/batch_03.json",
+      "cells": 4
+    },
+    {
+      "path": "data/extracted/manual/batch_04.json",
+      "cells": 10
+    },
+    {
+      "path": "data/extracted/manual/batch_05.json",
+      "cells": 1
+    },
+    {
+      "path": "data/extracted/web_scams.csv",
+      "cells": 20
+    },
+    {
+      "path": "data/final/gambling_domains.tsv",
+      "cells": 362487
+    },
+    {
+      "path": "data/final/gambling_india.json",
+      "cells": 121
+    },
+    {
+      "path": "data/final/gambling_platform_hosts.tsv",
+      "cells": 1338
+    },
+    {
+      "path": "data/final/linklists/manifest.json",
+      "cells": 6
+    },
+    {
+      "path": "data/final/linklists/rdap_dns.json",
+      "cells": 1
+    },
+    {
+      "path": "data/final/messages.csv",
+      "cells": 49931
+    },
+    {
+      "path": "data/final/messages_adv_test.csv",
+      "cells": 1862
+    },
+    {
+      "path": "data/final/messages_aug.csv",
+      "cells": 20022
+    },
+    {
+      "path": "data/final/messages_relabel_v1.csv",
+      "cells": 49931
+    },
+    {
+      "path": "data/final/typosquat_candidates.csv",
+      "cells": 975
+    },
+    {
+      "path": "data/final/url_preds.csv",
+      "cells": 62969
+    },
+    {
+      "path": "data/final/urls.csv",
+      "cells": 266454
+    },
+    {
+      "path": "data/kaggle_upload/relabel_v1/build_meta.json",
+      "cells": 0
+    },
+    {
+      "path": "data/kaggle_upload/relabel_v1/messages.csv",
+      "cells": 49931
+    },
+    {
+      "path": "data/kaggle_upload/relabel_v1/messages_adv_test.csv",
+      "cells": 1862
+    },
+    {
+      "path": "data/kaggle_upload/relabel_v1/messages_aug.csv",
+      "cells": 20022
+    },
+    {
+      "path": "data/messages/india_fraud_detection_FINAL.csv",
+      "cells": 3200
+    },
+    {
+      "path": "data/messages/scam_ham_india.csv",
+      "cells": 2271
+    },
+    {
+      "path": "data/probe/investment_v1.csv",
+      "cells": 102
+    },
+    {
+      "path": "data/raw/openphish_2026-10-05.csv",
+      "cells": 300
+    },
+    {
+      "path": "data/raw/tranco_2026-10-05.csv",
+      "cells": 40000
+    },
+    {
+      "path": "data/raw/urlhaus_2026-10-05.csv",
+      "cells": 1000
+    },
+    {
+      "path": "data/raw_web/05082fde1b7da0b5.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/0a3f4d562704db53.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/0aee6a932c992f16.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/0cb07eea530e376c.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/0d3f9be944020cec.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/14e609c7239a2901.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/1b31f070933e6203.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/1c8ea45487ccadb1.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/20c904a4de35cbee.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/346387c64d499637.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/3bd691631485ba9a.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/3ddf4aad1580e514.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/4525ed4bd22dee35.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/499d6d6de054914c.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/4a9a73d52d8dd4d0.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/5065089bb200f709.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/51a2a494ff21af92.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/51beee7940927d7e.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/538110472c7f1cae.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/5f1895abcde21d81.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/881c9fc39b839543.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/8d7b41170fe1d937.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/94d63d9ef3f0e840.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/953478cd027f4fcf.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/9635610bbd55a38d.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/9fdb6322f4fe256c.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/a8065ad9285be083.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/a913692913ccab55.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/bc0e88d8a37944c6.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/be34edb1b35c393a.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/be3f7f3b384e93b4.json",
+      "cells": 1
+    },
+    {
+      "path": "data/raw_web/c87854b9fc691831.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/c8936491ad8bd4f5.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/cb00d17fad99430c.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/ce044f0fdb7dfcda.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/d0806ff368a275b0.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/d7e19be516cb4007.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/dd96d5cfc9a79486.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/de8cff2f66f136b6.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/df90809ab81b5a16.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/dfc5d5fefae620c5.json",
+      "cells": 1
+    },
+    {
+      "path": "data/raw_web/e178a8d7de714611.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/e9ff39c9e1e18b74.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/fb0b08ae18c9f242.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/fb8bf2b5e1378ffd.json",
+      "cells": 2
+    },
+    {
+      "path": "data/raw_web/feb8024ea45c3ba2.json",
+      "cells": 2
+    },
+    {
+      "path": "data/reference/apk_classifier/TUANDROMD.csv",
+      "cells": 4464
+    },
+    {
+      "path": "data/reference/apk_classifier/source.json",
+      "cells": 1
+    },
+    {
+      "path": "data/reference/rbi_digital_lending_apps.json",
+      "cells": 0
+    },
+    {
+      "path": "data/reference/rbi_digital_lending_apps.meta.json",
+      "cells": 0
+    },
+    {
+      "path": "data/sources.csv",
+      "cells": 49
+    },
+    {
+      "path": "data/transactions/indian_online_scam.json",
+      "cells": 0
+    },
+    {
+      "path": "docs/demo/demo_set.json",
+      "cells": 14
+    }
+  ],
+  "skipped_no_text_fields": [
+    "data/collected/double_label_key.csv",
+    "data/collected/inbox/pilot_images.csv",
+    "data/collected/phones/pool_scored_v1.csv",
+    "data/eval_live/benign_2026-10-22.csv",
+    "data/eval_live/phish_2026-10-22.csv",
+    "data/eval_live/regression_2026-10-22.csv",
+    "data/eval_live/results_2026-10-22.csv",
+    "data/external/apps/android_malware_hf/android_malware_hf_2026-10-06.csv",
+    "data/external/indic/hinglish_conversations/hinglish_conversations_2026-10-06.csv",
+    "data/external/text/phishing_email/phishing_email_2026-10-06.csv",
+    "data/external/text/scam_dialogue/scam_dialogue_2026-10-06.csv",
+    "data/final/apps.csv",
+    "data/final/linklists/tranco_top1m.csv",
+    "data/final/linklists/urlhaus_recent.csv",
+    "data/final/relabel_v1_sms.csv",
+    "data/final/split_map.csv",
+    "data/kaggle_upload/relabel_v1/split_map.csv",
+    "data/transactions/indian_online_scam.csv"
+  ],
+  "errors": [],
+  "chips": [
+    {
+      "id": "message_no_warning_signs",
+      "totals": {},
+      "hits": []
+    },
+    {
+      "id": "message_likely_scam",
+      "totals": {
+        "near": 1
+      },
+      "hits": [
+        {
+          "path": "docs/demo/demo_set.json",
+          "near": 1
+        }
+      ]
+    },
+    {
+      "id": "message_cant_judge",
+      "totals": {
+        "normalized_exact": 41
+      },
+      "hits": [
+        {
+          "path": "data/external/text/ealvaradob_phishing/ealvaradob_phishing_2026-10-06.json",
+          "normalized_exact": 2
+        },
+        {
+          "path": "data/external/text/mendeley_smishing/Dataset_5971.csv",
+          "normalized_exact": 2
+        },
+        {
+          "path": "data/external/text/mendeley_smishing/dl/extracted/SMS PHISHING DATASET FOR MACHINE LEARNING AND PATTERN RECOGNITION/ds/Dataset_5971.csv",
+          "normalized_exact": 2
+        },
+        {
+          "path": "data/external/text/otp_sms_preview/otp_sms_preview_2026-10-07.csv",
+          "normalized_exact": 1
+        },
+        {
+          "path": "data/external/text/uci_sms_spam/uci_sms_spam_2026-10-06.parquet",
+          "normalized_exact": 19
+        },
+        {
+          "path": "data/final/messages.csv::split=train",
+          "normalized_exact": 2
+        },
+        {
+          "path": "data/final/messages_relabel_v1.csv::split=train",
+          "normalized_exact": 2
+        },
+        {
+          "path": "data/final/url_preds.csv::split=train",
+          "normalized_exact": 2
+        },
+        {
+          "path": "data/final/urls.csv::split=train",
+          "normalized_exact": 6
+        },
+        {
+          "path": "data/kaggle_upload/relabel_v1/messages.csv::split=train",
+          "normalized_exact": 2
+        },
+        {
+          "path": "data/messages/scam_ham_india.csv",
+          "normalized_exact": 1
+        }
+      ]
+    },
+    {
+      "id": "message_likely_scam_extra",
+      "totals": {},
+      "hits": []
+    },
+    {
+      "id": "link_no_warning_signs",
+      "totals": {},
+      "hits": []
+    },
+    {
+      "id": "link_likely_scam",
+      "totals": {},
+      "hits": []
+    },
+    {
+      "id": "link_cant_judge",
+      "totals": {},
+      "hits": []
+    },
+    {
+      "id": "payment_suspicious",
+      "totals": {},
+      "hits": []
+    },
+    {
+      "id": "payment_likely_scam",
+      "totals": {},
+      "hits": []
+    },
+    {
+      "id": "payment_cant_judge",
+      "totals": {},
+      "hits": []
+    },
+    {
+      "id": "payment_suspicious_extra",
+      "totals": {},
+      "hits": []
+    },
+    {
+      "id": "app_no_warning_signs",
+      "totals": {},
+      "hits": []
+    },
+    {
+      "id": "app_suspicious",
+      "totals": {},
+      "hits": []
+    },
+    {
+      "id": "app_likely_scam",
+      "totals": {},
+      "hits": []
+    },
+    {
+      "id": "app_cant_judge",
+      "totals": {},
+      "hits": []
+    }
+  ]
+}

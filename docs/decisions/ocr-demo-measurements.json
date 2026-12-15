@@ -1,0 +1,232 @@
+[
+  {
+    "id": "d01",
+    "cer": 0.0,
+    "mean_confidence": 96.19,
+    "words": 44,
+    "script": "Latin",
+    "character_weighted_confidence": 96.04,
+    "guard_confidence": 96.19,
+    "readable": true
+  },
+  {
+    "id": "d02",
+    "cer": 0.0,
+    "mean_confidence": 95.83,
+    "words": 29,
+    "script": "Latin",
+    "character_weighted_confidence": 95.33,
+    "guard_confidence": 95.83,
+    "readable": true
+  },
+  {
+    "id": "d03",
+    "cer": 0.0136,
+    "mean_confidence": 96.06,
+    "words": 31,
+    "script": "Latin",
+    "character_weighted_confidence": 96.04,
+    "guard_confidence": 96.06,
+    "readable": true
+  },
+  {
+    "id": "d04",
+    "cer": 0.0073,
+    "mean_confidence": 95.58,
+    "words": 25,
+    "script": "Latin",
+    "character_weighted_confidence": 95.53,
+    "guard_confidence": 95.58,
+    "readable": true
+  },
+  {
+    "id": "d05",
+    "cer": 0.0,
+    "mean_confidence": 96.53,
+    "words": 30,
+    "script": "Latin",
+    "character_weighted_confidence": 96.52,
+    "guard_confidence": 96.53,
+    "readable": true
+  },
+  {
+    "id": "d06",
+    "cer": 0.0,
+    "mean_confidence": 96.03,
+    "words": 22,
+    "script": "Latin",
+    "character_weighted_confidence": 95.04,
+    "guard_confidence": 96.03,
+    "readable": true
+  },
+  {
+    "id": "d07",
+    "cer": 0.0,
+    "mean_confidence": 96.06,
+    "words": 19,
+    "script": "Latin",
+    "character_weighted_confidence": 94.83,
+    "guard_confidence": 96.06,
+    "readable": true
+  },
+  {
+    "id": "d08",
+    "cer": 0.0134,
+    "mean_confidence": 92.48,
+    "words": 28,
+    "script": "Latin",
+    "character_weighted_confidence": 91.33,
+    "guard_confidence": 92.48,
+    "readable": true
+  },
+  {
+    "id": "d09",
+    "cer": 0.0,
+    "mean_confidence": 95.37,
+    "words": 19,
+    "script": "Latin",
+    "character_weighted_confidence": 95.15,
+    "guard_confidence": 95.37,
+    "readable": true
+  },
+  {
+    "id": "d10",
+    "cer": 0.0,
+    "mean_confidence": 91.37,
+    "words": 11,
+    "script": "Latin",
+    "character_weighted_confidence": 76.13,
+    "guard_confidence": 91.37,
+    "readable": true
+  },
+  {
+    "id": "g01",
+    "cer": 0.0,
+    "mean_confidence": 94.35,
+    "words": 36,
+    "script": "Latin",
+    "character_weighted_confidence": 93.78,
+    "guard_confidence": 94.35,
+    "readable": true
+  },
+  {
+    "id": "g02",
+    "cer": 0.0,
+    "mean_confidence": 95.65,
+    "words": 14,
+    "script": "Latin",
+    "character_weighted_confidence": 95.66,
+    "guard_confidence": 95.66,
+    "readable": true
+  },
+  {
+    "id": "g03",
+    "cer": 0.0,
+    "mean_confidence": 96.56,
+    "words": 17,
+    "script": "Latin",
+    "character_weighted_confidence": 96.51,
+    "guard_confidence": 96.56,
+    "readable": true
+  },
+  {
+    "id": "g04",
+    "cer": 0.0,
+    "mean_confidence": 96.63,
+    "words": 14,
+    "script": "Latin",
+    "character_weighted_confidence": 96.58,
+    "guard_confidence": 96.63,
+    "readable": true
+  },
+  {
+    "id": "d11",
+    "cer": 0.0152,
+    "mean_confidence": 93.49,
+    "words": 22,
+    "script": "Latin",
+    "character_weighted_confidence": 91.23,
+    "guard_confidence": 93.49,
+    "readable": true
+  },
+  {
+    "id": "d12",
+    "cer": 0.0,
+    "mean_confidence": 94.87,
+    "words": 22,
+    "script": "Latin",
+    "character_weighted_confidence": 93.9,
+    "guard_confidence": 94.87,
+    "readable": true
+  },
+  {
+    "id": "d13",
+    "cer": 0.008,
+    "mean_confidence": 95.65,
+    "words": 22,
+    "script": "Latin",
+    "character_weighted_confidence": 94.61,
+    "guard_confidence": 95.65,
+    "readable": true
+  },
+  {
+    "id": "d14",
+    "cer": 0.0079,
+    "mean_confidence": 93.68,
+    "words": 27,
+    "script": "Latin",
+    "character_weighted_confidence": 93.31,
+    "guard_confidence": 93.68,
+    "readable": true
+  },
+  {
+    "id": "d15",
+    "cer": 0.7475,
+    "mean_confidence": 77.59,
+    "words": 23,
+    "script": "Devanagari",
+    "character_weighted_confidence": 75.54,
+    "guard_confidence": 77.59,
+    "readable": false
+  },
+  {
+    "id": "d16",
+    "cer": 1.0,
+    "mean_confidence": 73.46,
+    "words": 12,
+    "script": "Kannada",
+    "character_weighted_confidence": 68.57,
+    "guard_confidence": 73.46,
+    "readable": false
+  },
+  {
+    "id": "g05",
+    "cer": 0.0105,
+    "mean_confidence": 93.11,
+    "words": 15,
+    "script": "Latin",
+    "character_weighted_confidence": 90.81,
+    "guard_confidence": 93.11,
+    "readable": true
+  },
+  {
+    "id": "g06",
+    "cer": 0.0,
+    "mean_confidence": 95.09,
+    "words": 17,
+    "script": "Latin",
+    "character_weighted_confidence": 95.24,
+    "guard_confidence": 95.24,
+    "readable": true
+  },
+  {
+    "id": "g07",
+    "cer": 0.641,
+    "mean_confidence": 72.25,
+    "words": 10,
+    "script": "Devanagari",
+    "character_weighted_confidence": 73.04,
+    "guard_confidence": 73.04,
+    "readable": false
+  }
+]

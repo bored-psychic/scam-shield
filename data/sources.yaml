@@ -1,0 +1,299 @@
+# Source registry. access: hf | kaggle | http | manual | scrape | local
+# verified: date the id/url last resolved (blank = not yet checked)
+
+- name: uci_sms_spam
+  module: text
+  access: hf
+  id: ucirvine/sms_spam
+  file: plain_text/train-00000-of-00001.parquet
+  licence: CC BY 4.0 (UCI)
+  expected_rows: 5574
+  verified: 2026-10-06
+
+- name: ealvaradob_phishing
+  module: text
+  access: hf
+  id: ealvaradob/phishing-dataset
+  file: combined_reduced.json
+  licence: apache-2.0
+  notes: email + SMS + URL + HTML mixed; URLs/HTML dropped for text module
+  verified: 2026-10-06
+
+- name: phishing_email
+  module: text
+  access: hf
+  id: zefang-liu/phishing-email-dataset
+  file: Phishing_Email.csv
+  licence: lgpl-3.0
+  expected_rows: 18650
+  verified: 2026-10-06
+
+- name: fake_job_postings
+  module: text
+  access: hf
+  id: victor/real-or-fake-fake-jobposting-prediction
+  file: fake_job_postings.csv
+  licence: cc0-1.0
+  expected_rows: 17880
+  notes: EMSCAD mirror
+  verified: 2026-10-06
+
+- name: scam_dialogue
+  module: text
+  access: hf
+  id: BothBosu/scam-dialogue
+  file: scam-dialogue_all.csv
+  licence: apache-2.0
+  notes: synthetic vishing call transcripts
+  verified: 2026-10-06
+
+- name: india_fraud_final
+  module: text
+  access: local
+  id: data/messages/india_fraud_detection_FINAL.csv
+  expected_rows: 3200
+
+- name: scam_ham_india
+  module: text
+  access: local
+  id: data/messages/scam_ham_india.csv
+  expected_rows: 2300
+
+- name: india_sms_otp_phishing
+  module: text
+  access: manual
+  id: gandharvbakshi/SMS-dataset-OTP-OTP_INTENT_Phishing
+  licence: mit
+  notes: gated on HF; request access, then set HF_TOKEN
+  verified: 2026-10-06
+
+- name: mendeley_smishing
+  module: text
+  access: manual
+  id: https://data.mendeley.com/datasets/f45bkkt8pr
+  licence: CC BY 4.0 (dataset page, fetched 2026-10-25)
+  downloaded: 2026-10-25 (https://data.mendeley.com/public-api/zip/f45bkkt8pr/download/1; zip sha256 c2b5a89dd682ce4cd83d11c5f193d9f5f9d59a467f6e63d860fd38848396fb75)
+  file: data/external/text/mendeley_smishing/Dataset_5971.csv (latin-1; sha256 649844f1c62a6b27e145eaf17a65f7010c56c390e11a794ea8329993a05ba71e)
+  expected_rows: 5971
+  provenance: unknown
+  notes: >-
+    Mishra & Soni 2022 SMS Phishing Dataset (ham 4,844, smishing 638, spam 489 with case variants). Stated collection: OCR of images found on the
+    internet, messages credited to T. A. Almeida (UCI SMS Spam) and G. Sonowal. NOT ingested: src/audit_dataset.py (reports/dataset_audit.md)
+    rejects it, 76.3% of rows are near-duplicates of our train split and 1.8% carry an Indian marker (docs/plans/data_acquisition.md section 4).
+  verified: 2026-10-25
+
+- name: hinglish_conversations
+  module: indic
+  access: hf
+  id: Abhishekcr448/Hinglish-Everyday-Conversations-1M
+  file: hinglish_conversations.csv
+  licence: mit
+  notes: benign romanised Hinglish; sampled
+  verified: 2026-10-06
+
+- name: cmu_hinglish_dog
+  module: indic
+  access: hf
+  id: festvox/cmu_hinglish_dog
+  file: data/train-00000-of-00001.parquet
+  licence: cc-by-sa-3.0
+  notes: benign code-mixed dialogue
+  verified: 2026-10-06
+
+- name: android_malware_hf
+  module: apps
+  access: hf
+  id: srimeenakshiks/Android-Malware-Dataset
+  file: Android_Malware.csv
+  licence: mit
+  verified: 2026-10-06
+
+- name: iscx_url2016
+  module: urls
+  access: manual
+  id: https://www.unb.ca/cic/datasets/url-2016.html
+  notes: drop extracted CSVs in data/external/urls/iscx/
+
+- name: ut1_gambling
+  module: urls
+  access: http
+  id: https://dsi.ut-capitole.fr/blacklists/download/gambling.tar.gz
+  file: gambling/domains
+  licence: CC BY-SA 4.0
+  expected_rows: 47818
+  snapshot: data/raw/ut1_gambling_2026-10-09.tar.gz
+  sha256: 9f21a3a77811d8c498052e4c93f50ce25ce9a12bec739c2e31882393e70074a4
+  notes: >-
+    Universite Toulouse Capitole blacklist (F. Prigent), category gambling; domains only, a leading dot means the domain and
+    its subdomains. Licence resolved 2026-10-09 from https://dsi.ut-capitole.fr/blacklists/index_en.php: the rendered licence
+    block (badge and text link, rel="license") points to CC BY-SA 4.0; the same page also carries an HTML-commented-out RDF
+    block that says BY-NC-SA 4.0, which is not rendered and treated as stale metadata. Conservative use: attribution kept here,
+    derived files (gambling_spam rows, data/final/gambling_*) stay inside this private, non-commercial project and are not
+    redistributed. A web-categorisation list, not a scam list (its own page says so).
+  verified: 2026-10-09
+
+- name: blocklistproject_gambling
+  module: urls
+  access: http
+  id: https://raw.githubusercontent.com/blocklistproject/Lists/master/gambling.txt
+  licence: Unlicense (public domain; repository LICENSE)
+  expected_rows: 342623
+  snapshot: data/raw/blocklistproject_gambling_2026-10-09.txt
+  sha256: d583202e86eb80f8cb6311e65d10f36e472d921d7cac5ff18e98d7dd0b9cf439
+  notes: >-
+    Hosts-format file ("0.0.0.0 domain"), header dated 2026-07-20 ("updated by upstream monitoring"); auto-aggregated, so 92% of
+    it is not in UT1. Includes subdomains on hosting platforms (pages.dev, cloudfront.net, com.de ...), kept host-level only.
+  verified: 2026-10-09
+
+- name: tranco_top100k
+  module: urls
+  access: http
+  id: https://tranco-list.eu/top-1m.csv.zip
+  licence: see https://tranco-list.eu (terms not re-checked on 2026-10-09; the project already uses the same list for urls.csv)
+  expected_rows: 100000
+  snapshot: data/raw/tranco_top100k_2026-10-09.txt
+  sha256: 86f2e5c01bbc457978dbfae8c23b5e694008c53ddeef90909867c57f91918e61
+  notes: >-
+    First 100,000 rows (rank,domain) of the list downloaded 2026-10-09, saved by src/pull_gambling.py as .txt (build_urls.py
+    globs data/raw/*.csv). Used only for the gambling lookup rule and the list-overlap counts; the benign Tranco rows in urls.csv
+    still come from the 2026-10-05 top-20k file (98.5% overlap).
+  verified: 2026-10-09
+
+- name: cicmaldroid2020
+  module: apps
+  access: manual
+  id: https://www.unb.ca/cic/datasets/maldroid-2020.html
+
+- name: drebin
+  module: apps
+  access: manual
+  id: https://drebin.mlsec.org/
+  notes: request from authors
+
+- name: synth_india
+  module: text
+  access: local
+  id: src/synth_india.py
+  notes: template-generated en/hinglish/hi/kn scam + benign pairs, is_synthetic=True, split by template_id
+
+- name: otp_sms_preview
+  module: text
+  access: hf
+  id: gandharvbakshi/SMS-dataset-sample-10k
+  file: sample_10k.csv
+  licence: "mit, but only as plain text in the preview README: its front matter has no --- delimiters, so HF shows no licence tag for the preview (API cardData is null). The parent set gandharvbakshi/SMS-dataset-OTP-OTP_INTENT_Phishing declares license:mit in HF metadata and the preview README says it is a subset of it. MIT covers the compiler's work; the SMS texts are 'collected from real-world sources' with no source licences stated."
+  downloaded: 2026-10-07
+  sha256: e5133915120cac8adb2cb5baff0ec9c96658fab961d943c32e11d757d0f222d9
+  hf_revision: 2b6de4910ab9337a92f1b672d2de8ed11c6a3805
+  expected_rows: 10000
+  provenance: unknown
+  notes: >-
+    NOT ingested as English messages. Used only as translation parents (src/translate_parents.py): rows with is_phishing_original False and
+    classification_status not 'synthetic', Latin script, English, 40-160 chars. The card says the full set mixes real-world SMS, LLM-labelled rows and synthetic
+    augmentation, and the unflagged rows show machine-randomised numbers (amounts like INR 040.27), so provenance is unknown. The preview's phishing, Hindi,
+    Kannada and other-script rows are not used. The full 73k set is gated (request access on HF); not requested.
+  verified: 2026-10-07
+
+- name: indictrans2_en_indic
+  module: models
+  access: manual
+  id: ai4bharat/indictrans2-en-indic-1B
+  licence: mit
+  hf_revision: 10e65a9951a1e922cd109a95e8aba9357b62144b
+  notes: >-
+    Translation model for src/translate_indic.py. Gated 'auto' on HF: accept the terms on the model page and log in (huggingface-cli login / HF_TOKEN)
+    on the 2nd laptop. Needs trust_remote_code, so pin the revision above. Distilled alternative: ai4bharat/indictrans2-en-indic-dist-200M, mit,
+    revision 173b94239f7c38886b2747b8d4a5db771a7e1232. Text pre/post-processing: IndicTransToolkit (VarunGumma/IndicTransToolkit, MIT), runs on the Mac only.
+  verified: 2026-10-07
+
+# ---------------------------------------------------------------- D23 safe link checks (src/update_link_lists.py -> data/final/linklists/, git-ignored;
+# manifest.json there records url, licence, downloaded_utc, sha256, rows of the last download). Downloaded 2026-10-18.
+- name: linklists_tranco_top1m
+  module: links
+  access: http
+  id: https://tranco-list.eu/top-1m.csv.zip
+  licence: no licence stated for the list itself; built from Cisco Umbrella (free), Majestic (CC BY 3.0), Farsight, CrUX (CC BY-SA 4.0), Cloudflare Radar (CC BY-NC 4.0) -> non-commercial; cite Le Pochat et al., NDSS 2019
+  notes: popularity (P2 = top 10k), lookalike exemption (top 100k), homograph targets; held as hashed arrays in memory
+  verified: 2026-10-18
+
+- name: linklists_openphish
+  module: links
+  access: http
+  id: https://openphish.com/feed.txt (redirects to https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt)
+  licence: OpenPhish terms (openphish.com/terms.html) - academic / independent / personal research only, no commercial use, no redistribution without written permission
+  notes: R1; community feed refreshed every 12 h (300 URLs on 2026-10-18); never committed
+  verified: 2026-10-18
+
+- name: linklists_urlhaus_recent
+  module: links
+  access: http
+  id: https://urlhaus-api.abuse.ch/v2/files/exports/<URLHAUS_AUTH_KEY>/recent.csv
+  licence: abuse.ch fair-use terms; free Auth-Key (account) required; commercial use may need a paid plan
+  notes: R1 and the R6 IP set; URLs added in the past 30 days (33,208 on 2026-10-18); the key is read from the environment only
+  verified: 2026-10-18
+
+- name: linklists_rdap_bootstrap
+  module: links
+  access: http
+  id: https://data.iana.org/rdap/dns.json
+  licence: IANA RDAP bootstrap registry (RFC 9224), public
+  notes: TLD -> registry RDAP server; these hosts are the live RDAP allowlist of shield/core/net.py
+  verified: 2026-10-18
+
+- name: linklists_ip2asn
+  module: links
+  access: http
+  id: https://iptoasn.com/data/ip2asn-v4.tsv.gz
+  licence: Public Domain Dedication and License (PDDL) 1.0 (per two secondary sources, netdata docs and ip-location-db)
+  notes: provider + country of a resolved IP (display), the CDN exemption of R6
+  verified: 2026-10-18
+
+- name: brand_tlds_verification
+  module: links
+  access: http
+  id: https://www.icann.org/resources/registries/gtlds/v2/gtlds.json + https://data.iana.org/TLD/tlds-alpha-by-domain.txt + https://www.iana.org/domains/root/db/<tld>.html
+  licence: public registry data
+  notes: P1; result tracked in src/shield/links/brand_tlds.json (15 TLDs kept on 2026-10-18)
+  verified: 2026-10-18
+
+- name: abuse_tlds_interisle
+  module: links
+  access: manual
+  id: https://cybercrimeinfocenter.org/phishing-activity-in-tlds-may-july-2026
+  licence: (c) Interisle Consulting Group, all rights reserved; only the 20 TLD names and scores are kept, as cited facts
+  notes: display-only high-abuse TLD line; tracked in src/shield/links/abuse_tlds.json
+  verified: 2026-10-18
+
+- name: bank_in_rbi
+  module: links
+  access: manual
+  id: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12837 (RBI/2025-26/28, 22 Apr 2025)
+  licence: public notice
+  notes: .bank.in is an exclusive domain for banks with IDRBT as the exclusive registrar (also IDRBT, https://www.idrbt.ac.in/wp-content/uploads/2025/06/DRO_Jul_10-11_2025.pdf); P1, src/shield/links/restricted_zones.json
+  verified: 2026-10-18
+
+- name: kronodroid_real_malware_v1
+  module: apk_features
+  access: http
+  id: https://raw.githubusercontent.com/aleguma/kronodroid/c6ec342167bc449967a802824d068900ac8120c5/real_device/real_malware_v1.zip
+  revision: c6ec342167bc449967a802824d068900ac8120c5
+  member: real_malware_v1.csv
+  sha256: 03aa36a9c3aa3430523fcf87042659562e5af3219688562087107817095cb8cd
+  csv_sha256: 157b1f7745a229ecca776e799fef59381c04cbb36c9aa83ef3c956f98edbf049
+  licence: research use (owner decision O3, docs/plans/apk_levels.md); no commercial use without a new review; data stays in git-ignored data/reference/apk_kronodroid/, nothing derived from rows is published
+  citation: Guerra-Manzanares, Bahsi and Nomm, KronoDroid, Computers & Security 110, 102399 (2021)
+  notes: feature table only, no APK; used for the Lv2b feature recipe and the Level 5 benchmark; fetched by scripts/fetch_apk_features.py --source kronodroid_real_v1
+  verified: 2026-11-22
+
+- name: kronodroid_real_legitimate_v1
+  module: apk_features
+  access: http
+  id: https://raw.githubusercontent.com/aleguma/kronodroid/c6ec342167bc449967a802824d068900ac8120c5/real_device/real_legitimate_v1.zip
+  revision: c6ec342167bc449967a802824d068900ac8120c5
+  member: real_legitimate_v1.csv
+  sha256: 21f6d507321856eefa6c40a31f484d3e532b5dea23144e3c2a9470161bd5f782
+  csv_sha256: 607bd44e494b1a230f999f65314361eed9105e799a8ac29ab8f079e4be462347
+  licence: research use (owner decision O3, docs/plans/apk_levels.md); no commercial use without a new review; data stays in git-ignored data/reference/apk_kronodroid/, nothing derived from rows is published
+  citation: Guerra-Manzanares, Bahsi and Nomm, KronoDroid, Computers & Security 110, 102399 (2021)
+  notes: feature table only, no APK; same terms as kronodroid_real_malware_v1
+  verified: 2026-11-22

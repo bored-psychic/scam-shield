@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "status": "proposal_not_connected_to_ui",
+  "candidate_sha256": "d842f930a8b72efdcfdcbcb5ffc292102847c87d888d6e08133ff674a6b32540",
+  "chips": [
+    {
+      "id": "message_no_warning_signs",
+      "tab": "message",
+      "label": "Bank debit alert",
+      "candidate_used": 1,
+      "request": {
+        "kind": "message",
+        "text": "Rs.2,450.00 debited from A/c XX1234 on 12-11-26 to VPA swiggy@icici (UPI Ref DEMO1234). If not you, call the number on your card. -SBI"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "no_warning_signs",
+          "score": 0.014,
+          "risk_score": 0
+        },
+        "baseline": {
+          "level": "no_warning_signs",
+          "score": 0.084,
+          "risk_score": 6
+        }
+      }
+    },
+    {
+      "id": "message_likely_scam",
+      "tab": "message",
+      "label": "Electricity disconnection SMS",
+      "candidate_used": 1,
+      "request": {
+        "kind": "message",
+        "text": "Dear Consumer, your electricity power will be disconnected tonight at 9:30 PM because your previous month bill was not updated. Please contact our electricity officer: 98765 43210."
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "likely_scam",
+          "score": 0.988,
+          "risk_score": 100
+        },
+        "baseline": {
+          "level": "likely_scam",
+          "score": 0.976,
+          "risk_score": 98
+        }
+      }
+    },
+    {
+      "id": "message_cant_judge",
+      "tab": "message",
+      "label": "Brief acknowledgement",
+      "candidate_used": 1,
+      "request": {
+        "kind": "message",
+        "text": "OK"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        "baseline": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        }
+      }
+    },
+    {
+      "id": "message_likely_scam_extra",
+      "tab": "message",
+      "label": "Tax refund email",
+      "candidate_used": 1,
+      "request": {
+        "kind": "email",
+        "subject": "Income Tax refund of ₹15,490 approved",
+        "body": "Dear taxpayer, your refund is pending. Verify your bank account details within 24 hours to receive it."
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "likely_scam",
+          "score": 0.988,
+          "risk_score": 100
+        },
+        "baseline": {
+          "level": "likely_scam",
+          "score": 0.977,
+          "risk_score": 98
+        }
+      }
+    },
+    {
+      "id": "link_no_warning_signs",
+      "tab": "link",
+      "label": "Income tax website",
+      "candidate_used": 1,
+      "request": {
+        "kind": "auto",
+        "text": "hxxps://www.incometax.gov[.]in/"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": 0
+        },
+        "baseline": {
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": 0
+        }
+      }
+    },
+    {
+      "id": "link_likely_scam",
+      "tab": "link",
+      "label": "Bank verification link",
+      "candidate_used": 2,
+      "request": {
+        "kind": "auto",
+        "text": "hxxps://sbi-login-kyc-refund-demo[.]top/verify"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70
+        },
+        "baseline": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70
+        }
+      }
+    },
+    {
+      "id": "link_cant_judge",
+      "tab": "link",
+      "label": "Shortened address",
+      "candidate_used": 1,
+      "request": {
+        "kind": "auto",
+        "text": "hxxps://bit[.]ly/48Xn77a"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        "baseline": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        }
+      }
+    },
+    {
+      "id": "payment_suspicious",
+      "tab": "payment",
+      "label": "Refund desk UPI ID",
+      "candidate_used": 1,
+      "request": {
+        "kind": "upi_id",
+        "text": "refund.desk@ybl"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        },
+        "baseline": {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        }
+      }
+    },
+    {
+      "id": "payment_likely_scam",
+      "tab": "payment",
+      "label": "Refund PIN request",
+      "candidate_used": 2,
+      "request": {
+        "kind": "payment_request",
+        "text": "Enter your UPI PIN to receive a refund from paytm.refund@ybl.",
+        "started": false
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70
+        },
+        "baseline": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70
+        }
+      }
+    },
+    {
+      "id": "payment_cant_judge",
+      "tab": "payment",
+      "label": "Personal UPI ID",
+      "candidate_used": 1,
+      "request": {
+        "kind": "upi_id",
+        "text": "demo.person@ybl"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        "baseline": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        }
+      }
+    },
+    {
+      "id": "payment_suspicious_extra",
+      "tab": "payment",
+      "label": "UPI ID from a screenshot",
+      "candidate_used": 1,
+      "request": {
+        "kind": "upi_id",
+        "text": "refund.desk@ybl"
+      },
+      "screenshot_fixture": "frontend/src/lib/__fixtures__/payment-screenshot-demo.png",
+      "expected": {
+        "default": {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        },
+        "baseline": {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        }
+      }
+    },
+    {
+      "id": "app_no_warning_signs",
+      "tab": "app",
+      "label": "Official-store installation",
+      "candidate_used": 1,
+      "request": {
+        "kind": "apk",
+        "delivery_source": "play_store",
+        "context": "other",
+        "file_name": "Demo Notes.apk"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": null
+        },
+        "baseline": {
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": null
+        }
+      }
+    },
+    {
+      "id": "app_suspicious",
+      "tab": "app",
+      "label": "App download link",
+      "candidate_used": 1,
+      "request": {
+        "kind": "apk",
+        "delivery_source": "external_link",
+        "context": "other",
+        "file_name": "Demo Utility.apk"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": null
+        },
+        "baseline": {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": null
+        }
+      }
+    },
+    {
+      "id": "app_likely_scam",
+      "tab": "app",
+      "label": "Challan APK on WhatsApp",
+      "candidate_used": 1,
+      "request": {
+        "kind": "apk",
+        "delivery_source": "whatsapp",
+        "context": "bill",
+        "file_name": "RTO Challan Details.apk"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": null
+        },
+        "baseline": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": null
+        }
+      }
+    },
+    {
+      "id": "app_cant_judge",
+      "tab": "app",
+      "label": "Unlisted app name",
+      "candidate_used": 1,
+      "request": {
+        "kind": "app",
+        "text": "Example Local Services"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        "baseline": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        }
+      }
+    }
+  ],
+  "empty_slots": [
+    "message_suspicious",
+    "link_suspicious",
+    "payment_no_warning_signs"
+  ]
+}

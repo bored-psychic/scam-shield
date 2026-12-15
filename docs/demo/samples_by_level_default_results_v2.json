@@ -1,0 +1,148 @@
+{
+  "head": "default",
+  "network": "blocked",
+  "slots": [
+    {
+      "id": "message_no_warning_signs",
+      "results": [
+        {
+          "level": "no_warning_signs",
+          "score": 0.014,
+          "risk_score": 0,
+          "reasons": []
+        },
+        {
+          "level": "no_warning_signs",
+          "score": 0.014,
+          "risk_score": 0,
+          "reasons": []
+        },
+        {
+          "level": "no_warning_signs",
+          "score": 0.014,
+          "risk_score": 0,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "id": "message_likely_scam",
+      "results": [
+        {
+          "level": "likely_scam",
+          "score": 0.988,
+          "risk_score": 100,
+          "reasons": [
+            "The wording is very similar to known scam messages"
+          ]
+        },
+        {
+          "level": "likely_scam",
+          "score": 0.988,
+          "risk_score": 100,
+          "reasons": [
+            "Pushes you to act quickly",
+            "Asks for money or payment details",
+            "The wording is very similar to known scam messages"
+          ]
+        },
+        {
+          "level": "likely_scam",
+          "score": 0.982,
+          "risk_score": 97,
+          "reasons": [
+            "Pushes you to act quickly",
+            "Asks for money or payment details",
+            "The wording is very similar to known scam messages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "message_cant_judge",
+      "results": [
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Too little text to judge"
+          ]
+        },
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Too little text to judge"
+          ]
+        },
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Too little text to judge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "link_no_warning_signs",
+      "results": [
+        {
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": 0,
+          "reasons": []
+        },
+        {
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": 0,
+          "reasons": []
+        },
+        {
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": 0,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "id": "link_likely_scam",
+      "results": [
+        {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70,
+          "reasons": [
+            "Uses the name Amazon, but the site isn't Amazon's",
+            "The link looks like known phishing links",
+            "Claims to be from a bank, government body or company"
+          ]
+        },
+        {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70,
+          "reasons": [
+            "Uses the name Amazon, but the site isn't Amazon's",
+            "The link looks like known phishing links"
+          ]
+        },
+        {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70,
+          "reasons": [
+            "Uses the name Amazon, but the site isn't Amazon's",
+            "The link looks like known phishing links",
+            "Claims to be from a bank, government body or company"
+          ]
+        }
+      ]
+    }
+  ]
+}

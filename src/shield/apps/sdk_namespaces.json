@@ -1,0 +1,240 @@
+[
+  {
+    "prefix": "Landroid/support/",
+    "library": "Android Support Library",
+    "vendor": "Google",
+    "kind": "framework",
+    "source": "https://developer.android.com/topic/libraries/support-library/packages"
+  },
+  {
+    "prefix": "Landroidx/",
+    "library": "AndroidX",
+    "vendor": "Google",
+    "kind": "framework",
+    "source": "https://developer.android.com/reference/androidx/packages"
+  },
+  {
+    "prefix": "Lcom/adjust/sdk/",
+    "library": "Adjust",
+    "vendor": "Adjust",
+    "kind": "analytics",
+    "source": "https://github.com/adjust/android_sdk/blob/master/Adjust/sdk-core/src/main/java/com/adjust/sdk/Adjust.java"
+  },
+  {
+    "prefix": "Lcom/applovin/",
+    "library": "AppLovin",
+    "vendor": "AppLovin",
+    "kind": "ads",
+    "source": "https://developers.applovin.com/en/max/android/overview/manual-integration/"
+  },
+  {
+    "prefix": "Lcom/appsflyer/",
+    "library": "AppsFlyer",
+    "vendor": "AppsFlyer",
+    "kind": "analytics",
+    "source": "https://dev.appsflyer.com/hc/docs/android-sdk-reference-appsflyerlib"
+  },
+  {
+    "prefix": "Lcom/bugsnag/android/",
+    "library": "Bugsnag",
+    "vendor": "SmartBear",
+    "kind": "analytics",
+    "source": "https://github.com/bugsnag/bugsnag-android/blob/next/bugsnag-android-core/src/main/java/com/bugsnag/android/Bugsnag.java"
+  },
+  {
+    "prefix": "Lcom/bumptech/glide/",
+    "library": "Glide",
+    "vendor": "Glide project",
+    "kind": "networking",
+    "source": "https://bumptech.github.io/glide/doc/generatedapi.html"
+  },
+  {
+    "prefix": "Lcom/bytedance/sdk/openadsdk/",
+    "library": "Pangle",
+    "vendor": "ByteDance",
+    "kind": "ads",
+    "source": "https://github.com/googleads/googleads-mobile-android-mediation/blob/main/ThirdPartyAdapters/pangle/pangle/src/main/java/com/google/ads/mediation/pangle/PangleMediationAdapter.java"
+  },
+  {
+    "prefix": "Lcom/cashfree/pg/",
+    "library": "Cashfree Payments",
+    "vendor": "Cashfree",
+    "kind": "payments",
+    "source": "https://www.cashfree.com/docs/payments/online/mobile/android"
+  },
+  {
+    "prefix": "Lcom/chartboost/sdk/",
+    "library": "Chartboost",
+    "vendor": "Chartboost",
+    "kind": "ads",
+    "source": "https://docs.chartboost.com/en/monetization/integrate/android/get-started/"
+  },
+  {
+    "prefix": "Lcom/facebook/ads/",
+    "library": "Meta Audience Network",
+    "vendor": "Meta",
+    "kind": "ads",
+    "source": "https://github.com/googleads/googleads-mobile-android-mediation/blob/main/ThirdPartyAdapters/meta/meta/src/main/java/com/google/ads/mediation/facebook/FacebookMediationAdapter.java"
+  },
+  {
+    "prefix": "Lcom/facebook/drawee/",
+    "library": "Fresco",
+    "vendor": "Meta",
+    "kind": "networking",
+    "source": "https://frescolib.org/javadoc/reference/com/facebook/drawee/view/SimpleDraweeView.html"
+  },
+  {
+    "prefix": "Lcom/facebook/imagepipeline/",
+    "library": "Fresco",
+    "vendor": "Meta",
+    "kind": "networking",
+    "source": "https://frescolib.org/javadoc/reference/com/facebook/drawee/view/SimpleDraweeView.html"
+  },
+  {
+    "prefix": "Lcom/google/android/gms/",
+    "library": "Google Play services",
+    "vendor": "Google",
+    "kind": "framework",
+    "source": "https://developers.google.com/android/reference/packages"
+  },
+  {
+    "prefix": "Lcom/google/android/gms/ads/",
+    "library": "Google Mobile Ads",
+    "vendor": "Google",
+    "kind": "ads",
+    "source": "https://developers.google.com/admob/android/reference/com/google/android/gms/ads/package-summary"
+  },
+  {
+    "prefix": "Lcom/google/firebase/",
+    "library": "Firebase",
+    "vendor": "Google",
+    "kind": "framework",
+    "source": "https://firebase.google.com/docs/reference/android/packages"
+  },
+  {
+    "prefix": "Lcom/google/gson/",
+    "library": "Gson",
+    "vendor": "Google",
+    "kind": "framework",
+    "source": "https://github.com/google/gson/blob/main/gson/src/main/java/com/google/gson/Gson.java"
+  },
+  {
+    "prefix": "Lcom/ironsource/",
+    "library": "Unity LevelPlay",
+    "vendor": "Unity",
+    "kind": "ads",
+    "source": "https://docs.unity.com/en-us/grow/levelplay/sdk/android/sdk-integration"
+  },
+  {
+    "prefix": "Lcom/mbridge/msdk/",
+    "library": "Mintegral",
+    "vendor": "Mintegral",
+    "kind": "ads",
+    "source": "https://developers.google.com/admob/android/mediation/mintegral"
+  },
+  {
+    "prefix": "Lcom/onesignal/",
+    "library": "OneSignal",
+    "vendor": "OneSignal",
+    "kind": "analytics",
+    "source": "https://documentation.onesignal.com/docs/en/android-sdk-setup"
+  },
+  {
+    "prefix": "Lcom/razorpay/",
+    "library": "Razorpay Checkout",
+    "vendor": "Razorpay",
+    "kind": "payments",
+    "source": "https://razorpay.com/docs/payments/payment-gateway/android-integration/standard/integration-steps/"
+  },
+  {
+    "prefix": "Lcom/squareup/picasso/",
+    "library": "Picasso",
+    "vendor": "Square",
+    "kind": "networking",
+    "source": "https://square.github.io/picasso/2.x/picasso/com/squareup/picasso/package-summary.html"
+  },
+  {
+    "prefix": "Lcom/tencent/bugly/",
+    "library": "Tencent Bugly",
+    "vendor": "Tencent",
+    "kind": "analytics",
+    "source": "https://bugly.qq.com/docs/user-guide/instruction-manual-android/?v=1.0.0"
+  },
+  {
+    "prefix": "Lcom/unity3d/ads/",
+    "library": "Unity Ads",
+    "vendor": "Unity",
+    "kind": "ads",
+    "source": "https://docs.unity.com/en-us/grow/ads/android-sdk/initialize-sdk"
+  },
+  {
+    "prefix": "Lcom/unity3d/player/",
+    "library": "Unity Engine",
+    "vendor": "Unity",
+    "kind": "engine",
+    "source": "https://docs.unity3d.com/Manual/android-custom-activity.html"
+  },
+  {
+    "prefix": "Lcom/vungle/ads/",
+    "library": "Liftoff Monetize",
+    "vendor": "Liftoff",
+    "kind": "ads",
+    "source": "https://support.vungle.com/hc/en-us/articles/360047780372-Advanced-Settings"
+  },
+  {
+    "prefix": "Lio/branch/referral/",
+    "library": "Branch",
+    "vendor": "Branch",
+    "kind": "analytics",
+    "source": "https://help.branch.io/developer-hub/android-basic-integration"
+  },
+  {
+    "prefix": "Lio/sentry/",
+    "library": "Sentry",
+    "vendor": "Sentry",
+    "kind": "analytics",
+    "source": "https://docs.sentry.io/platforms/android/usage/"
+  },
+  {
+    "prefix": "Lkotlin/",
+    "library": "Kotlin standard library",
+    "vendor": "JetBrains",
+    "kind": "framework",
+    "source": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/"
+  },
+  {
+    "prefix": "Lkotlinx/coroutines/",
+    "library": "Kotlinx Coroutines",
+    "vendor": "JetBrains",
+    "kind": "framework",
+    "source": "https://kotlinlang.org/api/kotlinx.coroutines/"
+  },
+  {
+    "prefix": "Lokhttp3/",
+    "library": "OkHttp",
+    "vendor": "Square",
+    "kind": "networking",
+    "source": "https://github.com/square/okhttp/blob/parent-4.12.0/okhttp/src/main/kotlin/okhttp3/OkHttpClient.kt"
+  },
+  {
+    "prefix": "Lokio/",
+    "library": "Okio",
+    "vendor": "Square",
+    "kind": "networking",
+    "source": "https://github.com/square/okio/blob/parent-3.9.0/okio/src/commonMain/kotlin/okio/Buffer.kt"
+  },
+  {
+    "prefix": "Lorg/cocos2dx/",
+    "library": "Cocos2d-x",
+    "vendor": "Cocos",
+    "kind": "engine",
+    "source": "https://github.com/cocos2d/cocos2d-x/blob/v4/cocos/platform/android/java/src/org/cocos2dx/lib/Cocos2dxActivity.java"
+  },
+  {
+    "prefix": "Lretrofit2/",
+    "library": "Retrofit",
+    "vendor": "Square",
+    "kind": "networking",
+    "source": "https://github.com/square/retrofit/blob/2.11.0/retrofit/src/main/java/retrofit2/Retrofit.java"
+  }
+]

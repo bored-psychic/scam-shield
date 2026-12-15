@@ -1,0 +1,55 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 17105.02it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8609.90it/s]
+{
+ "demo_summary": {
+  "entries": 23,
+  "shipped_cpu_reproduces_lock": 23,
+  "roberta_everywhere_levels_differing_from_lock": [
+   "g03",
+   "d16",
+   "g06"
+  ],
+  "routed_levels_differing_from_lock": [
+   "g03",
+   "g06"
+  ],
+  "lock_meets_expectation": 21,
+  "roberta_meets_expectation": 22,
+  "non_english_entries_by_detect_lang": [
+   "d09",
+   "d14",
+   "d15",
+   "d16",
+   "g07"
+  ]
+ },
+ "chips_summary": {
+  "message_chips": 3,
+  "shipped_cpu_reproduces_lock": 3,
+  "roberta_levels_differing_from_lock": [],
+  "other_chips": 12
+ }
+}
+d01  scam  en       lock=likely_scam       shipped=likely_scam       roberta=likely_scam       routed=likely_scam
+d02  scam  en       lock=likely_scam       shipped=likely_scam       roberta=likely_scam       routed=likely_scam
+d03  scam  en       lock=likely_scam       shipped=likely_scam       roberta=likely_scam       routed=likely_scam
+d04  scam  en       lock=likely_scam       shipped=likely_scam       roberta=likely_scam       routed=likely_scam
+d05  scam  en       lock=likely_scam       shipped=likely_scam       roberta=likely_scam       routed=likely_scam
+d06  scam  en       lock=likely_scam       shipped=likely_scam       roberta=likely_scam       routed=likely_scam
+d07  scam  en       lock=likely_scam       shipped=likely_scam       roberta=likely_scam       routed=likely_scam
+d08  scam  en       lock=likely_scam       shipped=likely_scam       roberta=likely_scam       routed=likely_scam
+d09  scam  hinglish lock=suspicious        shipped=suspicious        roberta=suspicious        routed=suspicious
+d10  scam  en       lock=likely_scam       shipped=likely_scam       roberta=likely_scam       routed=likely_scam
+g01  genuine en       lock=no_warning_signs  shipped=no_warning_signs  roberta=no_warning_signs  routed=no_warning_signs
+g02  genuine en       lock=no_warning_signs  shipped=no_warning_signs  roberta=no_warning_signs  routed=no_warning_signs
+g03  genuine en       lock=suspicious        shipped=suspicious        roberta=no_warning_signs  routed=no_warning_signs
+g04  genuine en       lock=no_warning_signs  shipped=no_warning_signs  roberta=no_warning_signs  routed=no_warning_signs
+d11  scam  en       lock=likely_scam       shipped=likely_scam       roberta=likely_scam       routed=likely_scam
+d12  scam  en       lock=likely_scam       shipped=likely_scam       roberta=likely_scam       routed=likely_scam
+d13  scam  en       lock=likely_scam       shipped=likely_scam       roberta=likely_scam       routed=likely_scam
+d14  scam  hinglish lock=suspicious        shipped=suspicious        roberta=suspicious        routed=suspicious
+d15  scam  hi       lock=suspicious        shipped=suspicious        roberta=suspicious        routed=suspicious
+d16  scam  kn       lock=suspicious        shipped=suspicious        roberta=no_warning_signs  routed=suspicious
+g05  genuine en       lock=no_warning_signs  shipped=no_warning_signs  roberta=no_warning_signs  routed=no_warning_signs
+g06  genuine en       lock=likely_scam       shipped=likely_scam       roberta=no_warning_signs  routed=no_warning_signs
+g07  genuine hi       lock=no_warning_signs  shipped=no_warning_signs  roberta=no_warning_signs  routed=no_warning_signs

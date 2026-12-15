@@ -1,0 +1,856 @@
+{
+  "schema_version": 3,
+  "status": "connected_to_ui",
+  "date": "2026-11-21",
+  "selection": "Hand-picked by the owner on 2026-11-21 after trying candidates in the app. For demonstration only, not a performance sample: the Suspicious picks were made after seeing their scores.",
+  "candidate_sha256": "3736f04299835b2d8aca0d0044e65ee4353a1fd62fd68aa6b18b00c669def840",
+  "results_sha256": {
+    "default": "e0dbd3c1d7ade634571728e415a89fd6f34151127830ed5b308727157489b335",
+    "baseline": "3163d3cee35d00f23571d42a59853bd141e615b58f7fabc6f44e3f5085fa930a"
+  },
+  "leakage_sha256": "07e7191946b0bac59569b95ff968076b7456544f60103edc45443f81781b908d",
+  "chips": [
+    {
+      "id": "message_no_warning_signs",
+      "tab": "message",
+      "message_kind": "sms",
+      "label": "Bank debit alert",
+      "candidate_used": 1,
+      "request": {
+        "kind": "message",
+        "text": "Rs 1,249.00 debited from A/c XX4821 on 18-11-26 to VPA zomato@icici (UPI Ref 633012874455). If this was not done by you, call the number printed on your debit card. -HDFC Bank"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "no_warning_signs",
+          "score": 0.014,
+          "risk_score": 0,
+          "reasons": []
+        },
+        "baseline": {
+          "level": "no_warning_signs",
+          "score": 0.385,
+          "risk_score": 27,
+          "reasons": []
+        }
+      },
+      "leakage": {
+        "tfidf_max": 0.29293590784072876,
+        "jaccard_max": 0.22613065326633167,
+        "exact_matches": 0,
+        "normalised_exact_matches": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "message_suspicious",
+      "tab": "message",
+      "message_kind": "sms",
+      "label": "Delivery slot request",
+      "candidate_used": 1,
+      "request": {
+        "kind": "message",
+        "text": "Please share the OTP you just received so I can confirm your delivery slot."
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "suspicious",
+          "score": 0.02,
+          "risk_score": 30,
+          "reasons": [
+            "Asks you to share an OTP, PIN or CVV"
+          ]
+        },
+        "baseline": {
+          "level": "suspicious",
+          "score": 0.51,
+          "risk_score": 45,
+          "reasons": [
+            "Asks you to share an OTP, PIN or CVV",
+            "The wording is somewhat similar to known scam messages"
+          ]
+        }
+      },
+      "leakage": {
+        "tfidf_max": 0.4061352610588074,
+        "jaccard_max": 0.15151515151515152,
+        "exact_matches": 0,
+        "normalised_exact_matches": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "message_likely_scam",
+      "tab": "message",
+      "message_kind": "sms",
+      "label": "Account suspension alert",
+      "candidate_used": 1,
+      "request": {
+        "kind": "message",
+        "text": "SBI ALERT: Your YONO account is suspended. Update your PAN card now to avoid permanent block: https://sbi-yono-pan-update.top/login"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "likely_scam",
+          "score": 0.988,
+          "risk_score": 100,
+          "reasons": [
+            "Uses the name SBI, but the site isn't SBI's",
+            "The link looks like known phishing links",
+            "Claims to be from a bank, government body or company"
+          ]
+        },
+        "baseline": {
+          "level": "likely_scam",
+          "score": 0.995,
+          "risk_score": 100,
+          "reasons": [
+            "Uses the name SBI, but the site isn't SBI's",
+            "The link looks like known phishing links",
+            "Claims to be from a bank, government body or company"
+          ]
+        }
+      },
+      "leakage": {
+        "tfidf_max": 0.39099931716918945,
+        "jaccard_max": 0.15343915343915343,
+        "exact_matches": 0,
+        "normalised_exact_matches": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "message_cant_judge",
+      "tab": "message",
+      "message_kind": "sms",
+      "label": "Short reply",
+      "candidate_used": 2,
+      "request": {
+        "kind": "message",
+        "text": "Ok"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Too little text to judge"
+          ]
+        },
+        "baseline": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Too little text to judge"
+          ]
+        }
+      },
+      "leakage": {
+        "tfidf_max": 0.8300317525863647,
+        "jaccard_max": 1.0,
+        "exact_matches": 0,
+        "normalised_exact_matches": 4,
+        "pass": false,
+        "owner_exception": "Owner exception, 2026-11-21: \"Ok\" normalises to the same text as 4 training rows, but its Can't judge comes from the too-little-text rule on both heads (no score); no trained model scores it."
+      }
+    },
+    {
+      "id": "email_no_warning_signs",
+      "tab": "message",
+      "message_kind": "email",
+      "label": "Food order receipt",
+      "candidate_used": 1,
+      "request": {
+        "kind": "email",
+        "subject": "Your Swiggy order receipt",
+        "body": "Thank you for ordering with Swiggy. Order #4821 from Meghana Foods, Rs 412.00 paid by UPI. Delivered at 8:42 PM."
+      },
+      "box_text": "Subject: Your Swiggy order receipt\n\nThank you for ordering with Swiggy. Order #4821 from Meghana Foods, Rs 412.00 paid by UPI. Delivered at 8:42 PM.",
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "no_warning_signs",
+          "score": 0.016,
+          "risk_score": 2,
+          "reasons": []
+        },
+        "baseline": {
+          "level": "no_warning_signs",
+          "score": 0.352,
+          "risk_score": 25,
+          "reasons": []
+        }
+      },
+      "leakage": {
+        "tfidf_max": 0.35015830397605896,
+        "jaccard_max": 0.14903846153846154,
+        "exact_matches": 0,
+        "normalised_exact_matches": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "email_suspicious",
+      "tab": "message",
+      "message_kind": "email",
+      "label": "Order confirmation request",
+      "candidate_used": 1,
+      "request": {
+        "kind": "email",
+        "subject": "Confirm your order",
+        "body": "Hi, please share the OTP you received so we can confirm your order delivery today."
+      },
+      "box_text": "Subject: Confirm your order\n\nHi, please share the OTP you received so we can confirm your order delivery today.",
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "suspicious",
+          "score": 0.028,
+          "risk_score": 30,
+          "reasons": [
+            "Asks you to share an OTP, PIN or CVV"
+          ]
+        },
+        "baseline": {
+          "level": "suspicious",
+          "score": 0.595,
+          "risk_score": 60,
+          "reasons": [
+            "Asks you to share an OTP, PIN or CVV",
+            "The wording is somewhat similar to known scam messages"
+          ]
+        }
+      },
+      "leakage": {
+        "tfidf_max": 0.4692508280277252,
+        "jaccard_max": 0.2119205298013245,
+        "exact_matches": 0,
+        "normalised_exact_matches": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "email_likely_scam",
+      "tab": "message",
+      "message_kind": "email",
+      "label": "Account verification email",
+      "candidate_used": 1,
+      "request": {
+        "kind": "email",
+        "subject": "Action required: Your SBI account will be suspended",
+        "body": "Dear Customer, We detected unusual activity on your account. Verify your details within 24 hours to avoid suspension: https://sbi-secure-verify.top/login SBI Security Team"
+      },
+      "box_text": "Subject: Action required: Your SBI account will be suspended\n\nDear Customer, We detected unusual activity on your account. Verify your details within 24 hours to avoid suspension: https://sbi-secure-verify.top/login SBI Security Team",
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "likely_scam",
+          "score": 0.988,
+          "risk_score": 100,
+          "reasons": [
+            "Uses the name SBI, but the site isn't SBI's",
+            "The link looks like known phishing links",
+            "Claims to be from a bank, government body or company"
+          ]
+        },
+        "baseline": {
+          "level": "likely_scam",
+          "score": 0.996,
+          "risk_score": 100,
+          "reasons": [
+            "Uses the name SBI, but the site isn't SBI's",
+            "The link looks like known phishing links",
+            "Claims to be from a bank, government body or company"
+          ]
+        }
+      },
+      "leakage": {
+        "tfidf_max": 0.5010986328125,
+        "jaccard_max": 0.13764044943820225,
+        "exact_matches": 0,
+        "normalised_exact_matches": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "email_cant_judge",
+      "tab": "message",
+      "message_kind": "email",
+      "label": "One-word reply",
+      "candidate_used": 2,
+      "request": {
+        "kind": "message",
+        "text": "Thanks!"
+      },
+      "box_text": "Thanks!",
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Too little text to judge"
+          ]
+        },
+        "baseline": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Too little text to judge"
+          ]
+        }
+      },
+      "leakage": {
+        "tfidf_max": 0.415861576795578,
+        "jaccard_max": 0.0,
+        "exact_matches": 0,
+        "normalised_exact_matches": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "link_no_warning_signs",
+      "tab": "link",
+      "label": "LIC website",
+      "candidate_used": 1,
+      "request": {
+        "kind": "auto",
+        "text": "hxxps://licindia[.]in"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": 0,
+          "reasons": []
+        },
+        "baseline": {
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": 0,
+          "reasons": []
+        }
+      },
+      "provenance": {
+        "dataset": "data/final/urls.csv",
+        "source": "tranco",
+        "split": "test",
+        "row_id": 18395,
+        "edits": [
+          "Defanged URL scheme and dots"
+        ],
+        "leakage": {
+          "tfidf_max": 0.5004098415374756,
+          "jaccard_max": 0.2631578947368421
+        },
+        "original_sha256": "c2a536366bc43f1ed5def9c0a0c84ed2637ded0c8101ade9c84b38b6b96f515b",
+        "dataset_label": "benign"
+      }
+    },
+    {
+      "id": "link_likely_scam",
+      "tab": "link",
+      "label": "Amazon account link",
+      "candidate_used": 1,
+      "request": {
+        "kind": "auto",
+        "text": "hxxp://cert-protection-accounts-amazon[.]com/"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70,
+          "reasons": [
+            "Uses the name Amazon, but the site isn't Amazon's",
+            "The link looks like known phishing links",
+            "Claims to be from a bank, government body or company"
+          ]
+        },
+        "baseline": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70,
+          "reasons": [
+            "Uses the name Amazon, but the site isn't Amazon's",
+            "The link looks like known phishing links",
+            "Claims to be from a bank, government body or company"
+          ]
+        }
+      },
+      "provenance": {
+        "dataset": "data/final/urls.csv",
+        "source": "ealvaradob",
+        "split": "test",
+        "row_id": 36477,
+        "edits": [
+          "Defanged URL scheme and dots"
+        ],
+        "leakage": {
+          "tfidf_max": 0.4420388638973236,
+          "jaccard_max": 0.234375
+        },
+        "original_sha256": "ba6e9044d767e20291793745120ec901d94c8d25981b41749c13e1b433352d23",
+        "dataset_label": "phishing"
+      }
+    },
+    {
+      "id": "link_cant_judge",
+      "tab": "link",
+      "label": "Shortened address",
+      "candidate_used": 1,
+      "request": {
+        "kind": "auto",
+        "text": "hxxps://bit[.]ly/48Xn77a"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        "baseline": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        }
+      }
+    },
+    {
+      "id": "payment_suspicious",
+      "tab": "payment",
+      "label": "Refund desk UPI ID",
+      "candidate_used": 1,
+      "request": {
+        "kind": "upi_id",
+        "text": "refund.desk@ybl"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        },
+        "baseline": {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        }
+      }
+    },
+    {
+      "id": "payment_likely_scam",
+      "tab": "payment",
+      "label": "Refund PIN request",
+      "candidate_used": 2,
+      "request": {
+        "kind": "payment_request",
+        "text": "Enter your UPI PIN to receive a refund from paytm.refund@ybl.",
+        "started": false
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70
+        },
+        "baseline": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70
+        }
+      }
+    },
+    {
+      "id": "payment_cant_judge",
+      "tab": "payment",
+      "label": "Personal UPI ID",
+      "candidate_used": 1,
+      "request": {
+        "kind": "upi_id",
+        "text": "demo.person@ybl"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        "baseline": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        }
+      }
+    },
+    {
+      "id": "payment_suspicious_extra",
+      "tab": "payment",
+      "label": "UPI ID from a screenshot",
+      "candidate_used": 1,
+      "request": {
+        "kind": "upi_id",
+        "text": "refund.desk@ybl"
+      },
+      "screenshot_fixture": "frontend/src/lib/__fixtures__/payment-screenshot-demo.png",
+      "expected": {
+        "default": {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        },
+        "baseline": {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        }
+      }
+    },
+    {
+      "id": "payment_qr_merchant",
+      "tab": "payment",
+      "label": "Online store checkout QR",
+      "candidate_used": 1,
+      "request": {
+        "kind": "qr"
+      },
+      "screenshot_fixture": "frontend/src/lib/__fixtures__/qr_amazon_pay_merchant.png",
+      "expected": {
+        "default": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Payment details were decoded. The recipient identity is not verified."
+          ],
+          "qr": {
+            "codes": 1,
+            "kinds": [
+              "upi"
+            ],
+            "coverage": "complete",
+            "payloads_masked": [
+              "upi://pay?pa=am****@rapl&pn=Amazon+India&mc=5262&tid=[redacted]&tr=[redacted]&cu=INR&am=553.00&mode=04&purpose=00&qrMedium=06&QRexpire=2026-11-19T12:10:32.533933635+05:30"
+            ]
+          }
+        },
+        "baseline": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Payment details were decoded. The recipient identity is not verified."
+          ],
+          "qr": {
+            "codes": 1,
+            "kinds": [
+              "upi"
+            ],
+            "coverage": "complete",
+            "payloads_masked": [
+              "upi://pay?pa=am****@rapl&pn=Amazon+India&mc=5262&tid=[redacted]&tr=[redacted]&cu=INR&am=553.00&mode=04&purpose=00&qrMedium=06&QRexpire=2026-11-19T12:10:32.533933635+05:30"
+            ]
+          }
+        }
+      },
+      "leakage": {
+        "tfidf_max": 0.10902700573205948,
+        "jaccard_max": 0.038461538461538464,
+        "exact_matches": 0,
+        "normalised_exact_matches": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "payment_qr_gambling",
+      "tab": "payment",
+      "label": "Betting site deposit QR",
+      "candidate_used": 1,
+      "request": {
+        "kind": "qr"
+      },
+      "screenshot_fixture": "frontend/src/lib/__fixtures__/qr_stake_deposit.jpg",
+      "expected": {
+        "default": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Payment details were decoded. The recipient identity is not verified."
+          ],
+          "qr": {
+            "codes": 1,
+            "kinds": [
+              "upi"
+            ],
+            "coverage": "complete",
+            "payloads_masked": [
+              "upi://pay?pa=70********@mairtel&pn=PG&tn=[redacted]&am=499.09&cu=INR"
+            ]
+          }
+        },
+        "baseline": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Payment details were decoded. The recipient identity is not verified."
+          ],
+          "qr": {
+            "codes": 1,
+            "kinds": [
+              "upi"
+            ],
+            "coverage": "complete",
+            "payloads_masked": [
+              "upi://pay?pa=70********@mairtel&pn=PG&tn=[redacted]&am=499.09&cu=INR"
+            ]
+          }
+        }
+      },
+      "leakage": {
+        "tfidf_max": 0.12286599725484848,
+        "jaccard_max": 0.035398230088495575,
+        "exact_matches": 0,
+        "normalised_exact_matches": 0,
+        "pass": true
+      },
+      "target_note": "Changed by the owner on 2026-11-21 from 'must be flagged' (suspicious or likely_scam) to the measured result: the chip is shown anyway and locks Can't judge, which the checker gives for every UPI QR."
+    },
+    {
+      "id": "app_listed_kreditbee",
+      "tab": "app",
+      "label": "Loan app: KreditBee",
+      "candidate_used": 1,
+      "request": {
+        "kind": "app",
+        "text": "KreditBee"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Not in our list yet"
+          ],
+          "rbi": "Recognised: listed in RBI's directory of lending apps deployed by regulated entities."
+        },
+        "baseline": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Not in our list yet"
+          ],
+          "rbi": "Recognised: listed in RBI's directory of lending apps deployed by regulated entities."
+        }
+      },
+      "leakage": {
+        "tfidf_max": 0.4722692370414734,
+        "jaccard_max": 0.0,
+        "exact_matches": 0,
+        "normalised_exact_matches": 0,
+        "pass": true
+      },
+      "target_note": "D38 (2026-11-21): a listed loan app keeps the existing name-match result."
+    },
+    {
+      "id": "app_listed_gocredit",
+      "tab": "app",
+      "label": "Loan app: GoCredit",
+      "candidate_used": 1,
+      "request": {
+        "kind": "app",
+        "text": "GoCredit"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Not in our list yet"
+          ],
+          "rbi": "Recognised: listed in RBI's directory of lending apps deployed by regulated entities."
+        },
+        "baseline": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Not in our list yet"
+          ],
+          "rbi": "Recognised: listed in RBI's directory of lending apps deployed by regulated entities."
+        }
+      },
+      "leakage": {
+        "tfidf_max": 0.3664550185203552,
+        "jaccard_max": 0.0,
+        "exact_matches": 0,
+        "normalised_exact_matches": 0,
+        "pass": true
+      },
+      "target_note": "D38 (2026-11-21): a listed loan app keeps the existing name-match result."
+    },
+    {
+      "id": "app_listed_stashfin",
+      "tab": "app",
+      "label": "Loan app: Stashfin",
+      "candidate_used": 1,
+      "request": {
+        "kind": "app",
+        "text": "Stashfin: Personal Loan, Bonds"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Not in our list yet"
+          ],
+          "rbi": "Recognised: listed in RBI's directory of lending apps deployed by regulated entities."
+        },
+        "baseline": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Not in our list yet"
+          ],
+          "rbi": "Recognised: listed in RBI's directory of lending apps deployed by regulated entities."
+        }
+      },
+      "leakage": {
+        "tfidf_max": 0.2213236540555954,
+        "jaccard_max": 0.19444444444444445,
+        "exact_matches": 0,
+        "normalised_exact_matches": 0,
+        "pass": true
+      },
+      "target_note": "D38 (2026-11-21): planned as the unlisted example; it is listed by name, so it shows the listed-name result."
+    },
+    {
+      "id": "app_unlisted_ganesh",
+      "tab": "app",
+      "label": "Loan app: Ganesh Fast Personal Loan",
+      "candidate_used": 1,
+      "request": {
+        "kind": "app",
+        "text": "com.ganeshfast.personal.loan.app"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Not found in RBI's directory of digital lending apps."
+          ],
+          "rbi": "Not found in the supplied RBI copy. RBI's directory lists digital lending apps only; an unlisted loan app is a major warning sign."
+        },
+        "baseline": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Not found in RBI's directory of digital lending apps."
+          ],
+          "rbi": "Not found in the supplied RBI copy. RBI's directory lists digital lending apps only; an unlisted loan app is a major warning sign."
+        }
+      },
+      "leakage": {
+        "tfidf_max": 0.22417841851711273,
+        "jaccard_max": 0.13636363636363635,
+        "exact_matches": 0,
+        "normalised_exact_matches": 0,
+        "pass": true
+      },
+      "target_note": "D38 (2026-11-21): a loan-app package found nowhere in RBI's directory is Likely scam."
+    },
+    {
+      "id": "app_cant_judge",
+      "tab": "app",
+      "label": "Unlisted app name",
+      "candidate_used": 1,
+      "request": {
+        "kind": "app",
+        "text": "Example Local Services"
+      },
+      "screenshot_fixture": null,
+      "expected": {
+        "default": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Not in our list yet"
+          ],
+          "rbi": "Not found in the supplied RBI copy. RBI's directory lists digital lending apps only; an unlisted loan app is a major warning sign."
+        },
+        "baseline": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null,
+          "reasons": [
+            "Not in our list yet"
+          ],
+          "rbi": "Not found in the supplied RBI copy. RBI's directory lists digital lending apps only; an unlisted loan app is a major warning sign."
+        }
+      },
+      "leakage": {
+        "tfidf_max": 0.3607507050037384,
+        "jaccard_max": 0.23333333333333334,
+        "exact_matches": 0,
+        "normalised_exact_matches": 0,
+        "pass": true
+      },
+      "target_note": "D38 (2026-11-21): a non-lending app that is not in the directory keeps Can't judge."
+    }
+  ],
+  "fallbacks_used": [
+    "email_cant_judge"
+  ],
+  "replacements_used": [
+    "message_cant_judge"
+  ],
+  "not_added": [],
+  "removed": [
+    "message_likely_scam_extra",
+    "app_no_warning_signs",
+    "app_suspicious",
+    "app_likely_scam"
+  ],
+  "kept_from_v2": [
+    "link_no_warning_signs",
+    "link_likely_scam",
+    "link_cant_judge",
+    "payment_suspicious",
+    "payment_likely_scam",
+    "payment_cant_judge",
+    "payment_suspicious_extra"
+  ],
+  "empty_slots": [
+    "link_suspicious",
+    "payment_no_warning_signs"
+  ]
+}

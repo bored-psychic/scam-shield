@@ -1,0 +1,3883 @@
+[
+  {
+    "label": "apk-no-warning",
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "apk",
+      "level": "no_warning_signs",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.apk_no_signals",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "No warning signs found",
+          "detail": "Only the supported static checks were performed.",
+          "quote": null,
+          "span": null,
+          "tag": "Static checks",
+          "source": null,
+          "sent": null
+        },
+        {
+          "id": "apps.no_launcher",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "No enabled home-screen launcher is declared.",
+          "detail": "No enabled activity or alias has MAIN and LAUNCHER together in one intent filter. Some background apps have no launcher. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.icon_label_metadata",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "Some launcher identity metadata is missing or an alias is disabled.",
+          "detail": "An alias may omit its own icon and inherit one from its target or application. Missing application icon or label metadata does not prove hiding. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "No warning signs found",
+        "No enabled home-screen launcher is declared.",
+        "Some launcher identity metadata is missing or an alias is disabled."
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App file",
+        "facts": [
+          {
+            "key": "package",
+            "label": "Package",
+            "value": "com.example.client",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "version",
+            "label": "Version",
+            "value": "1.2",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "label",
+            "label": "App label",
+            "value": "Example Client",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "min_sdk",
+            "label": "Minimum SDK",
+            "value": "23",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "target_sdk",
+            "label": "Target SDK",
+            "value": "35",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "permissions",
+            "label": "Requested permissions",
+            "value": "None declared",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer",
+            "label": "Certificate SHA-256",
+            "value": "Signer not readable here",
+            "effect": "neutral",
+            "why": "Certificate metadata was read from the v1 signature files and the APK Signing Block. The signature itself was not verified.",
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "native_libraries",
+            "label": "Native libraries",
+            "value": "None",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "dex_strings",
+            "label": "DEX string tables",
+            "value": "1 file(s), 0 string(s) examined; 0 string(s) limited to a 4 KiB prefix. String matches do not establish calls or observed behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer_comparison",
+            "label": "Catalogue signer comparison",
+            "value": "Signer not compared: no stored signer for this package.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_no_launcher",
+            "label": "Manifest finding",
+            "value": "No enabled home-screen launcher is declared. No enabled activity or alias has MAIN and LAUNCHER together in one intent filter. Some background apps have no launcher. This is a warning sign, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_icon_label_metadata",
+            "label": "Manifest finding",
+            "value": "Some launcher identity metadata is missing or an alias is disabled. An alias may omit its own icon and inherit one from its target or application. Missing application icon or label metadata does not prove hiding. This is a warning sign, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "rbi",
+            "label": "Local RBI list",
+            "value": "RBI list not checked",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "gambling_assessment",
+            "label": "Gambling check",
+            "value": "No clear gambling clues in supported content",
+            "effect": "neutral",
+            "why": "Static wording clues do not establish gambling activity or fraud.",
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "gambling_coverage",
+            "label": "Content coverage",
+            "value": "Complete. Text members scanned: 0/0. Binary members skipped: 2.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "coverage_manifest",
+            "label": "App manifest",
+            "value": "Read in full. It requests 0 permissions and declares 0 components.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_certificate",
+            "label": "Signer certificates",
+            "value": "No readable signer certificate was found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_strings",
+            "label": "Code text (DEX)",
+            "value": "Read the string tables of 1 code file: 0 strings.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_resources",
+            "label": "Resource text",
+            "value": "This file has no resource table.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_bundled_text",
+            "label": "Bundled text files",
+            "value": "No supported text files were found. 2 files in binary formats were not read.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_native_libraries",
+            "label": "Native library list",
+            "value": "No native library files were found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_signature_verification",
+            "label": "Signature check",
+            "value": "No complete signature was found, so the file's integrity and publisher are not confirmed.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_structure",
+            "label": "Code references (DEX)",
+            "value": "Read the class and method lists and the instructions that call methods or load text, within fixed limits. No instruction was run.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_brand_package",
+            "label": "Bank and UPI name check",
+            "value": "Not checked. A required local reference is unavailable.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "This check reads the file in memory. It does not install or run the app. It reads the declared manifest, signer-certificate details, the supported default resource text, supported bundled text files and the list of native libraries. In code files (DEX) it reads the string tables, the class and method lists, and the instructions that call methods or load text, within fixed limits; no instruction is run. Other instructions, native library contents, images and content loaded while the app runs are not read. For an app bundle, only the main app is read. It checks the v1, v2, v3 and v3.1 signatures where it supports their format and algorithms. A signature that verifies shows only that the signed contents are unchanged, not who published the app. Permissions and text matches do not establish how the app behaves. This check cannot establish ownership, lending authorisation or the absence of harmful behaviour."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "apk-suspicious",
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "apk",
+      "level": "suspicious",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.sms",
+          "module": "apps",
+          "effect": "caution",
+          "title": "The manifest requests access to read or receive SMS.",
+          "detail": "This access may expose messages and verification codes.",
+          "quote": null,
+          "span": null,
+          "tag": "APK warning",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.no_launcher",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "No enabled home-screen launcher is declared.",
+          "detail": "No enabled activity or alias has MAIN and LAUNCHER together in one intent filter. Some background apps have no launcher. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.icon_label_metadata",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "Some launcher identity metadata is missing or an alias is disabled.",
+          "detail": "An alias may omit its own icon and inherit one from its target or application. Missing application icon or label metadata does not prove hiding. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "The manifest requests access to read or receive SMS."
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation.",
+        "Do not install a file received through a message or an unfamiliar link.",
+        "If you installed an unexpected app and shared payment details, disconnect from the internet, contact your bank and call 1930."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App file",
+        "facts": [
+          {
+            "key": "package",
+            "label": "Package",
+            "value": "com.example.client",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "version",
+            "label": "Version",
+            "value": "1.2",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "label",
+            "label": "App label",
+            "value": "Example Client",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "min_sdk",
+            "label": "Minimum SDK",
+            "value": "23",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "target_sdk",
+            "label": "Target SDK",
+            "value": "35",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "permissions",
+            "label": "Requested permissions",
+            "value": "android.permission.READ_SMS",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer",
+            "label": "Certificate SHA-256",
+            "value": "Signer not readable here",
+            "effect": "neutral",
+            "why": "Certificate metadata was read from the v1 signature files and the APK Signing Block. The signature itself was not verified.",
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "native_libraries",
+            "label": "Native libraries",
+            "value": "None",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "dex_strings",
+            "label": "DEX string tables",
+            "value": "1 file(s), 0 string(s) examined; 0 string(s) limited to a 4 KiB prefix. String matches do not establish calls or observed behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer_comparison",
+            "label": "Catalogue signer comparison",
+            "value": "Signer not compared: no stored signer for this package.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_no_launcher",
+            "label": "Manifest finding",
+            "value": "No enabled home-screen launcher is declared. No enabled activity or alias has MAIN and LAUNCHER together in one intent filter. Some background apps have no launcher. This is a warning sign, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_icon_label_metadata",
+            "label": "Manifest finding",
+            "value": "Some launcher identity metadata is missing or an alias is disabled. An alias may omit its own icon and inherit one from its target or application. Missing application icon or label metadata does not prove hiding. This is a warning sign, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "rbi",
+            "label": "Local RBI list",
+            "value": "RBI list not checked",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "gambling_assessment",
+            "label": "Gambling check",
+            "value": "No clear gambling clues in supported content",
+            "effect": "neutral",
+            "why": "Static wording clues do not establish gambling activity or fraud.",
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "gambling_coverage",
+            "label": "Content coverage",
+            "value": "Complete. Text members scanned: 0/0. Binary members skipped: 2.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "category_sms_otp_theft",
+            "label": "SMS or OTP interception signs",
+            "value": "Based on the app's declared details.",
+            "effect": "caution",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "coverage_manifest",
+            "label": "App manifest",
+            "value": "Read in full. It requests 1 permission and declares 0 components.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_certificate",
+            "label": "Signer certificates",
+            "value": "No readable signer certificate was found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_strings",
+            "label": "Code text (DEX)",
+            "value": "Read the string tables of 1 code file: 0 strings.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_resources",
+            "label": "Resource text",
+            "value": "This file has no resource table.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_bundled_text",
+            "label": "Bundled text files",
+            "value": "No supported text files were found. 2 files in binary formats were not read.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_native_libraries",
+            "label": "Native library list",
+            "value": "No native library files were found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_signature_verification",
+            "label": "Signature check",
+            "value": "No complete signature was found, so the file's integrity and publisher are not confirmed.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_structure",
+            "label": "Code references (DEX)",
+            "value": "Read the class and method lists and the instructions that call methods or load text, within fixed limits. No instruction was run.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_brand_package",
+            "label": "Bank and UPI name check",
+            "value": "Not checked. A required local reference is unavailable.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "This check reads the file in memory. It does not install or run the app. It reads the declared manifest, signer-certificate details, the supported default resource text, supported bundled text files and the list of native libraries. In code files (DEX) it reads the string tables, the class and method lists, and the instructions that call methods or load text, within fixed limits; no instruction is run. Other instructions, native library contents, images and content loaded while the app runs are not read. For an app bundle, only the main app is read. It checks the v1, v2, v3 and v3.1 signatures where it supports their format and algorithms. A signature that verifies shows only that the signed contents are unchanged, not who published the app. Permissions and text matches do not establish how the app behaves. This check cannot establish ownership, lending authorisation or the absence of harmful behaviour."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "apk-likely",
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "apk",
+      "level": "likely_scam",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.loan_answer",
+          "module": "apps",
+          "effect": "danger",
+          "title": "Your answer says personal-data access was requested before loan approval.",
+          "detail": "Requiring contacts, SMS or photos before loan approval is an additional warning sign.",
+          "quote": null,
+          "span": null,
+          "tag": "APK warning",
+          "source": "Supplied answers",
+          "sent": null
+        },
+        {
+          "id": "apps.loan_profile",
+          "module": "apps",
+          "effect": "danger",
+          "title": "The manifest combines contacts, SMS and additional personal-data access.",
+          "detail": "This is a predatory-loan-app warning profile, not proof of data theft. Loan-related wording adds concern.",
+          "quote": null,
+          "span": null,
+          "tag": "APK warning",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.contacts_sms",
+          "module": "apps",
+          "effect": "caution",
+          "title": "The manifest combines contacts and SMS access.",
+          "detail": "Together these permissions could expose both messages and contact relationships.",
+          "quote": null,
+          "span": null,
+          "tag": "APK warning",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.no_launcher",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "No enabled home-screen launcher is declared.",
+          "detail": "No enabled activity or alias has MAIN and LAUNCHER together in one intent filter. Some background apps have no launcher. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.icon_label_metadata",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "Some launcher identity metadata is missing or an alias is disabled.",
+          "detail": "An alias may omit its own icon and inherit one from its target or application. Missing application icon or label metadata does not prove hiding. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.sms",
+          "module": "apps",
+          "effect": "caution",
+          "title": "The manifest requests access to read or receive SMS.",
+          "detail": "This access may expose messages and verification codes.",
+          "quote": null,
+          "span": null,
+          "tag": "APK warning",
+          "source": "Declared manifest metadata",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Your answer says personal-data access was requested before loan approval.",
+        "The manifest combines contacts, SMS and additional personal-data access.",
+        "The manifest combines contacts and SMS access."
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation.",
+        "Do not install a file received through a message or an unfamiliar link.",
+        "If you installed an unexpected app and shared payment details, disconnect from the internet, contact your bank and call 1930."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App file",
+        "facts": [
+          {
+            "key": "package",
+            "label": "Package",
+            "value": "org.example.loan",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "version",
+            "label": "Version",
+            "value": "1.2",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "label",
+            "label": "App label",
+            "value": "Example Client",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "min_sdk",
+            "label": "Minimum SDK",
+            "value": "23",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "target_sdk",
+            "label": "Target SDK",
+            "value": "35",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "permissions",
+            "label": "Requested permissions",
+            "value": "android.permission.CAMERA\nandroid.permission.READ_CONTACTS\nandroid.permission.READ_SMS",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer",
+            "label": "Certificate SHA-256",
+            "value": "Signer not readable here",
+            "effect": "neutral",
+            "why": "Certificate metadata was read from the v1 signature files and the APK Signing Block. The signature itself was not verified.",
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "native_libraries",
+            "label": "Native libraries",
+            "value": "None",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "dex_strings",
+            "label": "DEX string tables",
+            "value": "1 file(s), 0 string(s) examined; 0 string(s) limited to a 4 KiB prefix. String matches do not establish calls or observed behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer_comparison",
+            "label": "Catalogue signer comparison",
+            "value": "Signer not compared: no stored signer for this package.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_no_launcher",
+            "label": "Manifest finding",
+            "value": "No enabled home-screen launcher is declared. No enabled activity or alias has MAIN and LAUNCHER together in one intent filter. Some background apps have no launcher. This is a warning sign, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_icon_label_metadata",
+            "label": "Manifest finding",
+            "value": "Some launcher identity metadata is missing or an alias is disabled. An alias may omit its own icon and inherit one from its target or application. Missing application icon or label metadata does not prove hiding. This is a warning sign, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "rbi",
+            "label": "Local RBI list",
+            "value": "RBI list not checked",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "gambling_assessment",
+            "label": "Gambling check",
+            "value": "No clear gambling clues in supported content",
+            "effect": "neutral",
+            "why": "Static wording clues do not establish gambling activity or fraud.",
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "gambling_coverage",
+            "label": "Content coverage",
+            "value": "Complete. Text members scanned: 0/0. Binary members skipped: 2.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "category_loan_predatory",
+            "label": "Predatory loan app signs",
+            "value": "Based on the app's declared details and your answers.",
+            "effect": "danger",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "category_sms_otp_theft",
+            "label": "SMS or OTP interception signs",
+            "value": "Based on the app's declared details.",
+            "effect": "caution",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "category_spyware_data_theft",
+            "label": "Personal-data collection signs",
+            "value": "Based on the app's declared details.",
+            "effect": "caution",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "coverage_manifest",
+            "label": "App manifest",
+            "value": "Read in full. It requests 3 permissions and declares 0 components.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_certificate",
+            "label": "Signer certificates",
+            "value": "No readable signer certificate was found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_strings",
+            "label": "Code text (DEX)",
+            "value": "Read the string tables of 1 code file: 0 strings.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_resources",
+            "label": "Resource text",
+            "value": "This file has no resource table.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_bundled_text",
+            "label": "Bundled text files",
+            "value": "No supported text files were found. 2 files in binary formats were not read.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_native_libraries",
+            "label": "Native library list",
+            "value": "No native library files were found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_signature_verification",
+            "label": "Signature check",
+            "value": "No complete signature was found, so the file's integrity and publisher are not confirmed.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_structure",
+            "label": "Code references (DEX)",
+            "value": "Read the class and method lists and the instructions that call methods or load text, within fixed limits. No instruction was run.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_brand_package",
+            "label": "Bank and UPI name check",
+            "value": "Not checked. A required local reference is unavailable.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "This check reads the file in memory. It does not install or run the app. It reads the declared manifest, signer-certificate details, the supported default resource text, supported bundled text files and the list of native libraries. In code files (DEX) it reads the string tables, the class and method lists, and the instructions that call methods or load text, within fixed limits; no instruction is run. Other instructions, native library contents, images and content loaded while the app runs are not read. For an app bundle, only the main app is read. It checks the v1, v2, v3 and v3.1 signatures where it supports their format and algorithms. A signature that verifies shows only that the signed contents are unchanged, not who published the app. Permissions and text matches do not establish how the app behaves. This check cannot establish ownership, lending authorisation or the absence of harmful behaviour."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "apk-unreadable",
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "apk",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.apk_unreadable",
+          "module": "apps",
+          "effect": "unknown",
+          "title": "This file is not an Android app, so the App file check cannot assess it.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "File not read",
+          "source": null,
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "This file is not an Android app, so the App file check cannot assess it."
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App file",
+        "facts": [
+          {
+            "key": "gambling_assessment",
+            "label": "Gambling check",
+            "value": "Could not assess gambling content",
+            "effect": "unknown",
+            "why": "The file could not be read.",
+            "status": "failed",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "This check reads the file in memory. It does not install or run the app. It reads the declared manifest, signer-certificate details, the supported default resource text, supported bundled text files and the list of native libraries. In code files (DEX) it reads the string tables, the class and method lists, and the instructions that call methods or load text, within fixed limits; no instruction is run. Other instructions, native library contents, images and content loaded while the app runs are not read. For an app bundle, only the main app is read. It checks the v1, v2, v3 and v3.1 signatures where it supports their format and algorithms. A signature that verifies shows only that the signed contents are unchanged, not who published the app. Permissions and text matches do not establish how the app behaves. This check cannot establish ownership, lending authorisation or the absence of harmful behaviour."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "apk-gambling",
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "apk",
+      "level": "likely_scam",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.dex_webview",
+          "module": "apps",
+          "effect": "danger",
+          "title": "A small Internet-only code profile contains WebView and HTTPS clues.",
+          "detail": "At most three declared classes and the paired strings suggest a website wrapper; no page was opened. These static clues are warning signs, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK warning",
+          "source": "DEX string tables and manifest/directory metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.gambling_disguised",
+          "module": "apps",
+          "effect": "caution",
+          "title": "The gambling-related app label shares no word with the package name.",
+          "detail": "The combination is a warning sign, not proof of disguise or real-money play.",
+          "quote": null,
+          "span": null,
+          "tag": "APK warning",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.no_launcher",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "No enabled home-screen launcher is declared.",
+          "detail": "No enabled activity or alias has MAIN and LAUNCHER together in one intent filter. Some background apps have no launcher. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.icon_label_metadata",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "Some launcher identity metadata is missing or an alias is disabled.",
+          "detail": "An alias may omit its own icon and inherit one from its target or application. Missing application icon or label metadata does not prove hiding. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.gambling_keywords",
+          "module": "apps",
+          "effect": "caution",
+          "title": "The app name or package contains gambling-related wording.",
+          "detail": "Betting, prediction or money-game wording is a warning sign, not proof of gambling, fraud or unlawful activity. Ordinary games and unrelated names can use these words.",
+          "quote": null,
+          "span": null,
+          "tag": "APK warning",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.label_package_mismatch",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "The app label and the package name share no word.",
+          "detail": "Ordinary apps can use different names. This is a warning sign, not proof of disguise.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "A small Internet-only code profile contains WebView and HTTPS clues.",
+        "The gambling-related app label shares no word with the package name."
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation.",
+        "Do not install a file received through a message or an unfamiliar link.",
+        "If you installed an unexpected app and shared payment details, disconnect from the internet, contact your bank and call 1930."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App file",
+        "facts": [
+          {
+            "key": "package",
+            "label": "Package",
+            "value": "com.example.client",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "version",
+            "label": "Version",
+            "value": "1.2",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "label",
+            "label": "App label",
+            "value": "Synthetic Casino",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "min_sdk",
+            "label": "Minimum SDK",
+            "value": "23",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "target_sdk",
+            "label": "Target SDK",
+            "value": "35",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "permissions",
+            "label": "Requested permissions",
+            "value": "android.permission.INTERNET",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer",
+            "label": "Certificate SHA-256",
+            "value": "Signer not readable here",
+            "effect": "neutral",
+            "why": "Certificate metadata was read from the v1 signature files and the APK Signing Block. The signature itself was not verified.",
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "native_libraries",
+            "label": "Native libraries",
+            "value": "None",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "dex_strings",
+            "label": "DEX string tables",
+            "value": "1 file(s), 3 string(s) examined; 0 string(s) limited to a 4 KiB prefix. String matches do not establish calls or observed behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer_comparison",
+            "label": "Catalogue signer comparison",
+            "value": "Signer not compared: no stored signer for this package.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "gambling_wording",
+            "label": "Gambling wording",
+            "value": "The app name or package contains gambling-related wording.",
+            "effect": "caution",
+            "why": "Betting, prediction or money-game wording is a warning sign, not proof of gambling, fraud or unlawful activity. Ordinary games and unrelated names can use these words.",
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_no_launcher",
+            "label": "Manifest finding",
+            "value": "No enabled home-screen launcher is declared. No enabled activity or alias has MAIN and LAUNCHER together in one intent filter. Some background apps have no launcher. This is a warning sign, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_icon_label_metadata",
+            "label": "Manifest finding",
+            "value": "Some launcher identity metadata is missing or an alias is disabled. An alias may omit its own icon and inherit one from its target or application. Missing application icon or label metadata does not prove hiding. This is a warning sign, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "dex_webview",
+            "label": "Code or layout finding",
+            "value": "A small Internet-only code profile contains WebView and HTTPS clues. At most three declared classes and the paired strings suggest a website wrapper; no page was opened. These static clues are warning signs, not proof of behaviour.",
+            "effect": "danger",
+            "why": null,
+            "status": "ok",
+            "source": "DEX string tables and manifest/directory metadata",
+            "sent": null
+          },
+          {
+            "key": "rbi",
+            "label": "Local RBI list",
+            "value": "RBI list not checked",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "gambling_assessment",
+            "label": "Gambling check",
+            "value": "Possible gambling clues",
+            "effect": "neutral",
+            "why": "Static wording clues do not establish gambling activity or fraud.",
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "gambling_coverage",
+            "label": "Content coverage",
+            "value": "Complete. Text members scanned: 0/0. Binary members skipped: 2.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "gambling_clue_a",
+            "label": "Content clue",
+            "value": "Betting or money-game wording",
+            "effect": "neutral",
+            "why": "Sources: App label",
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "category_gambling_real_money",
+            "label": "Real-money gambling signs",
+            "value": "Based on the app's declared details and code text.",
+            "effect": "danger",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "coverage_manifest",
+            "label": "App manifest",
+            "value": "Read in full. It requests 1 permission and declares 0 components.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_certificate",
+            "label": "Signer certificates",
+            "value": "No readable signer certificate was found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_strings",
+            "label": "Code text (DEX)",
+            "value": "Read the string tables of 1 code file: 3 strings.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_resources",
+            "label": "Resource text",
+            "value": "This file has no resource table.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_bundled_text",
+            "label": "Bundled text files",
+            "value": "No supported text files were found. 2 files in binary formats were not read.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_native_libraries",
+            "label": "Native library list",
+            "value": "No native library files were found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_signature_verification",
+            "label": "Signature check",
+            "value": "No complete signature was found, so the file's integrity and publisher are not confirmed.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_structure",
+            "label": "Code references (DEX)",
+            "value": "Read in part: part of the data could not be parsed. Code clues are shown, but whether they come from the app or a known library could not be determined.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_brand_package",
+            "label": "Bank and UPI name check",
+            "value": "Not checked. A required local reference is unavailable.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "This check reads the file in memory. It does not install or run the app. It reads the declared manifest, signer-certificate details, the supported default resource text, supported bundled text files and the list of native libraries. In code files (DEX) it reads the string tables, the class and method lists, and the instructions that call methods or load text, within fixed limits; no instruction is run. Other instructions, native library contents, images and content loaded while the app runs are not read. For an app bundle, only the main app is read. It checks the v1, v2, v3 and v3.1 signatures where it supports their format and algorithms. A signature that verifies shows only that the signed contents are unchanged, not who published the app. Permissions and text matches do not establish how the app behaves. This check cannot establish ownership, lending authorisation or the absence of harmful behaviour."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "apk-hidden",
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "apk",
+      "level": "likely_scam",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.accessibility_sensitive",
+          "module": "apps",
+          "effect": "danger",
+          "title": "Accessibility and sensitive permissions are declared together.",
+          "detail": "The declared accessibility service could interact with screens. The manifest also requests permission to read SMS and draw over other apps. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK warning",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.hidden_sensitive",
+          "module": "apps",
+          "effect": "caution",
+          "title": "No launcher is combined with sensitive declared capabilities.",
+          "detail": "The absence of a launcher accompanies accessibility, device administration, notification access or SMS-interception declarations. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK warning",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.icon_label_metadata",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "Some launcher identity metadata is missing or an alias is disabled.",
+          "detail": "An alias may omit its own icon and inherit one from its target or application. Missing application icon or label metadata does not prove hiding. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.sms",
+          "module": "apps",
+          "effect": "caution",
+          "title": "The manifest requests access to read or receive SMS.",
+          "detail": "This access may expose messages and verification codes.",
+          "quote": null,
+          "span": null,
+          "tag": "APK warning",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.accessibility",
+          "module": "apps",
+          "effect": "caution",
+          "title": "The manifest declares accessibility access.",
+          "detail": "Accessibility services can observe or control screen interactions; declaration does not show that access was granted.",
+          "quote": null,
+          "span": null,
+          "tag": "APK warning",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.overlay",
+          "module": "apps",
+          "effect": "caution",
+          "title": "The manifest requests drawing over other apps.",
+          "detail": "Overlays can obscure or imitate another app screen.",
+          "quote": null,
+          "span": null,
+          "tag": "APK warning",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.no_launcher",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "No enabled home-screen launcher is declared.",
+          "detail": "No enabled activity or alias has MAIN and LAUNCHER together in one intent filter. Some background apps have no launcher. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Accessibility and sensitive permissions are declared together.",
+        "No launcher is combined with sensitive declared capabilities."
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation.",
+        "Do not install a file received through a message or an unfamiliar link.",
+        "If you installed an unexpected app and shared payment details, disconnect from the internet, contact your bank and call 1930."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App file",
+        "facts": [
+          {
+            "key": "package",
+            "label": "Package",
+            "value": "com.example.client",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "version",
+            "label": "Version",
+            "value": "1.2",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "label",
+            "label": "App label",
+            "value": "Example Client",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "min_sdk",
+            "label": "Minimum SDK",
+            "value": "23",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "target_sdk",
+            "label": "Target SDK",
+            "value": "35",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "permissions",
+            "label": "Requested permissions",
+            "value": "android.permission.READ_SMS\nandroid.permission.SYSTEM_ALERT_WINDOW",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer",
+            "label": "Certificate SHA-256",
+            "value": "Signer not readable here",
+            "effect": "neutral",
+            "why": "Certificate metadata was read from the v1 signature files and the APK Signing Block. The signature itself was not verified.",
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "native_libraries",
+            "label": "Native libraries",
+            "value": "None",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "dex_strings",
+            "label": "DEX string tables",
+            "value": "1 file(s), 0 string(s) examined; 0 string(s) limited to a 4 KiB prefix. String matches do not establish calls or observed behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer_comparison",
+            "label": "Catalogue signer comparison",
+            "value": "Signer not compared: no stored signer for this package.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_no_launcher",
+            "label": "Manifest finding",
+            "value": "No enabled home-screen launcher is declared. No enabled activity or alias has MAIN and LAUNCHER together in one intent filter. Some background apps have no launcher. This is a warning sign, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_hidden_sensitive",
+            "label": "Manifest finding",
+            "value": "No launcher is combined with sensitive declared capabilities.",
+            "effect": "caution",
+            "why": "The absence of a launcher accompanies accessibility, device administration, notification access or SMS-interception declarations. This is a warning sign, not proof of behaviour.",
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_icon_label_metadata",
+            "label": "Manifest finding",
+            "value": "Some launcher identity metadata is missing or an alias is disabled. An alias may omit its own icon and inherit one from its target or application. Missing application icon or label metadata does not prove hiding. This is a warning sign, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_accessibility_sensitive",
+            "label": "Manifest finding",
+            "value": "Accessibility and sensitive permissions are declared together.",
+            "effect": "danger",
+            "why": "The declared accessibility service could interact with screens. The manifest also requests permission to read SMS and draw over other apps. This is a warning sign, not proof of behaviour.",
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "rbi",
+            "label": "Local RBI list",
+            "value": "RBI list not checked",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "gambling_assessment",
+            "label": "Gambling check",
+            "value": "No clear gambling clues in supported content",
+            "effect": "neutral",
+            "why": "Static wording clues do not establish gambling activity or fraud.",
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "gambling_coverage",
+            "label": "Content coverage",
+            "value": "Complete. Text members scanned: 0/0. Binary members skipped: 2.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "category_sms_otp_theft",
+            "label": "SMS or OTP interception signs",
+            "value": "Based on the app's declared details.",
+            "effect": "caution",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "category_banking_overlay",
+            "label": "Screen-control signs",
+            "value": "Based on the app's declared details.",
+            "effect": "danger",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "category_device_control",
+            "label": "Device-control signs",
+            "value": "Based on the app's declared details.",
+            "effect": "caution",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "coverage_manifest",
+            "label": "App manifest",
+            "value": "Read in full. It requests 2 permissions and declares 1 component.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_certificate",
+            "label": "Signer certificates",
+            "value": "No readable signer certificate was found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_strings",
+            "label": "Code text (DEX)",
+            "value": "Read the string tables of 1 code file: 0 strings.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_resources",
+            "label": "Resource text",
+            "value": "This file has no resource table.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_bundled_text",
+            "label": "Bundled text files",
+            "value": "No supported text files were found. 2 files in binary formats were not read.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_native_libraries",
+            "label": "Native library list",
+            "value": "No native library files were found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_signature_verification",
+            "label": "Signature check",
+            "value": "No complete signature was found, so the file's integrity and publisher are not confirmed.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_structure",
+            "label": "Code references (DEX)",
+            "value": "Read the class and method lists and the instructions that call methods or load text, within fixed limits. No instruction was run.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_brand_package",
+            "label": "Bank and UPI name check",
+            "value": "Not checked. A required local reference is unavailable.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "This check reads the file in memory. It does not install or run the app. It reads the declared manifest, signer-certificate details, the supported default resource text, supported bundled text files and the list of native libraries. In code files (DEX) it reads the string tables, the class and method lists, and the instructions that call methods or load text, within fixed limits; no instruction is run. Other instructions, native library contents, images and content loaded while the app runs are not read. For an app bundle, only the main app is read. It checks the v1, v2, v3 and v3.1 signatures where it supports their format and algorithms. A signature that verifies shows only that the signed contents are unchanged, not who published the app. Permissions and text matches do not establish how the app behaves. This check cannot establish ownership, lending authorisation or the absence of harmful behaviour."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "apk-packed",
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "apk",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.code_visibility",
+          "module": "apps",
+          "effect": "unknown",
+          "title": "The code in this file appears protected; the check cannot see inside it.",
+          "detail": "Archive-layout clues limit the static check. Protection is not proof of harmful behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "Code visibility",
+          "source": "Archive directory metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.no_launcher",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "No enabled home-screen launcher is declared.",
+          "detail": "No enabled activity or alias has MAIN and LAUNCHER together in one intent filter. Some background apps have no launcher. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.packed_library",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "A filename associated with protected code appears in the archive directory.",
+          "detail": "Only an exact library basename was checked. The library was not read and the packer is not authenticated. These static clues are warning signs, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "DEX string tables and manifest/directory metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.icon_label_metadata",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "Some launcher identity metadata is missing or an alias is disabled.",
+          "detail": "An alias may omit its own icon and inherit one from its target or application. Missing application icon or label metadata does not prove hiding. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "The code in this file appears protected; the check cannot see inside it.",
+        "No enabled home-screen launcher is declared.",
+        "A filename associated with protected code appears in the archive directory."
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App file",
+        "facts": [
+          {
+            "key": "package",
+            "label": "Package",
+            "value": "com.example.client",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "version",
+            "label": "Version",
+            "value": "1.2",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "label",
+            "label": "App label",
+            "value": "Example Client",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "min_sdk",
+            "label": "Minimum SDK",
+            "value": "23",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "target_sdk",
+            "label": "Target SDK",
+            "value": "35",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "permissions",
+            "label": "Requested permissions",
+            "value": "None declared",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer",
+            "label": "Certificate SHA-256",
+            "value": "Signer not readable here",
+            "effect": "neutral",
+            "why": "Certificate metadata was read from the v1 signature files and the APK Signing Block. The signature itself was not verified.",
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "native_libraries",
+            "label": "Native libraries",
+            "value": "1 file for 1 processor type (arm64-v8a)",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "dex_strings",
+            "label": "DEX string tables",
+            "value": "1 file(s), 0 string(s) examined; 0 string(s) limited to a 4 KiB prefix. String matches do not establish calls or observed behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer_comparison",
+            "label": "Catalogue signer comparison",
+            "value": "Signer not compared: no stored signer for this package.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_no_launcher",
+            "label": "Manifest finding",
+            "value": "No enabled home-screen launcher is declared. No enabled activity or alias has MAIN and LAUNCHER together in one intent filter. Some background apps have no launcher. This is a warning sign, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_icon_label_metadata",
+            "label": "Manifest finding",
+            "value": "Some launcher identity metadata is missing or an alias is disabled. An alias may omit its own icon and inherit one from its target or application. Missing application icon or label metadata does not prove hiding. This is a warning sign, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "packed_library",
+            "label": "Code or layout finding",
+            "value": "A filename associated with protected code appears in the archive directory. Only an exact library basename was checked. The library was not read and the packer is not authenticated. These static clues are warning signs, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "DEX string tables and manifest/directory metadata",
+            "sent": null
+          },
+          {
+            "key": "rbi",
+            "label": "Local RBI list",
+            "value": "RBI list not checked",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "gambling_assessment",
+            "label": "Gambling check",
+            "value": "No clear gambling clues in supported content",
+            "effect": "neutral",
+            "why": "Static wording clues do not establish gambling activity or fraud.",
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "gambling_coverage",
+            "label": "Content coverage",
+            "value": "Complete. Text members scanned: 0/0. Binary members skipped: 3.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "coverage_manifest",
+            "label": "App manifest",
+            "value": "Read in full. It requests 0 permissions and declares 0 components.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_certificate",
+            "label": "Signer certificates",
+            "value": "No readable signer certificate was found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_strings",
+            "label": "Code text (DEX)",
+            "value": "Read the string tables of 1 code file: 0 strings.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_resources",
+            "label": "Resource text",
+            "value": "This file has no resource table.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_bundled_text",
+            "label": "Bundled text files",
+            "value": "No supported text files were found. 3 files in binary formats were not read.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_native_libraries",
+            "label": "Native library list",
+            "value": "Names and sizes of 1 library file was listed. Their contents were not read.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_signature_verification",
+            "label": "Signature check",
+            "value": "No complete signature was found, so the file's integrity and publisher are not confirmed.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_structure",
+            "label": "Code references (DEX)",
+            "value": "Read the class and method lists and the instructions that call methods or load text, within fixed limits. No instruction was run.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_brand_package",
+            "label": "Bank and UPI name check",
+            "value": "Not checked. A required local reference is unavailable.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "This check reads the file in memory. It does not install or run the app. It reads the declared manifest, signer-certificate details, the supported default resource text, supported bundled text files and the list of native libraries. In code files (DEX) it reads the string tables, the class and method lists, and the instructions that call methods or load text, within fixed limits; no instruction is run. Other instructions, native library contents, images and content loaded while the app runs are not read. For an app bundle, only the main app is read. It checks the v1, v2, v3 and v3.1 signatures where it supports their format and algorithms. A signature that verifies shows only that the signed contents are unchanged, not who published the app. Permissions and text matches do not establish how the app behaves. This check cannot establish ownership, lending authorisation or the absence of harmful behaviour."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "apk-code",
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "apk",
+      "level": "likely_scam",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.dex_telegram",
+          "module": "apps",
+          "effect": "danger",
+          "title": "The code strings contain a Telegram bot endpoint clue.",
+          "detail": "A bot endpoint can support outbound data transfer; no connection or transfer was observed. These static clues are warning signs, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK warning",
+          "source": "DEX string tables and manifest/directory metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.sms",
+          "module": "apps",
+          "effect": "caution",
+          "title": "The manifest requests access to read or receive SMS.",
+          "detail": "This access may expose messages and verification codes.",
+          "quote": null,
+          "span": null,
+          "tag": "APK warning",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.no_launcher",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "No enabled home-screen launcher is declared.",
+          "detail": "No enabled activity or alias has MAIN and LAUNCHER together in one intent filter. Some background apps have no launcher. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.icon_label_metadata",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "Some launcher identity metadata is missing or an alias is disabled.",
+          "detail": "An alias may omit its own icon and inherit one from its target or application. Missing application icon or label metadata does not prove hiding. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "The code strings contain a Telegram bot endpoint clue.",
+        "The manifest requests access to read or receive SMS."
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation.",
+        "Do not install a file received through a message or an unfamiliar link.",
+        "If you installed an unexpected app and shared payment details, disconnect from the internet, contact your bank and call 1930."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App file",
+        "facts": [
+          {
+            "key": "package",
+            "label": "Package",
+            "value": "com.example.client",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "version",
+            "label": "Version",
+            "value": "1.2",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "label",
+            "label": "App label",
+            "value": "Example Client",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "min_sdk",
+            "label": "Minimum SDK",
+            "value": "23",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "target_sdk",
+            "label": "Target SDK",
+            "value": "35",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "permissions",
+            "label": "Requested permissions",
+            "value": "android.permission.READ_SMS",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer",
+            "label": "Certificate SHA-256",
+            "value": "Signer not readable here",
+            "effect": "neutral",
+            "why": "Certificate metadata was read from the v1 signature files and the APK Signing Block. The signature itself was not verified.",
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "native_libraries",
+            "label": "Native libraries",
+            "value": "None",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "dex_strings",
+            "label": "DEX string tables",
+            "value": "1 file(s), 1 string(s) examined; 0 string(s) limited to a 4 KiB prefix. String matches do not establish calls or observed behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer_comparison",
+            "label": "Catalogue signer comparison",
+            "value": "Signer not compared: no stored signer for this package.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_no_launcher",
+            "label": "Manifest finding",
+            "value": "No enabled home-screen launcher is declared. No enabled activity or alias has MAIN and LAUNCHER together in one intent filter. Some background apps have no launcher. This is a warning sign, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_icon_label_metadata",
+            "label": "Manifest finding",
+            "value": "Some launcher identity metadata is missing or an alias is disabled. An alias may omit its own icon and inherit one from its target or application. Missing application icon or label metadata does not prove hiding. This is a warning sign, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "dex_telegram",
+            "label": "Code or layout finding",
+            "value": "The code strings contain a Telegram bot endpoint clue. A bot endpoint can support outbound data transfer; no connection or transfer was observed. These static clues are warning signs, not proof of behaviour.",
+            "effect": "danger",
+            "why": null,
+            "status": "ok",
+            "source": "DEX string tables and manifest/directory metadata",
+            "sent": null
+          },
+          {
+            "key": "rbi",
+            "label": "Local RBI list",
+            "value": "RBI list not checked",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "gambling_assessment",
+            "label": "Gambling check",
+            "value": "No clear gambling clues in supported content",
+            "effect": "neutral",
+            "why": "Static wording clues do not establish gambling activity or fraud.",
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "gambling_coverage",
+            "label": "Content coverage",
+            "value": "Complete. Text members scanned: 0/0. Binary members skipped: 2.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "category_sms_otp_theft",
+            "label": "SMS or OTP interception signs",
+            "value": "Based on the app's declared details.",
+            "effect": "caution",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "category_spyware_data_theft",
+            "label": "Personal-data collection signs",
+            "value": "Based only on code text that no code read here refers to. This is weaker evidence.",
+            "effect": "danger",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "coverage_manifest",
+            "label": "App manifest",
+            "value": "Read in full. It requests 1 permission and declares 0 components.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_certificate",
+            "label": "Signer certificates",
+            "value": "No readable signer certificate was found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_strings",
+            "label": "Code text (DEX)",
+            "value": "Read the string tables of 1 code file: 1 string.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_resources",
+            "label": "Resource text",
+            "value": "This file has no resource table.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_bundled_text",
+            "label": "Bundled text files",
+            "value": "No supported text files were found. 2 files in binary formats were not read.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_native_libraries",
+            "label": "Native library list",
+            "value": "No native library files were found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_signature_verification",
+            "label": "Signature check",
+            "value": "No complete signature was found, so the file's integrity and publisher are not confirmed.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_structure",
+            "label": "Code references (DEX)",
+            "value": "Read the class and method lists and the instructions that call methods or load text, within fixed limits. No instruction was run.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_brand_package",
+            "label": "Bank and UPI name check",
+            "value": "Not checked. A required local reference is unavailable.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "This check reads the file in memory. It does not install or run the app. It reads the declared manifest, signer-certificate details, the supported default resource text, supported bundled text files and the list of native libraries. In code files (DEX) it reads the string tables, the class and method lists, and the instructions that call methods or load text, within fixed limits; no instruction is run. Other instructions, native library contents, images and content loaded while the app runs are not read. For an app bundle, only the main app is read. It checks the v1, v2, v3 and v3.1 signatures where it supports their format and algorithms. A signature that verifies shows only that the signed contents are unchanged, not who published the app. Permissions and text matches do not establish how the app behaves. This check cannot establish ownership, lending authorisation or the absence of harmful behaviour."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "apk-no-code",
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "apk",
+      "level": "suspicious",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.sms",
+          "module": "apps",
+          "effect": "caution",
+          "title": "The manifest requests access to read or receive SMS.",
+          "detail": "This access may expose messages and verification codes.",
+          "quote": null,
+          "span": null,
+          "tag": "APK warning",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.no_launcher",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "No enabled home-screen launcher is declared.",
+          "detail": "No enabled activity or alias has MAIN and LAUNCHER together in one intent filter. Some background apps have no launcher. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.icon_label_metadata",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "Some launcher identity metadata is missing or an alias is disabled.",
+          "detail": "An alias may omit its own icon and inherit one from its target or application. Missing application icon or label metadata does not prove hiding. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.code_visibility",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "This file contains no app code to inspect, so the absence of warning signs cannot be confirmed.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Code visibility",
+          "source": "Archive directory metadata",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "The manifest requests access to read or receive SMS."
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation.",
+        "Do not install a file received through a message or an unfamiliar link.",
+        "If you installed an unexpected app and shared payment details, disconnect from the internet, contact your bank and call 1930."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App file",
+        "facts": [
+          {
+            "key": "package",
+            "label": "Package",
+            "value": "com.example.client",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "version",
+            "label": "Version",
+            "value": "1.2",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "label",
+            "label": "App label",
+            "value": "Example Client",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "min_sdk",
+            "label": "Minimum SDK",
+            "value": "23",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "target_sdk",
+            "label": "Target SDK",
+            "value": "35",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "permissions",
+            "label": "Requested permissions",
+            "value": "android.permission.READ_SMS",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer",
+            "label": "Certificate SHA-256",
+            "value": "Signer not readable here",
+            "effect": "neutral",
+            "why": "Certificate metadata was read from the v1 signature files and the APK Signing Block. The signature itself was not verified.",
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "native_libraries",
+            "label": "Native libraries",
+            "value": "None",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer_comparison",
+            "label": "Catalogue signer comparison",
+            "value": "Signer not compared: no stored signer for this package.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_no_launcher",
+            "label": "Manifest finding",
+            "value": "No enabled home-screen launcher is declared. No enabled activity or alias has MAIN and LAUNCHER together in one intent filter. Some background apps have no launcher. This is a warning sign, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_icon_label_metadata",
+            "label": "Manifest finding",
+            "value": "Some launcher identity metadata is missing or an alias is disabled. An alias may omit its own icon and inherit one from its target or application. Missing application icon or label metadata does not prove hiding. This is a warning sign, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "rbi",
+            "label": "Local RBI list",
+            "value": "RBI list not checked",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "gambling_assessment",
+            "label": "Gambling check",
+            "value": "No clear gambling clues in supported content",
+            "effect": "neutral",
+            "why": "Static wording clues do not establish gambling activity or fraud.",
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "gambling_coverage",
+            "label": "Content coverage",
+            "value": "Complete. Text members scanned: 0/0. Binary members skipped: 1.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "category_sms_otp_theft",
+            "label": "SMS or OTP interception signs",
+            "value": "Based on the app's declared details.",
+            "effect": "caution",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "coverage_manifest",
+            "label": "App manifest",
+            "value": "Read in full. It requests 1 permission and declares 0 components.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_certificate",
+            "label": "Signer certificates",
+            "value": "No readable signer certificate was found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_strings",
+            "label": "Code text (DEX)",
+            "value": "This file contains no code files (DEX), so no code text was read.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_resources",
+            "label": "Resource text",
+            "value": "This file has no resource table.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_bundled_text",
+            "label": "Bundled text files",
+            "value": "No supported text files were found. 1 file in a binary format was not read.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_native_libraries",
+            "label": "Native library list",
+            "value": "No native library files were found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_signature_verification",
+            "label": "Signature check",
+            "value": "No complete signature was found, so the file's integrity and publisher are not confirmed.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_structure",
+            "label": "Code references (DEX)",
+            "value": "This file contains no code files (DEX), so no code references were read.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_brand_package",
+            "label": "Bank and UPI name check",
+            "value": "Not checked. A required local reference is unavailable.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "This check reads the file in memory. It does not install or run the app. It reads the declared manifest, signer-certificate details, the supported default resource text, supported bundled text files and the list of native libraries. In code files (DEX) it reads the string tables, the class and method lists, and the instructions that call methods or load text, within fixed limits; no instruction is run. Other instructions, native library contents, images and content loaded while the app runs are not read. For an app bundle, only the main app is read. It checks the v1, v2, v3 and v3.1 signatures where it supports their format and algorithms. A signature that verifies shows only that the signed contents are unchanged, not who published the app. Permissions and text matches do not establish how the app behaves. This check cannot establish ownership, lending authorisation or the absence of harmful behaviour."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "apk-fallback",
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "apk",
+      "level": "suspicious",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.delivery",
+          "module": "apps",
+          "effect": "caution",
+          "title": "Your answer says the app file came through a message, WhatsApp or a link outside the Play Store.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "File delivery",
+          "source": "Supplied answers",
+          "sent": null
+        },
+        {
+          "id": "apps.no_launcher",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "No enabled home-screen launcher is declared.",
+          "detail": "No enabled activity or alias has MAIN and LAUNCHER together in one intent filter. Some background apps have no launcher. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.icon_label_metadata",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "Some launcher identity metadata is missing or an alias is disabled.",
+          "detail": "An alias may omit its own icon and inherit one from its target or application. Missing application icon or label metadata does not prove hiding. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "Your answer says the app file came through a message, WhatsApp or a link outside the Play Store."
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation.",
+        "Do not install a file received through a message or an unfamiliar link.",
+        "If you installed an unexpected app and shared payment details, disconnect from the internet, contact your bank and call 1930."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App file",
+        "facts": [
+          {
+            "key": "package",
+            "label": "Package",
+            "value": "com.example.client",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "version",
+            "label": "Version",
+            "value": "1.2",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "label",
+            "label": "App label",
+            "value": "Example Client",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "min_sdk",
+            "label": "Minimum SDK",
+            "value": "23",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "target_sdk",
+            "label": "Target SDK",
+            "value": "35",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "permissions",
+            "label": "Requested permissions",
+            "value": "None declared",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer",
+            "label": "Certificate SHA-256",
+            "value": "Signer not readable here",
+            "effect": "neutral",
+            "why": "Certificate metadata was read from the v1 signature files and the APK Signing Block. The signature itself was not verified.",
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "native_libraries",
+            "label": "Native libraries",
+            "value": "None",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "dex_strings",
+            "label": "DEX string tables",
+            "value": "1 file(s), 0 string(s) examined; 0 string(s) limited to a 4 KiB prefix. String matches do not establish calls or observed behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer_comparison",
+            "label": "Catalogue signer comparison",
+            "value": "Signer not compared: no stored signer for this package.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_no_launcher",
+            "label": "Manifest finding",
+            "value": "No enabled home-screen launcher is declared. No enabled activity or alias has MAIN and LAUNCHER together in one intent filter. Some background apps have no launcher. This is a warning sign, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_icon_label_metadata",
+            "label": "Manifest finding",
+            "value": "Some launcher identity metadata is missing or an alias is disabled. An alias may omit its own icon and inherit one from its target or application. Missing application icon or label metadata does not prove hiding. This is a warning sign, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "rbi",
+            "label": "Local RBI list",
+            "value": "RBI list not checked",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "gambling_assessment",
+            "label": "Gambling check",
+            "value": "No clear gambling clues in supported content",
+            "effect": "neutral",
+            "why": "Static wording clues do not establish gambling activity or fraud.",
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "gambling_coverage",
+            "label": "Content coverage",
+            "value": "Complete. Text members scanned: 0/0. Binary members skipped: 2.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "category_none",
+            "label": "Threat category",
+            "value": "The warning signs found do not match a specific threat category. Each one is listed under Why.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "coverage_manifest",
+            "label": "App manifest",
+            "value": "Read in full. It requests 0 permissions and declares 0 components.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_certificate",
+            "label": "Signer certificates",
+            "value": "No readable signer certificate was found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_strings",
+            "label": "Code text (DEX)",
+            "value": "Read the string tables of 1 code file: 0 strings.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_resources",
+            "label": "Resource text",
+            "value": "This file has no resource table.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_bundled_text",
+            "label": "Bundled text files",
+            "value": "No supported text files were found. 2 files in binary formats were not read.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_native_libraries",
+            "label": "Native library list",
+            "value": "No native library files were found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_signature_verification",
+            "label": "Signature check",
+            "value": "No complete signature was found, so the file's integrity and publisher are not confirmed.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_structure",
+            "label": "Code references (DEX)",
+            "value": "Read the class and method lists and the instructions that call methods or load text, within fixed limits. No instruction was run.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_brand_package",
+            "label": "Bank and UPI name check",
+            "value": "Not checked. A required local reference is unavailable.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "This check reads the file in memory. It does not install or run the app. It reads the declared manifest, signer-certificate details, the supported default resource text, supported bundled text files and the list of native libraries. In code files (DEX) it reads the string tables, the class and method lists, and the instructions that call methods or load text, within fixed limits; no instruction is run. Other instructions, native library contents, images and content loaded while the app runs are not read. For an app bundle, only the main app is read. It checks the v1, v2, v3 and v3.1 signatures where it supports their format and algorithms. A signature that verifies shows only that the signed contents are unchanged, not who published the app. Permissions and text matches do not establish how the app behaves. This check cannot establish ownership, lending authorisation or the absence of harmful behaviour."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "apk-no-code-cant-judge",
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "apk",
+      "level": "cant_judge",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.code_visibility",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "This file contains no app code to inspect, so the absence of warning signs cannot be confirmed.",
+          "detail": "",
+          "quote": null,
+          "span": null,
+          "tag": "Code visibility",
+          "source": "Archive directory metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.no_launcher",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "No enabled home-screen launcher is declared.",
+          "detail": "No enabled activity or alias has MAIN and LAUNCHER together in one intent filter. Some background apps have no launcher. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        },
+        {
+          "id": "apps.icon_label_metadata",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "Some launcher identity metadata is missing or an alias is disabled.",
+          "detail": "An alias may omit its own icon and inherit one from its target or application. Missing application icon or label metadata does not prove hiding. This is a warning sign, not proof of behaviour.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "This file contains no app code to inspect, so the absence of warning signs cannot be confirmed.",
+        "No enabled home-screen launcher is declared.",
+        "Some launcher identity metadata is missing or an alias is disabled."
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App file",
+        "facts": [
+          {
+            "key": "package",
+            "label": "Package",
+            "value": "com.example.client",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "version",
+            "label": "Version",
+            "value": "1.2",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "label",
+            "label": "App label",
+            "value": "Example Client",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "min_sdk",
+            "label": "Minimum SDK",
+            "value": "23",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "target_sdk",
+            "label": "Target SDK",
+            "value": "35",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "permissions",
+            "label": "Requested permissions",
+            "value": "None declared",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer",
+            "label": "Certificate SHA-256",
+            "value": "Signer not readable here",
+            "effect": "neutral",
+            "why": "Certificate metadata was read from the v1 signature files and the APK Signing Block. The signature itself was not verified.",
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "native_libraries",
+            "label": "Native libraries",
+            "value": "None",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer_comparison",
+            "label": "Catalogue signer comparison",
+            "value": "Signer not compared: no stored signer for this package.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_no_launcher",
+            "label": "Manifest finding",
+            "value": "No enabled home-screen launcher is declared. No enabled activity or alias has MAIN and LAUNCHER together in one intent filter. Some background apps have no launcher. This is a warning sign, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "manifest_icon_label_metadata",
+            "label": "Manifest finding",
+            "value": "Some launcher identity metadata is missing or an alias is disabled. An alias may omit its own icon and inherit one from its target or application. Missing application icon or label metadata does not prove hiding. This is a warning sign, not proof of behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Declared manifest metadata",
+            "sent": null
+          },
+          {
+            "key": "rbi",
+            "label": "Local RBI list",
+            "value": "RBI list not checked",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "gambling_assessment",
+            "label": "Gambling check",
+            "value": "No clear gambling clues in supported content",
+            "effect": "neutral",
+            "why": "Static wording clues do not establish gambling activity or fraud.",
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "gambling_coverage",
+            "label": "Content coverage",
+            "value": "Complete. Text members scanned: 0/0. Binary members skipped: 1.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "coverage_manifest",
+            "label": "App manifest",
+            "value": "Read in full. It requests 0 permissions and declares 0 components.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_certificate",
+            "label": "Signer certificates",
+            "value": "No readable signer certificate was found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_strings",
+            "label": "Code text (DEX)",
+            "value": "This file contains no code files (DEX), so no code text was read.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_resources",
+            "label": "Resource text",
+            "value": "This file has no resource table.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_bundled_text",
+            "label": "Bundled text files",
+            "value": "No supported text files were found. 1 file in a binary format was not read.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_native_libraries",
+            "label": "Native library list",
+            "value": "No native library files were found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_signature_verification",
+            "label": "Signature check",
+            "value": "No complete signature was found, so the file's integrity and publisher are not confirmed.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_structure",
+            "label": "Code references (DEX)",
+            "value": "This file contains no code files (DEX), so no code references were read.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_brand_package",
+            "label": "Bank and UPI name check",
+            "value": "Not checked. A required local reference is unavailable.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "This check reads the file in memory. It does not install or run the app. It reads the declared manifest, signer-certificate details, the supported default resource text, supported bundled text files and the list of native libraries. In code files (DEX) it reads the string tables, the class and method lists, and the instructions that call methods or load text, within fixed limits; no instruction is run. Other instructions, native library contents, images and content loaded while the app runs are not read. For an app bundle, only the main app is read. It checks the v1, v2, v3 and v3.1 signatures where it supports their format and algorithms. A signature that verifies shows only that the signed contents are unchanged, not who published the app. Permissions and text matches do not establish how the app behaves. This check cannot establish ownership, lending authorisation or the absence of harmful behaviour."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  },
+  {
+    "label": "apk-brand-mismatch",
+    "report": {
+      "schema_version": "6",
+      "module": "apps",
+      "input": "apk",
+      "level": "likely_scam",
+      "score": null,
+      "category": null,
+      "sender": null,
+      "evidence": [
+        {
+          "id": "apps.brand_package_mismatch",
+          "module": "apps",
+          "effect": "danger",
+          "title": "The app uses the SBI name with a package absent from the local reference list.",
+          "detail": "An Android package is the identifier declared by the app. The references cover selected apps. Another app from the same publisher may use a different package. Verify the app through the provider's official channel before entering credentials or granting sensitive access.",
+          "quote": null,
+          "span": null,
+          "tag": "APK warning",
+          "source": "Declared app details and local reference lists",
+          "sent": null
+        },
+        {
+          "id": "apps.label_package_mismatch",
+          "module": "apps",
+          "effect": "neutral",
+          "title": "The app label and the package name share no word.",
+          "detail": "Ordinary apps can use different names. This is a warning sign, not proof of disguise.",
+          "quote": null,
+          "span": null,
+          "tag": "APK information",
+          "source": "Declared manifest metadata",
+          "sent": null
+        }
+      ],
+      "reasons": [
+        "The app uses the SBI name with a package absent from the local reference list."
+      ],
+      "advice": [
+        "Install apps only from the Play Store, and check the publisher name before installation.",
+        "Do not install a file received through a message or an unfamiliar link.",
+        "If you installed an unexpected app and shared payment details, disconnect from the internet, contact your bank and call 1930."
+      ],
+      "children": [],
+      "pending": [],
+      "link": null,
+      "risk_score": null,
+      "lowered": null,
+      "details": {
+        "kind": "app",
+        "title": "App file",
+        "facts": [
+          {
+            "key": "package",
+            "label": "Package",
+            "value": "in.pavora.forms",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "version",
+            "label": "Version",
+            "value": "Not readable",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "label",
+            "label": "App label",
+            "value": "SBI Rewards KYC",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "min_sdk",
+            "label": "Minimum SDK",
+            "value": "23",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "target_sdk",
+            "label": "Target SDK",
+            "value": "35",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "permissions",
+            "label": "Requested permissions",
+            "value": "android.permission.INTERNET",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer",
+            "label": "Certificate SHA-256",
+            "value": "Signer not readable here",
+            "effect": "neutral",
+            "why": "Certificate metadata was read from the v1 signature files and the APK Signing Block. The signature itself was not verified.",
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "native_libraries",
+            "label": "Native libraries",
+            "value": "None",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "dex_strings",
+            "label": "DEX string tables",
+            "value": "1 file(s), 0 string(s) examined; 0 string(s) limited to a 4 KiB prefix. String matches do not establish calls or observed behaviour.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "signer_comparison",
+            "label": "Catalogue signer comparison",
+            "value": "Signer not compared: no stored signer for this package.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "rbi",
+            "label": "Local RBI list",
+            "value": "Not found in the supplied RBI copy. RBI's directory lists digital lending apps only; an unlisted loan app is a major warning sign.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Source: RBI directory copy",
+            "sent": null
+          },
+          {
+            "key": "gambling_assessment",
+            "label": "Gambling check",
+            "value": "No clear gambling clues in supported content",
+            "effect": "neutral",
+            "why": "Static wording clues do not establish gambling activity or fraud.",
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "gambling_coverage",
+            "label": "Content coverage",
+            "value": "Complete. Text members scanned: 0/0. Binary members skipped: 2.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Supported APK content",
+            "sent": null
+          },
+          {
+            "key": "category_phishing_impersonation",
+            "label": "Impersonation signs",
+            "value": "Based on the app's declared details and the local brand reference lists.",
+            "effect": "danger",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          },
+          {
+            "key": "coverage_manifest",
+            "label": "App manifest",
+            "value": "Read in full. It requests 1 permission and declares 1 component.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_certificate",
+            "label": "Signer certificates",
+            "value": "No readable signer certificate was found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_strings",
+            "label": "Code text (DEX)",
+            "value": "Read the string tables of 1 code file: 0 strings.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_resources",
+            "label": "Resource text",
+            "value": "This file has no resource table.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_bundled_text",
+            "label": "Bundled text files",
+            "value": "No supported text files were found. 2 files in binary formats were not read.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_native_libraries",
+            "label": "Native library list",
+            "value": "No native library files were found.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_signature_verification",
+            "label": "Signature check",
+            "value": "No complete signature was found, so the file's integrity and publisher are not confirmed.",
+            "effect": "neutral",
+            "why": null,
+            "status": "skipped",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_dex_structure",
+            "label": "Code references (DEX)",
+            "value": "Read in part: part of the data could not be parsed. Code clues are shown, but whether they come from the app or a known library could not be determined.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": "Static APK metadata",
+            "sent": null
+          },
+          {
+            "key": "coverage_brand_package",
+            "label": "Bank and UPI name check",
+            "value": "Completed. The comparison covers selected bank, payment and lending app names.",
+            "effect": "neutral",
+            "why": null,
+            "status": "ok",
+            "source": null,
+            "sent": null
+          }
+        ],
+        "note": "This check reads the file in memory. It does not install or run the app. It reads the declared manifest, signer-certificate details, the supported default resource text, supported bundled text files and the list of native libraries. In code files (DEX) it reads the string tables, the class and method lists, and the instructions that call methods or load text, within fixed limits; no instruction is run. Other instructions, native library contents, images and content loaded while the app runs are not read. For an app bundle, only the main app is read. It checks the v1, v2, v3 and v3.1 signatures where it supports their format and algorithms. A signature that verifies shows only that the signed contents are unchanged, not who published the app. Permissions and text matches do not establish how the app behaves. This check cannot establish ownership, lending authorisation or the absence of harmful behaviour."
+      },
+      "meta": {
+        "text_score": null,
+        "text_thresholds": null,
+        "escalated": false,
+        "truncated": false,
+        "lang": null,
+        "ms": null,
+        "models": {}
+      }
+    }
+  }
+]

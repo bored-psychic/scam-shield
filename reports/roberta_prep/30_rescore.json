@@ -1,0 +1,215 @@
+{
+  "label": "validation (development)",
+  "environment": {
+    "torch": "2.14.1",
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 4,
+    "transformers": "5.19.0",
+    "tokenizers": "0.23.2",
+    "trained_with": {
+      "python": "3.13.16",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "transformers": "5.20.2",
+      "tokenizers": "0.23.3",
+      "tldextract": "5.4.0",
+      "scikit-learn": "1.6.1",
+      "pandas": "2.2.3",
+      "numpy": "2.4.6"
+    }
+  },
+  "input_contract": {
+    "val_rows": 5267,
+    "rows_where_app_path_text_differs_from_training_path_text": 0,
+    "differing_rows_by_source": {},
+    "rows_cut_by_2000_char_cap": 2061,
+    "rows_containing_url_token_after_model_text": 656
+  },
+  "tokenizer": {
+    "class": "RobertaTokenizer",
+    "vocab_size": 50265,
+    "model_max_length": 512,
+    "padding_side": "right",
+    "truncation_side": "right",
+    "special": {
+      "bos_token": "<s>",
+      "eos_token": "</s>",
+      "unk_token": "<unk>",
+      "sep_token": "</s>",
+      "pad_token": "<pad>",
+      "cls_token": "<s>",
+      "mask_token": "<mask>"
+    }
+  },
+  "token_length_val": {
+    "roberta": {
+      "cmu_hinglish_dog": {
+        "rows": 47,
+        "share_over_128": 0.0,
+        "median_tokens": 15
+      },
+      "ealvaradob_phishing": {
+        "rows": 67,
+        "share_over_128": 0.0,
+        "median_tokens": 37
+      },
+      "fake_job_postings": {
+        "rows": 2042,
+        "share_over_128": 0.975,
+        "median_tokens": 369
+      },
+      "hinglish_conversations": {
+        "rows": 55,
+        "share_over_128": 0.0,
+        "median_tokens": 31
+      },
+      "india_fraud_final": {
+        "rows": 350,
+        "share_over_128": 0.0,
+        "median_tokens": 33
+      },
+      "phishing_email": {
+        "rows": 1811,
+        "share_over_128": 0.7123,
+        "median_tokens": 238
+      },
+      "scam_dialogue": {
+        "rows": 164,
+        "share_over_128": 0.9329,
+        "median_tokens": 317
+      },
+      "scam_ham_india": {
+        "rows": 223,
+        "share_over_128": 0.0,
+        "median_tokens": 21
+      },
+      "uci_sms_spam": {
+        "rows": 508,
+        "share_over_128": 0.0059,
+        "median_tokens": 17
+      }
+    },
+    "muril_reference": {
+      "cmu_hinglish_dog": {
+        "rows": 47,
+        "share_over_128": 0.0,
+        "median_tokens": 13
+      },
+      "ealvaradob_phishing": {
+        "rows": 67,
+        "share_over_128": 0.0,
+        "median_tokens": 39
+      },
+      "fake_job_postings": {
+        "rows": 2042,
+        "share_over_128": 0.9745,
+        "median_tokens": 381
+      },
+      "hinglish_conversations": {
+        "rows": 55,
+        "share_over_128": 0.0,
+        "median_tokens": 23
+      },
+      "india_fraud_final": {
+        "rows": 350,
+        "share_over_128": 0.0,
+        "median_tokens": 33
+      },
+      "phishing_email": {
+        "rows": 1811,
+        "share_over_128": 0.7316,
+        "median_tokens": 243
+      },
+      "scam_dialogue": {
+        "rows": 164,
+        "share_over_128": 0.939,
+        "median_tokens": 336
+      },
+      "scam_ham_india": {
+        "rows": 223,
+        "share_over_128": 0.0,
+        "median_tokens": 20
+      },
+      "uci_sms_spam": {
+        "rows": 508,
+        "share_over_128": 0.0039,
+        "median_tokens": 18
+      }
+    },
+    "roberta_overall_share_over_128": 0.6526,
+    "muril_overall_share_over_128": 0.659
+  },
+  "invented_sentence_token_counts": {
+    "en": {
+      "characters": 94,
+      "roberta_tokens": 22,
+      "muril_tokens": 22
+    },
+    "hi": {
+      "characters": 65,
+      "roberta_tokens": 100,
+      "muril_tokens": 19
+    },
+    "kn": {
+      "characters": 76,
+      "roberta_tokens": 207,
+      "muril_tokens": 23
+    }
+  },
+  "detect_lang_by_corpus_language": {
+    "english": {
+      "en": 5157,
+      "hinglish": 0,
+      "unknown": 8
+    },
+    "hinglish": {
+      "en": 21,
+      "hinglish": 81,
+      "unknown": 0
+    }
+  },
+  "detect_lang_by_source_nonen": {
+    "cmu_hinglish_dog": 29,
+    "ealvaradob_phishing": 0,
+    "fake_job_postings": 6,
+    "hinglish_conversations": 52,
+    "india_fraud_final": 0,
+    "phishing_email": 1,
+    "scam_dialogue": 0,
+    "scam_ham_india": 1,
+    "uci_sms_spam": 0
+  },
+  "seconds_inference": 127.0,
+  "local_vs_colab": {
+    "rows": 5267,
+    "max_abs_diff": 0.006286743635406489,
+    "mean_abs_diff": 1.9647236464392067e-05,
+    "p99_abs_diff": 0.0004670251379028564,
+    "rows_abs_diff_gt_0.001": 28,
+    "rows_abs_diff_gt_0.005": 2,
+    "pearson": 0.9999998804958817,
+    "decision_changes": {
+      "at_0.5": {
+        "threshold": 0.5,
+        "rows_with_different_decision": 0,
+        "by_label": {}
+      },
+      "at_saved_suspicious": {
+        "threshold": 0.3741382420063062,
+        "rows_with_different_decision": 0,
+        "by_label": {}
+      },
+      "at_saved_likely": {
+        "threshold": 0.8723811852931983,
+        "rows_with_different_decision": 0,
+        "by_label": {}
+      }
+    },
+    "auroc_local_english": 0.9965421886741149,
+    "auroc_colab_english": 0.9965414997069593,
+    "auroc_local_all": 0.9966159604138067,
+    "auroc_colab_all": 0.996615176111681
+  },
+  "softmax_equals_sigmoid_of_logit_diff_max_err": 8.769498016647503e-08
+}

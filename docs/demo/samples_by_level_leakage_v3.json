@@ -1,0 +1,367 @@
+{
+  "candidate_sha256": "3736f04299835b2d8aca0d0044e65ee4353a1fd62fd68aa6b18b00c669def840",
+  "method": "v2 leakage(): char 2-4-gram TF-IDF cosine (fit on the compared rows) and normalised char 5-gram Jaccard; raw and normalised exact matches. Fail at cosine >= 0.80, Jaccard >= 0.85, or any exact match.",
+  "compared": [
+    {
+      "path": "data/final/messages.csv",
+      "column": "text",
+      "rows": 38953,
+      "filter": "split == train"
+    },
+    {
+      "path": "data/final/messages_aug.csv",
+      "column": "text",
+      "rows": 20022,
+      "filter": "split == train"
+    },
+    {
+      "path": "data/final/urls.csv",
+      "column": "url",
+      "rows": 70830,
+      "filter": "split == train"
+    },
+    {
+      "path": "data/collected/phones/pool.csv",
+      "column": "text",
+      "rows": 985,
+      "filter": "all rows"
+    }
+  ],
+  "compared_rows": 130790,
+  "not_compared": "validation and test splits; data/real (never opened)",
+  "candidates": [
+    {
+      "slot": "message_no_warning_signs",
+      "candidate": 1,
+      "label": "Bank debit alert",
+      "tfidf_max": 0.29293590784072876,
+      "tfidf_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "6776ee8a856781114270658933a8603c"
+      },
+      "jaccard_max": 0.22613065326633167,
+      "jaccard_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "3a7a986be71657a2e8371071e7c50c8f"
+      },
+      "exact_matches": 0,
+      "normalised_exact_matches": 0,
+      "pass": true
+    },
+    {
+      "slot": "message_suspicious",
+      "candidate": 1,
+      "label": "Delivery slot request",
+      "tfidf_max": 0.4061352610588074,
+      "tfidf_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "c5af3e6ab37c10c6d6a02ebaf265a642"
+      },
+      "jaccard_max": 0.15151515151515152,
+      "jaccard_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "300c110e6232890f74deb7cf673d6772"
+      },
+      "exact_matches": 0,
+      "normalised_exact_matches": 0,
+      "pass": true
+    },
+    {
+      "slot": "message_suspicious",
+      "candidate": 2,
+      "label": "Toll tag reminder",
+      "tfidf_max": 0.3442923426628113,
+      "tfidf_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "6f8d7435c065deb132c68f7ea8917361"
+      },
+      "jaccard_max": 0.12738853503184713,
+      "jaccard_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "18ed7f7173fce57f47bd1ebdae598b3a"
+      },
+      "exact_matches": 0,
+      "normalised_exact_matches": 0,
+      "pass": true
+    },
+    {
+      "slot": "message_likely_scam",
+      "candidate": 1,
+      "label": "Account suspension alert",
+      "tfidf_max": 0.39099931716918945,
+      "tfidf_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "b3704a618dd20324f18e635c19b56886"
+      },
+      "jaccard_max": 0.15343915343915343,
+      "jaccard_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "11681c502fe0041679f23f7cf46c6df7"
+      },
+      "exact_matches": 0,
+      "normalised_exact_matches": 0,
+      "pass": true
+    },
+    {
+      "slot": "message_cant_judge",
+      "candidate": 1,
+      "label": "Short reply",
+      "tfidf_max": 0.5558173656463623,
+      "tfidf_nearest": {
+        "path": "data/collected/phones/pool.csv",
+        "row_id": "Ra0154fcffb"
+      },
+      "jaccard_max": 0.4444444444444444,
+      "jaccard_nearest": {
+        "path": "data/collected/phones/pool.csv",
+        "row_id": "R461321ac4c"
+      },
+      "exact_matches": 0,
+      "normalised_exact_matches": 0,
+      "pass": true
+    },
+    {
+      "slot": "message_cant_judge",
+      "candidate": 2,
+      "label": "Short reply",
+      "tfidf_max": 0.8300317525863647,
+      "tfidf_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "285e9cdd29aeb7af0d9815df50e37fa7"
+      },
+      "jaccard_max": 1.0,
+      "jaccard_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "9a1cd690d8cb3f913a35de87b9e1532d"
+      },
+      "exact_matches": 0,
+      "normalised_exact_matches": 4,
+      "pass": false
+    },
+    {
+      "slot": "email_no_warning_signs",
+      "candidate": 1,
+      "label": "Food order receipt",
+      "tfidf_max": 0.35015830397605896,
+      "tfidf_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "fab305e71a600d0737dc06068d3d0d26"
+      },
+      "jaccard_max": 0.14903846153846154,
+      "jaccard_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "c2b731eacf9ee10477616c4db9f525e0"
+      },
+      "exact_matches": 0,
+      "normalised_exact_matches": 0,
+      "pass": true
+    },
+    {
+      "slot": "email_no_warning_signs",
+      "candidate": 2,
+      "label": "Meeting notes",
+      "tfidf_max": 0.362937867641449,
+      "tfidf_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "d02174eb0017df0a6f1b8ab861dc39b0"
+      },
+      "jaccard_max": 0.09813084112149532,
+      "jaccard_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "9a4e3421511627a2cb302a3ecc0d1850"
+      },
+      "exact_matches": 0,
+      "normalised_exact_matches": 0,
+      "pass": true
+    },
+    {
+      "slot": "email_suspicious",
+      "candidate": 1,
+      "label": "Order confirmation request",
+      "tfidf_max": 0.4692508280277252,
+      "tfidf_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "a00b4ce07ac94d13e37b83a89daa7723"
+      },
+      "jaccard_max": 0.2119205298013245,
+      "jaccard_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "c5af3e6ab37c10c6d6a02ebaf265a642"
+      },
+      "exact_matches": 0,
+      "normalised_exact_matches": 0,
+      "pass": true
+    },
+    {
+      "slot": "email_likely_scam",
+      "candidate": 1,
+      "label": "Account verification email",
+      "tfidf_max": 0.5010986328125,
+      "tfidf_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "3d5c910ed983616e7c980bbcbf48e9c5"
+      },
+      "jaccard_max": 0.13764044943820225,
+      "jaccard_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "700eda130eb8db41cf007ad13599ff97"
+      },
+      "exact_matches": 0,
+      "normalised_exact_matches": 0,
+      "pass": true
+    },
+    {
+      "slot": "email_cant_judge",
+      "candidate": 1,
+      "label": "Brief reply",
+      "tfidf_max": 0.30231255292892456,
+      "tfidf_nearest": {
+        "path": "data/collected/phones/pool.csv",
+        "row_id": "R3d3664083c"
+      },
+      "jaccard_max": 0.13793103448275862,
+      "jaccard_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "740a555622d244dfa65e81b2bbbbff8f"
+      },
+      "exact_matches": 0,
+      "normalised_exact_matches": 0,
+      "pass": true
+    },
+    {
+      "slot": "email_cant_judge",
+      "candidate": 2,
+      "label": "One-word reply",
+      "tfidf_max": 0.415861576795578,
+      "tfidf_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "5f25475892499421d373d65060f48624"
+      },
+      "jaccard_max": 0.0,
+      "jaccard_nearest": null,
+      "exact_matches": 0,
+      "normalised_exact_matches": 0,
+      "pass": true
+    },
+    {
+      "slot": "payment_qr_gambling",
+      "candidate": 1,
+      "label": "Betting site deposit QR",
+      "tfidf_max": 0.12286599725484848,
+      "tfidf_nearest": {
+        "path": "data/final/urls.csv",
+        "row_id": "14780"
+      },
+      "jaccard_max": 0.035398230088495575,
+      "jaccard_nearest": {
+        "path": "data/final/urls.csv",
+        "row_id": "35017"
+      },
+      "exact_matches": 0,
+      "normalised_exact_matches": 0,
+      "pass": true
+    },
+    {
+      "slot": "payment_qr_merchant",
+      "candidate": 1,
+      "label": "Online store checkout QR",
+      "tfidf_max": 0.10902700573205948,
+      "tfidf_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "9cbad8b9a0d1184a89ea9dfd922434ac"
+      },
+      "jaccard_max": 0.038461538461538464,
+      "jaccard_nearest": {
+        "path": "data/collected/phones/pool.csv",
+        "row_id": "Rd96aa5b218"
+      },
+      "exact_matches": 0,
+      "normalised_exact_matches": 0,
+      "pass": true
+    },
+    {
+      "slot": "app_listed_kreditbee",
+      "candidate": 1,
+      "label": "Loan app: KreditBee",
+      "tfidf_max": 0.4722692370414734,
+      "tfidf_nearest": {
+        "path": "data/collected/phones/pool.csv",
+        "row_id": "R08ff826b6e"
+      },
+      "jaccard_max": 0.0,
+      "jaccard_nearest": null,
+      "exact_matches": 0,
+      "normalised_exact_matches": 0,
+      "pass": true
+    },
+    {
+      "slot": "app_listed_gocredit",
+      "candidate": 1,
+      "label": "Loan app: GoCredit",
+      "tfidf_max": 0.3664550185203552,
+      "tfidf_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "9117eba9aa19a8f410eb9ae6d9e78b16"
+      },
+      "jaccard_max": 0.0,
+      "jaccard_nearest": null,
+      "exact_matches": 0,
+      "normalised_exact_matches": 0,
+      "pass": true
+    },
+    {
+      "slot": "app_listed_stashfin",
+      "candidate": 1,
+      "label": "Loan app: Stashfin",
+      "tfidf_max": 0.2213236540555954,
+      "tfidf_nearest": {
+        "path": "data/collected/phones/pool.csv",
+        "row_id": "R5186750135"
+      },
+      "jaccard_max": 0.19444444444444445,
+      "jaccard_nearest": {
+        "path": "data/final/urls.csv",
+        "row_id": "45975"
+      },
+      "exact_matches": 0,
+      "normalised_exact_matches": 0,
+      "pass": true
+    },
+    {
+      "slot": "app_unlisted_ganesh",
+      "candidate": 1,
+      "label": "Loan app: Ganesh Fast Personal Loan",
+      "tfidf_max": 0.22417841851711273,
+      "tfidf_nearest": {
+        "path": "data/final/urls.csv",
+        "row_id": "8405"
+      },
+      "jaccard_max": 0.13636363636363635,
+      "jaccard_nearest": {
+        "path": "data/final/urls.csv",
+        "row_id": "45059"
+      },
+      "exact_matches": 0,
+      "normalised_exact_matches": 0,
+      "pass": true
+    },
+    {
+      "slot": "app_cant_judge",
+      "candidate": 1,
+      "label": "Unlisted app name",
+      "tfidf_max": 0.3607507050037384,
+      "tfidf_nearest": {
+        "path": "data/final/messages.csv",
+        "row_id": "659fe9255349b0e7a0076ddc0abe9cb5"
+      },
+      "jaccard_max": 0.23333333333333334,
+      "jaccard_nearest": {
+        "path": "data/final/urls.csv",
+        "row_id": "45975"
+      },
+      "exact_matches": 0,
+      "normalised_exact_matches": 0,
+      "pass": true
+    }
+  ]
+}

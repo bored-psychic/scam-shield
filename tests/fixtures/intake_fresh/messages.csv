@@ -1,0 +1,3 @@
+text,split
+this synthetic training overlap sentence is deliberately identical to the invented reference,train
+this synthetic validation overlap sentence must never count as training overlap,val

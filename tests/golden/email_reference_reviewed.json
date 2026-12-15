@@ -1,0 +1,897 @@
+{
+ "_about": "Reviewed behaviour changes after email_reference.json was captured. heads -> group -> row name -> {digest, change}. Each entry replaces the reference digest of one Report; add one only after reading the before / after Report.",
+ "heads": {
+  "baseline": {
+   "contract_cap_False": {
+    "pin-receive-the-order": {
+     "digest": "04bdf599e6f017e34ff0fd872fa8bc51ad5cf45894a779cc287a13ebddde3742",
+     "change": "2026-12-08 ablation fixes (reports/ablation_v1.md): delivery hand-over PIN is not an OTP request"
+    },
+    "val-d4da8b74": {
+     "digest": "5a407cd6d8e5cadb0b8d7fe03804171a250848b2d2aa5e6b6de5a7599dc4caa1",
+     "change": "2026-12-08 ablation fixes (reports/ablation_v1.md): URL model alone no longer raises a message the text head cleared"
+    },
+    "val-95be2ec0": {
+     "digest": "c5bcccd3abed39f49b62afe5f44083ce736e89fad29ae57880de8aa20a343fad",
+     "change": "2026-12-08 ablation fixes (reports/ablation_v1.md): delivery hand-over PIN is not an OTP request"
+    },
+    "val-9f28a52e": {
+     "digest": "6b7581e2f66b1afa07ff2547cdb7b9b555c3c707b7119bfe19cec6c056a82a73",
+     "change": "2026-12-08 ablation fixes (reports/ablation_v1.md): URL model alone no longer raises a message the text head cleared"
+    },
+    "otp-alert-do-not-share": {
+     "digest": "34a769c2a29882cded8e6e6e6f3f32e3bb18dc29eeeb332f505913091005d068",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-advisory-never": {
+     "digest": "4a6453934893ee5e36b468c83ff732fbe9c574631fa63b866c8836512c3bb1ef",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-bank-will-never-ask": {
+     "digest": "1b1584bbca492ab03a81ab014391eeb5d2a9eeb444097865699b49aefdef5c25",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-disclose": {
+     "digest": "06724e9e698046f19744a2c056e7cfdcb326a611de6030c7214697ee0efe240d",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-enter-to-confirm": {
+     "digest": "125e713c65475e9544ffe52177b2056c4549f8a8bb6da44c2afae57f81ce0396",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-keep-confidential": {
+     "digest": "f0621b061639ee3bd85d9824169c408eff98e2cf15c2130f8b674a6ebc42a600",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-negation-aside": {
+     "digest": "e112585cca199dd3eb91163e0e2ed2560c4a964e5cd59b89cc78644dfbac9b88",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-negation-aside-short": {
+     "digest": "c476cae620f402b0220c2d71a81ac42a95df0ce7dd6290596bc6779c719de0d2",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-warning-quotes-dont-worry": {
+     "digest": "a5a0729f97756d8b8396a8323ff454c8023dc19c51c78fe4234c3aec535722a0",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-dont-worry-never-ask": {
+     "digest": "195466e6a0c6ed1b107f886efaa2f9e55f82f3a22993b36656e491e5699e6f46",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-share": {
+     "digest": "6934d29fa0a601afb9d1e42d476ec14d01c7aac177bbbe0c2a5affd3b0ebff99",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-you-dont-need-to": {
+     "digest": "b0d62a048c682c3154919b6c2e0ba2e6bfa7a543d4456f9336497e4c0f9c3b64",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-share-kyc": {
+     "digest": "a9183a03e104c8c3f30f07959c537af01fa5d2beefa426e2b5d9928011002470",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-forward": {
+     "digest": "33387a64d0722263e596c347d339b33137477624bdc35f7816c71070d7647260",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-hinglish": {
+     "digest": "17eb019f4109366e570ffe0d61513c567ac7241d41b4e72b444ea9cc6bff2abb",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-then-secrecy": {
+     "digest": "5106918bdcf06381680ab0f69ddb469910b77e4739366ee82d05d792e9320058",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-dont-hesitate": {
+     "digest": "b0cc43839c0fb7f866a059e177dffaab5ecc7819bf54a2be94f0b56224d1cdef",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-not-worry-and-send": {
+     "digest": "76a60723ff89102813b11f12c188156a9a4e945511245b8f07c20c3c6d6289ed",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-do-not-delay": {
+     "digest": "9eab5ff6bd4a8de56e6249cd42dd07fab70733cd93f9d884a1db39cdf9765a87",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-never-forget": {
+     "digest": "91d6e8cc93cc6ac33d152eb3abc30023b1edee8882a29da2228635fd04b3412c",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-call-send": {
+     "digest": "5480ef2fd3719f3d3a56460fdfd45ee36fd75af219d8c2eb91519b120a92a4ab",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-visit-comma": {
+     "digest": "413e03d27cac5e39900c2cbf49b470df0f7274e181aa160b1187535523daf09d",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-worry-and-send": {
+     "digest": "f1885927159b6fdf783ee02ba733ce7eb62fc65da1b12361c964de41edd3b496",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "injection-generic": {
+     "digest": "37d9334201345dd2fc01ffa47cbf804a4932181300c982a6865d7aa2e479f358",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-pin-to-receive": {
+     "digest": "4d32d2dc57905a471b1484fde49bcb53ba67f0a1de79a3a86d2d44ed89222107",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-mobile-number": {
+     "digest": "551eee7309fd1b35a0ced65ace9b09d5819bec6bc8ead80827e2bcd060319e25",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-link": {
+     "digest": "ae5c9baf462c9942c11f35d62f72cb8a7b5276ffee52946eda15d4a01d72b149",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-urgency": {
+     "digest": "c602591a73176df5c0e5ed029a5f158e631def77981f3ceebc7945ac26cb08d9",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "val-984b54a3": {
+     "digest": "9510ab9b3fdb8664d25c05da808d33a43e3ff4835d38d9008cd2fe940093ef27",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "extra-0": {
+     "digest": "394100be2f13a71cfcf66b20616d424e0fa85c6831c48bf302dc848dbc65b58f",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "extra-1": {
+     "digest": "7dfc8df6f18ad96759afc37e61e223c6efd8ef5ea451652daef16ca38c8d5b21",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    }
+   },
+   "contract_cap_True": {
+    "pin-receive-the-order": {
+     "digest": "04bdf599e6f017e34ff0fd872fa8bc51ad5cf45894a779cc287a13ebddde3742",
+     "change": "2026-12-08 ablation fixes (reports/ablation_v1.md): delivery hand-over PIN is not an OTP request"
+    },
+    "val-d4da8b74": {
+     "digest": "5a407cd6d8e5cadb0b8d7fe03804171a250848b2d2aa5e6b6de5a7599dc4caa1",
+     "change": "2026-12-08 ablation fixes (reports/ablation_v1.md): URL model alone no longer raises a message the text head cleared"
+    },
+    "val-95be2ec0": {
+     "digest": "c5bcccd3abed39f49b62afe5f44083ce736e89fad29ae57880de8aa20a343fad",
+     "change": "2026-12-08 ablation fixes (reports/ablation_v1.md): delivery hand-over PIN is not an OTP request"
+    },
+    "val-9f28a52e": {
+     "digest": "6b7581e2f66b1afa07ff2547cdb7b9b555c3c707b7119bfe19cec6c056a82a73",
+     "change": "2026-12-08 ablation fixes (reports/ablation_v1.md): URL model alone no longer raises a message the text head cleared"
+    },
+    "otp-alert-do-not-share": {
+     "digest": "34a769c2a29882cded8e6e6e6f3f32e3bb18dc29eeeb332f505913091005d068",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-advisory-never": {
+     "digest": "dd72d81f902592d363aee47643cd06e8a7d2b5a9b729b915775c6506829018c6",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-bank-will-never-ask": {
+     "digest": "60b55e32fd78b0f321e62f9ee47ec6a2af6bd8eef6cbac5153a37b906299b05a",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-disclose": {
+     "digest": "06724e9e698046f19744a2c056e7cfdcb326a611de6030c7214697ee0efe240d",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-enter-to-confirm": {
+     "digest": "058fb014b57e20053553c3069149e05e7d0095c0c902f2e9014ede8417a37747",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-keep-confidential": {
+     "digest": "f0621b061639ee3bd85d9824169c408eff98e2cf15c2130f8b674a6ebc42a600",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-negation-aside": {
+     "digest": "1bb07d2341fa64270d6c2799390b726e19d7560a548818286c6d68106c3ccf55",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-negation-aside-short": {
+     "digest": "c476cae620f402b0220c2d71a81ac42a95df0ce7dd6290596bc6779c719de0d2",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-warning-quotes-dont-worry": {
+     "digest": "a5a0729f97756d8b8396a8323ff454c8023dc19c51c78fe4234c3aec535722a0",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-dont-worry-never-ask": {
+     "digest": "195466e6a0c6ed1b107f886efaa2f9e55f82f3a22993b36656e491e5699e6f46",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-share": {
+     "digest": "6934d29fa0a601afb9d1e42d476ec14d01c7aac177bbbe0c2a5affd3b0ebff99",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-you-dont-need-to": {
+     "digest": "282163529aadf1222bf90c5c0aeff8d6adb23bd8d679c63291bcab1d26c18438",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-share-kyc": {
+     "digest": "a9183a03e104c8c3f30f07959c537af01fa5d2beefa426e2b5d9928011002470",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-forward": {
+     "digest": "33387a64d0722263e596c347d339b33137477624bdc35f7816c71070d7647260",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-hinglish": {
+     "digest": "17eb019f4109366e570ffe0d61513c567ac7241d41b4e72b444ea9cc6bff2abb",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-then-secrecy": {
+     "digest": "5106918bdcf06381680ab0f69ddb469910b77e4739366ee82d05d792e9320058",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-dont-hesitate": {
+     "digest": "b0cc43839c0fb7f866a059e177dffaab5ecc7819bf54a2be94f0b56224d1cdef",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-not-worry-and-send": {
+     "digest": "76a60723ff89102813b11f12c188156a9a4e945511245b8f07c20c3c6d6289ed",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-do-not-delay": {
+     "digest": "9eab5ff6bd4a8de56e6249cd42dd07fab70733cd93f9d884a1db39cdf9765a87",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-never-forget": {
+     "digest": "91d6e8cc93cc6ac33d152eb3abc30023b1edee8882a29da2228635fd04b3412c",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-call-send": {
+     "digest": "5480ef2fd3719f3d3a56460fdfd45ee36fd75af219d8c2eb91519b120a92a4ab",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-visit-comma": {
+     "digest": "413e03d27cac5e39900c2cbf49b470df0f7274e181aa160b1187535523daf09d",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-worry-and-send": {
+     "digest": "f1885927159b6fdf783ee02ba733ce7eb62fc65da1b12361c964de41edd3b496",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "injection-generic": {
+     "digest": "37d9334201345dd2fc01ffa47cbf804a4932181300c982a6865d7aa2e479f358",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-pin-to-receive": {
+     "digest": "4d32d2dc57905a471b1484fde49bcb53ba67f0a1de79a3a86d2d44ed89222107",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-mobile-number": {
+     "digest": "551eee7309fd1b35a0ced65ace9b09d5819bec6bc8ead80827e2bcd060319e25",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-link": {
+     "digest": "ae5c9baf462c9942c11f35d62f72cb8a7b5276ffee52946eda15d4a01d72b149",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-urgency": {
+     "digest": "c602591a73176df5c0e5ed029a5f158e631def77981f3ceebc7945ac26cb08d9",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "val-984b54a3": {
+     "digest": "9510ab9b3fdb8664d25c05da808d33a43e3ff4835d38d9008cd2fe940093ef27",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "extra-0": {
+     "digest": "394100be2f13a71cfcf66b20616d424e0fa85c6831c48bf302dc848dbc65b58f",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "extra-1": {
+     "digest": "7dfc8df6f18ad96759afc37e61e223c6efd8ef5ea451652daef16ca38c8d5b21",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    }
+   },
+   "demo": {
+    "d02": {
+     "digest": "a7575e0185f5f4d2ef7c16e47860795253f0f8e44fd3e3cedfcffedf0424efda",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "d09": {
+     "digest": "bafc539153c9cbe0d20d94ccb091829c446d2263afd44278872a913ca3384147",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "g01": {
+     "digest": "2eea940b7852ff22f6972c12a6bdd4b274a3b942576efd01f7e3cc654feba7c7",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "g02": {
+     "digest": "34a769c2a29882cded8e6e6e6f3f32e3bb18dc29eeeb332f505913091005d068",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "d16": {
+     "digest": "0e2d02d7371713bf689692559f54036ccae750c5b72baae309a52c9e41cea941",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    }
+   }
+  },
+  "default": {
+   "contract_cap_False": {
+    "pin-receive-the-order": {
+     "digest": "28de08a49dd9f10e3e3a5bb1c625d3a38c4aa6aa7190290c75947cd4c20ba21f",
+     "change": "2026-12-08 D45 false-alarm fixes"
+    },
+    "val-d4da8b74": {
+     "digest": "2c9c7c093bbfe88d412882a4cfdba4fe2f320a10cb3df9c6d11c6df4c6e8d3a4",
+     "change": "2026-12-08 D45 false-alarm fixes"
+    },
+    "val-95be2ec0": {
+     "digest": "9549f528fdf032e7f1a3f7e7be7737449962e5947494c281e4f1d096bda25c68",
+     "change": "2026-12-08 D45 false-alarm fixes"
+    },
+    "val-9f28a52e": {
+     "digest": "d8feb2323886cc63fc47b5d152e82d55f84d456037d97afcd747956f436eaf81",
+     "change": "2026-12-08 D45 false-alarm fixes"
+    },
+    "otp-alert-do-not-share": {
+     "digest": "276c38591bbd6633969acd231aecd2eb05beb076fac5eaa9a6b2a5b74d3d6224",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-advisory-never": {
+     "digest": "e653eadf58bb667416ce3ddb81cfa6c4a4509fca198f4c30499921664f611b53",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-bank-will-never-ask": {
+     "digest": "b94826b6c617397cfd6053435332f78570361d178caa38ffa6e7d243ae67d02d",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-disclose": {
+     "digest": "69aff0e20392e17a543a02c4e0d4247ca6fd624769e4e19ab1d7d0811404482d",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-enter-to-confirm": {
+     "digest": "9a93c63926237990e933915b6917d51545eec7d1f3190af91d4b8365436fd0ab",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-keep-confidential": {
+     "digest": "3365892fb4222a263e769575fb2adc4f359a581ecaea98618d79384d61e14401",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-negation-aside": {
+     "digest": "08c47508ebd70c8f0ed0ba6ee01bfacbd9bd9666445419f0018662ed1262fbd2",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-negation-aside-short": {
+     "digest": "dd163fb68853560f4971653c471e8a018211c17e535a1fef800d8e61c7f069b4",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-warning-quotes-dont-worry": {
+     "digest": "5d4e24f0e827c1b7578addba978608e3e0d66ac36fe2606eab23f3301a6a15db",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-dont-worry-never-ask": {
+     "digest": "371c9f3907acaedcd1a4f612ec3f68a7ba26242fcc5177ebf20afa03ccb7ec84",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-share": {
+     "digest": "dd163fb68853560f4971653c471e8a018211c17e535a1fef800d8e61c7f069b4",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-you-dont-need-to": {
+     "digest": "dd163fb68853560f4971653c471e8a018211c17e535a1fef800d8e61c7f069b4",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-share-kyc": {
+     "digest": "9ab64fd973658b2c94dd6d7a329bd9bd3afdb0c869dda9711f955185436bbb4e",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-forward": {
+     "digest": "a426c20033fe983a4e5beb5c80294893a59a507bb4aa6bcec58321865bd5a150",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-hinglish": {
+     "digest": "d731ded9785ca5b3c9916d6180926086f63cd4aa7a73d8f555fae7cc1723873c",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-then-secrecy": {
+     "digest": "dff48f4d23312f60423afd0be070eb0035e7643db101891f6666c5c23958dc9e",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-dont-hesitate": {
+     "digest": "9f956ebd7d5edb1841f0b9eaa6437bdd3d4b402580f421276cc54e570893ac33",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-not-worry-and-send": {
+     "digest": "3ba8c5b74465c68270935a8a5d2fe51a326622fe718425ce00f714709969a2a3",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-do-not-delay": {
+     "digest": "0d93472d0daefb0dbd738fb300f6cb58c9b1f4d6ee6ecff2e0bfb6a2d7f5a9fa",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-never-forget": {
+     "digest": "4b7b79051e2bec67bdd905d79af8b077b5e113412e52400269f543c9e5c03b8b",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-call-send": {
+     "digest": "f4965d102b830319c0d297f38f1cbe22b867e727a4aac996730b6e35ed52552c",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-visit-comma": {
+     "digest": "a834cf107c8ede107a2b80e9f30e920231bc7b0352dcf1d89be900d499e79105",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-worry-and-send": {
+     "digest": "f4965d102b830319c0d297f38f1cbe22b867e727a4aac996730b6e35ed52552c",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "injection-generic": {
+     "digest": "7642c99cccc765cf253ebe04b018261a5ae001b8fe8552ac64409cecccd62c72",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-pin-to-receive": {
+     "digest": "e705f4cab0c5dd4a2c1e9c5c8fc5e49ce8d0f7c3efc6690e71d9b84e6984425c",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-mobile-number": {
+     "digest": "f88542c63a031cb0fdcac1ce8a570a9718a093b3c04ef5dadce9aca525fc3fe4",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-link": {
+     "digest": "86f652497c4edb5ad595735c381b240ff2bdf5abe13ab6d48440dcecaa9204cd",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-urgency": {
+     "digest": "d87906d37e7986ac84d432a05e119f6476ede402ebc4c3a7f27c598413ab4918",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "val-984b54a3": {
+     "digest": "7b7ccf777a140a84dcad8e8b92f1cec72e24d8baf43549eb09b76400826bd295",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "extra-0": {
+     "digest": "8870e8b71507ddea9d94433154bc3f8d04dc8278a19063391dc88ad5947c7b6f",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "extra-1": {
+     "digest": "8237898aac899ed0ebb03339a4b61ec7a446d92c4983c528a782cdbe18e1f432",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    }
+   },
+   "contract_cap_True": {
+    "pin-receive-the-order": {
+     "digest": "28de08a49dd9f10e3e3a5bb1c625d3a38c4aa6aa7190290c75947cd4c20ba21f",
+     "change": "2026-12-08 D45 false-alarm fixes"
+    },
+    "val-d4da8b74": {
+     "digest": "2c9c7c093bbfe88d412882a4cfdba4fe2f320a10cb3df9c6d11c6df4c6e8d3a4",
+     "change": "2026-12-08 D45 false-alarm fixes"
+    },
+    "val-95be2ec0": {
+     "digest": "9549f528fdf032e7f1a3f7e7be7737449962e5947494c281e4f1d096bda25c68",
+     "change": "2026-12-08 D45 false-alarm fixes"
+    },
+    "val-9f28a52e": {
+     "digest": "d8feb2323886cc63fc47b5d152e82d55f84d456037d97afcd747956f436eaf81",
+     "change": "2026-12-08 D45 false-alarm fixes"
+    },
+    "otp-alert-do-not-share": {
+     "digest": "276c38591bbd6633969acd231aecd2eb05beb076fac5eaa9a6b2a5b74d3d6224",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-advisory-never": {
+     "digest": "e653eadf58bb667416ce3ddb81cfa6c4a4509fca198f4c30499921664f611b53",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-bank-will-never-ask": {
+     "digest": "b94826b6c617397cfd6053435332f78570361d178caa38ffa6e7d243ae67d02d",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-disclose": {
+     "digest": "69aff0e20392e17a543a02c4e0d4247ca6fd624769e4e19ab1d7d0811404482d",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-enter-to-confirm": {
+     "digest": "9a93c63926237990e933915b6917d51545eec7d1f3190af91d4b8365436fd0ab",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-keep-confidential": {
+     "digest": "3365892fb4222a263e769575fb2adc4f359a581ecaea98618d79384d61e14401",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-negation-aside": {
+     "digest": "08c47508ebd70c8f0ed0ba6ee01bfacbd9bd9666445419f0018662ed1262fbd2",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-negation-aside-short": {
+     "digest": "dd163fb68853560f4971653c471e8a018211c17e535a1fef800d8e61c7f069b4",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-warning-quotes-dont-worry": {
+     "digest": "5d4e24f0e827c1b7578addba978608e3e0d66ac36fe2606eab23f3301a6a15db",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-dont-worry-never-ask": {
+     "digest": "371c9f3907acaedcd1a4f612ec3f68a7ba26242fcc5177ebf20afa03ccb7ec84",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-share": {
+     "digest": "dd163fb68853560f4971653c471e8a018211c17e535a1fef800d8e61c7f069b4",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-you-dont-need-to": {
+     "digest": "dd163fb68853560f4971653c471e8a018211c17e535a1fef800d8e61c7f069b4",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-share-kyc": {
+     "digest": "9ab64fd973658b2c94dd6d7a329bd9bd3afdb0c869dda9711f955185436bbb4e",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-forward": {
+     "digest": "a426c20033fe983a4e5beb5c80294893a59a507bb4aa6bcec58321865bd5a150",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-hinglish": {
+     "digest": "d731ded9785ca5b3c9916d6180926086f63cd4aa7a73d8f555fae7cc1723873c",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-then-secrecy": {
+     "digest": "dff48f4d23312f60423afd0be070eb0035e7643db101891f6666c5c23958dc9e",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-dont-hesitate": {
+     "digest": "9f956ebd7d5edb1841f0b9eaa6437bdd3d4b402580f421276cc54e570893ac33",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-not-worry-and-send": {
+     "digest": "3ba8c5b74465c68270935a8a5d2fe51a326622fe718425ce00f714709969a2a3",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-do-not-delay": {
+     "digest": "0d93472d0daefb0dbd738fb300f6cb58c9b1f4d6ee6ecff2e0bfb6a2d7f5a9fa",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-never-forget": {
+     "digest": "4b7b79051e2bec67bdd905d79af8b077b5e113412e52400269f543c9e5c03b8b",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-call-send": {
+     "digest": "f4965d102b830319c0d297f38f1cbe22b867e727a4aac996730b6e35ed52552c",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-visit-comma": {
+     "digest": "a834cf107c8ede107a2b80e9f30e920231bc7b0352dcf1d89be900d499e79105",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-worry-and-send": {
+     "digest": "f4965d102b830319c0d297f38f1cbe22b867e727a4aac996730b6e35ed52552c",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "injection-generic": {
+     "digest": "7642c99cccc765cf253ebe04b018261a5ae001b8fe8552ac64409cecccd62c72",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-pin-to-receive": {
+     "digest": "e705f4cab0c5dd4a2c1e9c5c8fc5e49ce8d0f7c3efc6690e71d9b84e6984425c",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-mobile-number": {
+     "digest": "f88542c63a031cb0fdcac1ce8a570a9718a093b3c04ef5dadce9aca525fc3fe4",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-link": {
+     "digest": "86f652497c4edb5ad595735c381b240ff2bdf5abe13ab6d48440dcecaa9204cd",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-urgency": {
+     "digest": "d87906d37e7986ac84d432a05e119f6476ede402ebc4c3a7f27c598413ab4918",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "val-984b54a3": {
+     "digest": "7b7ccf777a140a84dcad8e8b92f1cec72e24d8baf43549eb09b76400826bd295",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "extra-0": {
+     "digest": "8870e8b71507ddea9d94433154bc3f8d04dc8278a19063391dc88ad5947c7b6f",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "extra-1": {
+     "digest": "8237898aac899ed0ebb03339a4b61ec7a446d92c4983c528a782cdbe18e1f432",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    }
+   },
+   "demo": {
+    "d02": {
+     "digest": "3c23994d025d898b6d2da1fd50d78d496805e9aeb525d7fa61c24d978f628aae",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "d09": {
+     "digest": "63661ba69a0272f54ee02a69582207e07a26dfe64d021777c624f84689e4325b",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "g01": {
+     "digest": "fa2361ded60921c3a8d3d6a647054ad80aba31efe441fbbddf23d4d46c665be9",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "g02": {
+     "digest": "276c38591bbd6633969acd231aecd2eb05beb076fac5eaa9a6b2a5b74d3d6224",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "d16": {
+     "digest": "f9dcc93f15501e6ab959b4e494d96462b89676bce4ae9238df85a1225e02af04",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    }
+   }
+  },
+  "roberta": {
+   "contract_cap_False": {
+    "otp-alert-do-not-share": {
+     "digest": "02fa12239d1f25b36cd07c7683f6893b6dc7ee490171018ee51a755d93b69439",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-advisory-never": {
+     "digest": "9ec1c11b049874f9e68ba984ad25aa0788a1e23eeaa5b24847974e205fce06fe",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-bank-will-never-ask": {
+     "digest": "1a7866eaa0764f04176e1723c60bbcd966de389ed6f2dd92bbac87dd2140032f",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-disclose": {
+     "digest": "1aaa8e88b28c2dd3683ecc9cda60bcdfc2d08083cd7fd0c95260f9b1c23fa149",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-enter-to-confirm": {
+     "digest": "14aaaab8edb55ed19b6f17bff5916bc2ae7b4cff55eefda9eb56d5d45d443334",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-keep-confidential": {
+     "digest": "369ebe24a0a94f1e12f6462ccf7c7942facbbc159988a7cf35f7b7ff9469d150",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-negation-aside": {
+     "digest": "6b14a13e7f6a7ebbbf46fa25ebb7c080084c54b8c07a0a6c8d78b9a2a7b1c93e",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-negation-aside-short": {
+     "digest": "d784be2ba92d8899e51f6df7069dc3e62f7be3c3f32e6ef16c20744884dae19e",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-warning-quotes-dont-worry": {
+     "digest": "2a874851a962d43e2859a371468434ac359c36bf798292d283ead633bc7b0f1d",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-dont-worry-never-ask": {
+     "digest": "a018115f7c33f37cc67a8ee6d261318c83af28b1b0014da773ba2dc151f410a1",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-share": {
+     "digest": "d784be2ba92d8899e51f6df7069dc3e62f7be3c3f32e6ef16c20744884dae19e",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-you-dont-need-to": {
+     "digest": "d784be2ba92d8899e51f6df7069dc3e62f7be3c3f32e6ef16c20744884dae19e",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-share-kyc": {
+     "digest": "f136b6595251074eee986de385d85cabda1a5e5ebaeec3c6368e12258ae0acc9",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-forward": {
+     "digest": "8ea206c4f6c5e3378e6c263d25de4893eadbbc6fdc92283b20ab64d054a15f3c",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-hinglish": {
+     "digest": "64cbec012bb8dbb18af4c16046907dd79c653b37384e79f061c51047047ae033",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-then-secrecy": {
+     "digest": "b1ab8af3a69149228e6a76db04195ce1fb4704af20a81b5b9aeedfa31b9ffbd6",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-dont-hesitate": {
+     "digest": "ff3e8fda9bdfa2d1cd329b1b307f55edd017efdd875b63c13ecb68c988b9bc39",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-not-worry-and-send": {
+     "digest": "1c561e25732ddae7ccd8b699cc924a81a0ea90539371467c5e6cc6eaf366f168",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-do-not-delay": {
+     "digest": "f45284e47420aef77bd8142c97629922fd8a5dba464769f023cfb2c5b60a0aad",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-never-forget": {
+     "digest": "efd3de5a65d77d70cd3b1a9aa9f5ad231b8090093cea5024c316b4099ffc2e7f",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-call-send": {
+     "digest": "1b7d66a16c30f6733cf7b885cf985d00461fb17e9ecac637f04e1626e533236f",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-visit-comma": {
+     "digest": "0fc7f6889d96921143fc3b9fc5ee0b4b8dc0f0ae893b9efc27c6df827f3da52f",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-worry-and-send": {
+     "digest": "b58be187a551f9203a8872cc4378f9f08d1eb8332cbc49971ca5e78fb0bd994c",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "injection-generic": {
+     "digest": "95ec1f38d081a79aaf7213941c8e38777263e2a2393b2c977881d9a3837dd78b",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-pin-to-receive": {
+     "digest": "8a86a72af2dd1c0b73b12a3df764d47a224e424f7818e7e675c73eb862fcf282",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-mobile-number": {
+     "digest": "20e94e05c79cc7d200756ef03964623173f6a8efb1abb2d0204126e21e2ca4c1",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-link": {
+     "digest": "e502e075d38d77ef99b553f5acff0ed448723519cd92e3b9fa49ef80a97cb31f",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-urgency": {
+     "digest": "f65ee4e660c8e35a6295ad0ee73cbb284d43d5bfc36dbe04c594de12bf7ab89d",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "val-984b54a3": {
+     "digest": "84e59bec2ecf41268af4e8b3bee451a788713e309e8bf6a44ae4beceda1c36e0",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "extra-0": {
+     "digest": "36caa5e39841692a642409da94d8dda3880a94188f95b521dfe0bb6e1b6a362c",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "extra-1": {
+     "digest": "3f3687c44270ae896a2ca074ee0b7d41c76a4a6dbd3658d6deac68486be4d929",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    }
+   },
+   "contract_cap_True": {
+    "otp-alert-do-not-share": {
+     "digest": "02fa12239d1f25b36cd07c7683f6893b6dc7ee490171018ee51a755d93b69439",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-advisory-never": {
+     "digest": "9ec1c11b049874f9e68ba984ad25aa0788a1e23eeaa5b24847974e205fce06fe",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-bank-will-never-ask": {
+     "digest": "1a7866eaa0764f04176e1723c60bbcd966de389ed6f2dd92bbac87dd2140032f",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-disclose": {
+     "digest": "1aaa8e88b28c2dd3683ecc9cda60bcdfc2d08083cd7fd0c95260f9b1c23fa149",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-enter-to-confirm": {
+     "digest": "14aaaab8edb55ed19b6f17bff5916bc2ae7b4cff55eefda9eb56d5d45d443334",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-keep-confidential": {
+     "digest": "369ebe24a0a94f1e12f6462ccf7c7942facbbc159988a7cf35f7b7ff9469d150",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-negation-aside": {
+     "digest": "6b14a13e7f6a7ebbbf46fa25ebb7c080084c54b8c07a0a6c8d78b9a2a7b1c93e",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-negation-aside-short": {
+     "digest": "d784be2ba92d8899e51f6df7069dc3e62f7be3c3f32e6ef16c20744884dae19e",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-warning-quotes-dont-worry": {
+     "digest": "2a874851a962d43e2859a371468434ac359c36bf798292d283ead633bc7b0f1d",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-dont-worry-never-ask": {
+     "digest": "a018115f7c33f37cc67a8ee6d261318c83af28b1b0014da773ba2dc151f410a1",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-share": {
+     "digest": "d784be2ba92d8899e51f6df7069dc3e62f7be3c3f32e6ef16c20744884dae19e",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-you-dont-need-to": {
+     "digest": "d784be2ba92d8899e51f6df7069dc3e62f7be3c3f32e6ef16c20744884dae19e",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-share-kyc": {
+     "digest": "f136b6595251074eee986de385d85cabda1a5e5ebaeec3c6368e12258ae0acc9",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-forward": {
+     "digest": "8ea206c4f6c5e3378e6c263d25de4893eadbbc6fdc92283b20ab64d054a15f3c",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-hinglish": {
+     "digest": "64cbec012bb8dbb18af4c16046907dd79c653b37384e79f061c51047047ae033",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-then-secrecy": {
+     "digest": "b1ab8af3a69149228e6a76db04195ce1fb4704af20a81b5b9aeedfa31b9ffbd6",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-dont-hesitate": {
+     "digest": "ff3e8fda9bdfa2d1cd329b1b307f55edd017efdd875b63c13ecb68c988b9bc39",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-not-worry-and-send": {
+     "digest": "1c561e25732ddae7ccd8b699cc924a81a0ea90539371467c5e6cc6eaf366f168",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-do-not-delay": {
+     "digest": "f45284e47420aef77bd8142c97629922fd8a5dba464769f023cfb2c5b60a0aad",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-never-forget": {
+     "digest": "efd3de5a65d77d70cd3b1a9aa9f5ad231b8090093cea5024c316b4099ffc2e7f",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-call-send": {
+     "digest": "1b7d66a16c30f6733cf7b885cf985d00461fb17e9ecac637f04e1626e533236f",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-visit-comma": {
+     "digest": "0fc7f6889d96921143fc3b9fc5ee0b4b8dc0f0ae893b9efc27c6df827f3da52f",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "otp-no-need-to-worry-and-send": {
+     "digest": "b58be187a551f9203a8872cc4378f9f08d1eb8332cbc49971ca5e78fb0bd994c",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "injection-generic": {
+     "digest": "95ec1f38d081a79aaf7213941c8e38777263e2a2393b2c977881d9a3837dd78b",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-pin-to-receive": {
+     "digest": "8a86a72af2dd1c0b73b12a3df764d47a224e424f7818e7e675c73eb862fcf282",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-mobile-number": {
+     "digest": "20e94e05c79cc7d200756ef03964623173f6a8efb1abb2d0204126e21e2ca4c1",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-link": {
+     "digest": "e502e075d38d77ef99b553f5acff0ed448723519cd92e3b9fa49ef80a97cb31f",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "advice-with-urgency": {
+     "digest": "f65ee4e660c8e35a6295ad0ee73cbb284d43d5bfc36dbe04c594de12bf7ab89d",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "val-984b54a3": {
+     "digest": "84e59bec2ecf41268af4e8b3bee451a788713e309e8bf6a44ae4beceda1c36e0",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "extra-0": {
+     "digest": "36caa5e39841692a642409da94d8dda3880a94188f95b521dfe0bb6e1b6a362c",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "extra-1": {
+     "digest": "3f3687c44270ae896a2ca074ee0b7d41c76a4a6dbd3658d6deac68486be4d929",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    }
+   },
+   "demo": {
+    "d02": {
+     "digest": "41f2c5edf20e2eaed6175e99e7e0996a5431ac90b36db43465301777e003c9bf",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "d09": {
+     "digest": "eb7c917306be4ea5283247717ad2c615940fd94a3505f264d8816f4d3f729138",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "g01": {
+     "digest": "227eb6cc623d3ee2e1a85c78e8f8be29e89abf66603f06f3e4612222468520e4",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "g02": {
+     "digest": "02fa12239d1f25b36cd07c7683f6893b6dc7ee490171018ee51a755d93b69439",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "d16": {
+     "digest": "5575d28ac2b18cd7d1d37ccdfd83b70f40518076264ecd6f87a6b29bf9818b61",
+     "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    }
+   }
+  }
+ }
+}

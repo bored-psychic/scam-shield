@@ -1,0 +1,811 @@
+{
+  "label": "validation (development)",
+  "score_source": "cached Colab predictions_val.csv; no new weight inference",
+  "identity": {
+    "model_name": "FacebookAI/roberta-base",
+    "git_commit": "unknown",
+    "settings": {
+      "epochs": 3,
+      "batch": 64,
+      "lr": 3e-05,
+      "max_len": 128,
+      "seed": 42,
+      "warmup": 0.06,
+      "weight_decay": 0.01,
+      "grad_clip": 1.0,
+      "optimizer": "AdamW",
+      "schedule": "linear warmup + linear decay",
+      "aug": false,
+      "smoke": false,
+      "limit": null,
+      "score_held_out": false
+    },
+    "tensor_count": 201,
+    "all_tensor_dtypes": "F32"
+  },
+  "family_data_verdict": "No phone-derived or collected origins in the hash-matched corrected upload; metadata and source counts agree. No comparison to private phone text was performed.",
+  "archive_sha256": "d472070fefd434b869ee220ebd294564382d2a7a2f46c04f3e247037e0069529",
+  "archive_member_sha256": {
+    "messages.csv": "d013e93cfc8058c36cf4e6617aa2e1a77b2dadd95c2b4e56b5275426711b5f07",
+    "messages_adv_test.csv": "d254d17ff0a76f43832e4c5597fedd679636cafdbb1696d57ea2edd1b5476eb0",
+    "messages_aug.csv": "7ad90d06e7afeab76a5d446626bef93fa0f5f4cb0bd6748b5f35a9da1dc248b6",
+    "split_map.csv": "8263df1c304de7154290f57f648387ddc396cab303630753aa40200619bd4e6c",
+    "build_meta.json": "5c10bc7d911c6fbef485ce98bf6d2eaf6c05a8e3254888bec98b9f128e0e88e5"
+  },
+  "temperature_english": 1.526618006535079,
+  "temperature_all_validation": 1.5221619148695178,
+  "recreated_thresholds": [
+    0.3741382420063062,
+    0.8723811852931983
+  ],
+  "recommended_calibrated_thresholds": [
+    0.416533002165985,
+    0.7788727098513616
+  ],
+  "meter_ends_english": [
+    0.003810316490779418,
+    0.9968342338061496
+  ],
+  "calibration": {
+    "english": {
+      "raw": {
+        "n": 5165,
+        "scam": 1061,
+        "log_loss": 0.06876713261791126,
+        "brier": 0.014638135931764813,
+        "auroc": 0.9965414997069593,
+        "reliability": [
+          {
+            "bin": "0.0-0.1",
+            "n": 4088,
+            "mean_score": 0.0014066632323752448,
+            "scam_rate": 0.010273972602739725
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 12,
+            "mean_score": 0.14174685625,
+            "scam_rate": 0.3333333333333333
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 8,
+            "mean_score": 0.2341831175,
+            "scam_rate": 0.375
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 6,
+            "mean_score": 0.3669615,
+            "scam_rate": 0.3333333333333333
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 6,
+            "mean_score": 0.4631635316666667,
+            "scam_rate": 0.16666666666666666
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 11,
+            "mean_score": 0.5660193545454546,
+            "scam_rate": 0.45454545454545453
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 12,
+            "mean_score": 0.6420679816666667,
+            "scam_rate": 0.5833333333333334
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 10,
+            "mean_score": 0.753410988,
+            "scam_rate": 0.4
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 13,
+            "mean_score": 0.8511309838461537,
+            "scam_rate": 0.6153846153846154
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 999,
+            "mean_score": 0.9982054595795796,
+            "scam_rate": 0.985985985985986
+          }
+        ]
+      },
+      "temperature_english": {
+        "n": 5165,
+        "scam": 1061,
+        "log_loss": 0.05661684962169723,
+        "brier": 0.013930707807994176,
+        "auroc": 0.9965414997069593,
+        "reliability": [
+          {
+            "bin": "0.0-0.1",
+            "n": 4057,
+            "mean_score": 0.008454173968781406,
+            "scam_rate": 0.008873551885629776
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 31,
+            "mean_score": 0.14291613154942218,
+            "scam_rate": 0.1935483870967742
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 14,
+            "mean_score": 0.24282927118778078,
+            "scam_rate": 0.35714285714285715
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 8,
+            "mean_score": 0.34107592184105084,
+            "scam_rate": 0.375
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 10,
+            "mean_score": 0.45271457958733485,
+            "scam_rate": 0.2
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 18,
+            "mean_score": 0.5566531137591009,
+            "scam_rate": 0.5555555555555556
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 14,
+            "mean_score": 0.6531722846596891,
+            "scam_rate": 0.42857142857142855
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 13,
+            "mean_score": 0.751406795457307,
+            "scam_rate": 0.5384615384615384
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 14,
+            "mean_score": 0.8515251630740249,
+            "scam_rate": 0.9285714285714286
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 986,
+            "mean_score": 0.9927564146651314,
+            "scam_rate": 0.986815415821501
+          }
+        ]
+      }
+    },
+    "job_posts": {
+      "raw": {
+        "n": 2042,
+        "scam": 56,
+        "log_loss": 0.07673866984520142,
+        "brier": 0.014659000057393755,
+        "auroc": 0.9499397568695152,
+        "reliability": [
+          {
+            "bin": "0.0-0.1",
+            "n": 1981,
+            "mean_score": 0.0018061048107319536,
+            "scam_rate": 0.010095911155981827
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 5,
+            "mean_score": 0.13401601700000002,
+            "scam_rate": 0.0
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 1,
+            "mean_score": 0.23572361,
+            "scam_rate": 0.0
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 4,
+            "mean_score": 0.35953509,
+            "scam_rate": 0.25
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 3,
+            "mean_score": 0.46526906,
+            "scam_rate": 0.0
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 3,
+            "mean_score": 0.5598210199999999,
+            "scam_rate": 0.0
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 4,
+            "mean_score": 0.6248177375,
+            "scam_rate": 0.5
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 3,
+            "mean_score": 0.7328928566666666,
+            "scam_rate": 0.3333333333333333
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 5,
+            "mean_score": 0.8435682400000001,
+            "scam_rate": 0.4
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 33,
+            "mean_score": 0.9905695554545454,
+            "scam_rate": 0.9090909090909091
+          }
+        ]
+      },
+      "temperature_english": {
+        "n": 2042,
+        "scam": 56,
+        "log_loss": 0.06404910675820912,
+        "brier": 0.014348729242869993,
+        "auroc": 0.9499397568695152,
+        "reliability": [
+          {
+            "bin": "0.0-0.1",
+            "n": 1965,
+            "mean_score": 0.010766192371644721,
+            "scam_rate": 0.010178117048346057
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 16,
+            "mean_score": 0.14204153560293925,
+            "scam_rate": 0.0
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 5,
+            "mean_score": 0.22727318178271022,
+            "scam_rate": 0.0
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 3,
+            "mean_score": 0.3712124165752013,
+            "scam_rate": 0.3333333333333333
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 5,
+            "mean_score": 0.4520810963574989,
+            "scam_rate": 0.0
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 6,
+            "mean_score": 0.5552280255862208,
+            "scam_rate": 0.3333333333333333
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 4,
+            "mean_score": 0.6498109237030479,
+            "scam_rate": 0.25
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 5,
+            "mean_score": 0.7511940099373786,
+            "scam_rate": 0.4
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 3,
+            "mean_score": 0.8587961878550633,
+            "scam_rate": 1.0
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 30,
+            "mean_score": 0.9798311803724779,
+            "scam_rate": 0.9
+          }
+        ]
+      }
+    },
+    "all_validation": {
+      "raw": {
+        "n": 5267,
+        "scam": 1061,
+        "log_loss": 0.06744142328411974,
+        "brier": 0.014354659483534276,
+        "auroc": 0.996615176111681,
+        "reliability": [
+          {
+            "bin": "0.0-0.1",
+            "n": 4190,
+            "mean_score": 0.0013799918960262529,
+            "scam_rate": 0.010023866348448688
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 12,
+            "mean_score": 0.14174685625,
+            "scam_rate": 0.3333333333333333
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 8,
+            "mean_score": 0.2341831175,
+            "scam_rate": 0.375
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 6,
+            "mean_score": 0.3669615,
+            "scam_rate": 0.3333333333333333
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 6,
+            "mean_score": 0.4631635316666667,
+            "scam_rate": 0.16666666666666666
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 11,
+            "mean_score": 0.5660193545454546,
+            "scam_rate": 0.45454545454545453
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 12,
+            "mean_score": 0.6420679816666667,
+            "scam_rate": 0.5833333333333334
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 10,
+            "mean_score": 0.753410988,
+            "scam_rate": 0.4
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 13,
+            "mean_score": 0.8511309838461537,
+            "scam_rate": 0.6153846153846154
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 999,
+            "mean_score": 0.9982054595795796,
+            "scam_rate": 0.985985985985986
+          }
+        ]
+      },
+      "temperature_english": {
+        "n": 5267,
+        "scam": 1061,
+        "log_loss": 0.05561348143412773,
+        "brier": 0.013661468405966645,
+        "auroc": 0.996615176111681,
+        "reliability": [
+          {
+            "bin": "0.0-0.1",
+            "n": 4159,
+            "mean_score": 0.008364349614387688,
+            "scam_rate": 0.008655926905506131
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 31,
+            "mean_score": 0.14291613154942218,
+            "scam_rate": 0.1935483870967742
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 14,
+            "mean_score": 0.24282927118778078,
+            "scam_rate": 0.35714285714285715
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 8,
+            "mean_score": 0.34107592184105084,
+            "scam_rate": 0.375
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 10,
+            "mean_score": 0.45271457958733485,
+            "scam_rate": 0.2
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 18,
+            "mean_score": 0.5566531137591009,
+            "scam_rate": 0.5555555555555556
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 14,
+            "mean_score": 0.6531722846596891,
+            "scam_rate": 0.42857142857142855
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 13,
+            "mean_score": 0.751406795457307,
+            "scam_rate": 0.5384615384615384
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 14,
+            "mean_score": 0.8515251630740249,
+            "scam_rate": 0.9285714285714286
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 986,
+            "mean_score": 0.9927564146651314,
+            "scam_rate": 0.986815415821501
+          }
+        ]
+      }
+    }
+  },
+  "policies": {
+    "saved_raw": {
+      "english": {
+        "suspicious_or_above": {
+          "threshold": 0.3741382420063062,
+          "TN": 4061,
+          "FP": 43,
+          "FN": 50,
+          "TP": 1011,
+          "F1": 0.9560283687943263,
+          "recall": 0.9528746465598492,
+          "false_alarm_rate": 0.010477582846003898
+        },
+        "likely": {
+          "threshold": 0.8723811852931983,
+          "TN": 4090,
+          "FP": 14,
+          "FN": 74,
+          "TP": 987,
+          "F1": 0.9573229873908826,
+          "recall": 0.9302544769085768,
+          "false_alarm_rate": 0.00341130604288499
+        },
+        "verdict_counts": [
+          4111,
+          53,
+          1001
+        ]
+      },
+      "job_posts": {
+        "suspicious_or_above": {
+          "threshold": 0.3741382420063062,
+          "TN": 1969,
+          "FP": 17,
+          "FN": 21,
+          "TP": 35,
+          "F1": 0.6481481481481481,
+          "recall": 0.625,
+          "false_alarm_rate": 0.008559919436052367
+        },
+        "likely": {
+          "threshold": 0.8723811852931983,
+          "TN": 1983,
+          "FP": 3,
+          "FN": 26,
+          "TP": 30,
+          "F1": 0.6741573033707865,
+          "recall": 0.5357142857142857,
+          "false_alarm_rate": 0.0015105740181268882
+        },
+        "verdict_counts": [
+          1990,
+          19,
+          33
+        ]
+      },
+      "all_validation": {
+        "suspicious_or_above": {
+          "threshold": 0.3741382420063062,
+          "TN": 4163,
+          "FP": 43,
+          "FN": 50,
+          "TP": 1011,
+          "F1": 0.9560283687943263,
+          "recall": 0.9528746465598492,
+          "false_alarm_rate": 0.010223490252020923
+        },
+        "likely": {
+          "threshold": 0.8723811852931983,
+          "TN": 4192,
+          "FP": 14,
+          "FN": 74,
+          "TP": 987,
+          "F1": 0.9573229873908826,
+          "recall": 0.9302544769085768,
+          "false_alarm_rate": 0.0033285782215882074
+        },
+        "verdict_counts": [
+          4213,
+          53,
+          1001
+        ]
+      }
+    },
+    "single_0.5": {
+      "english": {
+        "suspicious_or_above": {
+          "threshold": 0.5,
+          "TN": 4068,
+          "FP": 36,
+          "FN": 52,
+          "TP": 1009,
+          "F1": 0.9582146248812915,
+          "recall": 0.9509896324222432,
+          "false_alarm_rate": 0.008771929824561403
+        },
+        "likely": {
+          "threshold": 0.5,
+          "TN": 4068,
+          "FP": 36,
+          "FN": 52,
+          "TP": 1009,
+          "F1": 0.9582146248812915,
+          "recall": 0.9509896324222432,
+          "false_alarm_rate": 0.008771929824561403
+        },
+        "verdict_counts": [
+          4120,
+          0,
+          1045
+        ]
+      },
+      "job_posts": {
+        "suspicious_or_above": {
+          "threshold": 0.5,
+          "TN": 1973,
+          "FP": 13,
+          "FN": 21,
+          "TP": 35,
+          "F1": 0.6730769230769231,
+          "recall": 0.625,
+          "false_alarm_rate": 0.006545820745216516
+        },
+        "likely": {
+          "threshold": 0.5,
+          "TN": 1973,
+          "FP": 13,
+          "FN": 21,
+          "TP": 35,
+          "F1": 0.6730769230769231,
+          "recall": 0.625,
+          "false_alarm_rate": 0.006545820745216516
+        },
+        "verdict_counts": [
+          1994,
+          0,
+          48
+        ]
+      },
+      "all_validation": {
+        "suspicious_or_above": {
+          "threshold": 0.5,
+          "TN": 4170,
+          "FP": 36,
+          "FN": 52,
+          "TP": 1009,
+          "F1": 0.9582146248812915,
+          "recall": 0.9509896324222432,
+          "false_alarm_rate": 0.008559201141226819
+        },
+        "likely": {
+          "threshold": 0.5,
+          "TN": 4170,
+          "FP": 36,
+          "FN": 52,
+          "TP": 1009,
+          "F1": 0.9582146248812915,
+          "recall": 0.9509896324222432,
+          "false_alarm_rate": 0.008559201141226819
+        },
+        "verdict_counts": [
+          4222,
+          0,
+          1045
+        ]
+      }
+    },
+    "recommended_temperature_mapped": {
+      "english": {
+        "suspicious_or_above": {
+          "threshold": 0.416533002165985,
+          "TN": 4061,
+          "FP": 43,
+          "FN": 50,
+          "TP": 1011,
+          "F1": 0.9560283687943263,
+          "recall": 0.9528746465598492,
+          "false_alarm_rate": 0.010477582846003898
+        },
+        "likely": {
+          "threshold": 0.7788727098513616,
+          "TN": 4090,
+          "FP": 14,
+          "FN": 74,
+          "TP": 987,
+          "F1": 0.9573229873908826,
+          "recall": 0.9302544769085768,
+          "false_alarm_rate": 0.00341130604288499
+        },
+        "verdict_counts": [
+          4111,
+          53,
+          1001
+        ]
+      },
+      "job_posts": {
+        "suspicious_or_above": {
+          "threshold": 0.416533002165985,
+          "TN": 1969,
+          "FP": 17,
+          "FN": 21,
+          "TP": 35,
+          "F1": 0.6481481481481481,
+          "recall": 0.625,
+          "false_alarm_rate": 0.008559919436052367
+        },
+        "likely": {
+          "threshold": 0.7788727098513616,
+          "TN": 1983,
+          "FP": 3,
+          "FN": 26,
+          "TP": 30,
+          "F1": 0.6741573033707865,
+          "recall": 0.5357142857142857,
+          "false_alarm_rate": 0.0015105740181268882
+        },
+        "verdict_counts": [
+          1990,
+          19,
+          33
+        ]
+      },
+      "all_validation": {
+        "suspicious_or_above": {
+          "threshold": 0.416533002165985,
+          "TN": 4163,
+          "FP": 43,
+          "FN": 50,
+          "TP": 1011,
+          "F1": 0.9560283687943263,
+          "recall": 0.9528746465598492,
+          "false_alarm_rate": 0.010223490252020923
+        },
+        "likely": {
+          "threshold": 0.7788727098513616,
+          "TN": 4192,
+          "FP": 14,
+          "FN": 74,
+          "TP": 987,
+          "F1": 0.9573229873908826,
+          "recall": 0.9302544769085768,
+          "false_alarm_rate": 0.0033285782215882074
+        },
+        "verdict_counts": [
+          4213,
+          53,
+          1001
+        ]
+      }
+    },
+    "development_F1_0.5711837": {
+      "english": {
+        "suspicious_or_above": {
+          "threshold": 0.5711837,
+          "TN": 4073,
+          "FP": 31,
+          "FN": 53,
+          "TP": 1008,
+          "F1": 0.96,
+          "recall": 0.9500471253534402,
+          "false_alarm_rate": 0.007553606237816764
+        },
+        "likely": {
+          "threshold": 0.5711837,
+          "TN": 4073,
+          "FP": 31,
+          "FN": 53,
+          "TP": 1008,
+          "F1": 0.96,
+          "recall": 0.9500471253534402,
+          "false_alarm_rate": 0.007553606237816764
+        },
+        "verdict_counts": [
+          4126,
+          0,
+          1039
+        ]
+      },
+      "job_posts": {
+        "suspicious_or_above": {
+          "threshold": 0.5711837,
+          "TN": 1975,
+          "FP": 11,
+          "FN": 21,
+          "TP": 35,
+          "F1": 0.6862745098039216,
+          "recall": 0.625,
+          "false_alarm_rate": 0.0055387713997985906
+        },
+        "likely": {
+          "threshold": 0.5711837,
+          "TN": 1975,
+          "FP": 11,
+          "FN": 21,
+          "TP": 35,
+          "F1": 0.6862745098039216,
+          "recall": 0.625,
+          "false_alarm_rate": 0.0055387713997985906
+        },
+        "verdict_counts": [
+          1996,
+          0,
+          46
+        ]
+      },
+      "all_validation": {
+        "suspicious_or_above": {
+          "threshold": 0.5711837,
+          "TN": 4175,
+          "FP": 31,
+          "FN": 53,
+          "TP": 1008,
+          "F1": 0.96,
+          "recall": 0.9500471253534402,
+          "false_alarm_rate": 0.007370423204945316
+        },
+        "likely": {
+          "threshold": 0.5711837,
+          "TN": 4175,
+          "FP": 31,
+          "FN": 53,
+          "TP": 1008,
+          "F1": 0.96,
+          "recall": 0.9500471253534402,
+          "false_alarm_rate": 0.007370423204945316
+        },
+        "verdict_counts": [
+          4228,
+          0,
+          1039
+        ]
+      }
+    }
+  },
+  "rounded_level_changes": 0,
+  "reference_muril_english": {
+    "F1_0.5": 0.937799043062201,
+    "AUROC": 0.9938104339023284
+  },
+  "source_language_counts": "{('cmu_hinglish_dog', 'hinglish'): 47, ('ealvaradob_phishing', 'english'): 67, ('fake_job_postings', 'english'): 2042, ('hinglish_conversations', 'hinglish'): 55, ('india_fraud_final', 'english'): 350, ('phishing_email', 'english'): 1811, ('scam_dialogue', 'english'): 164, ('scam_ham_india', 'english'): 223, ('uci_sms_spam', 'english'): 508}"
+}

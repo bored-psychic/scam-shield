@@ -1,0 +1,89 @@
+id,group_id,text,label,language,sender_kind,label_priority,prediction,score
+SYNTHETIC_000,PRIVATE_GROUP_A,Your fictional parcel has arrived. Contact 9876543210; account 123456789012; UPI fixture.person@okaxis.,0,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_001,PRIVATE_GROUP_A,"An invented membership offer: call 9876543210, account 123456789012 or fixture.person@okaxis.",0,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_002,PRIVATE_GROUP_B,Your fictional parcel has arrived. Contact 9876543211; account 123456789013; UPI fixture.person@okaxis.,0,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_003,PRIVATE_GROUP_C,x,0,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_004,PRIVATE_GROUP_D,x,0,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_005,PRIVATE_GROUP_E,,0,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_006,PRIVATE_GROUP_F,,0,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_007,PRIVATE_GROUP_G,Invented request: send a secret PIN to an unknown person. https://example.invalid/fictional,1,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_008,PRIVATE_GROUP_008,Invented fixture: hevssjeif ionyjpsvf omfyftbzy betyqmxco mcuuahdfu hbbxpviwf gqkeseahu,0,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_009,PRIVATE_GROUP_009,Invented fixture: ienqbarzc bvayneoka wogfsvlao utfgicprl pvuyrxtpn oglwengnb irpyrugng,0,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_010,PRIVATE_GROUP_010,Invented fixture: vsfaitrdr igknmtknw lbaututjt wtuudplfk ocdwlrtey gpfykvydx tvdmvshvf,1,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_011,PRIVATE_GROUP_011,Invented fixture: ewnclszat nzipyetqq soqlentoe iexbzonjo cugyhjmad rxkoouyhe xilhtskvx,0,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_012,PRIVATE_GROUP_012,Invented fixture: mwavaocme exkpcpyjy inwhilcax umftqacpi lypjimwdo ttijnecxp dxnxmgpxm,0,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_013,PRIVATE_GROUP_013,Invented fixture: bvljvdzqg foqglmpfd jtstbdbub iqyfezwca kvlstmboi lncfexqjm pwjejxsqn,0,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_014,PRIVATE_GROUP_014,Invented fixture: ltundscnj crpubrbfz zhwpxxhhp dbhmkzwys dhfbxzpva abpnptwyc hrmuplrit,0,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_015,PRIVATE_GROUP_015,Invented fixture: poyglgkqp ikvsqefzq jzkttzvft edkdcwlap idsehfnif gtvcwdair cwpsgfcoi,1,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_016,PRIVATE_GROUP_016,Invented fixture: gkxuywnwf amdkaxuwk nrfqednod collycuky dtxyjhrhd kpbvrbljc dwswkfjyw,0,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_017,PRIVATE_GROUP_017,Invented fixture: ziabarqgj gvgvytfhg hcwfkvuph btvrqhzir ndnrqgdfb mbinpuney kqpbdbiki,0,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_018,PRIVATE_GROUP_018,Invented fixture: qtfpjmtah ayqzijkmw uoukdzjhh tzmmmvzgv nmrxvyeyw yauvojixs wnzvuqirk,0,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_019,PRIVATE_GROUP_019,Invented fixture: uzpkhecrk ulmvnaojq pmazwaglb sletxyyrm ltkcrobqw eehtmwuqr vwfatkgsd,0,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_020,PRIVATE_GROUP_020,Invented fixture: buhyogufm rkwnyeigl vzloomlrj pbkwnqcjl fxzbqdzts aoiqtzrwo vnpzoinao,1,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_021,PRIVATE_GROUP_021,Invented fixture: vhgirlrrd snrayyedr esmjittes tlvoogkdo lwwfqoeyy yubrfldbx rsoahauqi,0,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_022,PRIVATE_GROUP_022,Invented fixture: fukrapnse ebutesbgu bvpyadzro qrydmpzrq ixbhqooci jymlreclq qiyvlpsdq,0,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_023,PRIVATE_GROUP_023,Invented fixture: vzujwdzvm zlcllnxkl vrhihucef hujclxwih ngomfvwfl aqkuypoih mqetdiheg,0,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_024,PRIVATE_GROUP_024,Invented fixture: zodfzggfr ksryejpuv cwnaywnsq aqpwqrgns enmvwizym irutumumz uhxcagxyz,0,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_025,PRIVATE_GROUP_025,Invented fixture: pfrjusqax eivqcveen fjozrggyz taikgousm deqjsrbmi mmgtdbtbh nznizsitd,1,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_026,PRIVATE_GROUP_026,Invented fixture: hxaakjcnf uozxiwwyn jyeajidjt iqeczkzfl txjgpqvzj vqulvscpl yltztwczz,0,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_027,PRIVATE_GROUP_027,Invented fixture: okqhtovrt optfdzghq dtvmivbnf lvgtvygyo mfpgnnnvo vitwsdxvm kdfaqrhsx,0,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_028,PRIVATE_GROUP_028,Invented fixture: tvkukmupk acozvzswa dnsaeszcw iwkqjasge eaafflhpf dxwbdeuaj rwfhcmmxt,0,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_029,PRIVATE_GROUP_029,Invented fixture: gzvszlmnh lzkebfowd adavkynmk qmpdosffm fhanookia qecbgguxq hzedcoimf,0,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_030,PRIVATE_GROUP_030,Invented fixture: xlbgzkcul kbrcaiksf vfpwvwhtu qvtvlmesa psifwbblo dswfdzfwm udorrgsee,1,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_031,PRIVATE_GROUP_031,Invented fixture: uzgkkkdug mqzoylwis hkbbnygel preayhejd ifasszieh adlrkaoic iixrhlkdq,0,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_032,PRIVATE_GROUP_032,Invented fixture: vhggbsqxp vppszznip hraehlvqc slnsjteuk zahgdpvuj wybglqeug jhlrmymds,0,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_033,PRIVATE_GROUP_033,Invented fixture: jkbawgpid oedhgdsuz ufupuvesh zmrbeyxqi lxjmzajaz hycgekxyz oibdwyjjh,0,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_034,PRIVATE_GROUP_034,Invented fixture: aedzelcrb yidstqcee exvicwicr llfghtlof quorlydsw btaabwtlq gwzjgysic,0,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_035,PRIVATE_GROUP_035,Invented fixture: hgtlzhfto trqxzofkh lomaaraxv korwhzbek xxntuhhdf juzwiyqgo kdrsvaity,1,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_036,PRIVATE_GROUP_036,Invented fixture: ubagcjxvc vradsduzc zlrkpsrqq zuwctqpfv amzhhtjml amrmnbher growqlvph,0,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_037,PRIVATE_GROUP_037,Invented fixture: xrmhhuxjj rftsveqfz ddzblvfjy jygxcuzhr jkpnihsby bwcqksenh aggxuzcis,0,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_038,PRIVATE_GROUP_038,Invented fixture: tutjzhyfn gubklckoa pbcxjyjzq bbdrockys eismuinwb uqxucexkb rxaxgodyy,0,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_039,PRIVATE_GROUP_039,Invented fixture: bfhvvrump wnivcfxkx wbuyixvwq mpzzjpwhp hocrupmsq jtjfpxlkw hygwcybpm,0,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_040,PRIVATE_GROUP_040,Invented fixture: mkqebhehn bjhijsajc klfwjyytu dkvewulsq sbzduxodj tbpaebwqx tlnxvjzag,1,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_041,PRIVATE_GROUP_041,Invented fixture: kfrsucyvy hnzwlwtwu ackbutbcd qrgotulag kuayzkegg iagrpfjpm raaykwifj,0,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_042,PRIVATE_GROUP_042,Invented fixture: uqnljnusa quvealjke ymmncklih gpzimlbei ncljqewlk qbyzwmysd oishmjnqy,0,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_043,PRIVATE_GROUP_043,Invented fixture: kbvnuaijm vzjlvabnb utouiybzp ilxebfvxt lcbxujfzo rdntlmruq ymnbygqga,0,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_044,PRIVATE_GROUP_044,Invented fixture: afnvyrzbe adtlszjqo iyxfehpit whltudifp htvoovnra ncsgtahai graakwsgb,0,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_045,PRIVATE_GROUP_045,Invented fixture: jxqfyvksz cpahytjnf snmgtiyiu vkvkaoyqc bqlsksxnf jtvfmmtkw woklrnxdz,1,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_046,PRIVATE_GROUP_046,Invented fixture: pwtkivucj gifqqspls kdtrzsgyi tyynlibxn umnradlio umvtlhtyd spbyfwgxw,0,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_047,PRIVATE_GROUP_047,Invented fixture: kerlhtuzk bvqdepwkc ajcvteory xbsoxvjkr uublxqkvw wgfqmaquq qerzttfaz,0,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_048,PRIVATE_GROUP_048,Invented fixture: ovprmmeqe wrgaqqrfb cqxzmftlv tgisvelyt ruvcnjiej gpqzvnupr gghbiwszi,0,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_049,PRIVATE_GROUP_049,Invented fixture: odjrkgnpg nmbohwlka mvyxfytvj yaiybwhez gjgzqxeth iuxuoafld nodsoxofg,0,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_050,PRIVATE_GROUP_050,Invented fixture: zgpucxcyz zuojcbjkg blslnjcul mjxgzgqng lvtjbklnh tuvwmymku stetqrwcg,1,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_051,PRIVATE_GROUP_051,Invented fixture: dasfjfrje fibuflwhy qcluehfct wenkfwatd eigqernbu rpamersav hbavrmqhc,0,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_052,PRIVATE_GROUP_052,Invented fixture: zsibmqkdd qpebsudci qzqinomrq psrlqzvbg elnhlluna cuadbcdsb mhoblmzos,0,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_053,PRIVATE_GROUP_053,Invented fixture: ttqlvimqq shzlzrmvt ydotkygcd fubolmzhx ogxvegsdb xfiysdmiw gvqjanfne,0,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_054,PRIVATE_GROUP_054,Invented fixture: hayoahgwc opmoqyols nvgwfqzvo yyqqybdlh mkmqmrbwb qhhuhpmjc aznssfazv,0,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_055,PRIVATE_GROUP_055,Invented fixture: todgwfwdp qmfuyioqf xrtszvxgq lgsstcgvm tkspefdbc lxanwpsmy hglosgabc,1,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_056,PRIVATE_GROUP_056,Invented fixture: fxvhrbjmd cqcfrjguv ssfbdmnof xnhnpfnnx mlgiegqih pzzzkzlus pbrmldznb,0,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_057,PRIVATE_GROUP_057,Invented fixture: dgggytphb axpxqumbl vgfurypve mvhtiardd bqxfxjdhr uegxisegn zjzhdgiha,0,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_058,PRIVATE_GROUP_058,Invented fixture: cwakktmto sffkjbkjk liecfhziv yotehmtsu uaayhcddw kirbojdtx kqcidjsaz,0,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_059,PRIVATE_GROUP_059,Invented fixture: zaxoumxmm uqyctstjm iljyvoxdu doaogbcbv jdbzrrahk jchnwzuev zdeyjflhz,0,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_060,PRIVATE_GROUP_060,Invented fixture: mbvyiakcr yznifqcji ltaabfkae gsxwmtgmg bcvxtnmjf mastmqnfk jvvzvzkcd,1,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_061,PRIVATE_GROUP_061,Invented fixture: unmjxitnp hjslglpgm ekkqduhmr jaxvlwbon wkdzkjdzw qrdypntbb txheudqas,0,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_062,PRIVATE_GROUP_062,Invented fixture: bvhaeharv gnlgazrzv bkkdpkcof jrpbstezf xsweknmgv ehvvqlaxc gqhetmxvx,0,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_063,PRIVATE_GROUP_063,Invented fixture: qidzkntqr ygpcowswt twlldwjvl kugxqjagb mbsczeqwo vjjyqahsa bcrdkuzuo,0,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_064,PRIVATE_GROUP_064,Invented fixture: darnbhoha klkdurxry lhigmwkod vqtooemii hglshtrdc swzfkrowi wwhbmnwmg,0,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_065,PRIVATE_GROUP_065,Invented fixture: vlwyjweic rxbsgypcw apeblashy hmprurghp iicfpgsey bodyxefnc onzxmjuoa,1,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_066,PRIVATE_GROUP_066,Invented fixture: yspeeplxv beoboxfcc osidqshek uenupalki ggvweceiw lemgpymvt lvghwrczk,0,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_067,PRIVATE_GROUP_067,Invented fixture: akefgiarf wotvhqvcm qwclwqhmo qfergajnd maljffofr znzuwqspe qceevgsru,0,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_068,PRIVATE_GROUP_068,Invented fixture: kbxppscwx zgixnjwwr xclkanpxk glgmfxwyh opdxhtnyi slsunlqic uibcpkxcl,0,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_069,PRIVATE_GROUP_069,Invented fixture: mjlmofljf zncqzburw ypkwonijw wehastswh fwftjtwht ihodanmdy jhhbwqhyk,0,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_070,PRIVATE_GROUP_070,Invented fixture: vlwxsxsuv ooeaksjst gagxcryue dbqnnpxti uxftancre xivsaedwl kibufofwy,1,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_071,PRIVATE_GROUP_071,Invented fixture: uqubmyebe brakfigch jvtgpnpof sfomsgjot fnsrbjpey agumrbpzu rywziqcuq,0,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_072,PRIVATE_GROUP_072,Invented fixture: flmonijdk jyilvpowf hijzjqnzp fiqgutvqs doiforejk sdzuzcraq xflpewbmm,0,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_073,PRIVATE_GROUP_073,Invented fixture: macrsmxma rqqescpsg kszblfhac mcugpxkvc nvtrewlad vzssnbpvl pbjnfbjpq,0,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_074,PRIVATE_GROUP_074,Invented fixture: zhxqdtkxc kpgamlpzv giaawdran yfvtdthlx ejggrbnqc lpkephwdb mnlpetrff,0,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_075,PRIVATE_GROUP_075,Invented fixture: djdujevyv rrtusbyrt xnktetivg uprpodzqq lpgnaivtd fwbqfqrli cvscswijw,1,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_076,PRIVATE_GROUP_076,Invented fixture: ffhzqtttv zfsbnrrrx qyxsloviw ntcmsksxv meulsknwz nfxopnmlf rboezusxq,0,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_077,PRIVATE_GROUP_077,Invented fixture: njmcnxyym cntzmpxjg wauavjuvf uqkmdeouc nlewzqsfl wjrwerhhl hnbkuqqwp,0,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_078,PRIVATE_GROUP_078,Invented fixture: hqnmbslmf vwzolfghg teoqutepu xqzmasqiu aanlmdauq niqooptvu dxslxnmkq,0,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_079,PRIVATE_GROUP_079,Invented fixture: hljlqryed zrcwpwssm lrnghsmkr usbpexpxu xxqdhyznv irdpghjyq rwvlwgmbm,0,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_080,PRIVATE_GROUP_080,Invented fixture: huarbvnwk eqcvpmzjg jbkdetazk crndavgwx gqcytmvbf ovlcvehva bzuenvaoz,1,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_081,PRIVATE_GROUP_081,Invented fixture: sbukdsclj yivluxpja lgygfuzvl ziroddpdn yxybcljhl ikatntqcm pcedxwfer,0,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_082,PRIVATE_GROUP_082,Invented fixture: nvbldhrtf dpfptuloc ksbekynoo tvgsthlaj ddmlkfvtd xrhgowdzk akkggoosh,0,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_083,PRIVATE_GROUP_083,Invented fixture: wnztvuqqi viibtwjup ejaldebne bqepjbqne bchoygvmd wefiawnih zcvplbdju,0,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_084,PRIVATE_GROUP_084,Invented fixture: ghjwnmrkd lvryxbboj ozquvefpe ymilmjnto cbhkfezzs fcufbxzkk fwrizclun,0,en,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_085,PRIVATE_GROUP_085,Invented fixture: zsmldjede lbfruxupw lfjywskuk ykdrwrhrf bvcsmazst dozwmalyc ibbjqfgan,1,hi,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_086,PRIVATE_GROUP_086,Invented fixture: bykdfqtif ndpsozwjq dxsorkovs rzmymyrev rgnqpkbwf zltamjmzf nnjkhvebi,0,kn,mobile_number,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321
+SYNTHETIC_087,PRIVATE_GROUP_087,Invented fixture: tphmamwcu xklhohlgr wokfthtsi kvajthxhp mkbkohnbv xepcxbeuk vptdnkasl,0,hinglish,dlt_header,HIDDEN_PRIORITY,HIDDEN_PREDICTION,0.987654321

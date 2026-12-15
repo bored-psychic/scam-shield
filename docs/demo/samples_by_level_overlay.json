@@ -1,0 +1,58 @@
+{
+  "chip_id": "message_likely_scam_extra",
+  "request": {
+    "display_name": "Income Tax Department",
+    "from_address": "refund.itd.india@gmail.com",
+    "attachment_names": [
+      "Refund_Claim.html"
+    ]
+  },
+  "authorized_by": "owner",
+  "date": "2026-11-16",
+  "results": {
+    "default": {
+      "level": "likely_scam",
+      "score": 0.988,
+      "reasons": [
+        {
+          "reason": "Says it is from Income Tax Department, but it was sent from a free gmail.com address.",
+          "rule_ids": [
+            "rule.email_freemail_brand"
+          ]
+        },
+        {
+          "reason": "An attachment has the .html extension. This type can carry a fake login page or malware.",
+          "rule_ids": [
+            "rule.email_risky_attachment"
+          ]
+        },
+        {
+          "reason": "Claims to be from a bank, government body or company",
+          "rule_ids": []
+        }
+      ]
+    },
+    "baseline": {
+      "level": "likely_scam",
+      "score": 0.977,
+      "reasons": [
+        {
+          "reason": "Says it is from Income Tax Department, but it was sent from a free gmail.com address.",
+          "rule_ids": [
+            "rule.email_freemail_brand"
+          ]
+        },
+        {
+          "reason": "An attachment has the .html extension. This type can carry a fake login page or malware.",
+          "rule_ids": [
+            "rule.email_risky_attachment"
+          ]
+        },
+        {
+          "reason": "Claims to be from a bank, government body or company",
+          "rule_ids": []
+        }
+      ]
+    }
+  }
+}

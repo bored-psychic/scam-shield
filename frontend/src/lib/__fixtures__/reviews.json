@@ -1,0 +1,42 @@
+{
+  "pending": {
+    "state": "pending", "checked_at": null, "signals": [],
+    "counts": { "strong_titles": 0, "question_titles": 0, "discussion_publishers": 0 },
+    "trustpilot": null, "reasons": [], "floor": false
+  },
+  "warning": {
+    "state": "ready", "checked_at": "2026-12-06", "signals": ["scam_talk", "low_rating"],
+    "counts": { "strong_titles": 1, "question_titles": 2, "discussion_publishers": 1 },
+    "trustpilot": { "value": 1.9, "votes": 25 },
+    "reasons": [
+      "Public discussion titles about this website raise concerns about possible scams or undelivered orders.",
+      "Trustpilot shows an average rating of 1.9 from 25 reviews for this website."
+    ],
+    "floor": true
+  },
+  "no_warning": {
+    "state": "ready", "checked_at": "2026-12-06", "signals": ["none_found"],
+    "counts": { "strong_titles": 0, "question_titles": 0, "discussion_publishers": 0 },
+    "trustpilot": null, "reasons": ["The search results checked did not meet the threshold for a review warning."], "floor": false
+  },
+  "limited": {
+    "state": "limited", "checked_at": null, "signals": [],
+    "counts": { "strong_titles": 0, "question_titles": 0, "discussion_publishers": 0 },
+    "trustpilot": null, "reasons": [], "floor": false
+  },
+  "error": {
+    "state": "error", "checked_at": null, "signals": [],
+    "counts": { "strong_titles": 0, "question_titles": 0, "discussion_publishers": 0 },
+    "trustpilot": null, "reasons": [], "floor": false
+  },
+  "disabled": {
+    "state": "disabled", "checked_at": null, "signals": [],
+    "counts": { "strong_titles": 0, "question_titles": 0, "discussion_publishers": 0 },
+    "trustpilot": null, "reasons": [], "floor": false
+  },
+  "ineligible": {
+    "state": "ineligible", "checked_at": null, "signals": [],
+    "counts": { "strong_titles": 0, "question_titles": 0, "discussion_publishers": 0 },
+    "trustpilot": null, "reasons": [], "floor": false
+  }
+}

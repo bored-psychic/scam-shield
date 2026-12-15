@@ -1,0 +1,27 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 18910.64it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 6980.90it/s]
+{
+ "chips": 15,
+ "control_shipped_reproduces_locked_level_score_risk": 15,
+ "candidate_identical_to_shipped_output": 12,
+ "chips_whose_output_changes": [
+  "message_no_warning_signs",
+  "message_likely_scam",
+  "message_likely_scam_extra"
+ ]
+}
+message_no_warning_signs           message          lang=en       locked=no_warning_signs  shipped=no_warning_signs/0.014/0  candidate=no_warning_signs/0.004/0  control_ok=True
+message_likely_scam                message          lang=en       locked=likely_scam       shipped=likely_scam/0.988/100  candidate=likely_scam/0.997/100  control_ok=True
+message_cant_judge                 message          lang=en       locked=cant_judge        shipped=cant_judge/None/None  candidate=cant_judge/None/None  control_ok=True
+message_likely_scam_extra          email            lang=en       locked=likely_scam       shipped=likely_scam/0.988/100  candidate=likely_scam/0.996/98  control_ok=True
+link_no_warning_signs              auto             lang=unknown  locked=no_warning_signs  shipped=no_warning_signs/None/0  candidate=no_warning_signs/None/0  control_ok=True
+link_likely_scam                   auto             lang=unknown  locked=likely_scam       shipped=likely_scam/None/70  candidate=likely_scam/None/70  control_ok=True
+link_cant_judge                    auto             lang=unknown  locked=cant_judge        shipped=cant_judge/None/None  candidate=cant_judge/None/None  control_ok=True
+payment_suspicious                 upi_id           lang=-        locked=suspicious        shipped=suspicious/None/30  candidate=suspicious/None/30  control_ok=True
+payment_likely_scam                payment_request  lang=-        locked=likely_scam       shipped=likely_scam/None/70  candidate=likely_scam/None/70  control_ok=True
+payment_cant_judge                 upi_id           lang=-        locked=cant_judge        shipped=cant_judge/None/None  candidate=cant_judge/None/None  control_ok=True
+payment_suspicious_extra           upi_id           lang=-        locked=suspicious        shipped=suspicious/None/30  candidate=suspicious/None/30  control_ok=True
+app_no_warning_signs               apk              lang=-        locked=no_warning_signs  shipped=no_warning_signs/None/None  candidate=no_warning_signs/None/None  control_ok=True
+app_suspicious                     apk              lang=-        locked=suspicious        shipped=suspicious/None/None  candidate=suspicious/None/None  control_ok=True
+app_likely_scam                    apk              lang=-        locked=likely_scam       shipped=likely_scam/None/None  candidate=likely_scam/None/None  control_ok=True
+app_cant_judge                     app              lang=-        locked=cant_judge        shipped=cant_judge/None/None  candidate=cant_judge/None/None  control_ok=True

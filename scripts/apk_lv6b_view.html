@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZZQZv77miHKsWEQkGiXdRzO5ZgTFfVxM226Ocb71TXc='; style-src 'sha256-p4YAbzYDlnG6faB24CqdKQst4MdJfe3Ozc9Ul5up6yM='; base-uri 'none'; form-action 'none'">
+<title>APK research viewer</title>
+<meta name="description" content="Inspect one saved APK research record offline.">
+<style>/* Hallmark v2.0.0 · custom · offline research workbench · grounded, spare, technical */
+/* The report hierarchy follows verdict, evidence and inspection coverage. */
+:root {
+  --page: #edf1f4; --surface: #fbfcfd; --ink: #172831; --muted: #435760;
+  --rule: #85959d; --light-rule: #c5ced3; --accent: #173d48; --accent-hover: #245663;
+  --accent-pressed: #102a33; --inverse: #f2f6f8; --focus: #994014; --error: #8c241d; --row: #f0f4f5;
+  --body: system-ui, sans-serif; --heading: Charter, Georgia, serif;
+  --identifier: ui-monospace, Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; color: var(--ink); background: var(--page); font: 1rem/1.55 var(--body); }
+main { max-width: 77rem; margin: 0 auto; padding: clamp(1rem, 4vw, 3.5rem); }
+header { padding: 1.1rem 0 1.4rem; border-top: 4px solid var(--accent); border-bottom: 1px solid var(--rule); }
+h1, h2 { font-family: var(--heading); font-weight: 700; line-height: 1.1; text-wrap: balance; margin: 0 0 .55em; overflow-wrap: break-word; min-width: 0; }
+h1 { font-size: clamp(2.35rem, 6.5vw, 5rem); letter-spacing: -.025em; }
+h2 { font-size: clamp(1.5rem, 4vw, 2.25rem); }
+p { margin: 0 0 .85rem; }
+.chooser { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.chooser + label { display: inline-block; background: var(--accent); color: var(--inverse); padding: .62rem 1rem; border-radius: .21rem; cursor: pointer; font-weight: 650; }
+.chooser + label:hover { background: var(--accent-hover); }
+.chooser + label:active { background: var(--accent-pressed); }
+.chooser:disabled + label { background: var(--muted); cursor: default; }
+:focus-visible, .chooser:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 4px; }
+#status { color: var(--muted); margin: .65rem 0 0; }
+#status.error { color: var(--error); }
+#report > section { padding: 1.45rem 0; border-bottom: 1px solid var(--rule); }
+#verdict { font: 700 clamp(1.7rem, 4vw, 3rem)/1.15 var(--heading); }
+.summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; }
+.table-wrap { overflow: auto; border: 1px solid var(--rule); background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: left; font-size: .91rem; }
+th, td { padding: .57rem .7rem; border-bottom: 1px solid var(--light-rule); vertical-align: top; }
+th { background: var(--row); font-weight: 650; }
+tbody tr:last-child td { border-bottom: 0; }
+code { font: .86em/1.4 var(--identifier); overflow-wrap: anywhere; }
+dl { display: grid; grid-template-columns: minmax(0,11rem) minmax(0,1fr); gap: .4rem .75rem; margin: 0; }
+dd, ol { margin: 0; }
+ol { padding-left: 1.4rem; }
+@media (max-width: 42rem) { .summary { grid-template-columns: minmax(0,1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>APK research viewer</h1>
+    <p>Inspect one saved research record offline.</p>
+    <input class="chooser" type="file" id="record" accept="application/json,.json">
+    <label for="record">Open research record</label>
+    <p id="status" role="status">Choose an APK research JSON file.</p>
+    <noscript><p>JavaScript is required to validate and display a research record.</p></noscript>
+  </header>
+  <div id="report" hidden>
+    <section class="summary" aria-label="Analysis result">
+      <div><h2>Verdict</h2><p id="verdict"></p></div>
+      <div><h2>Ranked reasons</h2><ol id="reasons"></ol><p id="no-reasons" hidden>No ranked reasons.</p></div>
+    </section>
+    <section aria-labelledby="evidence-heading">
+      <h2 id="evidence-heading">Evidence</h2>
+      <div class="table-wrap" role="region" aria-label="Evidence table" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Finding</th><th scope="col">Category</th><th scope="col">Tier</th><th scope="col">Source</th><th scope="col">Scope</th><th scope="col">Coverage</th><th scope="col">Counts</th><th scope="col">Explained by</th></tr></thead>
+          <tbody id="evidence"></tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="coverage-heading">
+      <h2 id="coverage-heading">Inspection coverage</h2>
+      <p>Coverage describes what the static check could inspect.</p>
+      <div class="table-wrap" role="region" aria-label="Inspection coverage table" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Part</th><th scope="col">Status</th><th scope="col">Reason</th><th scope="col">Counts</th></tr></thead>
+          <tbody id="coverage"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="summary" aria-label="Model and timings">
+      <div><h2>Permission model</h2><dl id="model"></dl></div>
+      <div><h2>Elapsed time</h2><dl id="timings"></dl></div>
+    </section>
+  </div>
+</main>
+<script>
+"use strict";
+const vocabulary = {
+  "findings": {
+    "apps.accessibility": {"categories": {"info": "banking_overlay", "likely": "banking_overlay", "suspicious": "banking_overlay"}, "sources": ["manifest"]},
+    "apps.accessibility_packages": {"categories": {"info": "banking_overlay", "likely": "banking_overlay", "suspicious": "banking_overlay"}, "sources": ["manifest"]},
+    "apps.accessibility_sensitive": {"categories": {"info": "banking_overlay", "likely": "banking_overlay", "suspicious": "banking_overlay"}, "sources": ["manifest"]},
+    "apps.admin_hidden": {"categories": {"info": "device_control", "likely": "device_control", "suspicious": "device_control"}, "sources": ["manifest"]},
+    "apps.advance_fee_answer": {"categories": {"info": "loan_predatory", "likely": "loan_predatory", "suspicious": "loan_predatory"}, "sources": ["answers"]},
+    "apps.ap11_context": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["answers"]},
+    "apps.ap11_filename": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["answers"]},
+    "apps.apk_no_signals": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["archive_layout"]},
+    "apps.apk_unreadable": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["archive_layout"]},
+    "apps.boot_service": {"categories": {"info": "device_control", "likely": "device_control", "suspicious": "device_control"}, "sources": ["manifest"]},
+    "apps.brand_package_mismatch": {"categories": {"likely": "phishing_impersonation"}, "sources": ["brand_reference"]},
+    "apps.cleartext": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["manifest"]},
+    "apps.code_visibility": {"categories": {"info": "code_not_visible", "likely": "code_not_visible", "suspicious": "code_not_visible"}, "sources": ["archive_layout"]},
+    "apps.contacts_sms": {"categories": {"info": "spyware_data_theft", "likely": "spyware_data_theft", "suspicious": "spyware_data_theft"}, "sources": ["manifest"]},
+    "apps.copycat": {"categories": {"info": "phishing_impersonation", "likely": "phishing_impersonation", "suspicious": "phishing_impersonation"}, "sources": ["catalogue"]},
+    "apps.debug_certificate": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["certificate"]},
+    "apps.debug_configuration_unknown": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["manifest"]},
+    "apps.debuggable": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["manifest"]},
+    "apps.delivery": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["answers"]},
+    "apps.deposit_answer": {"categories": {"info": "gambling_real_money", "likely": "gambling_real_money", "suspicious": "gambling_real_money"}, "sources": ["answers"]},
+    "apps.device_admin": {"categories": {"info": "device_control", "likely": "device_control", "suspicious": "device_control"}, "sources": ["manifest"]},
+    "apps.dex_accessibility_overlay": {"categories": {"info": "banking_overlay", "likely": "banking_overlay", "suspicious": "banking_overlay"}, "sources": ["dex_strings"]},
+    "apps.dex_clipboard_upi": {"categories": {"info": "spyware_data_theft", "likely": "spyware_data_theft", "suspicious": "spyware_data_theft"}, "sources": ["dex_strings"]},
+    "apps.dex_contacts_network": {"categories": {"info": "loan_predatory", "likely": "loan_predatory", "suspicious": "loan_predatory"}, "sources": ["dex_strings"]},
+    "apps.dex_control": {"categories": {"info": "device_control", "likely": "device_control", "suspicious": "device_control"}, "sources": ["dex_strings"]},
+    "apps.dex_destination": {"categories": {"info": "spyware_data_theft", "likely": "spyware_data_theft", "suspicious": "spyware_data_theft"}, "sources": ["dex_strings"]},
+    "apps.dex_loading": {"categories": {"info": "dropper_loader", "likely": "dropper_loader", "suspicious": "dropper_loader"}, "sources": ["dex_strings"]},
+    "apps.dex_shell": {"categories": {"info": "device_control", "likely": "device_control", "suspicious": "device_control"}, "sources": ["dex_strings"]},
+    "apps.dex_sms": {"categories": {"info": "sms_otp_theft", "likely": "sms_otp_theft", "suspicious": "sms_otp_theft"}, "sources": ["dex_strings"]},
+    "apps.dex_telegram": {"categories": {"info": "spyware_data_theft", "likely": "spyware_data_theft", "suspicious": "spyware_data_theft"}, "sources": ["dex_strings"]},
+    "apps.dex_webview": {"categories": {"info": null, "likely": "gambling_real_money", "suspicious": "gambling_real_money"}, "sources": ["dex_strings"]},
+    "apps.disguised_name": {"categories": {"info": "phishing_impersonation", "likely": "phishing_impersonation", "suspicious": "phishing_impersonation"}, "sources": ["answers"]},
+    "apps.export_unknown": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["manifest"]},
+    "apps.exported_unguarded": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["manifest"]},
+    "apps.gambling_code_strings": {"categories": {"info": "gambling_real_money", "likely": "gambling_real_money", "suspicious": "gambling_real_money"}, "sources": ["dex_strings"]},
+    "apps.gambling_content": {"categories": {"info": "gambling_real_money", "likely": "gambling_real_money", "suspicious": "gambling_real_money"}, "sources": ["bundled_text", "resources"]},
+    "apps.gambling_content_partial": {"categories": {"info": "gambling_real_money", "likely": "gambling_real_money", "suspicious": "gambling_real_money"}, "sources": ["bundled_text", "resources"]},
+    "apps.gambling_disguised": {"categories": {"info": "gambling_real_money", "likely": "gambling_real_money", "suspicious": "gambling_real_money"}, "sources": ["manifest"]},
+    "apps.gambling_keywords": {"categories": {"info": "gambling_real_money", "likely": "gambling_real_money", "suspicious": "gambling_real_money"}, "sources": ["manifest"]},
+    "apps.gambling_name_weak": {"categories": {"info": "gambling_real_money", "likely": "gambling_real_money", "suspicious": "gambling_real_money"}, "sources": ["manifest"]},
+    "apps.gambling_source": {"categories": {"info": "gambling_real_money", "likely": "gambling_real_money", "suspicious": "gambling_real_money"}, "sources": ["answers"]},
+    "apps.hidden_sensitive": {"categories": {"info": "device_control", "likely": "device_control", "suspicious": "device_control"}, "sources": ["manifest"]},
+    "apps.icon_label_metadata": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["manifest"]},
+    "apps.install": {"categories": {"info": "dropper_loader", "likely": "dropper_loader", "suspicious": "dropper_loader"}, "sources": ["manifest"]},
+    "apps.label_package_mismatch": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["manifest"]},
+    "apps.launcher_unknown": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["manifest"]},
+    "apps.loan_answer": {"categories": {"info": "loan_predatory", "likely": "loan_predatory", "suspicious": "loan_predatory"}, "sources": ["answers"]},
+    "apps.loan_disguised": {"categories": {"info": "loan_predatory", "likely": "loan_predatory", "suspicious": "loan_predatory"}, "sources": ["manifest"]},
+    "apps.loan_profile": {"categories": {"info": "loan_predatory", "likely": "loan_predatory", "suspicious": "loan_predatory"}, "sources": ["manifest"]},
+    "apps.no_launcher": {"categories": {"info": "device_control", "likely": "device_control", "suspicious": "device_control"}, "sources": ["manifest"]},
+    "apps.notification_listener": {"categories": {"info": "sms_otp_theft", "likely": "sms_otp_theft", "suspicious": "sms_otp_theft"}, "sources": ["manifest"]},
+    "apps.notification_sms": {"categories": {"info": "sms_otp_theft", "likely": "sms_otp_theft", "suspicious": "sms_otp_theft"}, "sources": ["manifest"]},
+    "apps.old_target_dangerous": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["manifest"]},
+    "apps.old_target_sdk": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["manifest"]},
+    "apps.overlay": {"categories": {"info": "banking_overlay", "likely": "banking_overlay", "suspicious": "banking_overlay"}, "sources": ["manifest"]},
+    "apps.package_management": {"categories": {"info": "dropper_loader", "likely": "dropper_loader", "suspicious": "dropper_loader"}, "sources": ["manifest"]},
+    "apps.packed_assets": {"categories": {"info": "code_not_visible", "likely": "code_not_visible", "suspicious": "code_not_visible"}, "sources": ["archive_layout"]},
+    "apps.packed_library": {"categories": {"info": "code_not_visible", "likely": "code_not_visible", "suspicious": "code_not_visible"}, "sources": ["archive_layout"]},
+    "apps.permission_flood": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["manifest"]},
+    "apps.permission_profile": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["model"]},
+    "apps.privileged_install": {"categories": {"info": "dropper_loader", "likely": "dropper_loader", "suspicious": "dropper_loader"}, "sources": ["manifest"]},
+    "apps.rbi_unlisted": {"categories": {"info": "loan_predatory", "likely": "loan_predatory", "suspicious": "loan_predatory"}, "sources": ["rbi_list"]},
+    "apps.signature_invalid": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["signature"]},
+    "apps.signer_mismatch": {"categories": {"info": "phishing_impersonation", "likely": "phishing_impersonation", "suspicious": "phishing_impersonation"}, "sources": ["catalogue"]},
+    "apps.sms": {"categories": {"info": "sms_otp_theft", "likely": "sms_otp_theft", "suspicious": "sms_otp_theft"}, "sources": ["manifest"]},
+    "apps.sms_interception": {"categories": {"info": "sms_otp_theft", "likely": "sms_otp_theft", "suspicious": "sms_otp_theft"}, "sources": ["manifest"]},
+    "apps.source_unknown": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["answers"]},
+    "apps.unexpected_name": {"categories": {"info": null, "likely": null, "suspicious": null}, "sources": ["answers"]},
+    "apps.unusual_label": {"categories": {"info": "phishing_impersonation", "likely": "phishing_impersonation", "suspicious": "phishing_impersonation"}, "sources": ["manifest"]}
+  },
+  "coverage_counts": {"bundle": ["apk_entries", "configuration_splits", "data_files"], "bundled_text": ["binary", "eligible", "scanned", "unclassified"], "certificate": ["certificates"], "dex_strings": ["files", "strings", "truncated"], "dex_structure": [], "manifest": ["components", "permissions"], "native_libraries": ["abis", "distinct_names", "files", "total_bytes"], "resources": ["tables"], "signature_verification": ["schemes_failed", "schemes_stripped", "schemes_unchecked", "schemes_verified", "signers_checked"]},
+  "coverage_reasons": ["malformed", "unsupported_opcode", "unsupported", "budget", "deadline"],
+  "coverage_status": ["complete", "partial", "not_assessed"],
+  "dex_counts": ["app_sites", "method_refs", "sdk_libraries", "sdk_sites", "string_hits"],
+  "dex_ids": ["apps.dex_accessibility_overlay", "apps.dex_clipboard_upi", "apps.dex_contacts_network", "apps.dex_control", "apps.dex_destination", "apps.dex_loading", "apps.dex_shell", "apps.dex_sms", "apps.dex_telegram", "apps.dex_webview"],
+  "model_states": ["eligible", "manifest_unavailable", "disabled", "bundle_unavailable", "permission_cap", "fewer_than_two_recipe_bits", "scoring_error"],
+  "parts": ["manifest", "certificate", "dex_strings", "resources", "bundled_text", "native_libraries", "signature_verification", "dex_structure", "bundle"],
+  "scopes": ["app_code", "sdk_code", "unreferenced", "unknown"]
+};
+const levels = {
+  no_warning_signs: "No warning signs found", cant_judge: "Cannot judge",
+  suspicious: "Suspicious", likely_scam: "Likely scam",
+};
+const input = document.getElementById("record");
+const statusLine = document.getElementById("status");
+const report = document.getElementById("report");
+const MAX_BYTES = 128 * 1024;
+// Offline copy of first_day and fallback_day from apk_lv7_schedule.json.
+const examDays = ["2026-12-04", "2026-12-05"];
+const [EXAM_START, fallbackStart] = examDays.map(day => Date.parse(`${day}T00:00:00+05:30`));
+const EXAM_END = fallbackStart + 24 * 60 * 60 * 1000;
+const countKeys = new Set([...vocabulary.dex_counts, ...Object.values(vocabulary.coverage_counts).flat(), "analysis", "pool_roundtrip"]);
+let revision = 0;
+let alarm;
+
+function requireValid(ok) {
+  if (!ok) throw new Error("Invalid record");
+}
+
+function decode(source) {
+  // JSON.parse validates syntax. Walk its tokens as well so duplicate keys and
+  // numeric types cannot be hidden by the browser's object/number conversion.
+  const value = JSON.parse(source);
+  const tokens = source.match(/"(?:\\.|[^"\\])*"|[{}\[\],:]|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null/g);
+  let offset = 0;
+  function walk(key, depth) {
+    requireValid(depth <= 12);
+    const token = tokens[offset++];
+    if (token === "{") {
+      const names = new Set();
+      while (tokens[offset] !== "}") {
+        const name = JSON.parse(tokens[offset++]);
+        requireValid(!names.has(name));
+        names.add(name);
+        offset += 1;
+        walk(name, depth + 1);
+        if (tokens[offset] === ",") offset += 1;
+      }
+      offset += 1;
+    } else if (token === "[") {
+      while (tokens[offset] !== "]") {
+        walk(null, depth + 1);
+        if (tokens[offset] === ",") offset += 1;
+      }
+      offset += 1;
+    } else if (/^-?\d/.test(token)) {
+      if (countKeys.has(key)) requireValid(!/[.eE]/.test(token));
+      if (key === "raw_score" || key === "cutoff_raw") requireValid(/[.eE]/.test(token));
+    }
+  }
+  walk(null, 0);
+  return value;
+}
+
+function keys(value, expected) {
+  return value !== null && typeof value === "object" && !Array.isArray(value)
+    && Object.keys(value).length === expected.length && expected.every(key => Object.hasOwn(value, key));
+}
+function matches(value, expected, nullable = false) {
+  return (nullable && value === null) || expected.includes(value);
+}
+function counts(value, permitted) {
+  requireValid(value !== null && typeof value === "object" && !Array.isArray(value));
+  const entries = Object.entries(value);
+  requireValid(entries.length <= 8 && entries.every(([key, number]) => permitted.includes(key)
+    && Number.isInteger(number) && number >= 0 && number <= 2147483647));
+}
+function time(value) {
+  return Number.isInteger(value) && value >= 0 && value <= 120000 && value % 10 === 0;
+}
+
+function validate(value) {
+  requireValid(keys(value, ["schema_version","report_schema_version","analysis_id","level","ranked_reason_ids",
+    "evidence","coverage","model","timings_ms"]));
+  requireValid(value.schema_version === "apk-research-1" && value.report_schema_version === "6"
+    && typeof value.analysis_id === "string" && value.analysis_id.length === 32 && /^[0-9a-f]{32}$/.test(value.analysis_id)
+    && typeof value.level === "string" && Object.hasOwn(levels, value.level));
+  const rows = new Map();
+  requireValid(Array.isArray(value.evidence) && value.evidence.length <= 128);
+  for (const row of value.evidence) {
+    requireValid(keys(row, ["id","category","tier","source","scope","coverage","counts","folded_under"]));
+    requireValid(typeof row.id === "string" && Object.hasOwn(vocabulary.findings, row.id) && !rows.has(row.id));
+    const rule = vocabulary.findings[row.id];
+    requireValid(rule.sources.includes(row.source) && typeof row.tier === "string" && Object.hasOwn(rule.categories, row.tier)
+      && row.category === rule.categories[row.tier] && vocabulary.scopes.includes(row.scope)
+      && matches(row.coverage, vocabulary.coverage_status, true));
+    counts(row.counts, vocabulary.dex_ids.includes(row.id) ? vocabulary.dex_counts : []);
+    requireValid(Array.isArray(row.folded_under) && row.folded_under.length <= 1
+      && row.folded_under.every(id => rows.has(id) && rows.get(id).folded_under.length === 0));
+    rows.set(row.id, row);
+  }
+  const ids = value.ranked_reason_ids;
+  requireValid(Array.isArray(ids) && ids.length <= 3 && new Set(ids).size === ids.length
+    && ids.every(id => rows.has(id) && rows.get(id).folded_under.length === 0));
+  requireValid(Array.isArray(value.coverage) && value.coverage.length === vocabulary.parts.length);
+  value.coverage.forEach((row, index) => {
+    requireValid(keys(row, ["part","status","reason","counts"]) && row.part === vocabulary.parts[index]
+      && vocabulary.coverage_status.includes(row.status)
+      && (row.reason === null || (row.status === "partial" && vocabulary.coverage_reasons.includes(row.reason))));
+    counts(row.counts, vocabulary.coverage_counts[row.part]);
+  });
+  const model = value.model;
+  requireValid(keys(model, ["state","raw_score","cutoff_raw","flagged"]) && vocabulary.model_states.includes(model.state));
+  if (model.state === "eligible") {
+    requireValid(Number.isFinite(model.raw_score) && Number.isFinite(model.cutoff_raw)
+      && model.flagged === (model.raw_score >= model.cutoff_raw));
+  } else {
+    requireValid(model.raw_score === null && model.cutoff_raw === null && model.flagged === null);
+  }
+  requireValid(rows.has("apps.permission_profile") === (model.flagged === true));
+  const timings = value.timings_ms;
+  requireValid(keys(timings, ["analysis","pool_roundtrip"]) && time(timings.analysis) && time(timings.pool_roundtrip)
+    && timings.pool_roundtrip >= timings.analysis);
+  return value;
+}
+
+function token(value) {
+  return value === null ? "Unavailable" : value.replaceAll("_", " ");
+}
+function node(name, text) {
+  const element = document.createElement(name);
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+function fillTable(id, rows) {
+  const body = document.getElementById(id);
+  const lines = rows.map(values => {
+    const line = node("tr");
+    line.append(...values.map(value => node("td", value)));
+    return line;
+  });
+  if (!lines.length) {
+    const line = node("tr");
+    const cell = node("td", "No recorded evidence.");
+    cell.colSpan = 8;
+    line.append(cell);
+    lines.push(line);
+  }
+  body.replaceChildren(...lines);
+}
+function fillDetails(id, pairs) {
+  document.getElementById(id).replaceChildren(...pairs.flatMap(([label, value]) => [node("dt", label), node("dd", value)]));
+}
+function countText(map) {
+  return Object.entries(map).map(([key, value]) => token(key) + " " + value).join("; ") || "Unavailable";
+}
+function render(data) {
+  document.getElementById("verdict").textContent = levels[data.level];
+  document.getElementById("reasons").replaceChildren(...data.ranked_reason_ids.map(id => {
+    const item = node("li");
+    item.append(node("code", id));
+    return item;
+  }));
+  document.getElementById("no-reasons").hidden = !!data.ranked_reason_ids.length;
+  fillTable("evidence", data.evidence.map(row => [
+    row.id, token(row.category), token(row.tier), token(row.source), token(row.scope),
+    token(row.coverage), countText(row.counts), row.folded_under[0] ?? "—",
+  ]));
+  fillTable("coverage", data.coverage.map(row => [token(row.part), token(row.status), token(row.reason), countText(row.counts)]));
+  const model = data.model;
+  fillDetails("model", [["State", token(model.state)], ["Raw margin", model.raw_score ?? "Unavailable"],
+    ["Cutoff", model.cutoff_raw ?? "Unavailable"], ["Threshold reached", model.flagged === null ? "Unavailable" : model.flagged ? "Yes" : "No"]]);
+  fillDetails("timings", [["Analysis", data.timings_ms.analysis + " ms"], ["Pool round trip", data.timings_ms.pool_roundtrip + " ms"]]);
+  report.hidden = false;
+}
+
+function clear(message, error = false) {
+  report.hidden = true;
+  for (const id of ["verdict","reasons","evidence","coverage","model","timings"]) document.getElementById(id).replaceChildren();
+  statusLine.textContent = message;
+  statusLine.classList.toggle("error", error);
+}
+function lockdown() {
+  clear("The viewer is unavailable during the exam window.");
+  revision += 1;
+  input.value = "";
+  input.disabled = true;
+}
+function checkClock() {
+  clearTimeout(alarm);
+  const now = Date.now();
+  if (now >= EXAM_START && now < EXAM_END) {
+    lockdown();
+    alarm = setTimeout(checkClock, EXAM_END - now);
+  } else {
+    if (input.disabled) clear("Choose an APK research JSON file.");
+    input.disabled = false;
+    if (now < EXAM_START) alarm = setTimeout(checkClock, Math.min(EXAM_START - now, 2147483647));
+  }
+  return input.disabled;
+}
+input.addEventListener("change", async () => {
+  const file = input.files[0];
+  input.value = "";
+  if (checkClock() || !file) return;
+  const request = ++revision;
+  clear("Reading research record.");
+  try {
+    requireValid(file.size > 0 && file.size <= MAX_BYTES);
+    const bytes = await file.arrayBuffer();
+    if (checkClock() || request !== revision) return;
+    render(validate(decode(new TextDecoder("utf-8", {fatal: true}).decode(bytes))));
+    statusLine.textContent = "Research record loaded.";
+  } catch {
+    if (request === revision && !checkClock()) clear("The file is not a valid APK research record.", true);
+  }
+});
+document.addEventListener("visibilitychange", checkClock);
+window.addEventListener("focus", checkClock);
+checkClock();
+</script>
+</body>
+</html>

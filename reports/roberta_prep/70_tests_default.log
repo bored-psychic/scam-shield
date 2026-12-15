@@ -1,0 +1,4 @@
+.........................                                                [100%]
+25 passed in 199.45s (0:03:19)
+PYTEST_EXIT=0 head=default(muril) denied_events=['socket.bind']
+RUNNER_EXIT=0

@@ -1,0 +1,2949 @@
+{
+  "status": "PREPARATION ONLY. A verified candidate, a documented decision and a proposal. Nothing is integrated; no protected model or app path was changed.",
+  "created": "2026-11-17",
+  "labelling": "Every model number is validation (development) unless marked 'lock impact' (illustrative hand-written messages) or 'invented text'. No number is a test result. The pool gate was not run.",
+  "repository": {
+    "branch": "roberta-prep",
+    "head": "9bc3dcffbac5e13eeeaadb71bf10ea5a4f621c42",
+    "head_subject": "Implement the v3 result page with accessible detail dialogs",
+    "git_status_short": [
+      " M frontend/e2e/result-v3.mjs",
+      " M frontend/src/components/Globe.tsx",
+      " M frontend/src/components/Result.tsx",
+      " M frontend/src/components/VerdictPanel.tsx",
+      " M frontend/src/styles/result.css",
+      "?? .codex/",
+      "?? .hallmark/",
+      "?? \"Claude outputs/\"",
+      "?? \"codex skill.md\"",
+      "?? docs/design/result-v3/",
+      "?? notebooks/colab_muril_len256_batch64.ipynb",
+      "?? notebooks/colab_roberta_base_len128_batch64.ipynb",
+      "?? notebooks/colab_roberta_job_data_pilot.ipynb",
+      "?? notebooks/colab_roberta_lr_comparison.ipynb",
+      "?? notebooks/colab_roberta_nov6_batch16_lr2e5.ipynb",
+      "?? notebooks/kaggle_finetune_batch64_lr3e5.ipynb",
+      "?? notebooks/kaggle_finetune_batch64_lr3e5_len256.ipynb",
+      "?? notebooks/kaggle_muril_relabel_v1_batch64.ipynb",
+      "?? reports/demo_readiness_shots/",
+      "?? reports/roberta_job_training_sample.csv",
+      "?? reports/roberta_prep/"
+    ],
+    "git_diff_stat_models_src_tests_docs_data_config": "(empty)",
+    "tracked_files_modified_outside_frontend": []
+  },
+  "candidate": {
+    "run_name": "roberta_len128_b64_20261117T121457883495Z",
+    "zip": {
+      "path": "/Users/kiyo/Downloads/roberta_len128_b64_20261117T121457883495Z.zip",
+      "bytes": 459600203,
+      "sha256": "3dae9e4bdde048f183e98c534d7d7849b0a06f3a2d8f73c92ce388c575fa0ef6"
+    },
+    "files": {
+      "model/config.json": {
+        "bytes": 690,
+        "sha256": "066aad7a8369b147b1a1e765ff5834e2adb21a6ec342bccb1b9dc54796a75ff3"
+      },
+      "model/model.safetensors": {
+        "bytes": 498612824,
+        "sha256": "e3df7bfdc468b7cbed68df1ab5be650c5f7f3af389a497f28aad150fff02bb21"
+      },
+      "model/tokenizer.json": {
+        "bytes": 3558895,
+        "sha256": "93f8057d63d5c9940810b86a78ea0560ee6c1222ad855f1eddb2b8ea4a28334f"
+      },
+      "model/tokenizer_config.json": {
+        "bytes": 388,
+        "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+      },
+      "predictions_val.csv": {
+        "bytes": 273004,
+        "sha256": "4331963524eae2802c3d61c0afbe0870a70b25ad42f6b37280aaaeabc4d6d29c"
+      },
+      "shield_meta.json": {
+        "bytes": 3343,
+        "sha256": "9d60716d8b0a523e32635b8ab051cc327c16c54a7b7af08c00281414035963ed"
+      },
+      "train_log.txt": {
+        "bytes": 3986,
+        "sha256": "580c67e632274db9ffb8b353814fb27f2575af0533d998f08e9dab2bdb716591"
+      },
+      "val_metrics.csv": {
+        "bytes": 901,
+        "sha256": "e46f7271d466afb115f4f0e7dfacc7cd5b3373e67c4254faf44c70ce9ba685b5"
+      }
+    },
+    "architecture": {
+      "class": [
+        "RobertaForSequenceClassification"
+      ],
+      "model_type": "roberta",
+      "tensors": 201,
+      "parameters": 124647170,
+      "dtype_counts": {
+        "F32": 201
+      },
+      "auto_map_present": false
+    },
+    "tokenizer": {
+      "class": "RobertaTokenizer",
+      "vocab_size": 50265,
+      "special": {
+        "bos_token": "<s>",
+        "eos_token": "</s>",
+        "unk_token": "<unk>",
+        "sep_token": "</s>",
+        "pad_token": "<pad>",
+        "cls_token": "<s>",
+        "mask_token": "<mask>"
+      },
+      "files": "tokenizer.json only (byte-level BPE)"
+    },
+    "calibration_in_bundle": false,
+    "held_out_artifacts_in_bundle": false
+  },
+  "recipe": {
+    "model_name": "FacebookAI/roberta-base",
+    "settings": {
+      "epochs": 3,
+      "batch": 64,
+      "lr": 3e-05,
+      "max_len": 128,
+      "seed": 42,
+      "warmup": 0.06,
+      "weight_decay": 0.01,
+      "grad_clip": 1.0,
+      "optimizer": "AdamW",
+      "schedule": "linear warmup + linear decay",
+      "aug": false,
+      "smoke": false,
+      "limit": null,
+      "score_held_out": false
+    },
+    "best_epoch": 3,
+    "selected_by": "val F1 at 0.5",
+    "class_weights": [
+      0.6516,
+      2.149
+    ],
+    "precision": "fp16",
+    "gpu": "Tesla T4",
+    "rows": {
+      "train": 38953,
+      "train_scam": 9063,
+      "val": 5267,
+      "val_scam": 1061,
+      "test": null,
+      "adv_test": null
+    },
+    "colab_versions": {
+      "python": "3.13.16",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "transformers": "5.20.2",
+      "tokenizers": "0.23.3",
+      "tldextract": "5.4.0",
+      "scikit-learn": "1.6.1",
+      "pandas": "2.2.3",
+      "numpy": "2.4.6"
+    },
+    "command": "src/finetune.py --model FacebookAI/roberta-base --device cuda --precision fp16 --max-len 128 --batch 64 --lr 3e-5 --epochs 3 --seed 42 --data-dir /content --out /content/scam_shield_colab/runs/roberta_len128_b64_20261117T121457883495Z",
+    "git_commit_recorded": "unknown",
+    "mask_version": "v2",
+    "textprep": {
+      "url_token": "<URL>",
+      "max_chars": 2000
+    },
+    "saved_thresholds": {
+      "suspicious": 0.3741382420063062,
+      "likely": 0.8723811852931983,
+      "rule": "val (likely = max F1; suspicious = highest with scam recall >= 0.95)"
+    }
+  },
+  "trainer_source_pin": {
+    "method": "five source files embedded in the Colab notebook compared with the repo and with git show 3bd7004a (trailing newlines ignored)",
+    "notebook": {
+      "path": "notebooks/colab_roberta_base_len128_batch64.ipynb",
+      "sha256": "2a7010f14802ec127673464536013820e95736184aeab3bb2433bd98b2a252c0",
+      "tracked_by_git": false
+    },
+    "files": {
+      "realguard.py": {
+        "cell": 3,
+        "notebook_body_sha256": "de7c9a7a550a19c44d5b16c27269b1d7cad6080154f361ae5fb469d98ff557ed",
+        "repo_sha256": "f9ae2e9a5ca814fb7f49cda712020123e5703805c1dd4d2654005e6a02d98749",
+        "git_3bd7004a_sha256": "f9ae2e9a5ca814fb7f49cda712020123e5703805c1dd4d2654005e6a02d98749",
+        "equal_repo_ignoring_trailing_newlines": true,
+        "equal_git_3bd7004a_ignoring_trailing_newlines": true,
+        "trailing_newlines": {
+          "notebook": 0,
+          "repo": 1
+        }
+      },
+      "pii.py": {
+        "cell": 4,
+        "notebook_body_sha256": "58b5de43574d33973ed47d743ec827f0082fbce565ae737a28e31f028f91cec6",
+        "repo_sha256": "e5898bdada2fef88bea78ad1db83012a03fb78dacecee36566e87455cf6aff57",
+        "git_3bd7004a_sha256": "e5898bdada2fef88bea78ad1db83012a03fb78dacecee36566e87455cf6aff57",
+        "equal_repo_ignoring_trailing_newlines": true,
+        "equal_git_3bd7004a_ignoring_trailing_newlines": true,
+        "trailing_newlines": {
+          "notebook": 0,
+          "repo": 1
+        }
+      },
+      "url_features.py": {
+        "cell": 5,
+        "notebook_body_sha256": "f909151aa1ef6c48894864d2553bd867e4b6945f386ab43f12f6228f11ed09f4",
+        "repo_sha256": "be7ca72632d0c274b3170529eb19ad5f072ced2c6cb80d76ee0d5e23de64ab60",
+        "git_3bd7004a_sha256": "be7ca72632d0c274b3170529eb19ad5f072ced2c6cb80d76ee0d5e23de64ab60",
+        "equal_repo_ignoring_trailing_newlines": true,
+        "equal_git_3bd7004a_ignoring_trailing_newlines": true,
+        "trailing_newlines": {
+          "notebook": 0,
+          "repo": 1
+        }
+      },
+      "textprep.py": {
+        "cell": 6,
+        "notebook_body_sha256": "731469dfe6453504d56f8df3716357bdfbcf647fbe5c5d3ea16fd0a5f4d67f71",
+        "repo_sha256": "5a487418178faef89a02e2d84fbeeab23a40027e0e40fc0cad5700584ce76e9d",
+        "git_3bd7004a_sha256": "5a487418178faef89a02e2d84fbeeab23a40027e0e40fc0cad5700584ce76e9d",
+        "equal_repo_ignoring_trailing_newlines": true,
+        "equal_git_3bd7004a_ignoring_trailing_newlines": true,
+        "trailing_newlines": {
+          "notebook": 0,
+          "repo": 1
+        }
+      },
+      "finetune.py": {
+        "cell": 7,
+        "notebook_body_sha256": "d33478d13f4a1180e394a1e8160a339456f91f0fedac9276772c8b9eb6e17d58",
+        "repo_sha256": "ef57651e7f495cbc7d69c28eff81de752aa4535858ba61cdf91b465455cd4e5c",
+        "git_3bd7004a_sha256": "ef57651e7f495cbc7d69c28eff81de752aa4535858ba61cdf91b465455cd4e5c",
+        "equal_repo_ignoring_trailing_newlines": true,
+        "equal_git_3bd7004a_ignoring_trailing_newlines": true,
+        "trailing_newlines": {
+          "notebook": 0,
+          "repo": 1
+        }
+      }
+    }
+  },
+  "training_data": {
+    "package_file_sha256": {
+      "build_meta.json": "5c10bc7d911c6fbef485ce98bf6d2eaf6c05a8e3254888bec98b9f128e0e88e5",
+      "messages.csv": "d013e93cfc8058c36cf4e6617aa2e1a77b2dadd95c2b4e56b5275426711b5f07",
+      "messages_adv_test.csv": "d254d17ff0a76f43832e4c5597fedd679636cafdbb1696d57ea2edd1b5476eb0",
+      "messages_aug.csv": "7ad90d06e7afeab76a5d446626bef93fa0f5f4cb0bd6748b5f35a9da1dc248b6",
+      "split_map.csv": "8263df1c304de7154290f57f648387ddc396cab303630753aa40200619bd4e6c"
+    },
+    "zip_members_equal_disk_files": {
+      "messages.csv": true,
+      "split_map.csv": true,
+      "build_meta.json": true
+    },
+    "colab_recorded_hashes_equal_package": {
+      "messages.csv": true,
+      "build_meta.json": true
+    },
+    "package_zip": {
+      "bytes": 41901608,
+      "sha256": "d472070fefd434b869ee220ebd294564382d2a7a2f46c04f3e247037e0069529"
+    },
+    "rows_by_split": {
+      "train": 38953,
+      "test": 5711,
+      "val": 5267
+    },
+    "label_by_split": {
+      "test": {
+        "0": 4167,
+        "1": 1544
+      },
+      "train": {
+        "0": 29890,
+        "1": 9063
+      },
+      "val": {
+        "0": 4206,
+        "1": 1061
+      }
+    },
+    "rows_by_source": {
+      "phishing_email": 17499,
+      "fake_job_postings": 15966,
+      "uci_sms_spam": 5141,
+      "india_fraud_final": 3200,
+      "scam_ham_india": 2240,
+      "scam_dialogue": 1598,
+      "synth_india": 1577,
+      "translated_indic": 1142,
+      "ealvaradob_phishing": 573,
+      "hinglish_conversations": 500,
+      "cmu_hinglish_dog": 478,
+      "web_scams": 17
+    },
+    "label_changes_vs_original": {
+      "total": 981,
+      "by_split": {
+        "train": 811,
+        "val": 91,
+        "test": 79
+      },
+      "by_source_split": {
+        "scam_ham_india": {
+          "train": 589,
+          "test": 64,
+          "val": 60
+        },
+        "translated_indic": {
+          "train": 2
+        },
+        "uci_sms_spam": {
+          "train": 220,
+          "val": 31,
+          "test": 15
+        }
+      },
+      "direction": {
+        "1_to_0": 981,
+        "0_to_1": 0
+      },
+      "val_label_changes_by_source": {
+        "scam_ham_india": 60,
+        "uci_sms_spam": 31
+      },
+      "val_scam_original": 1152,
+      "val_scam_corrected": 1061,
+      "train_scam_original": 9874,
+      "train_scam_corrected": 9063
+    },
+    "build_meta_claims": {
+      "mask_version": "v2",
+      "pool_rows": 0,
+      "rows": 49931,
+      "real_group_column": false,
+      "direct_changes": 979,
+      "split_map_rows": 49931,
+      "main_split_counts": {
+        "test": 5711,
+        "train": 38953,
+        "val": 5267
+      },
+      "output_label_counts": {
+        "messages.csv": {
+          "0": 38263,
+          "1": 11668
+        },
+        "messages_adv_test.csv": {
+          "0": 141,
+          "1": 1721
+        },
+        "messages_aug.csv": {
+          "0": 2402,
+          "1": 17620
+        }
+      }
+    },
+    "family_phone_data_verdict": "NONE in the package: build_meta pool_rows 0 and phone_derived_rows 0, no real_group column, 12 public sources only, hashes recorded at training time equal the package. data/collected was not opened.",
+    "known_overlap_limitation": "six public training rows are near neighbours of pool rows (disclosed by Run A, not recomputed here)"
+  },
+  "validation_development": {
+    "reproduced_owner_numbers": {
+      "overall_F1_at_0.5": 0.9582,
+      "english_F1_at_0.5": 0.9582,
+      "english_AUROC": 0.9965,
+      "english_at_0.5": {
+        "TP": 1009,
+        "FP": 36,
+        "FN": 52,
+        "TN": 4068,
+        "recall": 0.951,
+        "false_alarm_rate": 0.0088,
+        "precision": 0.9656,
+        "F1": 0.9582
+      },
+      "job_posts_at_0.5": {
+        "TP": 35,
+        "FP": 13,
+        "FN": 21,
+        "TN": 1973,
+        "recall": 0.625,
+        "false_alarm_rate": 0.0065,
+        "precision": 0.7292,
+        "F1": 0.6731
+      },
+      "owner_quoted_english_at_0.5": {
+        "TN": 4068,
+        "FP": 36,
+        "FN": 52,
+        "TP": 1009
+      },
+      "owner_quoted_jobs_at_0.5": {
+        "caught": 35,
+        "missed": 21,
+        "genuine_flagged": 13
+      }
+    },
+    "thresholds_recreated": {
+      "saved": [
+        0.3741382420063062,
+        0.8723811852931983
+      ],
+      "float64_scores": [
+        0.37413825200000433,
+        0.8723811850000007
+      ],
+      "float32_scores": [
+        0.3741382420063062,
+        0.8723811852931983
+      ],
+      "float32_equal_saved_exactly": true,
+      "float64_max_abs_diff": 9.993698146804064e-09,
+      "rule": "val (likely = max F1; suspicious = highest with scam recall >= 0.95)"
+    },
+    "local_fp32_rescore": {
+      "rows": 5267,
+      "max_abs_diff": 0.006286743635406489,
+      "mean_abs_diff": 1.9647236464392067e-05,
+      "p99_abs_diff": 0.0004670251379028564,
+      "rows_abs_diff_gt_0.001": 28,
+      "rows_abs_diff_gt_0.005": 2,
+      "pearson": 0.9999998804958817,
+      "decision_changes": {
+        "at_0.5": {
+          "threshold": 0.5,
+          "rows_with_different_decision": 0,
+          "by_label": {}
+        },
+        "at_saved_suspicious": {
+          "threshold": 0.3741382420063062,
+          "rows_with_different_decision": 0,
+          "by_label": {}
+        },
+        "at_saved_likely": {
+          "threshold": 0.8723811852931983,
+          "rows_with_different_decision": 0,
+          "by_label": {}
+        }
+      },
+      "auroc_local_english": 0.9965421886741149,
+      "auroc_colab_english": 0.9965414997069593,
+      "auroc_local_all": 0.9966159604138067,
+      "auroc_colab_all": 0.996615176111681
+    },
+    "reference_muril_corrected_labels_english": {
+      "F1_at_0.5": 0.9378,
+      "AUROC": 0.9938
+    },
+    "paired_comparison_vs_reference": {
+      "english": {
+        "rows": 5165,
+        "scam": 1061,
+        "clusters": 2882,
+        "roberta_at_0.5": {
+          "F1": 0.9582,
+          "FN": 52,
+          "FP": 36,
+          "AUROC": 0.9965
+        },
+        "muril_reference_at_0.5": {
+          "F1": 0.9378,
+          "FN": 81,
+          "FP": 49,
+          "AUROC": 0.9938
+        },
+        "delta_F1_roberta_minus_muril": {
+          "point": 0.0204,
+          "95ci": [
+            0.0075,
+            0.0338
+          ]
+        },
+        "delta_AUROC_roberta_minus_muril": {
+          "point": 0.0027,
+          "95ci": [
+            0.0007,
+            0.0052
+          ],
+          "valid_draws": 2000
+        },
+        "delta_FN": {
+          "mean": -28.9,
+          "95ci": [
+            -51.0,
+            -10.0
+          ]
+        },
+        "delta_FP": {
+          "mean": -12.8,
+          "95ci": [
+            -34.0,
+            7.0
+          ]
+        }
+      },
+      "english_non_job": {
+        "rows": 3123,
+        "scam": 1005,
+        "clusters": 2441,
+        "roberta_at_0.5": {
+          "F1": 0.973,
+          "FN": 31,
+          "FP": 23,
+          "AUROC": 0.9986
+        },
+        "muril_reference_at_0.5": {
+          "F1": 0.9598,
+          "FN": 50,
+          "FP": 30,
+          "AUROC": 0.997
+        },
+        "delta_F1_roberta_minus_muril": {
+          "point": 0.0132,
+          "95ci": [
+            0.0035,
+            0.025
+          ]
+        },
+        "delta_AUROC_roberta_minus_muril": {
+          "point": 0.0015,
+          "95ci": [
+            0.0005,
+            0.0029
+          ],
+          "valid_draws": 2000
+        },
+        "delta_FN": {
+          "mean": -19.2,
+          "95ci": [
+            -40.0,
+            -2.0
+          ]
+        },
+        "delta_FP": {
+          "mean": -6.9,
+          "95ci": [
+            -20.0,
+            5.0
+          ]
+        }
+      },
+      "job_posts": {
+        "rows": 2042,
+        "scam": 56,
+        "clusters": 441,
+        "roberta_at_0.5": {
+          "F1": 0.6731,
+          "FN": 21,
+          "FP": 13,
+          "AUROC": 0.9499
+        },
+        "muril_reference_at_0.5": {
+          "F1": 0.5,
+          "FN": 31,
+          "FP": 19,
+          "AUROC": 0.9202
+        },
+        "delta_F1_roberta_minus_muril": {
+          "point": 0.1731,
+          "95ci": [
+            0.0523,
+            0.3294
+          ]
+        },
+        "delta_AUROC_roberta_minus_muril": {
+          "point": 0.0297,
+          "95ci": [
+            -0.0124,
+            0.0859
+          ],
+          "valid_draws": 2000
+        },
+        "delta_FN": {
+          "mean": -9.9,
+          "95ci": [
+            -17.0,
+            -4.0
+          ]
+        },
+        "delta_FP": {
+          "mean": -6.0,
+          "95ci": [
+            -24.0,
+            8.0
+          ]
+        }
+      },
+      "sms_sources": {
+        "rows": 731,
+        "scam": 55,
+        "clusters": 689,
+        "roberta_at_0.5": {
+          "F1": 0.7966,
+          "FN": 8,
+          "FP": 16,
+          "AUROC": 0.9839
+        },
+        "muril_reference_at_0.5": {
+          "F1": 0.8067,
+          "FN": 7,
+          "FP": 16,
+          "AUROC": 0.99
+        },
+        "delta_F1_roberta_minus_muril": {
+          "point": -0.0101,
+          "95ci": [
+            -0.0852,
+            0.056
+          ]
+        },
+        "delta_AUROC_roberta_minus_muril": {
+          "point": -0.0062,
+          "95ci": [
+            -0.02,
+            0.0028
+          ],
+          "valid_draws": 2000
+        },
+        "delta_FN": {
+          "mean": 1.0,
+          "95ci": [
+            0.0,
+            3.0
+          ]
+        },
+        "delta_FP": {
+          "mean": 0.2,
+          "95ci": [
+            -9.0,
+            10.0
+          ]
+        }
+      }
+    },
+    "calibration": {
+      "temperature": {
+        "all_validation(app procedure)": 1.5221619148695178,
+        "english_label": 1.526618006535079,
+        "router_en": 1.5260571249854362,
+        "router_en_rows": 5178,
+        "from_local_fp32_logits_all_validation": 1.5220823277539988
+      },
+      "cross_fit": {
+        "fold_T": [
+          1.5386251449492796,
+          1.5022733696347763,
+          1.5610118298885953,
+          1.542343987666532,
+          1.4615630492758847
+        ],
+        "nll_in_sample": 0.05561276809645168,
+        "nll_cross_fit": 0.056015950417360516,
+        "brier_in_sample": 0.013665458692685236,
+        "brier_cross_fit": 0.013696596395655822,
+        "nll_raw": 0.06744142328411974
+      },
+      "calibrated_cutoffs": {
+        "mapped_saved_through_T": [
+          0.4162932394314514,
+          0.7795068989615526
+        ],
+        "rule_on_calibrated_val(float64)": [
+          0.4162737537764253,
+          0.779665041492746
+        ],
+        "rule_on_calibrated_val(float32)": [
+          0.4162737488746673,
+          0.7796650481224067
+        ],
+        "val_levels_differing_vs_raw_pair": 0,
+        "val_levels_differing_after_3dp_rounding": 0
+      },
+      "flag_policy": {
+        "per_slice": {
+          "all_validation": {
+            "baseline": {
+              "cutoffs": [
+                0.42262629170904636,
+                0.656106763620982
+              ],
+              "benign_flag_rate": 0.06039,
+              "benign_flagged": 254,
+              "benign_rows": 4206,
+              "scam_recall_at_suspicious": 0.9519
+            },
+            "roberta_rule_cutoff": {
+              "suspicious": 0.4162737537764253,
+              "benign_flag_rate": 0.01022,
+              "benign_flagged": 43,
+              "scam_recall_at_suspicious": 0.9529
+            }
+          },
+          "english": {
+            "baseline": {
+              "cutoffs": [
+                0.42262629170904636,
+                0.656106763620982
+              ],
+              "benign_flag_rate": 0.06189,
+              "benign_flagged": 254,
+              "benign_rows": 4104,
+              "scam_recall_at_suspicious": 0.9519
+            },
+            "roberta_rule_cutoff": {
+              "suspicious": 0.4162737537764253,
+              "benign_flag_rate": 0.01048,
+              "benign_flagged": 43,
+              "scam_recall_at_suspicious": 0.9529
+            }
+          }
+        },
+        "policy_outcome": "not needed: RoBERTa flags no more val benign messages than the baseline; the rule's cut-off is kept",
+        "cutoffs_used": [
+          0.4162737537764253,
+          0.779665041492746
+        ],
+        "benign_flag_rate_used": 0.01022,
+        "benign_flagged_used": 43,
+        "recall_used": 0.9529,
+        "note": "baseline = models/text_baseline.joblib (splits-v1 fit, original labels) scored on the corrected-label val; its benign set therefore contains the 91 relabelled rows it still calls scam"
+      },
+      "meter": {
+        "meter_p0": 0.0037332754500681983,
+        "meter_p100": 0.9968869324797455,
+        "rule": "1st / 99th percentile of the calibrated val scores",
+        "cutoffs_3dp": [
+          0.416,
+          0.78
+        ],
+        "bands_0_29_30_69_70_100": [
+          4210,
+          56,
+          1001
+        ],
+        "tens_histogram": [
+          3957,
+          205,
+          48,
+          12,
+          19,
+          13,
+          12,
+          31,
+          56,
+          914
+        ],
+        "meter_at_calibrated_p": {
+          "0.01": 6,
+          "0.03": 12,
+          "0.06": 16,
+          "0.1": 19,
+          "0.2": 24,
+          "0.3": 27,
+          "0.4": 30,
+          "0.5": 38,
+          "0.6": 49,
+          "0.8": 71,
+          "0.95": 81,
+          "0.99": 92
+        }
+      },
+      "quality": {
+        "english": {
+          "raw": {
+            "log_loss": 0.06877,
+            "brier": 0.01464,
+            "ece10": 0.01208
+          },
+          "calibrated": {
+            "log_loss": 0.05662,
+            "brier": 0.01393,
+            "ece10": 0.00409
+          }
+        },
+        "job_posts": {
+          "raw": {
+            "log_loss": 0.07674,
+            "brier": 0.01466,
+            "ece10": 0.01344
+          },
+          "calibrated": {
+            "log_loss": 0.06404,
+            "brier": 0.01435,
+            "ece10": 0.00694
+          }
+        },
+        "english_non_job": {
+          "raw": {
+            "log_loss": 0.06355,
+            "brier": 0.01462,
+            "ece10": 0.01221
+          },
+          "calibrated": {
+            "log_loss": 0.05177,
+            "brier": 0.01366,
+            "ece10": 0.00588
+          }
+        },
+        "sms_sources(uci_sms_spam+scam_ham_india)": {
+          "raw": {
+            "log_loss": 0.11012,
+            "brier": 0.02409,
+            "ece10": 0.02484
+          },
+          "calibrated": {
+            "log_loss": 0.08672,
+            "brier": 0.02251,
+            "ece10": 0.01946
+          }
+        },
+        "all_validation": {
+          "raw": {
+            "log_loss": 0.06744,
+            "brier": 0.01435,
+            "ece10": 0.01184
+          },
+          "calibrated": {
+            "log_loss": 0.05561,
+            "brier": 0.01367,
+            "ece10": 0.00392
+          }
+        }
+      },
+      "note": "temperature scaling only (the app's contract); fitted on the same validation split that selected the epoch and cut-offs, so in-sample"
+    },
+    "dev_only_f1_cutoff": {
+      "owner_quoted": 0.5711837,
+      "english_argmax_over_all_unique_scores": 0.5711837,
+      "english_F1_at_argmax": 0.96,
+      "english_F1_at_owner_quoted": 0.96,
+      "candidates_searched": 1617,
+      "note": "argmax of F1 over every distinct English val score = the best of ~1617 in-sample choices: optimistic by construction"
+    },
+    "bootstrap_f1_english": {
+      "clusters": 2882,
+      "draws": 2000,
+      "t0.5": {
+        "F1_mean": 0.958,
+        "F1_95ci": [
+          0.9462,
+          0.9683
+        ]
+      },
+      "t0.5711837(dev-only)": {
+        "F1_mean": 0.9598,
+        "F1_95ci": [
+          0.9485,
+          0.9696
+        ],
+        "F1_minus_t0.5": {
+          "mean": 0.0018,
+          "95ci": [
+            -0.0001,
+            0.0041
+          ]
+        }
+      },
+      "saved_likely": {
+        "F1_mean": 0.9571,
+        "F1_95ci": [
+          0.9453,
+          0.9677
+        ],
+        "F1_minus_t0.5": {
+          "mean": -0.0009,
+          "95ci": [
+            -0.007,
+            0.0051
+          ]
+        }
+      },
+      "saved_suspicious": {
+        "F1_mean": 0.9558,
+        "F1_95ci": [
+          0.9437,
+          0.9661
+        ],
+        "F1_minus_t0.5": {
+          "mean": -0.0022,
+          "95ci": [
+            -0.005,
+            0.0006
+          ]
+        }
+      }
+    },
+    "bootstrap_f1_job_posts": {
+      "clusters": 441,
+      "draws": 2000,
+      "t0.5": {
+        "F1_mean": 0.6612,
+        "F1_95ci": [
+          0.4762,
+          0.812
+        ]
+      },
+      "t0.5711837(dev-only)": {
+        "F1_mean": 0.674,
+        "F1_95ci": [
+          0.4911,
+          0.8226
+        ],
+        "F1_minus_t0.5": {
+          "mean": 0.0129,
+          "95ci": [
+            0.0,
+            0.033
+          ]
+        }
+      },
+      "saved_likely": {
+        "F1_mean": 0.6577,
+        "F1_95ci": [
+          0.4314,
+          0.8205
+        ],
+        "F1_minus_t0.5": {
+          "mean": -0.0035,
+          "95ci": [
+            -0.1,
+            0.0783
+          ]
+        }
+      },
+      "saved_suspicious": {
+        "F1_mean": 0.6366,
+        "F1_95ci": [
+          0.4565,
+          0.792
+        ],
+        "F1_minus_t0.5": {
+          "mean": -0.0246,
+          "95ci": [
+            -0.0545,
+            -0.005
+          ]
+        }
+      }
+    },
+    "policy_tables": {
+      "saved_raw(finetune rule on raw val)": {
+        "pair": [
+          0.3741382420063062,
+          0.8723811852931983
+        ],
+        "english": {
+          "suspicious_or_above": {
+            "TP": 1011,
+            "FP": 43,
+            "FN": 50,
+            "TN": 4061,
+            "recall": 0.9529,
+            "false_alarm_rate": 0.0105,
+            "precision": 0.9592,
+            "F1": 0.956
+          },
+          "likely_scam": {
+            "TP": 987,
+            "FP": 14,
+            "FN": 74,
+            "TN": 4090,
+            "recall": 0.9303,
+            "false_alarm_rate": 0.0034,
+            "precision": 0.986,
+            "F1": 0.9573
+          },
+          "verdict_counts_by_label": {
+            "no_warning": {
+              "genuine": 4061,
+              "scam": 50
+            },
+            "suspicious": {
+              "genuine": 29,
+              "scam": 24
+            },
+            "likely_scam": {
+              "genuine": 14,
+              "scam": 987
+            }
+          }
+        },
+        "job_posts": {
+          "suspicious_or_above": {
+            "TP": 35,
+            "FP": 17,
+            "FN": 21,
+            "TN": 1969,
+            "recall": 0.625,
+            "false_alarm_rate": 0.0086,
+            "precision": 0.6731,
+            "F1": 0.6481
+          },
+          "likely_scam": {
+            "TP": 30,
+            "FP": 3,
+            "FN": 26,
+            "TN": 1983,
+            "recall": 0.5357,
+            "false_alarm_rate": 0.0015,
+            "precision": 0.9091,
+            "F1": 0.6742
+          },
+          "verdict_counts_by_label": {
+            "no_warning": {
+              "genuine": 1969,
+              "scam": 21
+            },
+            "suspicious": {
+              "genuine": 14,
+              "scam": 5
+            },
+            "likely_scam": {
+              "genuine": 3,
+              "scam": 30
+            }
+          }
+        },
+        "english_non_job": {
+          "suspicious_or_above": {
+            "TP": 976,
+            "FP": 26,
+            "FN": 29,
+            "TN": 2092,
+            "recall": 0.9711,
+            "false_alarm_rate": 0.0123,
+            "precision": 0.9741,
+            "F1": 0.9726
+          },
+          "likely_scam": {
+            "TP": 957,
+            "FP": 11,
+            "FN": 48,
+            "TN": 2107,
+            "recall": 0.9522,
+            "false_alarm_rate": 0.0052,
+            "precision": 0.9886,
+            "F1": 0.9701
+          },
+          "verdict_counts_by_label": {
+            "no_warning": {
+              "genuine": 2092,
+              "scam": 29
+            },
+            "suspicious": {
+              "genuine": 15,
+              "scam": 19
+            },
+            "likely_scam": {
+              "genuine": 11,
+              "scam": 957
+            }
+          }
+        },
+        "sms_sources(uci_sms_spam+scam_ham_india)": {
+          "suspicious_or_above": {
+            "TP": 49,
+            "FP": 18,
+            "FN": 6,
+            "TN": 658,
+            "recall": 0.8909,
+            "false_alarm_rate": 0.0266,
+            "precision": 0.7313,
+            "F1": 0.8033
+          },
+          "likely_scam": {
+            "TP": 46,
+            "FP": 6,
+            "FN": 9,
+            "TN": 670,
+            "recall": 0.8364,
+            "false_alarm_rate": 0.0089,
+            "precision": 0.8846,
+            "F1": 0.8598
+          },
+          "verdict_counts_by_label": {
+            "no_warning": {
+              "genuine": 658,
+              "scam": 6
+            },
+            "suspicious": {
+              "genuine": 12,
+              "scam": 3
+            },
+            "likely_scam": {
+              "genuine": 6,
+              "scam": 46
+            }
+          }
+        },
+        "all_validation": {
+          "suspicious_or_above": {
+            "TP": 1011,
+            "FP": 43,
+            "FN": 50,
+            "TN": 4163,
+            "recall": 0.9529,
+            "false_alarm_rate": 0.0102,
+            "precision": 0.9592,
+            "F1": 0.956
+          },
+          "likely_scam": {
+            "TP": 987,
+            "FP": 14,
+            "FN": 74,
+            "TN": 4192,
+            "recall": 0.9303,
+            "false_alarm_rate": 0.0033,
+            "precision": 0.986,
+            "F1": 0.9573
+          },
+          "verdict_counts_by_label": {
+            "no_warning": {
+              "genuine": 4163,
+              "scam": 50
+            },
+            "suspicious": {
+              "genuine": 29,
+              "scam": 24
+            },
+            "likely_scam": {
+              "genuine": 14,
+              "scam": 987
+            }
+          }
+        }
+      },
+      "single_0.5": {
+        "pair": [
+          0.5,
+          0.5
+        ],
+        "english": {
+          "suspicious_or_above": {
+            "TP": 1009,
+            "FP": 36,
+            "FN": 52,
+            "TN": 4068,
+            "recall": 0.951,
+            "false_alarm_rate": 0.0088,
+            "precision": 0.9656,
+            "F1": 0.9582
+          },
+          "likely_scam": {
+            "TP": 1009,
+            "FP": 36,
+            "FN": 52,
+            "TN": 4068,
+            "recall": 0.951,
+            "false_alarm_rate": 0.0088,
+            "precision": 0.9656,
+            "F1": 0.9582
+          },
+          "verdict_counts_by_label": {
+            "no_warning": {
+              "genuine": 4068,
+              "scam": 52
+            },
+            "suspicious": {
+              "genuine": 0,
+              "scam": 0
+            },
+            "likely_scam": {
+              "genuine": 36,
+              "scam": 1009
+            }
+          }
+        },
+        "job_posts": {
+          "suspicious_or_above": {
+            "TP": 35,
+            "FP": 13,
+            "FN": 21,
+            "TN": 1973,
+            "recall": 0.625,
+            "false_alarm_rate": 0.0065,
+            "precision": 0.7292,
+            "F1": 0.6731
+          },
+          "likely_scam": {
+            "TP": 35,
+            "FP": 13,
+            "FN": 21,
+            "TN": 1973,
+            "recall": 0.625,
+            "false_alarm_rate": 0.0065,
+            "precision": 0.7292,
+            "F1": 0.6731
+          },
+          "verdict_counts_by_label": {
+            "no_warning": {
+              "genuine": 1973,
+              "scam": 21
+            },
+            "suspicious": {
+              "genuine": 0,
+              "scam": 0
+            },
+            "likely_scam": {
+              "genuine": 13,
+              "scam": 35
+            }
+          }
+        },
+        "english_non_job": {
+          "suspicious_or_above": {
+            "TP": 974,
+            "FP": 23,
+            "FN": 31,
+            "TN": 2095,
+            "recall": 0.9692,
+            "false_alarm_rate": 0.0109,
+            "precision": 0.9769,
+            "F1": 0.973
+          },
+          "likely_scam": {
+            "TP": 974,
+            "FP": 23,
+            "FN": 31,
+            "TN": 2095,
+            "recall": 0.9692,
+            "false_alarm_rate": 0.0109,
+            "precision": 0.9769,
+            "F1": 0.973
+          },
+          "verdict_counts_by_label": {
+            "no_warning": {
+              "genuine": 2095,
+              "scam": 31
+            },
+            "suspicious": {
+              "genuine": 0,
+              "scam": 0
+            },
+            "likely_scam": {
+              "genuine": 23,
+              "scam": 974
+            }
+          }
+        },
+        "sms_sources(uci_sms_spam+scam_ham_india)": {
+          "suspicious_or_above": {
+            "TP": 47,
+            "FP": 16,
+            "FN": 8,
+            "TN": 660,
+            "recall": 0.8545,
+            "false_alarm_rate": 0.0237,
+            "precision": 0.746,
+            "F1": 0.7966
+          },
+          "likely_scam": {
+            "TP": 47,
+            "FP": 16,
+            "FN": 8,
+            "TN": 660,
+            "recall": 0.8545,
+            "false_alarm_rate": 0.0237,
+            "precision": 0.746,
+            "F1": 0.7966
+          },
+          "verdict_counts_by_label": {
+            "no_warning": {
+              "genuine": 660,
+              "scam": 8
+            },
+            "suspicious": {
+              "genuine": 0,
+              "scam": 0
+            },
+            "likely_scam": {
+              "genuine": 16,
+              "scam": 47
+            }
+          }
+        },
+        "all_validation": {
+          "suspicious_or_above": {
+            "TP": 1009,
+            "FP": 36,
+            "FN": 52,
+            "TN": 4170,
+            "recall": 0.951,
+            "false_alarm_rate": 0.0086,
+            "precision": 0.9656,
+            "F1": 0.9582
+          },
+          "likely_scam": {
+            "TP": 1009,
+            "FP": 36,
+            "FN": 52,
+            "TN": 4170,
+            "recall": 0.951,
+            "false_alarm_rate": 0.0086,
+            "precision": 0.9656,
+            "F1": 0.9582
+          },
+          "verdict_counts_by_label": {
+            "no_warning": {
+              "genuine": 4170,
+              "scam": 52
+            },
+            "suspicious": {
+              "genuine": 0,
+              "scam": 0
+            },
+            "likely_scam": {
+              "genuine": 36,
+              "scam": 1009
+            }
+          }
+        }
+      },
+      "recommended(app rule + flag policy, calibrated space)": {
+        "pair": [
+          0.4162737537764253,
+          0.779665041492746
+        ],
+        "english": {
+          "suspicious_or_above": {
+            "TP": 1011,
+            "FP": 43,
+            "FN": 50,
+            "TN": 4061,
+            "recall": 0.9529,
+            "false_alarm_rate": 0.0105,
+            "precision": 0.9592,
+            "F1": 0.956
+          },
+          "likely_scam": {
+            "TP": 987,
+            "FP": 14,
+            "FN": 74,
+            "TN": 4090,
+            "recall": 0.9303,
+            "false_alarm_rate": 0.0034,
+            "precision": 0.986,
+            "F1": 0.9573
+          },
+          "verdict_counts_by_label": {
+            "no_warning": {
+              "genuine": 4061,
+              "scam": 50
+            },
+            "suspicious": {
+              "genuine": 29,
+              "scam": 24
+            },
+            "likely_scam": {
+              "genuine": 14,
+              "scam": 987
+            }
+          }
+        },
+        "job_posts": {
+          "suspicious_or_above": {
+            "TP": 35,
+            "FP": 17,
+            "FN": 21,
+            "TN": 1969,
+            "recall": 0.625,
+            "false_alarm_rate": 0.0086,
+            "precision": 0.6731,
+            "F1": 0.6481
+          },
+          "likely_scam": {
+            "TP": 30,
+            "FP": 3,
+            "FN": 26,
+            "TN": 1983,
+            "recall": 0.5357,
+            "false_alarm_rate": 0.0015,
+            "precision": 0.9091,
+            "F1": 0.6742
+          },
+          "verdict_counts_by_label": {
+            "no_warning": {
+              "genuine": 1969,
+              "scam": 21
+            },
+            "suspicious": {
+              "genuine": 14,
+              "scam": 5
+            },
+            "likely_scam": {
+              "genuine": 3,
+              "scam": 30
+            }
+          }
+        },
+        "english_non_job": {
+          "suspicious_or_above": {
+            "TP": 976,
+            "FP": 26,
+            "FN": 29,
+            "TN": 2092,
+            "recall": 0.9711,
+            "false_alarm_rate": 0.0123,
+            "precision": 0.9741,
+            "F1": 0.9726
+          },
+          "likely_scam": {
+            "TP": 957,
+            "FP": 11,
+            "FN": 48,
+            "TN": 2107,
+            "recall": 0.9522,
+            "false_alarm_rate": 0.0052,
+            "precision": 0.9886,
+            "F1": 0.9701
+          },
+          "verdict_counts_by_label": {
+            "no_warning": {
+              "genuine": 2092,
+              "scam": 29
+            },
+            "suspicious": {
+              "genuine": 15,
+              "scam": 19
+            },
+            "likely_scam": {
+              "genuine": 11,
+              "scam": 957
+            }
+          }
+        },
+        "sms_sources(uci_sms_spam+scam_ham_india)": {
+          "suspicious_or_above": {
+            "TP": 49,
+            "FP": 18,
+            "FN": 6,
+            "TN": 658,
+            "recall": 0.8909,
+            "false_alarm_rate": 0.0266,
+            "precision": 0.7313,
+            "F1": 0.8033
+          },
+          "likely_scam": {
+            "TP": 46,
+            "FP": 6,
+            "FN": 9,
+            "TN": 670,
+            "recall": 0.8364,
+            "false_alarm_rate": 0.0089,
+            "precision": 0.8846,
+            "F1": 0.8598
+          },
+          "verdict_counts_by_label": {
+            "no_warning": {
+              "genuine": 658,
+              "scam": 6
+            },
+            "suspicious": {
+              "genuine": 12,
+              "scam": 3
+            },
+            "likely_scam": {
+              "genuine": 6,
+              "scam": 46
+            }
+          }
+        },
+        "all_validation": {
+          "suspicious_or_above": {
+            "TP": 1011,
+            "FP": 43,
+            "FN": 50,
+            "TN": 4163,
+            "recall": 0.9529,
+            "false_alarm_rate": 0.0102,
+            "precision": 0.9592,
+            "F1": 0.956
+          },
+          "likely_scam": {
+            "TP": 987,
+            "FP": 14,
+            "FN": 74,
+            "TN": 4192,
+            "recall": 0.9303,
+            "false_alarm_rate": 0.0033,
+            "precision": 0.986,
+            "F1": 0.9573
+          },
+          "verdict_counts_by_label": {
+            "no_warning": {
+              "genuine": 4163,
+              "scam": 50
+            },
+            "suspicious": {
+              "genuine": 29,
+              "scam": 24
+            },
+            "likely_scam": {
+              "genuine": 14,
+              "scam": 987
+            }
+          }
+        }
+      },
+      "dev_only_F1_cutoff_0.5711837_single": {
+        "pair": [
+          0.5711837,
+          0.5711837
+        ],
+        "english": {
+          "suspicious_or_above": {
+            "TP": 1008,
+            "FP": 31,
+            "FN": 53,
+            "TN": 4073,
+            "recall": 0.95,
+            "false_alarm_rate": 0.0076,
+            "precision": 0.9702,
+            "F1": 0.96
+          },
+          "likely_scam": {
+            "TP": 1008,
+            "FP": 31,
+            "FN": 53,
+            "TN": 4073,
+            "recall": 0.95,
+            "false_alarm_rate": 0.0076,
+            "precision": 0.9702,
+            "F1": 0.96
+          },
+          "verdict_counts_by_label": {
+            "no_warning": {
+              "genuine": 4073,
+              "scam": 53
+            },
+            "suspicious": {
+              "genuine": 0,
+              "scam": 0
+            },
+            "likely_scam": {
+              "genuine": 31,
+              "scam": 1008
+            }
+          }
+        },
+        "job_posts": {
+          "suspicious_or_above": {
+            "TP": 35,
+            "FP": 11,
+            "FN": 21,
+            "TN": 1975,
+            "recall": 0.625,
+            "false_alarm_rate": 0.0055,
+            "precision": 0.7609,
+            "F1": 0.6863
+          },
+          "likely_scam": {
+            "TP": 35,
+            "FP": 11,
+            "FN": 21,
+            "TN": 1975,
+            "recall": 0.625,
+            "false_alarm_rate": 0.0055,
+            "precision": 0.7609,
+            "F1": 0.6863
+          },
+          "verdict_counts_by_label": {
+            "no_warning": {
+              "genuine": 1975,
+              "scam": 21
+            },
+            "suspicious": {
+              "genuine": 0,
+              "scam": 0
+            },
+            "likely_scam": {
+              "genuine": 11,
+              "scam": 35
+            }
+          }
+        },
+        "english_non_job": {
+          "suspicious_or_above": {
+            "TP": 973,
+            "FP": 20,
+            "FN": 32,
+            "TN": 2098,
+            "recall": 0.9682,
+            "false_alarm_rate": 0.0094,
+            "precision": 0.9799,
+            "F1": 0.974
+          },
+          "likely_scam": {
+            "TP": 973,
+            "FP": 20,
+            "FN": 32,
+            "TN": 2098,
+            "recall": 0.9682,
+            "false_alarm_rate": 0.0094,
+            "precision": 0.9799,
+            "F1": 0.974
+          },
+          "verdict_counts_by_label": {
+            "no_warning": {
+              "genuine": 2098,
+              "scam": 32
+            },
+            "suspicious": {
+              "genuine": 0,
+              "scam": 0
+            },
+            "likely_scam": {
+              "genuine": 20,
+              "scam": 973
+            }
+          }
+        },
+        "sms_sources(uci_sms_spam+scam_ham_india)": {
+          "suspicious_or_above": {
+            "TP": 47,
+            "FP": 14,
+            "FN": 8,
+            "TN": 662,
+            "recall": 0.8545,
+            "false_alarm_rate": 0.0207,
+            "precision": 0.7705,
+            "F1": 0.8103
+          },
+          "likely_scam": {
+            "TP": 47,
+            "FP": 14,
+            "FN": 8,
+            "TN": 662,
+            "recall": 0.8545,
+            "false_alarm_rate": 0.0207,
+            "precision": 0.7705,
+            "F1": 0.8103
+          },
+          "verdict_counts_by_label": {
+            "no_warning": {
+              "genuine": 662,
+              "scam": 8
+            },
+            "suspicious": {
+              "genuine": 0,
+              "scam": 0
+            },
+            "likely_scam": {
+              "genuine": 14,
+              "scam": 47
+            }
+          }
+        },
+        "all_validation": {
+          "suspicious_or_above": {
+            "TP": 1008,
+            "FP": 31,
+            "FN": 53,
+            "TN": 4175,
+            "recall": 0.95,
+            "false_alarm_rate": 0.0074,
+            "precision": 0.9702,
+            "F1": 0.96
+          },
+          "likely_scam": {
+            "TP": 1008,
+            "FP": 31,
+            "FN": 53,
+            "TN": 4175,
+            "recall": 0.95,
+            "false_alarm_rate": 0.0074,
+            "precision": 0.9702,
+            "F1": 0.96
+          },
+          "verdict_counts_by_label": {
+            "no_warning": {
+              "genuine": 4175,
+              "scam": 53
+            },
+            "suspicious": {
+              "genuine": 0,
+              "scam": 0
+            },
+            "likely_scam": {
+              "genuine": 31,
+              "scam": 1008
+            }
+          }
+        }
+      }
+    },
+    "per_source_english_at_recommended_pair": {
+      "ealvaradob_phishing": {
+        "rows": 67,
+        "scam": 48,
+        "suspicious_or_above": {
+          "TP": 43,
+          "FP": 0,
+          "FN": 5,
+          "TN": 19,
+          "recall": 0.8958,
+          "false_alarm_rate": 0.0,
+          "precision": 1.0,
+          "F1": 0.9451
+        },
+        "likely_scam": {
+          "TP": 38,
+          "FP": 0,
+          "FN": 10,
+          "TN": 19,
+          "recall": 0.7917,
+          "false_alarm_rate": 0.0,
+          "precision": 1.0,
+          "F1": 0.8837
+        }
+      },
+      "fake_job_postings": {
+        "rows": 2042,
+        "scam": 56,
+        "suspicious_or_above": {
+          "TP": 35,
+          "FP": 17,
+          "FN": 21,
+          "TN": 1969,
+          "recall": 0.625,
+          "false_alarm_rate": 0.0086,
+          "precision": 0.6731,
+          "F1": 0.6481
+        },
+        "likely_scam": {
+          "TP": 30,
+          "FP": 3,
+          "FN": 26,
+          "TN": 1983,
+          "recall": 0.5357,
+          "false_alarm_rate": 0.0015,
+          "precision": 0.9091,
+          "F1": 0.6742
+        }
+      },
+      "india_fraud_final": {
+        "rows": 350,
+        "scam": 155,
+        "suspicious_or_above": {
+          "TP": 154,
+          "FP": 1,
+          "FN": 1,
+          "TN": 194,
+          "recall": 0.9935,
+          "false_alarm_rate": 0.0051,
+          "precision": 0.9935,
+          "F1": 0.9935
+        },
+        "likely_scam": {
+          "TP": 152,
+          "FP": 0,
+          "FN": 3,
+          "TN": 195,
+          "recall": 0.9806,
+          "false_alarm_rate": 0.0,
+          "precision": 1.0,
+          "F1": 0.9902
+        }
+      },
+      "phishing_email": {
+        "rows": 1811,
+        "scam": 657,
+        "suspicious_or_above": {
+          "TP": 640,
+          "FP": 7,
+          "FN": 17,
+          "TN": 1147,
+          "recall": 0.9741,
+          "false_alarm_rate": 0.0061,
+          "precision": 0.9892,
+          "F1": 0.9816
+        },
+        "likely_scam": {
+          "TP": 631,
+          "FP": 5,
+          "FN": 26,
+          "TN": 1149,
+          "recall": 0.9604,
+          "false_alarm_rate": 0.0043,
+          "precision": 0.9921,
+          "F1": 0.976
+        }
+      },
+      "scam_dialogue": {
+        "rows": 164,
+        "scam": 90,
+        "suspicious_or_above": {
+          "TP": 90,
+          "FP": 0,
+          "FN": 0,
+          "TN": 74,
+          "recall": 1.0,
+          "false_alarm_rate": 0.0,
+          "precision": 1.0,
+          "F1": 1.0
+        },
+        "likely_scam": {
+          "TP": 90,
+          "FP": 0,
+          "FN": 0,
+          "TN": 74,
+          "recall": 1.0,
+          "false_alarm_rate": 0.0,
+          "precision": 1.0,
+          "F1": 1.0
+        }
+      },
+      "scam_ham_india": {
+        "rows": 223,
+        "scam": 16,
+        "suspicious_or_above": {
+          "TP": 12,
+          "FP": 3,
+          "FN": 4,
+          "TN": 204,
+          "recall": 0.75,
+          "false_alarm_rate": 0.0145,
+          "precision": 0.8,
+          "F1": 0.7742
+        },
+        "likely_scam": {
+          "TP": 12,
+          "FP": 3,
+          "FN": 4,
+          "TN": 204,
+          "recall": 0.75,
+          "false_alarm_rate": 0.0145,
+          "precision": 0.8,
+          "F1": 0.7742
+        }
+      },
+      "uci_sms_spam": {
+        "rows": 508,
+        "scam": 39,
+        "suspicious_or_above": {
+          "TP": 37,
+          "FP": 15,
+          "FN": 2,
+          "TN": 454,
+          "recall": 0.9487,
+          "false_alarm_rate": 0.032,
+          "precision": 0.7115,
+          "F1": 0.8132
+        },
+        "likely_scam": {
+          "TP": 34,
+          "FP": 3,
+          "FN": 5,
+          "TN": 466,
+          "recall": 0.8718,
+          "false_alarm_rate": 0.0064,
+          "precision": 0.9189,
+          "F1": 0.8947
+        }
+      }
+    }
+  },
+  "decision_proposed": {
+    "calibration_block_file": "proposed_calibration_block.json",
+    "backup_file": "proposed_models_calibration_backup.json",
+    "temperature": 1.5221619148695178,
+    "verdict_policy": "the project's existing rule unchanged (finetune.thresholds on calibrated val + the 2026-10-21 flag policy + 1st/99th percentile meter ends); no new tuning",
+    "cutoffs_calibrated": [
+      0.4162737537764253,
+      0.779665041492746
+    ],
+    "cutoffs_raw_saved": [
+      0.3741382420063062,
+      0.8723811852931983
+    ],
+    "meter_ends": [
+      0.0037332754500681983,
+      0.9968869324797455
+    ],
+    "not_recommended": [
+      "single cut-off 0.5",
+      "single cut-off 0.5711837 (development-only argmax of 1,617 candidates)",
+      "any pair tuned on validation or on the pool"
+    ],
+    "language_scope": "route detect_lang == 'en' to RoBERTa; hinglish, hi, kn, unknown to the shipped MuRIL; language cap unchanged",
+    "integration_default": "do not replace MuRIL; opt-in third head only, after the pre-registered pool gate and the one-time public-test evaluation"
+  },
+  "contract": {
+    "app_class_loads_unchanged_with_calibration_block": {
+      "class": "MurilScorer",
+      "name_attribute": "MuRIL (fine-tuned, temperature-scaled)",
+      "mask_version": "v2",
+      "max_len": 128,
+      "T": 1.5221619148695178,
+      "thresholds": [
+        0.4162737537764253,
+        0.779665041492746
+      ],
+      "meter_ends": [
+        0.0037332754500681983,
+        0.9968869324797455
+      ],
+      "model_class": "RobertaForSequenceClassification",
+      "tokenizer_class": "RobertaTokenizer"
+    },
+    "delivered_bundle_without_calibration": "refused: not calibrated: run `python src/calibrate_text_head.py` first",
+    "app_scorer_vs_expected_400_rows": {
+      "max_abs_diff": 2.600647045714055e-06,
+      "mean_abs_diff": 3.190630434432226e-08
+    },
+    "input_contract_val": {
+      "val_rows": 5267,
+      "rows_where_app_path_text_differs_from_training_path_text": 0,
+      "differing_rows_by_source": {},
+      "rows_cut_by_2000_char_cap": 2061,
+      "rows_containing_url_token_after_model_text": 656
+    },
+    "detect_lang_raw_vs_prepared": {
+      "rows": 5267,
+      "rows_where_they_differ": 0
+    },
+    "device_and_latency": {
+      "candidate_cpu": {
+        "load_seconds": 3.8,
+        "rss_mb_delta_after_load": 536.0,
+        "single_call_ms_median": 41.6,
+        "single_call_ms_p95": 44.3,
+        "thresholds": [
+          0.4162737537764253,
+          0.779665041492746
+        ]
+      },
+      "candidate_mps": {
+        "load_seconds": 1.4,
+        "rss_mb_delta_after_load": -287.0,
+        "single_call_ms_median": 20.0,
+        "single_call_ms_p95": 22.5,
+        "thresholds": [
+          0.4162737537764253,
+          0.779665041492746
+        ]
+      },
+      "shipped_cpu": {
+        "load_seconds": 1.2,
+        "rss_mb_delta_after_load": 410.0,
+        "single_call_ms_median": 41.9,
+        "single_call_ms_p95": 45.0,
+        "thresholds": [
+          0.1031542739774774,
+          0.43649304384109705
+        ]
+      },
+      "shipped_mps": {
+        "load_seconds": 1.5,
+        "rss_mb_delta_after_load": -77.0,
+        "single_call_ms_median": 20.2,
+        "single_call_ms_p95": 24.1,
+        "thresholds": [
+          0.1031542739774774,
+          0.43649304384109705
+        ]
+      },
+      "candidate_mps_vs_cpu_300_val_rows": {
+        "max_abs_score_diff": 8.046627044677734e-07,
+        "mean_abs_score_diff": 2.8263311691034687e-08,
+        "rows_with_different_level": 0
+      },
+      "shipped_mps_vs_cpu_300_val_rows": {
+        "max_abs_score_diff": 3.9637088775634766e-06,
+        "rows_with_different_level": 0
+      }
+    },
+    "routing_option_A_fidelity": {
+      "val_rows": 5267,
+      "level_differs_after_alignment": 0,
+      "meter_differs_after_alignment": 1006,
+      "max_abs_meter_difference": 1.0,
+      "note": "differences come from the 3-decimal rounding of score and cut-off applied after the map"
+    }
+  },
+  "language_scope_evidence": {
+    "detect_lang_by_corpus_language_val": {
+      "english": {
+        "en": 5157,
+        "hinglish": 0,
+        "unknown": 8
+      },
+      "hinglish": {
+        "en": 21,
+        "hinglish": 81,
+        "unknown": 0
+      }
+    },
+    "invented_sentence_token_counts": {
+      "en": {
+        "characters": 94,
+        "roberta_tokens": 22,
+        "muril_tokens": 22
+      },
+      "hi": {
+        "characters": 65,
+        "roberta_tokens": 100,
+        "muril_tokens": 19
+      },
+      "kn": {
+        "characters": 76,
+        "roberta_tokens": 207,
+        "muril_tokens": 23
+      }
+    },
+    "invented_messages_roberta": {
+      "english scam-style": {
+        "detect_lang": "en",
+        "score_3dp": 0.997,
+        "level": 2,
+        "meter": 100
+      },
+      "english genuine-style": {
+        "detect_lang": "en",
+        "score_3dp": 0.005,
+        "level": 0,
+        "meter": 2
+      },
+      "hinglish": {
+        "detect_lang": "hinglish",
+        "score_3dp": 0.005,
+        "level": 0,
+        "meter": 2
+      },
+      "hindi": {
+        "detect_lang": "hi",
+        "score_3dp": 0.576,
+        "level": 1,
+        "meter": 46
+      },
+      "kannada": {
+        "detect_lang": "kn",
+        "score_3dp": 0.566,
+        "level": 1,
+        "meter": 45
+      }
+    },
+    "invented_messages_shipped_muril": {
+      "english scam-style": {
+        "score_3dp": 0.988,
+        "level": 2
+      },
+      "english genuine-style": {
+        "score_3dp": 0.014,
+        "level": 0
+      },
+      "hinglish": {
+        "score_3dp": 0.963,
+        "level": 2
+      },
+      "hindi": {
+        "score_3dp": 0.983,
+        "level": 2
+      },
+      "kannada": {
+        "score_3dp": 0.988,
+        "level": 2
+      }
+    },
+    "hinglish_and_non_en_val": {
+      "note": "val has 102 Hinglish rows (all benign) and 0 Hindi / Kannada rows; so false-alarm behaviour is the only thing measurable and recall is not",
+      "hinglish_labelled_roberta": {
+        "rows": 102,
+        "scam": 0,
+        "no_warning": 102,
+        "suspicious": 0,
+        "likely_scam": 0
+      },
+      "hinglish_labelled_shipped_muril": {
+        "rows": 102,
+        "scam": 0,
+        "no_warning": 102,
+        "suspicious": 0,
+        "likely_scam": 0
+      },
+      "detect_lang_not_en_roberta": {
+        "rows": 89,
+        "scam": 1,
+        "no_warning": 88,
+        "suspicious": 0,
+        "likely_scam": 1
+      },
+      "detect_lang_not_en_shipped_muril": {
+        "rows": 89,
+        "scam": 1,
+        "no_warning": 88,
+        "suspicious": 0,
+        "likely_scam": 1
+      },
+      "hinglish_labelled_but_detect_lang_en_roberta": {
+        "rows": 21,
+        "scam": 0,
+        "no_warning": 21,
+        "suspicious": 0,
+        "likely_scam": 0
+      },
+      "hinglish_labelled_but_detect_lang_en_shipped_muril": {
+        "rows": 21,
+        "scam": 0,
+        "no_warning": 21,
+        "suspicious": 0,
+        "likely_scam": 0
+      }
+    }
+  },
+  "lock_impact_illustrative_messages": {
+    "demo_summary": {
+      "entries": 23,
+      "shipped_cpu_reproduces_lock": 23,
+      "roberta_everywhere_levels_differing_from_lock": [
+        "g03",
+        "d16",
+        "g06"
+      ],
+      "routed_levels_differing_from_lock": [
+        "g03",
+        "g06"
+      ],
+      "lock_meets_expectation": 21,
+      "roberta_meets_expectation": 22,
+      "non_english_entries_by_detect_lang": [
+        "d09",
+        "d14",
+        "d15",
+        "d16",
+        "g07"
+      ]
+    },
+    "demo": [
+      {
+        "id": "d01",
+        "kind": "scam",
+        "detect_lang": "en",
+        "lock_muril": "likely_scam",
+        "shipped_cpu": "likely_scam",
+        "roberta": "likely_scam",
+        "routed": "likely_scam"
+      },
+      {
+        "id": "d02",
+        "kind": "scam",
+        "detect_lang": "en",
+        "lock_muril": "likely_scam",
+        "shipped_cpu": "likely_scam",
+        "roberta": "likely_scam",
+        "routed": "likely_scam"
+      },
+      {
+        "id": "d03",
+        "kind": "scam",
+        "detect_lang": "en",
+        "lock_muril": "likely_scam",
+        "shipped_cpu": "likely_scam",
+        "roberta": "likely_scam",
+        "routed": "likely_scam"
+      },
+      {
+        "id": "d04",
+        "kind": "scam",
+        "detect_lang": "en",
+        "lock_muril": "likely_scam",
+        "shipped_cpu": "likely_scam",
+        "roberta": "likely_scam",
+        "routed": "likely_scam"
+      },
+      {
+        "id": "d05",
+        "kind": "scam",
+        "detect_lang": "en",
+        "lock_muril": "likely_scam",
+        "shipped_cpu": "likely_scam",
+        "roberta": "likely_scam",
+        "routed": "likely_scam"
+      },
+      {
+        "id": "d06",
+        "kind": "scam",
+        "detect_lang": "en",
+        "lock_muril": "likely_scam",
+        "shipped_cpu": "likely_scam",
+        "roberta": "likely_scam",
+        "routed": "likely_scam"
+      },
+      {
+        "id": "d07",
+        "kind": "scam",
+        "detect_lang": "en",
+        "lock_muril": "likely_scam",
+        "shipped_cpu": "likely_scam",
+        "roberta": "likely_scam",
+        "routed": "likely_scam"
+      },
+      {
+        "id": "d08",
+        "kind": "scam",
+        "detect_lang": "en",
+        "lock_muril": "likely_scam",
+        "shipped_cpu": "likely_scam",
+        "roberta": "likely_scam",
+        "routed": "likely_scam"
+      },
+      {
+        "id": "d09",
+        "kind": "scam",
+        "detect_lang": "hinglish",
+        "lock_muril": "suspicious",
+        "shipped_cpu": "suspicious",
+        "roberta": "suspicious",
+        "routed": "suspicious"
+      },
+      {
+        "id": "d10",
+        "kind": "scam",
+        "detect_lang": "en",
+        "lock_muril": "likely_scam",
+        "shipped_cpu": "likely_scam",
+        "roberta": "likely_scam",
+        "routed": "likely_scam"
+      },
+      {
+        "id": "g01",
+        "kind": "genuine",
+        "detect_lang": "en",
+        "lock_muril": "no_warning_signs",
+        "shipped_cpu": "no_warning_signs",
+        "roberta": "no_warning_signs",
+        "routed": "no_warning_signs"
+      },
+      {
+        "id": "g02",
+        "kind": "genuine",
+        "detect_lang": "en",
+        "lock_muril": "no_warning_signs",
+        "shipped_cpu": "no_warning_signs",
+        "roberta": "no_warning_signs",
+        "routed": "no_warning_signs"
+      },
+      {
+        "id": "g03",
+        "kind": "genuine",
+        "detect_lang": "en",
+        "lock_muril": "suspicious",
+        "shipped_cpu": "suspicious",
+        "roberta": "no_warning_signs",
+        "routed": "no_warning_signs"
+      },
+      {
+        "id": "g04",
+        "kind": "genuine",
+        "detect_lang": "en",
+        "lock_muril": "no_warning_signs",
+        "shipped_cpu": "no_warning_signs",
+        "roberta": "no_warning_signs",
+        "routed": "no_warning_signs"
+      },
+      {
+        "id": "d11",
+        "kind": "scam",
+        "detect_lang": "en",
+        "lock_muril": "likely_scam",
+        "shipped_cpu": "likely_scam",
+        "roberta": "likely_scam",
+        "routed": "likely_scam"
+      },
+      {
+        "id": "d12",
+        "kind": "scam",
+        "detect_lang": "en",
+        "lock_muril": "likely_scam",
+        "shipped_cpu": "likely_scam",
+        "roberta": "likely_scam",
+        "routed": "likely_scam"
+      },
+      {
+        "id": "d13",
+        "kind": "scam",
+        "detect_lang": "en",
+        "lock_muril": "likely_scam",
+        "shipped_cpu": "likely_scam",
+        "roberta": "likely_scam",
+        "routed": "likely_scam"
+      },
+      {
+        "id": "d14",
+        "kind": "scam",
+        "detect_lang": "hinglish",
+        "lock_muril": "suspicious",
+        "shipped_cpu": "suspicious",
+        "roberta": "suspicious",
+        "routed": "suspicious"
+      },
+      {
+        "id": "d15",
+        "kind": "scam",
+        "detect_lang": "hi",
+        "lock_muril": "suspicious",
+        "shipped_cpu": "suspicious",
+        "roberta": "suspicious",
+        "routed": "suspicious"
+      },
+      {
+        "id": "d16",
+        "kind": "scam",
+        "detect_lang": "kn",
+        "lock_muril": "suspicious",
+        "shipped_cpu": "suspicious",
+        "roberta": "no_warning_signs",
+        "routed": "suspicious"
+      },
+      {
+        "id": "g05",
+        "kind": "genuine",
+        "detect_lang": "en",
+        "lock_muril": "no_warning_signs",
+        "shipped_cpu": "no_warning_signs",
+        "roberta": "no_warning_signs",
+        "routed": "no_warning_signs"
+      },
+      {
+        "id": "g06",
+        "kind": "genuine",
+        "detect_lang": "en",
+        "lock_muril": "likely_scam",
+        "shipped_cpu": "likely_scam",
+        "roberta": "no_warning_signs",
+        "routed": "no_warning_signs"
+      },
+      {
+        "id": "g07",
+        "kind": "genuine",
+        "detect_lang": "hi",
+        "lock_muril": "no_warning_signs",
+        "shipped_cpu": "no_warning_signs",
+        "roberta": "no_warning_signs",
+        "routed": "no_warning_signs"
+      }
+    ],
+    "chips_summary": {
+      "chips": 15,
+      "control_shipped_reproduces_locked_level_score_risk": 15,
+      "candidate_identical_to_shipped_output": 12,
+      "chips_whose_output_changes": [
+        "message_no_warning_signs",
+        "message_likely_scam",
+        "message_likely_scam_extra"
+      ]
+    },
+    "chips": [
+      {
+        "id": "message_no_warning_signs",
+        "request_kind": "message",
+        "locked": {
+          "level": "no_warning_signs",
+          "score": 0.014,
+          "risk_score": 0
+        },
+        "shipped": {
+          "status": 200,
+          "level": "no_warning_signs",
+          "score": 0.014,
+          "risk_score": 0
+        },
+        "candidate": {
+          "status": 200,
+          "level": "no_warning_signs",
+          "score": 0.004,
+          "risk_score": 0
+        }
+      },
+      {
+        "id": "message_likely_scam",
+        "request_kind": "message",
+        "locked": {
+          "level": "likely_scam",
+          "score": 0.988,
+          "risk_score": 100
+        },
+        "shipped": {
+          "status": 200,
+          "level": "likely_scam",
+          "score": 0.988,
+          "risk_score": 100
+        },
+        "candidate": {
+          "status": 200,
+          "level": "likely_scam",
+          "score": 0.997,
+          "risk_score": 100
+        }
+      },
+      {
+        "id": "message_cant_judge",
+        "request_kind": "message",
+        "locked": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        "shipped": {
+          "status": 200,
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        "candidate": {
+          "status": 200,
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        }
+      },
+      {
+        "id": "message_likely_scam_extra",
+        "request_kind": "email",
+        "locked": {
+          "level": "likely_scam",
+          "score": 0.988,
+          "risk_score": 100
+        },
+        "shipped": {
+          "status": 200,
+          "level": "likely_scam",
+          "score": 0.988,
+          "risk_score": 100
+        },
+        "candidate": {
+          "status": 200,
+          "level": "likely_scam",
+          "score": 0.996,
+          "risk_score": 98
+        }
+      },
+      {
+        "id": "link_no_warning_signs",
+        "request_kind": "auto",
+        "locked": {
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": 0
+        },
+        "shipped": {
+          "status": 200,
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": 0
+        },
+        "candidate": {
+          "status": 200,
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": 0
+        }
+      },
+      {
+        "id": "link_likely_scam",
+        "request_kind": "auto",
+        "locked": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70
+        },
+        "shipped": {
+          "status": 200,
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70
+        },
+        "candidate": {
+          "status": 200,
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70
+        }
+      },
+      {
+        "id": "link_cant_judge",
+        "request_kind": "auto",
+        "locked": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        "shipped": {
+          "status": 200,
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        "candidate": {
+          "status": 200,
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        }
+      },
+      {
+        "id": "payment_suspicious",
+        "request_kind": "upi_id",
+        "locked": {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        },
+        "shipped": {
+          "status": 200,
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        },
+        "candidate": {
+          "status": 200,
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        }
+      },
+      {
+        "id": "payment_likely_scam",
+        "request_kind": "payment_request",
+        "locked": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70
+        },
+        "shipped": {
+          "status": 200,
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70
+        },
+        "candidate": {
+          "status": 200,
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70
+        }
+      },
+      {
+        "id": "payment_cant_judge",
+        "request_kind": "upi_id",
+        "locked": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        "shipped": {
+          "status": 200,
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        "candidate": {
+          "status": 200,
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        }
+      },
+      {
+        "id": "payment_suspicious_extra",
+        "request_kind": "upi_id",
+        "locked": {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        },
+        "shipped": {
+          "status": 200,
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        },
+        "candidate": {
+          "status": 200,
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        }
+      },
+      {
+        "id": "app_no_warning_signs",
+        "request_kind": "apk",
+        "locked": {
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": null
+        },
+        "shipped": {
+          "status": 200,
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": null
+        },
+        "candidate": {
+          "status": 200,
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": null
+        }
+      },
+      {
+        "id": "app_suspicious",
+        "request_kind": "apk",
+        "locked": {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": null
+        },
+        "shipped": {
+          "status": 200,
+          "level": "suspicious",
+          "score": null,
+          "risk_score": null
+        },
+        "candidate": {
+          "status": 200,
+          "level": "suspicious",
+          "score": null,
+          "risk_score": null
+        }
+      },
+      {
+        "id": "app_likely_scam",
+        "request_kind": "apk",
+        "locked": {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": null
+        },
+        "shipped": {
+          "status": 200,
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": null
+        },
+        "candidate": {
+          "status": 200,
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": null
+        }
+      },
+      {
+        "id": "app_cant_judge",
+        "request_kind": "app",
+        "locked": {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        "shipped": {
+          "status": 200,
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        "candidate": {
+          "status": 200,
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        }
+      }
+    ]
+  },
+  "pool_gate": {
+    "status": "NOT RUN",
+    "protocol_file": "POOL_GATE_PROTOCOL.md",
+    "locked_candidate_threshold": 0.3741382420063062,
+    "candidate_score_space": "raw float32 softmax P(scam), unrounded",
+    "shipped_comparator": "models/finetune/muril_len128_20261021T135255Z, T 1.5065782143289785, Suspicious 0.1031542739774774",
+    "run_a_script": {
+      "path": "src/score_pool_muril_relabel_v1.py",
+      "sha256": "9e37434e6933bb12b26c1eba70df38a9a281792e90789320cac4460720c8a9e6",
+      "muril_specific": true
+    },
+    "source_drift_since_run_a": {
+      "entries": 45,
+      "match": 31,
+      "drifted": [
+        "CLAUDE.md",
+        "docs/decisions/README.md",
+        "tests/test_score_pool_muril_relabel_v1.py"
+      ],
+      "chain_inputs": {
+        "src/textprep.py": "unchanged",
+        "src/pii.py": "unchanged",
+        "src/neardup.py": "unchanged",
+        "src/baseline_retrain_experiment.py": "unchanged",
+        "src/relabel_retrain_experiment.py": "unchanged"
+      }
+    }
+  },
+  "tests_run_existing": {
+    "default_head": {
+      "passed_line": "25 passed in 199.45s (0:03:19)",
+      "pytest_exit": 0,
+      "denied_events": "['socket.bind']"
+    },
+    "baseline_head": {
+      "passed_line": "25 passed in 90.74s (0:01:30)",
+      "pytest_exit": 0,
+      "denied_events": "['socket.bind']"
+    },
+    "files": [
+      "tests/test_demo.py",
+      "tests/test_lang.py",
+      "tests/test_risk.py",
+      "tests/test_contracts.py",
+      "tests/test_fold.py",
+      "tests/test_sample_chips.py"
+    ],
+    "first_attempt": "exit 4 on both heads: pytest usage error (file list passed as one string), zero tests ran; replaced by the rerun above",
+    "not_run": "17 files that reference protected data or guarded modules, a bare pytest, test_api, the golden harness, frontend tests"
+  },
+  "protected_files_sha256_at_preparation": {
+    "AGENTS.md": "cc4e56f0c6a8b64be99ee86e8fa4af737a48f92dec8fe75af4d4c949161d023e",
+    "CLAUDE.md": "352b54534d15390183c2e2ead84fee180b63dd88c33bfe04350e845a667c1189",
+    "src/shield/config.py": "c5d77fbfa7091bd7e9cb3b1b81cd8fef5367087040bbfd180f9cc09a0148cf20",
+    "src/shield/messages/text_head.py": "8d2f793c9e5b9c8393398ce2623dfdb0fcfb81cfc39d67c0ebb545136a523492",
+    "src/shield/core/router.py": "7f521b473d023c0d12316c792ccae60cfc3b79d8b857caabdcb775c669b394c8",
+    "src/shield/core/lang.py": "e4632d2c5a8ab096c7d42196a5aaedcaaf6e6407d3a7dfa362649aace905d5a8",
+    "src/shield/core/risk.py": "a96621c2873f13655f6ea0fd35bc33bac5ce8a257ca0eafadc0d46f3e8737f2e",
+    "src/shield/core/verdict.py": "5ec6133e86e4649a13d4f2a11fee699681c6f23e0bc04603e1ab274499a686cb",
+    "src/shield/core/report.py": "2cf26316bc8c04486ce85691ac9cfabcf6488b1ac42dde3352598b8951986093",
+    "src/shield/contracts.py": "bd3a8273489aac7a4cc1404d1c097665e15529803a71018b5f3eec92461d0294",
+    "src/shield/api/main.py": "a20a5484af23bae0a453d4da91fd02f92d4f0d7a0a4b1013c36a309235737a73",
+    "src/calibrate_text_head.py": "71ca038f6c29f31ed3049e741d8556de299986e8d952919852bed036cfda30d7",
+    "src/finetune.py": "ef57651e7f495cbc7d69c28eff81de752aa4535858ba61cdf91b465455cd4e5c",
+    "src/textprep.py": "5a487418178faef89a02e2d84fbeeab23a40027e0e40fc0cad5700584ce76e9d",
+    "src/pii.py": "e5898bdada2fef88bea78ad1db83012a03fb78dacecee36566e87455cf6aff57",
+    "src/url_features.py": "be7ca72632d0c274b3170529eb19ad5f072ced2c6cb80d76ee0d5e23de64ab60",
+    "src/neardup.py": "1c37c88a66e4ba33ab3eff52274fa77c1c280ed63cd63dfa056c97dc8d77c770",
+    "src/score_pool_muril_relabel_v1.py": "9e37434e6933bb12b26c1eba70df38a9a281792e90789320cac4460720c8a9e6",
+    "src/demo_check.py": "224c53317bfea307bcfcf41a599209e914c232ff5302ad90b3116d27e0599fb3",
+    "tests/test_demo.py": "6c9b303e887c158ccc5b64ac38b880a22ef7d965bafa543e9d841dd60af4a3c5",
+    "tests/test_lang.py": "81ee4ad8fe440217f6f4223d472f752a099c6974761d08958bee1cf0c6435262",
+    "tests/test_risk.py": "add19733a9d991afffda2643243226fb62767cb2515e1b112696d6204f5288f6",
+    "tests/test_contracts.py": "eccae6d8a98f257bcaa263e5ed8dc0249538dc5a5ccd6c41aa7b078c72964054",
+    "tests/test_sample_chips.py": "df205a8c6aacd7a38f6f467b85d3e4a24dbd4ed0bcb48e560cc63b14746389fb",
+    "tests/test_sender.py": "8286916814948a8ab788f69ae3b6e0dca755495247092f959ee77412b8e33d13",
+    "tests/w6b_checks.py": "bbc2b113d4126d0043ac94b6213408865fe9513c6a4f10888d2535aceaee6dd0",
+    "tests/golden_w1.py": "89b19570cd8356af6b6a91d81887c6867b0727866383279a78434c3bdd81f1c2",
+    "tests/test_score_pool_muril_relabel_v1.py": "0bed6149740cfa182f7724e13fcb18a2f1c57edfb521d596fe7b90f8710e9ab3",
+    "docs/demo/demo_set.json": "afc775aa35e07e9f313a3f19f54edd955275b2f76fce7d29abd1dd5f393fc273",
+    "docs/demo/samples_by_level.json": "fab9ae6a2c20a476f0eed5e013921064edf998e875f8798328b243ebb87a2594",
+    "docs/demo/samples_by_level_default_results.json": "e6263a913aecefbb497c53dc761a112608ff7a1a467f595529020df8166ca9f8",
+    "docs/demo/samples_by_level_baseline_results.json": "a446c9ff632aa2fc1d3b3f05b9b6f82d8b134fdc630d80893e784525a0c234b8",
+    "docs/demo/samples_by_level_overlay.json": "6a76395ae0c08c085071976c71823af0fbcb109fde34b15233c11cef8a42c992",
+    "frontend/src/lib/__fixtures__/reports.json": "6e9eac170c7ef855d789a446dad41b4704ee0ff64dfc5c1355cb4a039a72392c",
+    "frontend/src/lib/__fixtures__/samples_by_level.json": "186fe9cccc0871ea74223f7d35946dd87904f9fb32c9b5fb9e1092908ad5841a",
+    "models/text_baseline.joblib": "cf8bac33cc68c709d884aef59242dbd2c9460b9a1534c93774741ce2b96304ea",
+    "models/url_head.joblib": "a8f6d9ccf7db2a23cc4b89c66733351d0672c4d526ce59af039a5e4c4fd1ae76",
+    "models/finetune/muril_len128_20261021T135255Z/shield_meta.json": "b3fc51aeabda9d76c03894d4c866a2215b503de0c97e1073a1b3e4c15d02586a",
+    "models/finetune/muril_len128_20261021T135255Z/model/model.safetensors": "fc3bdaf17cbb11483daa33745d1a01b766aed1c7a5ddc3f81b54f321201c8cf9",
+    "models/finetune/muril_len128_20261106T224613Z/shield_meta.json": "48690956f7a9df88a30617eaf7344a40a0690147468164680b721a5fdacd51f1",
+    "data/kaggle_upload/relabel_v1/messages.csv": "d013e93cfc8058c36cf4e6617aa2e1a77b2dadd95c2b4e56b5275426711b5f07",
+    "data/kaggle_upload/relabel_v1/split_map.csv": "8263df1c304de7154290f57f648387ddc396cab303630753aa40200619bd4e6c",
+    "data/kaggle_upload/relabel_v1/build_meta.json": "5c10bc7d911c6fbef485ce98bf6d2eaf6c05a8e3254888bec98b9f128e0e88e5"
+  },
+  "evidence_files_sha256": {
+    "10_extract_inspect.py": {
+      "bytes": 5904,
+      "sha256": "d1b1a31ba1665d31ed4b641edc18b037c12bf70febc25cbf0340ea5a1e291615"
+    },
+    "10_identity.json": {
+      "bytes": 17722,
+      "sha256": "139f9a81ee0c5ee483724bb6430441051ec1663d5f38f0b5ec5ab5ab165bbe72"
+    },
+    "20_data_provenance.py": {
+      "bytes": 11184,
+      "sha256": "a6e7bd1af2c6128c5d26efd646378ba5462f22a6755a8aa4c1e6f33693475eec"
+    },
+    "20_provenance.json": {
+      "bytes": 10719,
+      "sha256": "c4b7d64ab32f324bd87158f7b7b2cc81ae32ca805f568d8ca6616a5dd0bfb1bb"
+    },
+    "30_local_fp32_val_scores.csv": {
+      "bytes": 463722,
+      "sha256": "3c07caf3539277c76bdac0d048f3e50c948acc0a8fcf7fa80d8404aa2951619d"
+    },
+    "30_rescore.json": {
+      "bytes": 5241,
+      "sha256": "559bccf5da849947f862bcf2b808b7ff81b5d4ffbda23314f2ec2b4e981513fd"
+    },
+    "30_rescore.log": {
+      "bytes": 2728,
+      "sha256": "7616bc48fcbb67a878ef20b5e3a0785eafd77ae8361096c1cd6538189848bb98"
+    },
+    "30_rescore_and_contract.py": {
+      "bytes": 10750,
+      "sha256": "798abf2f4d1218140a475f79607caf56b618ed803b84d6bbd2e9e4c7e493cc52"
+    },
+    "40_calibration.json": {
+      "bytes": 58487,
+      "sha256": "bf6192e52fd47435a139858cef2f56bee3f5ae802f57272e677b353b55f9867a"
+    },
+    "40_calibration.log": {
+      "bytes": 4667,
+      "sha256": "149b0351e4f4fe9d77799783ab38701d2dcee12b113424fcd29982be822a6889"
+    },
+    "40_calibration_thresholds.py": {
+      "bytes": 22755,
+      "sha256": "af2deb502be81dfa0c066f750760c7420df955c8e05d3ca25d9d8c914a3a8b65"
+    },
+    "45_compare_reference.json": {
+      "bytes": 4323,
+      "sha256": "6e56767c711ab8e3e979c3753490c60e935e0ada0a9535fb585bae3bba5081aa"
+    },
+    "45_compare_reference.log": {
+      "bytes": 3506,
+      "sha256": "5737b1a94de7a00bf03477e3c206413d82207b708290cc2b6d9a44ea61cfa024"
+    },
+    "45_compare_reference.py": {
+      "bytes": 6486,
+      "sha256": "2ffdcbf5ab70b4641f1b98706511d8393dda12c3723af72a233888df155deade"
+    },
+    "50_app_contract.json": {
+      "bytes": 3016,
+      "sha256": "055ff65e7574679e4364cd2d5730b181d8352bc9f605ca782c0ae90fb023f2d5"
+    },
+    "50_app_contract.log": {
+      "bytes": 2895,
+      "sha256": "e0629ff4e95d090373f0dbfa6c3ad35c3c15aa0b446816962a85a3134054afb8"
+    },
+    "50_app_contract_dry_run.py": {
+      "bytes": 11015,
+      "sha256": "e8f309545b96bb5922964cc035803dec9778fb1760f86c1479902eed3d6b2352"
+    },
+    "52_device_and_latency.json": {
+      "bytes": 1404,
+      "sha256": "c6820c37e043b8586e536d26213cd85ac014bda2b898dee9c0acbc105423e58b"
+    },
+    "52_device_and_latency.log": {
+      "bytes": 1896,
+      "sha256": "4986ad10992c769ea467faed6c243c1c93c5c5b1d391744a73785c1b14875aa1"
+    },
+    "52_device_and_latency.py": {
+      "bytes": 4958,
+      "sha256": "3ba10d34a756f52b0be99d6c0f58338d086bf85587ec57c22d2506980b0d79ac"
+    },
+    "55_invented_vs_shipped.json": {
+      "bytes": 586,
+      "sha256": "441594d1f27b44c38b756e0709fecd59c5d1eee7224f88cdc872c81f4dfd0fd7"
+    },
+    "55_invented_vs_shipped.py": {
+      "bytes": 3299,
+      "sha256": "1198809bb3575e48429cb54b2ea43251b9c6f50896138c1130d9780aa7613b6b"
+    },
+    "60_lock_impact.json": {
+      "bytes": 12951,
+      "sha256": "8e9662dc7a9977678e0f851183d7f7033c21b7a1f2d4a704f4057868dc1c7fe0"
+    },
+    "60_lock_impact.log": {
+      "bytes": 3502,
+      "sha256": "ea8b8b1ffa1bec031ac757715fafcd9dbcacbff20b416688ab3a6e2b16b53e50"
+    },
+    "60_lock_impact.py": {
+      "bytes": 7244,
+      "sha256": "9b900f97a8074e72056ca1ad5f8a3ded002261de3940c099b84f7bb03fa72a3d"
+    },
+    "61_chip_lock_impact_api.json": {
+      "bytes": 8935,
+      "sha256": "7111bf2f496e3bd25bb4854a013840106765d9b0eee1a9a77b57a69dc39d98f3"
+    },
+    "61_chip_lock_impact_api.log": {
+      "bytes": 3093,
+      "sha256": "3555d9f229426b0ad168839b0bf0e7aa11caafb5ce893872f7119cae9b50379a"
+    },
+    "61_chip_lock_impact_api.py": {
+      "bytes": 5016,
+      "sha256": "f4312d0b504030445d894790a8f195f268a75e2c1f6568ad47f24078e2b84282"
+    },
+    "70_safe_test_runner.py": {
+      "bytes": 2899,
+      "sha256": "268c0128fec5e7235db382f1fc286bdcd9f61f85e460b8bdd2826bed26b836f4"
+    },
+    "70_tests_baseline.log": {
+      "bytes": 182,
+      "sha256": "a3614ff0dd955995ced197ec6e651f3481a1f837e493212b06e2dff63e65e588"
+    },
+    "70_tests_default.log": {
+      "bytes": 189,
+      "sha256": "ce77cc22a32046f7ba96bcb56af0be36f45a233cd352b566fbdd0c21e9461ce8"
+    },
+    "80_runA_fingerprint_drift.json": {
+      "bytes": 4627,
+      "sha256": "9c5b92eceb2838b508c9c07f118632759b6b2cc38decb0d58b5a8768ed2e2e94"
+    },
+    "80_runA_fingerprint_drift.py": {
+      "bytes": 3665,
+      "sha256": "8f8ece24e12db1d572d32cb2edf068930f793f5d0db9dd39c314c79d8b6d1780"
+    },
+    "90_build_manifest.py": {
+      "bytes": 16413,
+      "sha256": "0130534dcdc256a5ff909e04c3292ecef2e209b3377fc5ef8d4876a8c14b7d27"
+    },
+    "INTEGRATION_PROPOSAL.md": {
+      "bytes": 20219,
+      "sha256": "21fa8186b8ef6d69e5e720875db5fe3889b6c0dbd6c945d2b6291e071244ffc8"
+    },
+    "POOL_GATE_PROTOCOL.md": {
+      "bytes": 19156,
+      "sha256": "e29049f08ff1837c1363502c00a9543331201a5d652b13e8f1d7ccdd7caf8d3a"
+    },
+    "README.md": {
+      "bytes": 6166,
+      "sha256": "b1b8398d6305b463729e969e34536ce15b9329e3c4237d9e8a41fe62745c6025"
+    },
+    "REPORT.md": {
+      "bytes": 22589,
+      "sha256": "5a0f01cec1439268876064ec56fab7861c7347d96a02e53e9fddb2cb255b9a25"
+    },
+    "analyse_validation.py": {
+      "bytes": 9339,
+      "sha256": "e34ef0811a0c3cc236f1c8f62f3a43afad4f9d186f624cff38f8e27047cbbaaf"
+    },
+    "inspect_candidate.py": {
+      "bytes": 2718,
+      "sha256": "6bf8987344e7fcd89a93d0fefffddf932567e935d86ddda504e0d5a87b5f8c42"
+    },
+    "inspection.json": {
+      "bytes": 10408,
+      "sha256": "0d0bfe5320f3890d870489d445ebe25f6716eb9fe1548e6ffefdefe971c604d1"
+    },
+    "inspection.log": {
+      "bytes": 10408,
+      "sha256": "0d0bfe5320f3890d870489d445ebe25f6716eb9fe1548e6ffefdefe971c604d1"
+    },
+    "proposed_calibration_block.json": {
+      "bytes": 1450,
+      "sha256": "c6397d1f23274361fb06c642edd66a1cbf8d665873deb9a034a3511365a94f9a"
+    },
+    "proposed_models_calibration_backup.json": {
+      "bytes": 1289,
+      "sha256": "957bac5f764a2ee8ba932891bf3cac2b7e28e89300222650401f9d058b8b0382"
+    },
+    "validation_development.json": {
+      "bytes": 21496,
+      "sha256": "ff9772ef6efbd35e768ed1e4cb1e021c8687494e84ca146cf4710a95b0691b5f"
+    },
+    "validation_run.log": {
+      "bytes": 8864,
+      "sha256": "09d11c89baae3bab3cd9a24d9d31cbf80d10ec7a89b7dcc433a5497c9a43e945"
+    }
+  },
+  "limitations": [
+    "single seed",
+    "validation is development data and the winner may be best-of-several",
+    "public test split unopened for this model",
+    "no Hindi, Kannada or Hinglish-scam validation rows",
+    "phone-SMS behaviour unmeasured",
+    "Colab and local library versions differ",
+    "notebook untracked and git_commit unknown",
+    "LOSO, adversarial robustness and memory not measured",
+    "relabel policy possibly pool-aware by chronology; six pool-neighbour training rows",
+    "calibrate_text_head.py cannot run for RoBERTa unchanged"
+  ]
+}

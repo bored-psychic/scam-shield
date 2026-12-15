@@ -1,0 +1,106 @@
+{
+  "status_code": 20000,
+  "tasks": [
+    {
+      "status_code": 20000,
+      "result": [
+        {
+          "items": [
+            {
+              "type": "organic",
+              "title": "Thesouledstore Reviews | Read Customer Service Reviews of thesouledstore.com",
+              "website_name": "Trustpilot",
+              "breadcrumb": "https://www.trustpilot.com › review › thesouledstore.com",
+              "rating": null,
+              "links": null,
+              "url": null,
+              "domain": null
+            },
+            {
+              "type": "organic",
+              "title": "The souled store review or your experience : r/IndianFashionAddicts",
+              "website_name": "Reddit · r/IndianFashionAddicts",
+              "breadcrumb": "https://www.reddit.com › IndianFashionAddicts",
+              "rating": null,
+              "links": [
+                {
+                  "title": "Souled store is not worth it I would say.. : r/IndianFashionAddicts - Reddit"
+                }
+              ],
+              "url": null,
+              "domain": null
+            },
+            {
+              "type": "organic",
+              "title": "How good is souled store? - Quora",
+              "website_name": "Quora",
+              "breadcrumb": "https://www.quora.com",
+              "rating": null,
+              "links": null,
+              "url": null,
+              "domain": null
+            },
+            {
+              "type": "organic",
+              "title": "Quality of “The Souled store” clothes? : r/kolhapur",
+              "website_name": "Reddit",
+              "breadcrumb": "https://www.reddit.com › kolhapur › comments › qualit...",
+              "rating": null,
+              "links": null,
+              "url": null,
+              "domain": null
+            },
+            {
+              "type": "organic",
+              "title": "Souled Store Oversized Tshirt Reviews",
+              "website_name": "Facebook",
+              "breadcrumb": "https://www.facebook.com › fb-answers › souled-store-...",
+              "rating": null,
+              "links": null,
+              "url": null,
+              "domain": null
+            },
+            {
+              "type": "organic",
+              "title": "thesouledstore.com Reviews | scam, legit or safe check",
+              "website_name": "ScamAdviser",
+              "breadcrumb": "https://www.scamadviser.com › check-website › thesoul...",
+              "rating": {
+                "value": 5,
+                "votes_count": 1,
+                "rating_max": 5
+              },
+              "links": null,
+              "url": null,
+              "domain": null
+            },
+            {
+              "type": "people_also_ask",
+              "title": null,
+              "website_name": null,
+              "breadcrumb": null,
+              "rating": null,
+              "links": null,
+              "items": [
+                {
+                  "type": "people_also_ask_element",
+                  "title": "Is The Souled Store Indian?"
+                },
+                {
+                  "type": "people_also_ask_element",
+                  "title": "Is Apparel a legit website?"
+                },
+                {
+                  "type": "people_also_ask_element",
+                  "title": "Is Souled Store overpriced on Reddit?"
+                }
+              ],
+              "url": null,
+              "domain": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

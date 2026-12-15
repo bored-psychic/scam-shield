@@ -1,0 +1,235 @@
+{
+ "label": "validation (development)",
+ "language_by_label_by_split": {
+  "test": {
+   "english": {
+    "0": 3808,
+    "1": 1187
+   },
+   "hindi": {
+    "0": 86,
+    "1": 119
+   },
+   "hinglish": {
+    "0": 187,
+    "1": 119
+   },
+   "kannada": {
+    "0": 86,
+    "1": 119
+   }
+  },
+  "train": {
+   "english": {
+    "0": 27882,
+    "1": 8587
+   },
+   "hindi": {
+    "0": 586,
+    "1": 184
+   },
+   "hinglish": {
+    "0": 852,
+    "1": 112
+   },
+   "kannada": {
+    "0": 570,
+    "1": 180
+   }
+  },
+  "val": {
+   "english": {
+    "0": 4104,
+    "1": 1061
+   },
+   "hinglish": {
+    "0": 102
+   }
+  }
+ },
+ "english": {
+  "rows": 5165,
+  "scam": 1061,
+  "clusters": 2882,
+  "roberta_at_0.5": {
+   "F1": 0.9582,
+   "FN": 52,
+   "FP": 36,
+   "AUROC": 0.9965
+  },
+  "muril_reference_at_0.5": {
+   "F1": 0.9378,
+   "FN": 81,
+   "FP": 49,
+   "AUROC": 0.9938
+  },
+  "delta_F1_roberta_minus_muril": {
+   "point": 0.0204,
+   "95ci": [
+    0.0075,
+    0.0338
+   ]
+  },
+  "delta_AUROC_roberta_minus_muril": {
+   "point": 0.0027,
+   "95ci": [
+    0.0007,
+    0.0052
+   ],
+   "valid_draws": 2000
+  },
+  "delta_FN": {
+   "mean": -28.9,
+   "95ci": [
+    -51.0,
+    -10.0
+   ]
+  },
+  "delta_FP": {
+   "mean": -12.8,
+   "95ci": [
+    -34.0,
+    7.0
+   ]
+  }
+ },
+ "english_non_job": {
+  "rows": 3123,
+  "scam": 1005,
+  "clusters": 2441,
+  "roberta_at_0.5": {
+   "F1": 0.973,
+   "FN": 31,
+   "FP": 23,
+   "AUROC": 0.9986
+  },
+  "muril_reference_at_0.5": {
+   "F1": 0.9598,
+   "FN": 50,
+   "FP": 30,
+   "AUROC": 0.997
+  },
+  "delta_F1_roberta_minus_muril": {
+   "point": 0.0132,
+   "95ci": [
+    0.0035,
+    0.025
+   ]
+  },
+  "delta_AUROC_roberta_minus_muril": {
+   "point": 0.0015,
+   "95ci": [
+    0.0005,
+    0.0029
+   ],
+   "valid_draws": 2000
+  },
+  "delta_FN": {
+   "mean": -19.2,
+   "95ci": [
+    -40.0,
+    -2.0
+   ]
+  },
+  "delta_FP": {
+   "mean": -6.9,
+   "95ci": [
+    -20.0,
+    5.0
+   ]
+  }
+ },
+ "job_posts": {
+  "rows": 2042,
+  "scam": 56,
+  "clusters": 441,
+  "roberta_at_0.5": {
+   "F1": 0.6731,
+   "FN": 21,
+   "FP": 13,
+   "AUROC": 0.9499
+  },
+  "muril_reference_at_0.5": {
+   "F1": 0.5,
+   "FN": 31,
+   "FP": 19,
+   "AUROC": 0.9202
+  },
+  "delta_F1_roberta_minus_muril": {
+   "point": 0.1731,
+   "95ci": [
+    0.0523,
+    0.3294
+   ]
+  },
+  "delta_AUROC_roberta_minus_muril": {
+   "point": 0.0297,
+   "95ci": [
+    -0.0124,
+    0.0859
+   ],
+   "valid_draws": 2000
+  },
+  "delta_FN": {
+   "mean": -9.9,
+   "95ci": [
+    -17.0,
+    -4.0
+   ]
+  },
+  "delta_FP": {
+   "mean": -6.0,
+   "95ci": [
+    -24.0,
+    8.0
+   ]
+  }
+ },
+ "sms_sources": {
+  "rows": 731,
+  "scam": 55,
+  "clusters": 689,
+  "roberta_at_0.5": {
+   "F1": 0.7966,
+   "FN": 8,
+   "FP": 16,
+   "AUROC": 0.9839
+  },
+  "muril_reference_at_0.5": {
+   "F1": 0.8067,
+   "FN": 7,
+   "FP": 16,
+   "AUROC": 0.99
+  },
+  "delta_F1_roberta_minus_muril": {
+   "point": -0.0101,
+   "95ci": [
+    -0.0852,
+    0.056
+   ]
+  },
+  "delta_AUROC_roberta_minus_muril": {
+   "point": -0.0062,
+   "95ci": [
+    -0.02,
+    0.0028
+   ],
+   "valid_draws": 2000
+  },
+  "delta_FN": {
+   "mean": 1.0,
+   "95ci": [
+    0.0,
+    3.0
+   ]
+  },
+  "delta_FP": {
+   "mean": 0.2,
+   "95ci": [
+    -9.0,
+    10.0
+   ]
+  }
+ }
+}
+non-English by source|language, train: {"cmu_hinglish_dog|hinglish": {"0": 384}, "hinglish_conversations|hinglish": {"0": 391}, "synth_india|hindi": {"0": 77, "1": 112}, "synth_india|hinglish": {"0": 77, "1": 112}, "synth_india|kannada": {"0": 77, "1": 112}, "translated_indic|hindi": {"0": 509, "1": 72}, "translated_indic|kannada": {"0": 493, "1": 68}}

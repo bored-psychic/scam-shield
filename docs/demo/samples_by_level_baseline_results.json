@@ -1,0 +1,276 @@
+{
+  "candidate_sha256": "d842f930a8b72efdcfdcbcb5ffc292102847c87d888d6e08133ff674a6b32540",
+  "head": "baseline",
+  "slots": [
+    {
+      "id": "message_no_warning_signs",
+      "results": [
+        {
+          "level": "no_warning_signs",
+          "score": 0.084,
+          "risk_score": 6
+        },
+        {
+          "level": "no_warning_signs",
+          "score": 0.046,
+          "risk_score": 3
+        }
+      ]
+    },
+    {
+      "id": "message_suspicious",
+      "results": [
+        {
+          "level": "likely_scam",
+          "score": 0.855,
+          "risk_score": 87
+        },
+        {
+          "level": "likely_scam",
+          "score": 0.767,
+          "risk_score": 80
+        }
+      ]
+    },
+    {
+      "id": "message_likely_scam",
+      "results": [
+        {
+          "level": "likely_scam",
+          "score": 0.976,
+          "risk_score": 98
+        },
+        {
+          "level": "likely_scam",
+          "score": 0.987,
+          "risk_score": 99
+        }
+      ]
+    },
+    {
+      "id": "message_cant_judge",
+      "results": [
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        }
+      ]
+    },
+    {
+      "id": "message_likely_scam_extra",
+      "results": [
+        {
+          "level": "likely_scam",
+          "score": 0.977,
+          "risk_score": 98
+        },
+        {
+          "level": "likely_scam",
+          "score": 0.847,
+          "risk_score": 87
+        }
+      ]
+    },
+    {
+      "id": "link_no_warning_signs",
+      "results": [
+        {
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": 0
+        },
+        {
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": 0
+        }
+      ]
+    },
+    {
+      "id": "link_suspicious",
+      "results": [
+        {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70
+        },
+        {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70
+        }
+      ]
+    },
+    {
+      "id": "link_likely_scam",
+      "results": [
+        {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        },
+        {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70
+        }
+      ]
+    },
+    {
+      "id": "link_cant_judge",
+      "results": [
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        }
+      ]
+    },
+    {
+      "id": "payment_no_warning_signs",
+      "results": [
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        }
+      ]
+    },
+    {
+      "id": "payment_suspicious",
+      "results": [
+        {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        },
+        {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        }
+      ]
+    },
+    {
+      "id": "payment_likely_scam",
+      "results": [
+        {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        },
+        {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": 70
+        }
+      ]
+    },
+    {
+      "id": "payment_cant_judge",
+      "results": [
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        }
+      ]
+    },
+    {
+      "id": "payment_suspicious_extra",
+      "results": [
+        {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        },
+        {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": 30
+        }
+      ]
+    },
+    {
+      "id": "app_no_warning_signs",
+      "results": [
+        {
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": null
+        },
+        {
+          "level": "no_warning_signs",
+          "score": null,
+          "risk_score": null
+        }
+      ]
+    },
+    {
+      "id": "app_suspicious",
+      "results": [
+        {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": null
+        },
+        {
+          "level": "suspicious",
+          "score": null,
+          "risk_score": null
+        }
+      ]
+    },
+    {
+      "id": "app_likely_scam",
+      "results": [
+        {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": null
+        },
+        {
+          "level": "likely_scam",
+          "score": null,
+          "risk_score": null
+        }
+      ]
+    },
+    {
+      "id": "app_cant_judge",
+      "results": [
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        },
+        {
+          "level": "cant_judge",
+          "score": null,
+          "risk_score": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,432 @@
+{
+  "label": "training-package provenance (counts only)",
+  "package_file_sha256": {
+    "build_meta.json": "5c10bc7d911c6fbef485ce98bf6d2eaf6c05a8e3254888bec98b9f128e0e88e5",
+    "messages.csv": "d013e93cfc8058c36cf4e6617aa2e1a77b2dadd95c2b4e56b5275426711b5f07",
+    "messages_adv_test.csv": "d254d17ff0a76f43832e4c5597fedd679636cafdbb1696d57ea2edd1b5476eb0",
+    "messages_aug.csv": "7ad90d06e7afeab76a5d446626bef93fa0f5f4cb0bd6748b5f35a9da1dc248b6",
+    "split_map.csv": "8263df1c304de7154290f57f648387ddc396cab303630753aa40200619bd4e6c"
+  },
+  "build_meta_claims": {
+    "mask_version": "v2",
+    "pool_rows": 0,
+    "rows": 49931,
+    "real_group_column": false,
+    "direct_changes": 979,
+    "split_map_rows": 49931,
+    "main_split_counts": {
+      "test": 5711,
+      "train": 38953,
+      "val": 5267
+    },
+    "output_label_counts": {
+      "messages.csv": {
+        "0": 38263,
+        "1": 11668
+      },
+      "messages_adv_test.csv": {
+        "0": 141,
+        "1": 1721
+      },
+      "messages_aug.csv": {
+        "0": 2402,
+        "1": 17620
+      }
+    }
+  },
+  "build_meta_phone_derived_rows": {
+    "messages.csv": 0,
+    "messages_adv_test.csv": 0,
+    "messages_aug.csv": 0
+  },
+  "package_zip": {
+    "bytes": 41901608,
+    "sha256": "d472070fefd434b869ee220ebd294564382d2a7a2f46c04f3e247037e0069529",
+    "members": [
+      {
+        "name": "messages.csv",
+        "bytes": 107954393,
+        "sha256": "d013e93cfc8058c36cf4e6617aa2e1a77b2dadd95c2b4e56b5275426711b5f07"
+      },
+      {
+        "name": "split_map.csv",
+        "bytes": 1931080,
+        "sha256": "8263df1c304de7154290f57f648387ddc396cab303630753aa40200619bd4e6c"
+      },
+      {
+        "name": "build_meta.json",
+        "bytes": 6660,
+        "sha256": "5c10bc7d911c6fbef485ce98bf6d2eaf6c05a8e3254888bec98b9f128e0e88e5"
+      },
+      {
+        "name": "messages_aug.csv",
+        "bytes": 9925157,
+        "sha256": "7ad90d06e7afeab76a5d446626bef93fa0f5f4cb0bd6748b5f35a9da1dc248b6"
+      },
+      {
+        "name": "messages_adv_test.csv",
+        "bytes": 737052,
+        "sha256": "d254d17ff0a76f43832e4c5597fedd679636cafdbb1696d57ea2edd1b5476eb0"
+      }
+    ]
+  },
+  "zip_members_equal_disk_files": {
+    "messages.csv": true,
+    "split_map.csv": true,
+    "build_meta.json": true
+  },
+  "colab_recorded_data_sha256_equal_package": {
+    "messages.csv": true,
+    "build_meta.json": true
+  },
+  "colab_recorded_split_map_sha256_equal": true,
+  "columns": [
+    "text",
+    "label",
+    "category",
+    "subcategory",
+    "channel",
+    "language",
+    "source",
+    "is_synthetic",
+    "template_id",
+    "template_family",
+    "company_key",
+    "provenance",
+    "note",
+    "translation_of",
+    "script",
+    "text_hash",
+    "dup_sources",
+    "cluster_id",
+    "split",
+    "label_orig",
+    "label_v2"
+  ],
+  "has_real_group_column": false,
+  "split_map_join": {
+    "rows": 49931,
+    "missing": 0,
+    "split_mismatch": 0
+  },
+  "rows_by_split": {
+    "train": 38953,
+    "test": 5711,
+    "val": 5267
+  },
+  "label_by_split": {
+    "test": {
+      "0": 4167,
+      "1": 1544
+    },
+    "train": {
+      "0": 29890,
+      "1": 9063
+    },
+    "val": {
+      "0": 4206,
+      "1": 1061
+    }
+  },
+  "rows_by_source": {
+    "phishing_email": 17499,
+    "fake_job_postings": 15966,
+    "uci_sms_spam": 5141,
+    "india_fraud_final": 3200,
+    "scam_ham_india": 2240,
+    "scam_dialogue": 1598,
+    "synth_india": 1577,
+    "translated_indic": 1142,
+    "ealvaradob_phishing": 573,
+    "hinglish_conversations": 500,
+    "cmu_hinglish_dog": 478,
+    "web_scams": 17
+  },
+  "rows_by_source_split": {
+    "cmu_hinglish_dog": {
+      "train": 384,
+      "test": 47,
+      "val": 47
+    },
+    "ealvaradob_phishing": {
+      "train": 457,
+      "val": 67,
+      "test": 49
+    },
+    "fake_job_postings": {
+      "train": 12076,
+      "val": 2042,
+      "test": 1848
+    },
+    "hinglish_conversations": {
+      "train": 391,
+      "val": 55,
+      "test": 54
+    },
+    "india_fraud_final": {
+      "train": 2540,
+      "val": 350,
+      "test": 310
+    },
+    "phishing_email": {
+      "train": 14008,
+      "val": 1811,
+      "test": 1680
+    },
+    "scam_dialogue": {
+      "train": 1262,
+      "test": 172,
+      "val": 164
+    },
+    "scam_ham_india": {
+      "train": 1812,
+      "val": 223,
+      "test": 205
+    },
+    "synth_india": {
+      "test": 821,
+      "train": 756
+    },
+    "translated_indic": {
+      "train": 1142
+    },
+    "uci_sms_spam": {
+      "train": 4109,
+      "test": 524,
+      "val": 508
+    },
+    "web_scams": {
+      "train": 16,
+      "test": 1
+    }
+  },
+  "scam_by_source_split": {
+    "cmu_hinglish_dog": {},
+    "ealvaradob_phishing": {
+      "train": 326,
+      "val": 48,
+      "test": 31
+    },
+    "fake_job_postings": {
+      "train": 560,
+      "test": 98,
+      "val": 56
+    },
+    "hinglish_conversations": {},
+    "india_fraud_final": {
+      "train": 1292,
+      "val": 155,
+      "test": 153
+    },
+    "phishing_email": {
+      "train": 5189,
+      "test": 677,
+      "val": 657
+    },
+    "scam_dialogue": {
+      "train": 637,
+      "val": 90,
+      "test": 72
+    },
+    "scam_ham_india": {
+      "train": 156,
+      "val": 16,
+      "test": 10
+    },
+    "synth_india": {
+      "test": 477,
+      "train": 448
+    },
+    "translated_indic": {
+      "train": 140
+    },
+    "uci_sms_spam": {
+      "train": 299,
+      "val": 39,
+      "test": 25
+    },
+    "web_scams": {
+      "train": 16,
+      "test": 1
+    }
+  },
+  "rows_by_language_split": {
+    "test": {
+      "english": 4995,
+      "hinglish": 306,
+      "hindi": 205,
+      "kannada": 205
+    },
+    "train": {
+      "english": 36469,
+      "hinglish": 964,
+      "hindi": 770,
+      "kannada": 750
+    },
+    "val": {
+      "english": 5165,
+      "hinglish": 102
+    }
+  },
+  "is_synthetic": {
+    "False": 42377,
+    "True": 7554
+  },
+  "provenance_column": {
+    "<blank>": 48769,
+    "unknown": 1142,
+    "illustrative": 13,
+    "real_circulating": 5,
+    "generic_script": 2
+  },
+  "channel": {
+    "email": 18207,
+    "job_post": 15966,
+    "sms": 10408,
+    "call": 2001,
+    "chat": 978,
+    "whatsapp": 968,
+    "email_or_sms": 573,
+    "app": 366,
+    "telegram": 275,
+    "other": 189
+  },
+  "label_changes": {
+    "total": 981,
+    "by_split": {
+      "train": 811,
+      "val": 91,
+      "test": 79
+    },
+    "by_source_split": {
+      "scam_ham_india": {
+        "train": 589,
+        "test": 64,
+        "val": 60
+      },
+      "translated_indic": {
+        "train": 2
+      },
+      "uci_sms_spam": {
+        "train": 220,
+        "val": 31,
+        "test": 15
+      }
+    },
+    "direction": {
+      "1_to_0": 981,
+      "0_to_1": 0
+    },
+    "val_label_changes_by_source": {
+      "scam_ham_india": 60,
+      "uci_sms_spam": 31
+    },
+    "val_scam_original": 1152,
+    "val_scam_corrected": 1061,
+    "train_scam_original": 9874,
+    "train_scam_corrected": 9063
+  },
+  "phone_visibility": {
+    "dup_source_origin_tokens": [
+      "cmu_hinglish_dog",
+      "ealvaradob_phishing",
+      "ealvaradob_phishing,phishing_email",
+      "ealvaradob_phishing,uci_sms_spam",
+      "fake_job_postings",
+      "hinglish_conversations",
+      "india_fraud_final",
+      "india_fraud_final,web_scams",
+      "phishing_email",
+      "scam_dialogue",
+      "scam_ham_india",
+      "synth_india",
+      "translated_indic",
+      "uci_sms_spam",
+      "web_scams"
+    ],
+    "any_origin_or_source_matches_phone_pool_family": false,
+    "rows_with_phone_pool_keyword_in_metadata_columns": 0,
+    "source_values": [
+      "cmu_hinglish_dog",
+      "ealvaradob_phishing",
+      "fake_job_postings",
+      "hinglish_conversations",
+      "india_fraud_final",
+      "phishing_email",
+      "scam_dialogue",
+      "scam_ham_india",
+      "synth_india",
+      "translated_indic",
+      "uci_sms_spam",
+      "web_scams"
+    ],
+    "build_meta_pool_rows": 0
+  },
+  "trainer_source_pin": {
+    "realguard.py": {
+      "cell": 3,
+      "notebook_body_sha256": "de7c9a7a550a19c44d5b16c27269b1d7cad6080154f361ae5fb469d98ff557ed",
+      "repo_sha256": "f9ae2e9a5ca814fb7f49cda712020123e5703805c1dd4d2654005e6a02d98749",
+      "git_3bd7004a_sha256": "f9ae2e9a5ca814fb7f49cda712020123e5703805c1dd4d2654005e6a02d98749",
+      "equal_repo_ignoring_trailing_newlines": true,
+      "equal_git_3bd7004a_ignoring_trailing_newlines": true,
+      "trailing_newlines": {
+        "notebook": 0,
+        "repo": 1
+      }
+    },
+    "pii.py": {
+      "cell": 4,
+      "notebook_body_sha256": "58b5de43574d33973ed47d743ec827f0082fbce565ae737a28e31f028f91cec6",
+      "repo_sha256": "e5898bdada2fef88bea78ad1db83012a03fb78dacecee36566e87455cf6aff57",
+      "git_3bd7004a_sha256": "e5898bdada2fef88bea78ad1db83012a03fb78dacecee36566e87455cf6aff57",
+      "equal_repo_ignoring_trailing_newlines": true,
+      "equal_git_3bd7004a_ignoring_trailing_newlines": true,
+      "trailing_newlines": {
+        "notebook": 0,
+        "repo": 1
+      }
+    },
+    "url_features.py": {
+      "cell": 5,
+      "notebook_body_sha256": "f909151aa1ef6c48894864d2553bd867e4b6945f386ab43f12f6228f11ed09f4",
+      "repo_sha256": "be7ca72632d0c274b3170529eb19ad5f072ced2c6cb80d76ee0d5e23de64ab60",
+      "git_3bd7004a_sha256": "be7ca72632d0c274b3170529eb19ad5f072ced2c6cb80d76ee0d5e23de64ab60",
+      "equal_repo_ignoring_trailing_newlines": true,
+      "equal_git_3bd7004a_ignoring_trailing_newlines": true,
+      "trailing_newlines": {
+        "notebook": 0,
+        "repo": 1
+      }
+    },
+    "textprep.py": {
+      "cell": 6,
+      "notebook_body_sha256": "731469dfe6453504d56f8df3716357bdfbcf647fbe5c5d3ea16fd0a5f4d67f71",
+      "repo_sha256": "5a487418178faef89a02e2d84fbeeab23a40027e0e40fc0cad5700584ce76e9d",
+      "git_3bd7004a_sha256": "5a487418178faef89a02e2d84fbeeab23a40027e0e40fc0cad5700584ce76e9d",
+      "equal_repo_ignoring_trailing_newlines": true,
+      "equal_git_3bd7004a_ignoring_trailing_newlines": true,
+      "trailing_newlines": {
+        "notebook": 0,
+        "repo": 1
+      }
+    },
+    "finetune.py": {
+      "cell": 7,
+      "notebook_body_sha256": "d33478d13f4a1180e394a1e8160a339456f91f0fedac9276772c8b9eb6e17d58",
+      "repo_sha256": "ef57651e7f495cbc7d69c28eff81de752aa4535858ba61cdf91b465455cd4e5c",
+      "git_3bd7004a_sha256": "ef57651e7f495cbc7d69c28eff81de752aa4535858ba61cdf91b465455cd4e5c",
+      "equal_repo_ignoring_trailing_newlines": true,
+      "equal_git_3bd7004a_ignoring_trailing_newlines": true,
+      "trailing_newlines": {
+        "notebook": 0,
+        "repo": 1
+      }
+    }
+  },
+  "notebook": {
+    "path": "notebooks/colab_roberta_base_len128_batch64.ipynb",
+    "sha256": "2a7010f14802ec127673464536013820e95736184aeab3bb2433bd98b2a252c0",
+    "tracked_by_git": false
+  }
+}

@@ -1,0 +1,35 @@
+{
+ "tranco": {
+  "file": "tranco_top1m.csv",
+  "url": "frozen golden snapshot",
+  "licence": "test fixture: 26 rank facts from the Tranco list (non-commercial; cite Le Pochat et al., NDSS 2019)",
+  "downloaded_utc": "2026-11-15T22:46:02+00:00",
+  "sha256": "45bbcadc5328acf2e84441ad006c882578dda6cfb21dc875fee06a3f70681f52",
+  "rows": 26
+ },
+ "openphish": {
+  "file": "openphish.txt",
+  "url": "frozen golden snapshot",
+  "licence": "test fixture (empty)",
+  "downloaded_utc": "2026-11-15T22:46:02+00:00",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rows": 0
+ },
+ "urlhaus": {
+  "file": "urlhaus_recent.csv",
+  "url": "frozen golden snapshot",
+  "licence": "test fixture (empty)",
+  "downloaded_utc": "2026-11-15T22:46:02+00:00",
+  "sha256": "11feeb7facb636bc01b616e6cb88991f1beb7e1541aa1fb32811aff3b870474f",
+  "rows": 0
+ },
+ "rdap_bootstrap": {
+  "file": "rdap_dns.json",
+  "url": "frozen golden snapshot",
+  "licence": "test fixture (empty)",
+  "downloaded_utc": "2026-11-15T22:46:02+00:00",
+  "sha256": "ff9e8b662fc1b33c838f6c3a7ddee63301d7d2857ca45015e3e1c4e3b8f73375",
+  "rows": 0
+ },
+ "note": "Frozen snapshot for tests/golden/test_email_golden.py only. The golden run reads these lists only through Tranco ranks (54 registered domains looked up, 26 ranked); it makes no blocklist hit, top-10k label query, RDAP or ASN lookup (recorded on 2026-11-21 with the real lists). The ranks are the ones in the local Tranco list at capture (b5053091, before the 2026-11-20 23:01 UTC refresh), recovered from the recorded Report digests; unranked names are absent."
+}

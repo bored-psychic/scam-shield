@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "sbi",
+      "display": "SBI",
+      "aliases": [
+        "sbi",
+        "yono sbi",
+        "state bank of india"
+      ],
+      "owner_packages": [
+        "com.sbi.lotusintouch"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "hdfc",
+      "display": "HDFC Bank",
+      "aliases": [
+        "hdfc",
+        "hdfc bank"
+      ],
+      "owner_packages": [
+        "com.hdfcbank.android.now"
+      ],
+      "rbi_pairs": [
+        {
+          "package": "com.hdfcbank.android.now",
+          "label": "HDFC Bank Mobile Banking App"
+        }
+      ]
+    },
+    {
+      "id": "icici",
+      "display": "ICICI Bank",
+      "aliases": [
+        "icici",
+        "icici bank",
+        "imobile"
+      ],
+      "owner_packages": [
+        "com.csam.icici.bank.imobile"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "axis",
+      "display": "Axis Bank",
+      "aliases": [
+        "axis bank",
+        "axis mobile",
+        "axis bank neo"
+      ],
+      "owner_packages": [
+        "com.axis.mobile"
+      ],
+      "rbi_pairs": [
+        {
+          "package": "com.axiscorporatebankapp",
+          "label": "Axis Bank Neo for Corporate"
+        }
+      ]
+    },
+    {
+      "id": "kotak",
+      "display": "Kotak Bank",
+      "aliases": [
+        "kotak bank",
+        "kotak mahindra bank",
+        "kotak 811",
+        "kotak811"
+      ],
+      "owner_packages": [
+        "com.kotak811mobilebankingapp.instantsavingsupiscanandpayrecharge",
+        "com.kotak.bank.mobile",
+        "com.msf.kbank.mobile"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "pnb",
+      "display": "Punjab National Bank",
+      "aliases": [
+        "pnb one",
+        "pnb",
+        "punjab national bank"
+      ],
+      "owner_packages": [
+        "com.Version1",
+        "com.pnbcorp.fn"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "baroda",
+      "display": "Bank of Baroda",
+      "aliases": [
+        "bank of baroda",
+        "bob world"
+      ],
+      "owner_packages": [
+        "com.bankofbaroda.mconnect"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "canara",
+      "display": "Canara Bank",
+      "aliases": [
+        "canara bank",
+        "canara ai1"
+      ],
+      "owner_packages": [
+        "com.canarabank.mobility"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "union",
+      "display": "Union Bank of India",
+      "aliases": [
+        "union bank of india",
+        "union bank",
+        "union ease"
+      ],
+      "owner_packages": [
+        "com.infrasoft.uboi"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "idfc_first",
+      "display": "IDFC FIRST Bank",
+      "aliases": [
+        "idfc first bank",
+        "idfc first"
+      ],
+      "owner_packages": [
+        "com.idfcfirstbank.optimus"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "yes_bank",
+      "display": "YES BANK",
+      "aliases": [
+        "yes bank",
+        "iris by yes bank"
+      ],
+      "owner_packages": [
+        "in.irisbyyes.app"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "indusind",
+      "display": "IndusInd Bank",
+      "aliases": [
+        "indusind bank",
+        "indusind",
+        "indusmobile"
+      ],
+      "owner_packages": [
+        "com.indusind.indie"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "federal",
+      "display": "Federal Bank",
+      "aliases": [
+        "federal bank",
+        "fedmobile"
+      ],
+      "owner_packages": [
+        "com.fedmobile"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "ippb",
+      "display": "India Post Payments Bank",
+      "aliases": [
+        "ippb",
+        "india post payments bank"
+      ],
+      "owner_packages": [
+        "com.iexceed.appzillon.ippbMB",
+        "com.fss.indiapostpaymentbank_mpos"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "phonepe",
+      "display": "PhonePe",
+      "aliases": [
+        "phonepe"
+      ],
+      "owner_packages": [
+        "com.phonepe.app"
+      ],
+      "rbi_pairs": [
+        {
+          "package": "com.phonepe.app.business",
+          "label": "Digital Lending Pages of PhonePe Lending on PhonePe Business: Merchant App"
+        }
+      ]
+    },
+    {
+      "id": "google_pay",
+      "display": "Google Pay",
+      "aliases": [
+        "google pay",
+        "gpay"
+      ],
+      "owner_packages": [
+        "com.google.android.apps.nbu.paisa.user"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "paytm",
+      "display": "Paytm",
+      "aliases": [
+        "paytm"
+      ],
+      "owner_packages": [
+        "net.one97.paytm"
+      ],
+      "rbi_pairs": [
+        {
+          "package": "net.one97.paytm",
+          "label": "Paytm"
+        },
+        {
+          "package": "com.paytm.business",
+          "label": "Paytm"
+        }
+      ]
+    },
+    {
+      "id": "bhim",
+      "display": "BHIM",
+      "aliases": [
+        "bhim upi",
+        "bhim bharat s own payments app",
+        "bhim payments"
+      ],
+      "owner_packages": [
+        "in.org.npci.upiapp"
+      ],
+      "rbi_pairs": [
+        {
+          "package": "in.org.npci.upiapp",
+          "label": "BHIM"
+        }
+      ]
+    },
+    {
+      "id": "amazon_pay",
+      "display": "Amazon Pay",
+      "aliases": [
+        "amazon pay"
+      ],
+      "owner_packages": [
+        "in.amazon.mShop.android.shopping"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "cred",
+      "display": "CRED",
+      "aliases": [
+        "cred",
+        "cred pay"
+      ],
+      "owner_packages": [
+        "com.dreamplug.androidapp"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "navi",
+      "display": "Navi",
+      "aliases": [
+        "navi upi",
+        "navi payments",
+        "navi loan"
+      ],
+      "owner_packages": [
+        "com.naviapp"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "super_money",
+      "display": "super.money",
+      "aliases": [
+        "super money"
+      ],
+      "owner_packages": [
+        "money.super.payments"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "whatsapp_payments",
+      "display": "WhatsApp Payments",
+      "aliases": [
+        "whatsapp pay",
+        "whatsapp payments",
+        "whatsapp upi"
+      ],
+      "owner_packages": [
+        "com.whatsapp"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "mobikwik",
+      "display": "MobiKwik",
+      "aliases": [
+        "mobikwik"
+      ],
+      "owner_packages": [
+        "com.mobikwik_new"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "freecharge",
+      "display": "Freecharge",
+      "aliases": [
+        "freecharge"
+      ],
+      "owner_packages": [
+        "com.freecharge.android"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "airtel_payments",
+      "display": "Airtel Payments Bank",
+      "aliases": [
+        "airtel payments bank",
+        "airtel bank"
+      ],
+      "owner_packages": [
+        "com.myairtelapp"
+      ],
+      "rbi_pairs": []
+    },
+    {
+      "id": "kreditbee",
+      "display": "KreditBee",
+      "aliases": [
+        "kreditbee"
+      ],
+      "owner_packages": [],
+      "rbi_pairs": [
+        {
+          "package": "com.kreditbee.android",
+          "label": "Kreditbee"
+        }
+      ]
+    },
+    {
+      "id": "moneyview",
+      "display": "Moneyview",
+      "aliases": [
+        "moneyview"
+      ],
+      "owner_packages": [],
+      "rbi_pairs": [
+        {
+          "package": "com.whizdm.moneyview.loans",
+          "label": "Moneyview"
+        }
+      ]
+    },
+    {
+      "id": "tata_capital",
+      "display": "Tata Capital",
+      "aliases": [
+        "tata capital"
+      ],
+      "owner_packages": [],
+      "rbi_pairs": [
+        {
+          "package": "com.snapwork.tcl",
+          "label": "TATA Capital Loan App & Wealth"
+        }
+      ]
+    }
+  ]
+}

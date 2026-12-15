@@ -1,0 +1,373 @@
+{
+  "label": "validation (development)",
+  "identity": {
+    "model_name": "FacebookAI/roberta-base",
+    "git_commit": "unknown",
+    "settings": {
+      "epochs": 3,
+      "batch": 64,
+      "lr": 3e-05,
+      "max_len": 128,
+      "seed": 42,
+      "warmup": 0.06,
+      "weight_decay": 0.01,
+      "grad_clip": 1.0,
+      "optimizer": "AdamW",
+      "schedule": "linear warmup + linear decay",
+      "aug": false,
+      "smoke": false,
+      "limit": null,
+      "score_held_out": false
+    },
+    "tensor_count": 201,
+    "all_tensor_dtypes": "F32"
+  },
+  "family_data_verdict": "No phone-derived or collected origins in the hash-matched corrected upload; metadata and source counts agree. No comparison to private phone text was performed.",
+  "temperature_english": 1.526618006535079,
+  "temperature_all_validation": 1.5221619148695178,
+  "recommended_calibrated_thresholds": [
+    0.416533002165985,
+    0.7788727098513616
+  ],
+  "rounded_level_changes": 0,
+  "reference_muril_english": {
+    "F1_0.5": 0.937799043062201,
+    "AUROC": 0.9938104339023284
+  }
+}
+English/raw {'n': 5165, 'scam': 1061, 'log_loss': 0.06876713261791126, 'brier': 0.014638135931764813, 'auroc': 0.9965414997069593}
+English/calibrated {'n': 5165, 'scam': 1061, 'log_loss': 0.05661684962169723, 'brier': 0.013930707807994176, 'auroc': 0.9965414997069593}
+{
+  "saved_raw": {
+    "english": {
+      "suspicious_or_above": {
+        "threshold": 0.3741382420063062,
+        "TN": 4061,
+        "FP": 43,
+        "FN": 50,
+        "TP": 1011,
+        "F1": 0.9560283687943263,
+        "recall": 0.9528746465598492,
+        "false_alarm_rate": 0.010477582846003898
+      },
+      "likely": {
+        "threshold": 0.8723811852931983,
+        "TN": 4090,
+        "FP": 14,
+        "FN": 74,
+        "TP": 987,
+        "F1": 0.9573229873908826,
+        "recall": 0.9302544769085768,
+        "false_alarm_rate": 0.00341130604288499
+      },
+      "verdict_counts": [
+        4111,
+        53,
+        1001
+      ]
+    },
+    "job_posts": {
+      "suspicious_or_above": {
+        "threshold": 0.3741382420063062,
+        "TN": 1969,
+        "FP": 17,
+        "FN": 21,
+        "TP": 35,
+        "F1": 0.6481481481481481,
+        "recall": 0.625,
+        "false_alarm_rate": 0.008559919436052367
+      },
+      "likely": {
+        "threshold": 0.8723811852931983,
+        "TN": 1983,
+        "FP": 3,
+        "FN": 26,
+        "TP": 30,
+        "F1": 0.6741573033707865,
+        "recall": 0.5357142857142857,
+        "false_alarm_rate": 0.0015105740181268882
+      },
+      "verdict_counts": [
+        1990,
+        19,
+        33
+      ]
+    },
+    "all_validation": {
+      "suspicious_or_above": {
+        "threshold": 0.3741382420063062,
+        "TN": 4163,
+        "FP": 43,
+        "FN": 50,
+        "TP": 1011,
+        "F1": 0.9560283687943263,
+        "recall": 0.9528746465598492,
+        "false_alarm_rate": 0.010223490252020923
+      },
+      "likely": {
+        "threshold": 0.8723811852931983,
+        "TN": 4192,
+        "FP": 14,
+        "FN": 74,
+        "TP": 987,
+        "F1": 0.9573229873908826,
+        "recall": 0.9302544769085768,
+        "false_alarm_rate": 0.0033285782215882074
+      },
+      "verdict_counts": [
+        4213,
+        53,
+        1001
+      ]
+    }
+  },
+  "single_0.5": {
+    "english": {
+      "suspicious_or_above": {
+        "threshold": 0.5,
+        "TN": 4068,
+        "FP": 36,
+        "FN": 52,
+        "TP": 1009,
+        "F1": 0.9582146248812915,
+        "recall": 0.9509896324222432,
+        "false_alarm_rate": 0.008771929824561403
+      },
+      "likely": {
+        "threshold": 0.5,
+        "TN": 4068,
+        "FP": 36,
+        "FN": 52,
+        "TP": 1009,
+        "F1": 0.9582146248812915,
+        "recall": 0.9509896324222432,
+        "false_alarm_rate": 0.008771929824561403
+      },
+      "verdict_counts": [
+        4120,
+        0,
+        1045
+      ]
+    },
+    "job_posts": {
+      "suspicious_or_above": {
+        "threshold": 0.5,
+        "TN": 1973,
+        "FP": 13,
+        "FN": 21,
+        "TP": 35,
+        "F1": 0.6730769230769231,
+        "recall": 0.625,
+        "false_alarm_rate": 0.006545820745216516
+      },
+      "likely": {
+        "threshold": 0.5,
+        "TN": 1973,
+        "FP": 13,
+        "FN": 21,
+        "TP": 35,
+        "F1": 0.6730769230769231,
+        "recall": 0.625,
+        "false_alarm_rate": 0.006545820745216516
+      },
+      "verdict_counts": [
+        1994,
+        0,
+        48
+      ]
+    },
+    "all_validation": {
+      "suspicious_or_above": {
+        "threshold": 0.5,
+        "TN": 4170,
+        "FP": 36,
+        "FN": 52,
+        "TP": 1009,
+        "F1": 0.9582146248812915,
+        "recall": 0.9509896324222432,
+        "false_alarm_rate": 0.008559201141226819
+      },
+      "likely": {
+        "threshold": 0.5,
+        "TN": 4170,
+        "FP": 36,
+        "FN": 52,
+        "TP": 1009,
+        "F1": 0.9582146248812915,
+        "recall": 0.9509896324222432,
+        "false_alarm_rate": 0.008559201141226819
+      },
+      "verdict_counts": [
+        4222,
+        0,
+        1045
+      ]
+    }
+  },
+  "recommended_temperature_mapped": {
+    "english": {
+      "suspicious_or_above": {
+        "threshold": 0.416533002165985,
+        "TN": 4061,
+        "FP": 43,
+        "FN": 50,
+        "TP": 1011,
+        "F1": 0.9560283687943263,
+        "recall": 0.9528746465598492,
+        "false_alarm_rate": 0.010477582846003898
+      },
+      "likely": {
+        "threshold": 0.7788727098513616,
+        "TN": 4090,
+        "FP": 14,
+        "FN": 74,
+        "TP": 987,
+        "F1": 0.9573229873908826,
+        "recall": 0.9302544769085768,
+        "false_alarm_rate": 0.00341130604288499
+      },
+      "verdict_counts": [
+        4111,
+        53,
+        1001
+      ]
+    },
+    "job_posts": {
+      "suspicious_or_above": {
+        "threshold": 0.416533002165985,
+        "TN": 1969,
+        "FP": 17,
+        "FN": 21,
+        "TP": 35,
+        "F1": 0.6481481481481481,
+        "recall": 0.625,
+        "false_alarm_rate": 0.008559919436052367
+      },
+      "likely": {
+        "threshold": 0.7788727098513616,
+        "TN": 1983,
+        "FP": 3,
+        "FN": 26,
+        "TP": 30,
+        "F1": 0.6741573033707865,
+        "recall": 0.5357142857142857,
+        "false_alarm_rate": 0.0015105740181268882
+      },
+      "verdict_counts": [
+        1990,
+        19,
+        33
+      ]
+    },
+    "all_validation": {
+      "suspicious_or_above": {
+        "threshold": 0.416533002165985,
+        "TN": 4163,
+        "FP": 43,
+        "FN": 50,
+        "TP": 1011,
+        "F1": 0.9560283687943263,
+        "recall": 0.9528746465598492,
+        "false_alarm_rate": 0.010223490252020923
+      },
+      "likely": {
+        "threshold": 0.7788727098513616,
+        "TN": 4192,
+        "FP": 14,
+        "FN": 74,
+        "TP": 987,
+        "F1": 0.9573229873908826,
+        "recall": 0.9302544769085768,
+        "false_alarm_rate": 0.0033285782215882074
+      },
+      "verdict_counts": [
+        4213,
+        53,
+        1001
+      ]
+    }
+  },
+  "development_F1_0.5711837": {
+    "english": {
+      "suspicious_or_above": {
+        "threshold": 0.5711837,
+        "TN": 4073,
+        "FP": 31,
+        "FN": 53,
+        "TP": 1008,
+        "F1": 0.96,
+        "recall": 0.9500471253534402,
+        "false_alarm_rate": 0.007553606237816764
+      },
+      "likely": {
+        "threshold": 0.5711837,
+        "TN": 4073,
+        "FP": 31,
+        "FN": 53,
+        "TP": 1008,
+        "F1": 0.96,
+        "recall": 0.9500471253534402,
+        "false_alarm_rate": 0.007553606237816764
+      },
+      "verdict_counts": [
+        4126,
+        0,
+        1039
+      ]
+    },
+    "job_posts": {
+      "suspicious_or_above": {
+        "threshold": 0.5711837,
+        "TN": 1975,
+        "FP": 11,
+        "FN": 21,
+        "TP": 35,
+        "F1": 0.6862745098039216,
+        "recall": 0.625,
+        "false_alarm_rate": 0.0055387713997985906
+      },
+      "likely": {
+        "threshold": 0.5711837,
+        "TN": 1975,
+        "FP": 11,
+        "FN": 21,
+        "TP": 35,
+        "F1": 0.6862745098039216,
+        "recall": 0.625,
+        "false_alarm_rate": 0.0055387713997985906
+      },
+      "verdict_counts": [
+        1996,
+        0,
+        46
+      ]
+    },
+    "all_validation": {
+      "suspicious_or_above": {
+        "threshold": 0.5711837,
+        "TN": 4175,
+        "FP": 31,
+        "FN": 53,
+        "TP": 1008,
+        "F1": 0.96,
+        "recall": 0.9500471253534402,
+        "false_alarm_rate": 0.007370423204945316
+      },
+      "likely": {
+        "threshold": 0.5711837,
+        "TN": 4175,
+        "FP": 31,
+        "FN": 53,
+        "TP": 1008,
+        "F1": 0.96,
+        "recall": 0.9500471253534402,
+        "false_alarm_rate": 0.007370423204945316
+      },
+      "verdict_counts": [
+        4228,
+        0,
+        1039
+      ]
+    }
+  }
+}
