@@ -18,7 +18,7 @@ VTU Community / Societal Project 1BCP308, Semester 3, topic #19: *Cyber Security
 
 ## 1. Abstract
 
-Scam messages in India increasingly arrive with no link at all (digital arrest, fake KYC, parcel and job scripts), are written in English, Hindi, Kannada or code-mixed Hinglish, and use domains too new to appear on any blacklist (README.md "Problem"). This project, Scam Shield, builds a local web application that reads a pasted message or a screenshot and returns one of five verdict levels, the three main reasons, and advice on what to do next. It combines a fine-tuned multilingual encoder (MuRIL) for the message text, privacy-preserving checks on each link's background (never its content), and hand-written rules that can only raise a verdict. On the frozen internal test split (5,711 messages) MuRIL reaches F1 0.918 against 0.897 for a TF-IDF baseline, AUROC 0.986 against 0.980 (reports/eval_muril_v2.md §2). Leave-one-source-out evaluation shows the main weakness: on an unseen Indian SMS source both models fail (AUROC 0.768 and 0.766), and MuRIL passes only 11.6% of genuine messages at the 0.5 cut-off (reports/eval_muril_v2.md §9). The link checks flag 72% of 96 fresh phishing links with 8% false alarms on 200 benign domains, measured with the source lists switched off (reports/eval_live_links.md §10). A once-only test on real messages from the authors' families' phones is pending. [PLACEHOLDER: one sentence with the real-message test result and the splits-v3 outcome.] [PLACEHOLDER: one sentence with the user-study result.]
+Scam messages in India increasingly arrive with no link at all (digital arrest, fake KYC, parcel and job scripts), are written in English, Hindi, Kannada or code-mixed Hinglish, and use domains too new to appear on any blacklist (docs/project_overview.md "Problem"). This project, Scam Shield, builds a local web application that reads a pasted message or a screenshot and returns one of five verdict levels, the three main reasons, and advice on what to do next. It combines a fine-tuned multilingual encoder (MuRIL) for the message text, privacy-preserving checks on each link's background (never its content), and hand-written rules that can only raise a verdict. On the frozen internal test split (5,711 messages) MuRIL reaches F1 0.918 against 0.897 for a TF-IDF baseline, AUROC 0.986 against 0.980 (reports/eval_muril_v2.md §2). Leave-one-source-out evaluation shows the main weakness: on an unseen Indian SMS source both models fail (AUROC 0.768 and 0.766), and MuRIL passes only 11.6% of genuine messages at the 0.5 cut-off (reports/eval_muril_v2.md §9). The link checks flag 72% of 96 fresh phishing links with 8% false alarms on 200 benign domains, measured with the source lists switched off (reports/eval_live_links.md §10). A once-only test on real messages from the authors' families' phones is pending. [PLACEHOLDER: one sentence with the real-message test result and the splits-v3 outcome.] [PLACEHOLDER: one sentence with the user-study result.]
 
 ---
 
@@ -32,13 +32,13 @@ Reported cyber-financial fraud in India has grown sharply. A Lok Sabha written r
 
 ### 2.2 Why existing checkers fall short
 
-Most scam checkers available to the public are rule-based: keyword lists, blacklists and domain reputation. The project's problem statement names three ways in which they fail in India (README.md "Problem"):
+Most scam checkers available to the public are rule-based: keyword lists, blacklists and domain reputation. The project's problem statement names three ways in which they fail in India (docs/project_overview.md "Problem"):
 
 1. **Message-only scams.** Digital arrest, fake KYC and parcel / customs scams often arrive as text or a call script without a link, so a URL checker has nothing to check.
 2. **Rephrased and code-mixed text.** Hinglish and Kannada variants, typing errors and paraphrases evade fixed keyword rules.
 3. **Fresh infrastructure.** A newly registered domain is not yet on any blacklist.
 
-Website-reputation services such as ScamAdviser answer the question "is this website trustworthy?". This project answers a different question: "is this message a scam, and which manipulation tactic is it using?" (README.md "Problem").
+Website-reputation services such as ScamAdviser answer the question "is this website trustworthy?". This project answers a different question: "is this message a scam, and which manipulation tactic is it using?" (docs/project_overview.md "Problem").
 
 ### 2.3 Why a community project
 
@@ -54,17 +54,17 @@ Section 3 states the objectives. Section 4 reviews related work. Section 5 descr
 
 ## 3. Objectives
 
-The objectives are those of the project specification (README.md "Objectives"). The status column records what the repository shows on 2026-10-29.
+The objectives are those of the project specification (docs/project_overview.md "Objectives"). The status column records what the repository shows on 2026-10-29.
 
-| # | Objective (README.md) | Status |
+| # | Objective (docs/project_overview.md) | Status |
 |---|---|---|
 | 1 | A hybrid detector with a text head and a URL head, fused into one verdict with a warning-sign meter that is not a probability (D4 / D24) | Built. Text head MuRIL (D27), host-only URL head (D8), max-rule fusion (docs/ARCHITECTURE.md §2 "Fusion") |
 | 2 | Explain every flag: rule and link-check evidence plus tactic tags (authority impersonation, urgency, isolation, payment redirection); token-level attributions | Rule, link and tactic reasons built. Token-level attribution code exists but nothing calls it since the Gradio app was retired (BUGS.md "MuRIL text head (D27): known limits" item 3) |
 | 3 | Beat a rule-based baseline, measured with precision, recall, F1 and false-positive rate on legitimate bank / OTP SMS | Partly. The TF-IDF baseline exists and is beaten (Section 8.2). The rules-only baseline is not built (BUGS.md "Rules-only baseline and ablation table not built"). [PLACEHOLDER: rules-only baseline and false-positive rate on real genuine bank / OTP SMS] |
 | 4 | Measure adversarial robustness, then retrain with augmentation and show recovery | Measured (Section 8.5). The augmented retrain did **not** recover robustness on held-out attacks (Section 7.4) |
 | 5 | A small, documented India-specific scam dataset (English, Hinglish, Kannada), anonymised, with a datasheet and inter-annotator agreement | In progress. Real-message intake and labelling built (Section 6.8); [PLACEHOLDER: datasheet; inter-annotator agreement (kappa) from `src/double_label.py`] |
-| 6 | A user study (15-20 participants) comparing scam-spotting accuracy with and without the explanations, plus at least one stakeholder conversation | Not run. [CHECK: README.md objective 6 says 15-20 participants; decision D13 (docs/decisions/README.md) says "about 8-10 people". The report should state the decided number.] [PLACEHOLDER: user-study results] |
-| 7 | A minimal web UI (paste text or a link, get a score and reasons) and a reproducible repository | UI built (React + FastAPI, D9) with screenshot input (D19). [PLACEHOLDER: one-command reproduction script; README.md "Status" lists "Report, slides, viva" and the reproduction as open] |
+| 6 | A user study (15-20 participants) comparing scam-spotting accuracy with and without the explanations, plus at least one stakeholder conversation | Not run. [CHECK: docs/project_overview.md objective 6 says 15-20 participants; decision D13 (docs/decisions/README.md) says "about 8-10 people". The report should state the decided number.] [PLACEHOLDER: user-study results] |
+| 7 | A minimal web UI (paste text or a link, get a score and reasons) and a reproducible repository | UI built (React + FastAPI, D9) with screenshot input (D19). [PLACEHOLDER: one-command reproduction script; docs/project_overview.md "Status" lists "Report, slides, viva" and the reproduction as open] |
 
 ---
 
@@ -72,7 +72,7 @@ The objectives are those of the project specification (README.md "Objectives"). 
 
 ### 4.1 Reputation services, feeds and spam corpora
 
-The project specification places the work against three existing families of tools (README.md "Related work"): website-reputation services such as ScamAdviser, which score a URL's trustworthiness; public SMS spam collections, such as the UCI SMS Spam Collection used here; and phishing feeds such as PhishTank and OpenPhish. The gap it addresses is message-level, multilingual, India-specific scam detection with explanations and measured robustness (README.md "Related work").
+The project specification places the work against three existing families of tools (docs/project_overview.md "Related work"): website-reputation services such as ScamAdviser, which score a URL's trustworthiness; public SMS spam collections, such as the UCI SMS Spam Collection used here; and phishing feeds such as PhishTank and OpenPhish. The gap it addresses is message-level, multilingual, India-specific scam detection with explanations and measured robustness (docs/project_overview.md "Related work").
 
 Spam and scam are not the same task. The UCI collection labels marketing spam, and much of it is genuine promotion; the labelling guide for this project counts marketing from a real, registered business as genuine "because spam is not the same as scam" (docs/labelling_guide.md).
 
@@ -207,7 +207,7 @@ The text corpus `messages.csv` has 49,931 rows at splits-v2, 25.3% of them scam 
 
 [CHECK: CLAUDE.md "Current status" says `web_scams.csv` has 20 rows; reports/sanity.md §1 counts 17 in `messages.csv`. CLAUDE.md explains the gap ("3 of the 20 quotes were exact copies of existing rows"); the report should say so in one line.] Web scraping was low-yield and has stopped (CLAUDE.md "Current status").
 
-The URL corpus `urls.csv` has 88,818 rows: phishing from the ealvaradob set and an OpenPhish pull, malware from URLhaus, benign from Tranco, and 25,972 `gambling_spam` domains (reports/urls_gambling.md). Malware URLs are mostly raw-IP hosts with paths, so the main URL task is phishing versus benign on host-only URLs, and malware is reported separately (README.md "Known data pitfalls").
+The URL corpus `urls.csv` has 88,818 rows: phishing from the ealvaradob set and an OpenPhish pull, malware from URLhaus, benign from Tranco, and 25,972 `gambling_spam` domains (reports/urls_gambling.md). Malware URLs are mostly raw-IP hosts with paths, so the main URL task is phishing versus benign on host-only URLs, and malware is reported separately (docs/project_overview.md "Known data pitfalls").
 
 ### 6.2 PII masking
 
@@ -507,7 +507,7 @@ At most 3 messages are kept per template group, so one bank's repeated alert can
 
 [PLACEHOLDER: table of precision, recall, F1, false-alarm rate on genuine messages (Suspicious or above, and Likely scam), and Can't-judge rate, overall and per labelling bucket, per keyword bucket (investment, task, loan, KYC / bank, delivery, other) and per language, with Wilson 95% intervals.]
 
-[PLACEHOLDER: comparison with the internal test (domain-shift gap; README.md "Evaluation" lists "Real-only test set vs. synthetic test set").]
+[PLACEHOLDER: comparison with the internal test (domain-shift gap; docs/project_overview.md "Evaluation" lists "Real-only test set vs. synthetic test set").]
 
 [PLACEHOLDER: per-group results; `eval_real.py` does not report per template group yet (BUGS.md "Real-message intake: known limits" item 5).]
 
@@ -525,9 +525,9 @@ At most 3 messages are kept per template group, so one bank's repeated alert can
 
 **Consent.** Both phone owners consented to the use of their masked messages for training, validation and the test set, and to the masked training data going to a private Kaggle dataset (docs/decisions/README.md, D-a). Collection of real Hindi, Kannada and Hinglish messages from other people waits for the Dean's answer on consent-based collection; nothing is collected until then (docs/decisions/README.md, D6). [FILL: how consent was recorded (written or verbal), and the date.] [PLACEHOLDER: user-study consent form and information sheet (D13).]
 
-**Personal data.** Phone numbers, e-mail addresses, UPI IDs and account numbers are masked at ingestion; only masked text is stored (README.md "Ethics and data handling"; CLAUDE.md, hard rule 5). The real-message intake also drops sender addresses, dates and contact names, and masks every number and name seen in the input; before the freeze every candidate name must be reviewed (CLAUDE.md "Real-message intake"). Person-name masking in the public-source rows is incomplete (Section 11).
+**Personal data.** Phone numbers, e-mail addresses, UPI IDs and account numbers are masked at ingestion; only masked text is stored (docs/project_overview.md "Ethics and data handling"; CLAUDE.md, hard rule 5). The real-message intake also drops sender addresses, dates and contact names, and masks every number and name seen in the input; before the freeze every candidate name must be reviewed (CLAUDE.md "Real-message intake"). Person-name masking in the public-source rows is incomplete (Section 11).
 
-**Never visiting malicious links.** Malicious URLs are stored as strings only and never visited (README.md "Ethics and data handling"); in the app this is enforced by a single network module and a no-network test (Section 5.7).
+**Never visiting malicious links.** Malicious URLs are stored as strings only and never visited (docs/project_overview.md "Ethics and data handling"); in the app this is enforced by a single network module and a no-network test (Section 5.7).
 
 **Terms of service and licences.** Only pages that show a message are fetched, once, by hand or with one request, never a crawl; social-media posts are viewed by a human only; collected images stay out of the repository and are never redistributed (docs/plans/data_acquisition.md §6). Tranco, OpenPhish and Google Safe Browsing are non-commercial sources (docs/ARCHITECTURE.md §5.1); OpenPhish permits academic and personal research only, without redistribution (data/sources.yaml, `linklists_openphish`). The repository is kept private because some reports quote message text from sources of unknown provenance (CLAUDE.md "Done").
 
@@ -610,7 +610,7 @@ Scam Shield shows that a locally run, privacy-preserving checker can combine a m
 
 ### Project documents (in the repository)
 
-- README.md: project specification, objectives, data, evaluation plan, ethics.
+- docs/project_overview.md: project specification, objectives, data, evaluation plan, ethics.
 - CLAUDE.md: working rules (hard rules 1-12) and project status.
 - docs/ARCHITECTURE.md: product architecture as built.
 - docs/decisions/README.md: decision log (D1-D27, D-a, G1, R2, C1-C3, U1, V1, G2); D5_operating_point.md, D21_preservation_filter.md, D23_link_checks.md.
