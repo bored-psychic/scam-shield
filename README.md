@@ -2,7 +2,7 @@
 
 An India-specific scam checker. Paste a message, a link, a UPI ID or an app, or drop in a screenshot, and it returns a verdict, the reasons behind it and what to do next. It runs on your own machine.
 
-<!-- screenshot goes here -->
+<p align="center"><img src="docs/screenshots/home-dark.png" alt="Scam Shield home page" width="900"></p>
 
 ## What it checks
 
