@@ -15,11 +15,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "deploy" / "out"
-MURIL = "models/finetune/muril_len128_20261021T135255Z"
-FILES = ["models/url_head.joblib", "models/text_baseline.joblib", f"{MURIL}/shield_meta.json",
+TEXT_MODEL = "models/finetune/roberta_len128_b64_20261117T121457883495Z"   # the default text head since D51 (shield.config.ROBERTA_DIR)
+FILES = ["models/url_head.joblib", "models/text_baseline.joblib", f"{TEXT_MODEL}/shield_meta.json",
          "data/final/gambling_domains.tsv", "data/final/gambling_platform_hosts.tsv", "data/final/gambling_india.json",
          "data/reference/rbi_digital_lending_apps.json", "data/reference/rbi_digital_lending_apps.meta.json"]
-DIRS = ["frontend/dist", "models/apk", "models/calibration", f"{MURIL}/model", "data/final/linklists"]
+DIRS = ["frontend/dist", "models/apk", "models/calibration", f"{TEXT_MODEL}/model", "data/final/linklists"]
 TRACKED = ["src", "docs/reference", "pyproject.toml", "requirements.txt"]   # code: git-tracked files only
 FORBIDDEN = ("data/real", "data/collected", "data/probe", "pool.csv", ".env", "label_me", "real_test")
 DATA_FORBIDDEN = ("messages", "split_map", "urls.csv", "apps.csv")   # training tables, checked on data/ paths only

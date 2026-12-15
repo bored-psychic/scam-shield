@@ -26,8 +26,8 @@ The Space image holds only the operating system, Tesseract and the Python packag
 
 ## Updating
 
-Change code on the Mac, commit, then rerun steps 2-3 and restart the Space (Settings -> Restart). For RoBERTa later: put its bundle in place,
-add it to `MURIL`/`DIRS` in `pack_bundle.py` (or its own entry), upload, restart.
+Change code on the Mac, commit, then rerun steps 2-3 and restart the Space (Settings -> Restart). The bundle carries the RoBERTa text head (the default since D51; `TEXT_MODEL` in `pack_bundle.py`), so the server needs no `SHIELD_TEXT_HEAD`
+setting. MuRIL is not packed; to roll back, change `TEXT_MODEL`, set `SHIELD_TEXT_HEAD=muril` on the server, upload and restart.
 
 ## Notes
 
