@@ -29,6 +29,38 @@ Terminal 2, the dev server:
 Open http://127.0.0.1:5173. The page calls the relative path `/api/...` and Vite forwards it to 127.0.0.1:8000, so the browser only
 talks to 127.0.0.1:5173. If the API is not running, the page says "Couldn't reach the checker. Is the API running?" and offers Retry.
 
+## Working without the backend
+
+For layout work (for example the phone layout) you do not need Python, the models or the data folder. From a fresh clone:
+
+    cd frontend
+    npm ci
+    npm run dev:mock
+
+Open http://127.0.0.1:5173. The terminal lists every label you can use (Node 20.19+ or 22.12+; the same command works on Windows).
+
+**What is real:** the whole web app, as `npm run dev` runs it. **What is recorded:** every `/api/*` answer comes from the recorded outputs in
+`src/lib/__fixtures__/` (`reports.json`, `payments.json`, `apps.json`, `apk.json`), read from disk by `vite.mock-api.mjs`. Nothing is scored, no
+request leaves your computer and no link is opened. An input is answered when its trimmed text equals a recorded text exactly; any other input
+gets the error "Mock mode: no recorded answer for this input ..." (the App tab shows its own fixed error line instead, and the terminal logs
+which kind of check missed). The sample chips are not the recorded texts, so in mock mode use `?mock=` below, not the chips. Screenshot reading
+(`/api/ocr`) and QR decoding (`/api/qr`) have no recorded output, so they answer "no recorded answer for images". The mock is dev-server only:
+`npm run dev` still proxies to the API and `npm run build` contains none of it.
+
+**Pick any result with `?mock=<label>`** on the page address, then type anything and press Check. Each label applies to the tab of its kind, so
+you can combine them with commas: `http://127.0.0.1:5173/?mock=demo-d01,not-started,likely,apk-likely`.
+
+| Tab | Likely scam | Suspicious | No warning signs | Can't judge |
+|---|---|---|---|---|
+| Message, Link | `demo-d01` | `otp-share-kyc` | `otp-alert-do-not-share` | `free-hosting-portfolio` |
+| Payment | `money-in` | `not-started` | `started` | `mapped` |
+| App (lookup) | `rbi-unlisted-lending` | none recorded | `rbi-package` | `miss` |
+| App (questionnaire: Look up an app, then "Answer the questionnaire") | `likely` | `suspicious` | `no-warning` | none recorded |
+| App (file upload) | `apk-likely` | `apk-suspicious` | `apk-no-warning` | `apk-unreadable` |
+
+**Phone check:** open the browser devtools device toolbar at 390x844, or run `npm run build && node e2e/phoneshots.mjs OUT_DIR PREFIX [LABEL]`
+(it serves `dist/` with its own fixture answers and writes light and dark screenshots at 390x844; it needs Chrome installed).
+
 ## Check, test and build
 
     npx tsc --noEmit    # type check (TypeScript 7)
