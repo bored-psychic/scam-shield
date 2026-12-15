@@ -35,10 +35,11 @@ setting. MuRIL is not packed; to roll back, change `TEXT_MODEL`, set `SHIELD_TEX
 - The server restarts itself once a day to load fresh link lists (about 15 seconds offline).
 - The password gate is HTTP Basic: the browser asks once and remembers it until it is closed.
 
-## Alternative: a free Azure for Students server (used since 2026-12-09)
+## Alternative: a free Azure for Students server (prepared, not in use)
 
-Hugging Face now requires PRO for Docker Spaces on free CPU, so the site runs on a small Azure VM instead. The private bundle repo on Hugging
-Face is the same; the server pulls it at start with a read-only token.
+Hugging Face now requires PRO for Docker Spaces on free CPU. The Azure for Students signup was refused on 2026-12-09, so no server exists;
+the project is shown from the one-click Mac app (`scripts/make_mac_app.sh`). These steps are ready if a host is found later. The private bundle repo
+on Hugging Face is the same; a server would pull it at start with a read-only token.
 
 1. Activate Azure for Students (GitHub Student Developer Pack; $100 credit, no card).
 2. Create an Ubuntu 24.04 LTS VM, size B2s (2 vCPU, 4 GB), SSH key login, inbound ports 22, 80 and 443. Give its public IP a DNS name label
