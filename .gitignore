@@ -39,3 +39,7 @@ GEMINI.md
 .claude/
 .cursor/
 .codex/
+
+# local working notes, never pushed
+TODO.md
+BUGS.md
