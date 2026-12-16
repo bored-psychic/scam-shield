@@ -7,7 +7,8 @@ ROOT = HERE.parent
 sys.path[:0] = [str(ROOT / "src")]
 PY = sys.executable
 
-import numpy as np, pandas as pd
+import numpy as np, pandas as pd, pytest
+from _history import commit_state
 import eval_loso
 import finetune
 from textprep import MAX_CHARS, URL_TOKEN
@@ -456,6 +457,8 @@ def run():
 
 
 def test_loso():
+    if commit_state("06f402e") == "absent":
+        pytest.skip("commit 06f402e is not in this repository (history reset 2026-12-16); see BUGS.md")
     bad = [f"{cid}: {b}" for cid, _, bs in run() for b in bs]
     assert not bad, "\n".join(bad)
 
