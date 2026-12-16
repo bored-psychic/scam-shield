@@ -3,7 +3,6 @@
 import ast
 import asyncio
 import importlib.util
-import subprocess
 import sys
 from dataclasses import replace
 from itertools import permutations, product
@@ -12,7 +11,6 @@ from types import ModuleType, SimpleNamespace
 
 import pytest
 
-from _history import commit_state
 from dex_helpers import dex
 from fixtures_apk_india import CASES, LISTED
 from shield.apps import apk, apk_assessment as assessment, catalog, evidence, gambling_content, permission_classifier
@@ -554,10 +552,7 @@ def test_gambling_deadline_matches_41ab106_at_each_window(monkeypatch, local_lis
     root = Path(__file__).resolve().parents[1]
     legacy = ModuleType("lv4c_legacy_gambling_content")
     monkeypatch.setitem(sys.modules, legacy.__name__, legacy)
-    if commit_state("41ab106") == "absent":
-        pytest.skip("commit 41ab106 is not in this repository (history reset 2026-12-16); see BUGS.md")
-    source = subprocess.check_output(
-        ["git", "show", "41ab106:src/shield/apps/gambling_content.py"], cwd=root)
+    source = (root / "tests/fixtures/legacy_gambling_content_41ab106.py").read_bytes()   # frozen copy, test_legacy_fixtures.py
     exec(compile(source, "41ab106:gambling_content.py", "exec"), legacy.__dict__)
     legacy.Clues.support = lambda *_: frozenset()
 

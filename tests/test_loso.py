@@ -8,7 +8,6 @@ sys.path[:0] = [str(ROOT / "src")]
 PY = sys.executable
 
 import numpy as np, pandas as pd, pytest
-from _history import commit_state
 import eval_loso
 import finetune
 from textprep import MAX_CHARS, URL_TOKEN
@@ -389,13 +388,21 @@ def l7(tmp):
 
 def l8(tmp):
     bad = []
+    from unittest import mock
     import textprep_drift
+    frozen = {f"06f402e:src/{f}": HERE / f"fixtures/legacy_{Path(f).stem}_06f402e.py" for f in textprep_drift.FILES}   # frozen copies, test_legacy_fixtures.py
+
+    def frozen_show(cmd, ref):   # textprep_drift only asks git for `show 06f402e:src/<file>` here; anything else fails
+        assert cmd == "show", cmd
+        return frozen[ref].read_text(encoding="utf-8")
     df = pd.DataFrame({"text": ["hello world, your OTP is <OTP>", "pay to rajesh.trade88@ybl now", "visit bit.ly/abc today", "invest via ravi.trade@upi account"],
                        "source": ["a", "a", "b", "b"], "split": "val"})
-    got = textprep_drift.drift(df, ["a", "b"])   # the old code (06f402e) read 'rajesh.trade' and 'ravi.trade' as links; the current code does not
+    with mock.patch.object(textprep_drift, "git", frozen_show):
+        got = textprep_drift.drift(df, ["a", "b"])   # the old code (06f402e) read 'rajesh.trade' and 'ravi.trade' as links; the current code does not
+        same = textprep_drift.drift(df.iloc[[0, 2]], ["a", "b"])
     if got != {"a": {"rows": 2, "changed": 1}, "b": {"rows": 2, "changed": 1}}:
         bad.append(f"textprep_drift on texts with a known change: {got}")
-    if textprep_drift.drift(df.iloc[[0, 2]], ["a", "b"]) != {"a": {"rows": 1, "changed": 0}, "b": {"rows": 1, "changed": 0}}:
+    if same != {"a": {"rows": 1, "changed": 0}, "b": {"rows": 1, "changed": 0}}:
         bad.append("textprep_drift reported a change on texts that are the same under both versions")
     f = ROOT / "reports/eval_preds/loso_muril/textprep_drift.json"
     if not f.exists():
@@ -457,8 +464,6 @@ def run():
 
 
 def test_loso():
-    if commit_state("06f402e") == "absent":
-        pytest.skip("commit 06f402e is not in this repository (history reset 2026-12-16); see BUGS.md")
     bad = [f"{cid}: {b}" for cid, _, bs in run() for b in bs]
     assert not bad, "\n".join(bad)
 
