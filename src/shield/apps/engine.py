@@ -1,6 +1,6 @@
 """Independent lookup and questionnaire policies. No upload capability checks."""
 from pydantic import ValidationError
-from shield.apps import advice, catalog, gambling, lending, loan_blocklist
+from shield.apps import advice, catalog, gambling, lending, loan_blocklist, piracy
 from shield.apps.context import Answers, AppInputError, MESSAGE_SOURCES, PRETEXTS, filename_cues
 from shield.contracts import Details, Effect, Evidence, Fact, Level, Report
 
@@ -64,16 +64,25 @@ def lookup(text: str) -> Report:
                                    detail=gambling.DETAIL, effect=Effect.CAUTION, tag="Gambling wording",
                                    source="Supplied lookup string"))
     reasons = [title]
+    if query.kind in ("name", "package", "play_store") and piracy.has_wording(query.value):
+        # A warning sign only: Can't judge or No warning signs become Suspicious, never higher on its own. D38 and D50 below may still raise.
+        reasons = ([gambling.TITLE] if level == Level.SUSPICIOUS else []) + [piracy.TITLE]
+        level = Level.SUSPICIOUS
+        if package_match:
+            ev.title = 'The package is listed in the supplied RBI copy.'
+        evidence.insert(len(evidence) - 1, Evidence(id="apps.piracy_wording", module="apps", title=piracy.TITLE,
+                                                    detail=piracy.DETAIL, effect=Effect.CAUTION, tag=piracy.TAG,
+                                                    source="Supplied lookup string"))
     if lending_miss:
         # D38: a hard, raise-only flag like the link rules R1-R3. A listed package or name never reaches here, so the level is Can't judge
-        # (or Suspicious, with gambling wording) and only ever goes up.
+        # (or Suspicious, with gambling or modified-app wording) and only ever goes up.
         assert level in (Level.CANT_JUDGE, Level.SUSPICIOUS)
         level = Level.LIKELY_SCAM
         evidence.insert(0, Evidence(id="apps.rbi_unlisted_lending", module="apps", title=advice.RBI_UNLISTED_LENDING,
                                     detail=advice.RBI_UNLISTED_LENDING_DETAIL,
                                     effect=Effect.DANGER, tag="RBI directory", source=apk._rbi_source()))
-        # The catalogue miss is not a reason here: the RBI line replaces it (and the gambling reason, if any, follows).
-        reasons = [advice.RBI_UNLISTED_LENDING] + ([gambling.TITLE] if title == gambling.TITLE else [])
+        # The catalogue miss is not a reason here: the RBI line replaces it (and the wording reasons, if any, follow).
+        reasons = [advice.RBI_UNLISTED_LENDING] + [r for r in reasons if r in (gambling.TITLE, piracy.TITLE)]
     # D50: the takedown list. A package entry raises to Likely scam unless RBI lists that package today (then it is a dated note); a name entry is
     # only ever a note. Placed after the RBI evidence, and a reason only when nothing else already explains a Likely scam.
     listed, reviewed = loan_blocklist.load()
