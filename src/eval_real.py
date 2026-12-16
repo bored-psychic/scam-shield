@@ -2,6 +2,11 @@
 
     .venv/bin/python src/eval_real.py --final            # offline link checks (live=False), both text heads, the full router
     .venv/bin/python src/eval_real.py --final --live     # also RDAP / DNS for links, only through shield.core.net
+    .venv/bin/python src/eval_real.py --final --heads roberta --report reports/<other>.md   # another head set; --report is then required
+
+--heads (comma list of muril, baseline, roberta; default muril,baseline = the 2026-11-04 run, unchanged) chooses which text heads are scored. Any other
+set is refused unless --report names a file other than reports/real_eval_v1.md (the recorded MuRIL report must not be overwritten). The ledger line
+and the report list the heads that were actually scored.
 
 Refuses to run without --final, and refuses a second run on the same file (same SHA-256) unless --again "reason" is given; every run that
 completes appends ONE line to reports/real_eval_ledger.md (UTC time, git commit, file SHA, settings, headline numbers). Nothing here may be used
@@ -24,6 +29,8 @@ import realguard
 DATA = ROOT / "data" / "real" / "real_test_v1.csv"
 LEDGER = ROOT / "reports" / "real_eval_ledger.md"
 REPORT = ROOT / "reports" / "real_eval_v1.md"
+HEAD_LABELS = {"muril": "MuRIL", "baseline": "baseline", "roberta": "RoBERTa"}   # --heads key -> name in the report and the ledger
+DEFAULT_HEADS = ("muril", "baseline")   # the 2026-11-04 run
 LEDGER_HEAD = ("# Real-message evaluation ledger\n\nOne line per `src/eval_real.py --final` run on the frozen test set. Appended by the script; "
                "never edit. A second run on the same file is refused unless `--again` gives a reason (recorded in the last column).\n\n"
                "| UTC | commit | file SHA-256 | settings | headline (router F1 / recall / false alarms; text AUROC) | reason for rerun |\n|---|---|---|---|---|---|\n")
@@ -96,29 +103,39 @@ def metrics(y, flag, score):
     out["auroc"] = (auroc(y, score), boot(auroc, [y, score]) if n_s and n_g and len(y) >= 10 else (float("nan"),) * 2)
     return out
 
+def parse_heads(arg):
+    """--heads 'muril,baseline' -> ('muril', 'baseline'); an unknown name, an empty list or a repeat stops the run."""
+    names = tuple(x.strip().lower() for x in str(arg).split(",") if x.strip())
+    bad = [x for x in names if x not in HEAD_LABELS]
+    if bad or not names or len(set(names)) != len(names):
+        sys.exit(f"refused: --heads {arg!r}: use a comma list of {', '.join(HEAD_LABELS)}, each at most once")
+    return names
+
 def load_rows(path):
     with open(path, encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
 
-def score_rows(rows, live, heads=None):
+def score_rows(rows, live, heads=None, head_names=DEFAULT_HEADS):
     """{head: (flags, text scores, not-judged count)} through the full router (shield.core.router.analyse) for each text head.
     The rows are intake-masked text (the intake's masks, not the model's): the router masks every input with the head's own mask_version
     (textprep.model_text), so a v3 bundle sees the v3 masks on top of the intake's and a v2 bundle the v2 ones; tests/test_masks.py M8.
-    `heads` replaces the two shipped heads (tests only)."""
+    `heads` replaces the shipped heads (tests only); `head_names` (--heads) says which shipped heads to load: muril, baseline, roberta."""
     from shield import config
     from shield.core import router
     from shield.links.gambling import load_gambling
     from shield.links.lexical import load_url_model
     from shield.links.lists import warm as warm_lists
-    from shield.messages.text_head import MurilScorer, load_baseline
+    from shield.messages.text_head import MurilScorer, RobertaScorer, load_baseline
     if live:
         os.environ.pop("SAFE_BROWSING_KEY", None)   # RDAP and DNS only
         assert not config.CRTSH_CHECK, "crt.sh must stay off for the real-message evaluation"
     load_gambling()
     warm_lists()
     url_model = load_url_model()
-    if heads is None:
-        heads = {"MuRIL": MurilScorer(config.MURIL_DIR, config.TEXT_DEVICE), "baseline": load_baseline()}
+    if heads is None:   # the bundle paths and the device are the app's (config), whatever SHIELD_TEXT_HEAD says
+        make = {"muril": lambda: MurilScorer(config.MURIL_DIR, config.TEXT_DEVICE), "baseline": load_baseline,
+                "roberta": lambda: RobertaScorer(config.ROBERTA_DIR, config.TEXT_DEVICE)}
+        heads = {HEAD_LABELS[k]: make[k]() for k in head_names}
     out = {}
     for name, head in heads.items():
         flags, scores, unjudged = [], [], 0
@@ -139,10 +156,19 @@ def main():
     ap.add_argument("--again", metavar="REASON", help="allow a rerun on a file that is already in the ledger; the reason is recorded")
     ap.add_argument("--data", type=Path, default=DATA)
     ap.add_argument("--ledger", type=Path, default=LEDGER)
-    ap.add_argument("--report", type=Path, default=REPORT)
+    ap.add_argument("--heads", default=",".join(DEFAULT_HEADS), metavar="LIST",
+                    help="text heads to score, comma list of muril, baseline, roberta (default muril,baseline); another set needs --report")
+    ap.add_argument("--report", type=Path, default=None, help=f"report file (default {REPORT.relative_to(ROOT)}; required with a non-default --heads)")
     a = ap.parse_args()
     if not a.final:
         sys.exit("refused: this is the once-only real-message test set. Run with --final to score it; it cannot be used for development.")
+    head_names = parse_heads(a.heads)
+    if head_names != DEFAULT_HEADS:   # before the data is read or any head is loaded: the recorded MuRIL report must not be overwritten
+        if a.report is None:
+            sys.exit(f"refused: --heads {','.join(head_names)} needs --report <file> (the default {REPORT.name} holds the recorded MuRIL run)")
+        if Path(a.report).resolve() == REPORT.resolve():
+            sys.exit(f"refused: --report {a.report} is the recorded MuRIL report; a different head set needs its own file")
+    a.report = a.report or REPORT
     if not a.data.exists():
         sys.exit(f"refused: {a.data} not found (run src/intake_real.py first)")
     sha = sha256(a.data)
@@ -154,7 +180,7 @@ def main():
     overlap = np.array([r["overlap"] == "True" for r in rows])
     lang = np.array([r["language"] for r in rows])
     prio = np.array([r.get("label_priority", "") or "" for r in rows])
-    res = score_rows(rows, a.live)
+    res = score_rows(rows, a.live) if head_names == DEFAULT_HEADS else score_rows(rows, a.live, head_names=head_names)
 
     L = ["# Real-message evaluation v1 (once-only)\n",
          f"*{dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M')} UTC, commit {git_commit()}, file SHA-256 `{sha}`, {len(rows)} rows "
@@ -189,8 +215,8 @@ def main():
     def short(h):
         r = headline[h]
         return f"{h}: {r['f1'][0]:.3f} / {r['recall'][0]:.3f} / {r['fa'][0]:.3f}; AUROC {r['auroc'][0]:.3f}"
-    settings = f"heads MuRIL + baseline; live={'yes' if a.live else 'no'}; n={len(rows)}; report {a.report.name}"
-    line = f"| {dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')} | {git_commit()} | `{sha}` | {settings} | {short('MuRIL')} ; {short('baseline')} | {a.again or ''} |\n"
+    settings = f"heads {' + '.join(res)}; live={'yes' if a.live else 'no'}; n={len(rows)}; report {a.report.name}"
+    line = f"| {dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')} | {git_commit()} | `{sha}` | {settings} | {' ; '.join(short(h) for h in res)} | {a.again or ''} |\n"
     a.ledger.parent.mkdir(parents=True, exist_ok=True)
     if not a.ledger.exists():
         a.ledger.write_text(LEDGER_HEAD, encoding="utf-8")
