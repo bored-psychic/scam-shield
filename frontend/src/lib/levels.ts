@@ -45,6 +45,12 @@ export const APP_FILE_COPY: Partial<Record<Level, { headline: string; sub: strin
   suspicious: { headline: "This app file shows signs that call for caution.", sub: "Based on the file's visible details and your answers. The app was not run." },
   no_warning_signs: { headline: "No warning signs were found in this file's visible details.", sub: "This does not prove the app is genuine. The app was not run." },
 };
+// The headline and quiet line for a Suspicious app NAME or package lookup (Report.input "app"): no questionnaire answers were given and no file was read,
+// so it must not say "supplied answers" or "file". Suspicious only; Likely scam, Can't judge and the questionnaire / file wording are unchanged.
+export const APP_NAME_SUSPICIOUS = {
+  headline: "This app name shows warning signs.",
+  sub: "Install apps only from the official store. This is a warning sign, not proof that the app is harmful.",
+};
 const worded = (noun: string) => Object.fromEntries(Object.entries(LEVEL_SUMMARY).map(([k, v]) => [k, v.replace(/message/g, noun)])) as Record<Level, string>;
 /** LEVEL_SUMMARY per input: `INPUT_SUMMARY[input][level]`. */
 export const INPUT_SUMMARY: Record<"message" | "email" | "link" | "payment" | "app", Record<Level, string>> = {

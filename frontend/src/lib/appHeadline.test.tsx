@@ -76,6 +76,21 @@ describe("A2 app lookup and questionnaire copy", () => {
     expect(sub(page(by(APPS, "rbi-unlisted")))).toBe("RBI's directory lists digital lending apps only. If this app offers loans, its absence from the directory is a major warning sign.");
     expect(sub(page(by(APPS, "rbi-listed")))).toBeNull();
   });
+  // A name or package lookup has no questionnaire answers and no file: its Suspicious headline and sub-line must not refer to either.
+  // Built from the "miss" fixture (input "app", App lookup); the gambling variant adds the evidence the engine adds for gambling wording.
+  test.each([
+    ["a name lookup", false],
+    ["a name lookup with gambling wording", true],
+  ])("Suspicious %s uses name-lookup wording, with no mention of answers or a file", (_name, gambling) => {
+    const miss = by(APPS, "miss");
+    const r: Report = { ...miss, level: "suspicious", evidence: gambling
+      ? [{ ...miss.evidence[0], id: "apps.gambling_keywords", tag: "Gambling wording" }, ...miss.evidence] : miss.evidence };
+    const html = page(r);
+    expect(r.input).toBe("app");
+    expect(h1(html)).toBe("This app name shows warning signs.");
+    expect(sub(html)).toBe("Install apps only from the official store. This is a warning sign, not proof that the app is harmful.");
+    expect(h1(html) + " " + sub(html)).not.toMatch(/answers|file/i);
+  });
   test("questionnaire results (no file) keep the supplied-answers summaries and the install reassurance", () => {
     const s = page(by(APPS, "suspicious")), l = page(by(APPS, "likely"));
     expect(h1(s)).toBe("The supplied answers contain warning signs. Do not install the file.");

@@ -1,6 +1,6 @@
 import type { ReactNode, Ref } from "react";
 import type { Level } from "../types/report";
-import { APP_FILE_COPY, levelSummary, LEVELS } from "../lib/levels";
+import { APP_FILE_COPY, APP_NAME_SUSPICIOUS, levelSummary, LEVELS } from "../lib/levels";
 import type { Noun } from "../lib/tabs";
 import RiskMeter from "./RiskMeter";
 import { V_NOCODE } from "../lib/apkCopy";
@@ -46,6 +46,9 @@ export default function VerdictPanel({ level, headingRef, note = null, score = n
   } else if (appLookup && rbi) {
     summary = rbi.headline;
     sub = rbi.sub;
+  } else if (appLookup && level === "suspicious") {
+    summary = APP_NAME_SUSPICIOUS.headline;
+    sub = APP_NAME_SUSPICIOUS.sub;
   } else if (appLookup && level === "no_warning_signs") {
     summary = "The supplied package is listed in the RBI directory copy. App identity has not been verified.";
   }
