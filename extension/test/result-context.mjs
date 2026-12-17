@@ -771,6 +771,20 @@ test("policy starts while the link check is pending, and only link failure fails
   assert.match(responses[1].error, /The check could not be completed/);
 });
 
+test("a page check on a piracy mirror sends only the site address and shows the Link check's warning (D61)", async t => {
+  const {check, element, respondWith, setPage, responses, bodies} = await setup(t);
+  setPage(first, "<p>Watch films.</p>");
+  const title = "This address matches Movierulz, a well-known piracy site.";
+  const report = {level: "suspicious", risk_score: 30, reasons: [title], advice: [], evidence: [],
+    children: [{evidence: [{id: "link.piracy_site", title}]}]};
+  respondWith(() => report);
+  await check();
+  assert.deepEqual(bodies.map(b => [b.kind, b.text]), [["link", "https://shop.invalid/"]]);
+  assert.deepEqual(responses[0].report, report);
+  const shown = id => JSON.stringify(element(id), (key, value) => key === "classes" ? undefined : value);
+  assert.ok(shown("evidence").includes(title));
+});
+
 test("the verdict meter uses D24 wording, renders zero, and clears on an unscored result", async t => {
   const {check, element, respondWith} = await setup(t);
   const html = readFileSync(new URL("../panel.html", import.meta.url), "utf8");
