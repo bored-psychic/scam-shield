@@ -1,5 +1,5 @@
 {
- "about": "Hand verdicts on the Tranco matches of scripts/piracy_site_check.py, read from the address alone on 2026-12-17. Nobody opened a site. 'real' = an address the site itself is known (from memory) to have used; 'mirror' = the name with a number, filler or another ending, which is how its mirrors and clones look.",
+ "about": "Hand verdicts on the Tranco matches of scripts/piracy_site_check.py, read from the address alone on 2026-12-17. Nobody opened a site. 'real' = an address the site itself is known (from memory) to have used; 'mirror' = the name with a number, filler or another ending, which is how its mirrors and clones look. The four lists are the first run. 'rerun' holds the matches that appeared after the owner's changes, with the same kind of verdict.",
  "real": [
   "1337x.to",
   "1337x.st",
@@ -467,5 +467,29 @@
  },
  "false_alarm": {
   "yts.co.jp": "Only a company registered in Japan can hold a .co.jp name, so this is almost certainly an ordinary company"
+ },
+ "rerun": {
+  "own_domains": {
+   "1337x.la": "mirror",
+   "x1337x.cc": "mirror",
+   "katcr.to": "mirror",
+   "skymovieshd.clinic": "mirror",
+   "1337x.tw": "mirror"
+  },
+  "hd": {
+   "hdfilmyzilla.in": "mirror",
+   "hdfilmywap.in": "mirror",
+   "hdmovierulz.shop": "mirror",
+   "hdhub4uhd.online": "mirror",
+   "soap2dayhd.net": "mirror",
+   "movierulzhd.online": "mirror",
+   "soap2dayhd.cc": "mirror",
+   "fmovieshd.rest": "mirror",
+   "hdbolly4u.click": "mirror",
+   "fmovieshd.one": "mirror",
+   "hdsoap2day.site": "mirror",
+   "soap2dayhd.fyi": "mirror",
+   "hdbolly4u.lat": "mirror"
+  }
  }
 }

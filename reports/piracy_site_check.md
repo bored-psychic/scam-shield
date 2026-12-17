@@ -4,7 +4,7 @@ Made by `scripts/piracy_site_check.py`. Strings only: no address was opened, res
 
 ## 1. Made-up mirror addresses
 
-**542 of 542 matched the right site; 0 missed.** The shapes are the ones the rule was written for, so this checks the code against its specification. It is not a catch rate on real mirrors.
+**626 of 626 matched the right site; 0 missed.** The shapes are the ones the rule was written for, so this checks the code against its specification. It is not a catch rate on real mirrors.
 
 | Shape | Matched | Total |
 |---|---|---|
@@ -18,8 +18,12 @@ Made by `scripts/piracy_site_check.py`. Strings only: no address was opened, res
 | number and subdomain | 52 | 52 |
 | word beside the name | 84 | 84 |
 | filler glued on | 42 | 42 |
+| hd joined after the name | 42 | 42 |
+| hd joined before the name | 42 | 42 |
 
-**Harder variants: 0 of 208 matched.** A word glued to the name (`movierulzhd`, `movierulzfree`, `mymovierulz`) or a doubled last letter is not covered, by design: the rule never matches inside a longer word. Real mirrors do use such names, so these are known misses.
+**Harder variants: 0 of 166 matched.** A word glued to the name (`movierulzfree`, `mymovierulz`), a doubled last letter, or `hd` joined to a strict name (`123movieshd`) is not covered, by design: the rule never matches inside a longer word. Real mirrors do use such names, so these are known misses.
+
+Before `hd` became a joined filler for normal names, the same test gave 542 of 542 and 0 of 208. The 42 `hd` addresses of normal names moved from the second set to the first, and 42 with `hd` before the name were added.
 
 
 ## 2. Near-miss addresses that look legitimate
@@ -50,13 +54,15 @@ Made by `scripts/piracy_site_check.py`. Strings only: no address was opened, res
 
 Risk cases not flagged: `tamilyogastudio.com`, `yogitamil.com`, `tamilyogis.com`, `tamilyogini.com`, `piratebay-resort.com`, `piratebay-minigolf.com`, `piratebayresort.com`, `piratebaygolf.com`, `piratesbay.com`, `piratesbaywaterpark.com`, `thepiratesbay.com`, `yts-engineering.com`, `ytsindia.com`, `ytsgroup.com`, `yts-group.in`, `ytslogistics.com`, `mail.yts-group.in`, `movies.da.com`, `moviesdanmark.dk`, `moviesdaily.com`, `vega-movies-production.com`, `vegafilms.com`, `vegaentertainment.in`, `vegamoviestudio.com`, `vegacinemas.com`, `vega.com`, `vegaindustries.in`, `tamilrockerz.com`, `tamil-rockerz.com`, `tamilrockerz.sonyliv.com`, `tamilrockerz-series.in`, `sonyliv.com`, `tamilrockersband.com`, `9xm.in`, `9xmedia.in`, `9xjalwa.com`, `9xtashan.com`, `9x-media.in`, `9xmusic.com`, `jalshamovies.com`, `jalsha-movies.com`, `jalshamovies.hotstar.com`, `starjalsha.com`, `jalshamovieshd.com`, `is-1337x-safe.com`, `why-is-yts-blocked.com`.
 
-## 3. Every match in the Tranco list
+## 3. Headline result: the first Tranco run
+
+This is the result to quote. It was made before anyone had seen which Tranco sites the rule matches. Section 4 has the rerun after the owner's changes.
 
 List of 17 Dec 2026, 1,000,000 domains. **460 matches (0.0460%)**, 112 of them in the top 100k. Verdicts: mirror 426, real piracy site 26, unclear 7, false alarm 1.
 
-The verdicts are read from the address alone. Nobody opened these sites, so they are a judgement, not a check. "Real piracy site" means an address the site itself is known, from memory, to have used. "Mirror" means the name with a number, filler or another ending. The catalog and the allowlist were not changed after this run.
+The verdicts are read from the address alone. Nobody opened these sites, so they are a judgement, not a check. "Real piracy site" means an address the site itself is known, from memory, to have used. "Mirror" means the name with a number, filler or another ending. The catalog and the allowlist were not changed until this run was reported.
 
-**Held back by the strict rule (7).** These top-100k addresses carry a strict name but are not in `own_domains`, so they are not flagged: `yts.gg` (#9,078), `1337x.la` (#22,332), `yts.pw` (#24,076), `x1337x.cc` (#62,156), `katcr.to` (#70,307), `skymovieshd.clinic` (#83,558), `1337x.tw` (#97,592).
+**Held back by the strict rule (7).** These top-100k addresses carry a strict name but are not in `own_domains`, so this run did not flag them: `yts.gg` (#9,078), `1337x.la` (#22,332), `yts.pw` (#24,076), `x1337x.cc` (#62,156), `katcr.to` (#70,307), `skymovieshd.clinic` (#83,558), `1337x.tw` (#97,592).
 
 | Rank | Domain | Matched site | Verdict | Why |
 |---|---|---|---|---|
@@ -522,3 +528,40 @@ The verdicts are read from the address alone. Nobody opened these sites, so they
 | 998,133 | `soap2day.taxi` | Soap2day | mirror |  |
 
 By site: Vegamovies 46, Filmyzilla 42, Fmovies 28, Hdhub4u 26, The Pirate Bay 24, Movierulz 22, Moviesda 22, Mp4moviez 22, Isaimini 19, YTS/YIFY 15, 123movies 14, Filmywap 12, Putlocker 12, MkvCinemas 10, 1337x 9, 9xmovies 9, TamilMV 8, Kuttymovies 8, EZTV 8, RARBG 8, 7StarHD 8, Cinevood 8, Kickass Torrents 7, GogoAnime 7, LimeTorrents 6, Bolly4u 6, PagalMovies 6, FilmyHit 5, Jalshamoviez 5, PagalWorld 5, TorrentGalaxy 5, Tamilyogi 5, TamilGun 4, Soap2day 4, Worldfree4u 4, FlixHQ 4, SkymoviesHD 2, TamilBlasters 2, KatmovieHD 1, Filmy4wap 1, iBomma 1.
+
+## 4. Rerun after the owner's changes (tuned after seeing Tranco)
+
+**Do not quote this as the false-alarm rate.** The allowlist entry and the five own domains were picked from the first run's own results, so on the same list this run can only look better. `hd` was asked for because of section 1, but its matches here had been seen before the rule was settled on both sides of the name. Section 3 stays the headline result.
+
+Same list, 1,000,000 domains: **477 matches (0.0477%)**, 117 of them in the top 100k. Verdicts: mirror 444, real piracy site 26, unclear 7, false alarm 0.
+
+| Change | Chosen after seeing Tranco | Effect on the first run's matches |
+|---|---|---|
+| `yts.co.jp` added to the allowlist | yes | -1 (`yts.co.jp`) |
+| Five held-back addresses added to `own_domains` | yes | +5 |
+| `hd` joined to a normal name | no: it was a known miss in section 1 | +13 |
+
+Still held back by the strict rule (2): `yts.gg` (#9,078), `yts.pw` (#24,076). The owner left these out on purpose.
+
+Every new match, with a verdict read from the address alone:
+
+| Rank | Domain | Matched site | Verdict | Because of |
+|---|---|---|---|---|
+| 22,332 | `1337x.la` | 1337x | mirror | own domain added |
+| 62,156 | `x1337x.cc` | 1337x | mirror | own domain added |
+| 70,307 | `katcr.to` | Kickass Torrents | mirror | own domain added |
+| 83,558 | `skymovieshd.clinic` | SkymoviesHD | mirror | own domain added |
+| 97,592 | `1337x.tw` | 1337x | mirror | own domain added |
+| 129,525 | `hdfilmyzilla.in` | Filmyzilla | mirror | `hd` joined to the name |
+| 275,894 | `hdfilmywap.in` | Filmywap | mirror | `hd` joined to the name |
+| 280,596 | `hdmovierulz.shop` | Movierulz | mirror | `hd` joined to the name |
+| 412,378 | `hdhub4uhd.online` | Hdhub4u | mirror | `hd` joined to the name |
+| 472,977 | `soap2dayhd.net` | Soap2day | mirror | `hd` joined to the name |
+| 542,330 | `movierulzhd.online` | Movierulz | mirror | `hd` joined to the name |
+| 544,388 | `soap2dayhd.cc` | Soap2day | mirror | `hd` joined to the name |
+| 656,453 | `fmovieshd.rest` | Fmovies | mirror | `hd` joined to the name |
+| 789,138 | `hdbolly4u.click` | Bolly4u | mirror | `hd` joined to the name |
+| 860,119 | `fmovieshd.one` | Fmovies | mirror | `hd` joined to the name |
+| 899,538 | `hdsoap2day.site` | Soap2day | mirror | `hd` joined to the name |
+| 964,305 | `soap2dayhd.fyi` | Soap2day | mirror | `hd` joined to the name |
+| 983,513 | `hdbolly4u.lat` | Bolly4u | mirror | `hd` joined to the name |
