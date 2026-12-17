@@ -70,6 +70,9 @@ D1-D18 are all decided (2026-10-28) and `docs/ARCHITECTURE.md` was updated once 
 | D55 | Web reviews withdrawn from the project's claims | 2026-12-15 | [Decision below](#d55--web-reviews-withdrawn-from-the-projects-claims-2026-12-15) |
 | D56 | Cracked or modified app wording rule (App tab) | 2026-12-17 | [Decision below](#d56--cracked-or-modified-app-wording-rule-app-tab-2026-12-17) |
 | D57 | Frozen copies replace tests that read lost commits | 2026-12-17 | [Decision below](#d57--frozen-copies-replace-tests-that-read-lost-commits-2026-12-17) |
+| D58 | URL head not loosened (pool what-if) | 2026-12-16 | [Decision below](#d58--url-head-not-loosened-pool-what-if-2026-12-16) |
+| D59 | RoBERTa on real_test_v1, same-code comparison | 2026-12-16 | [Decision below](#d59--roberta-on-real_test_v1-same-code-comparison-2026-12-16) |
+| D60 | Pool cross-validation for RoBERTa (report-only) | 2026-12-16 | [Decision below](#d60--pool-cross-validation-for-roberta-report-only-2026-12-16) |
 
 ---
 
@@ -1143,3 +1146,62 @@ The ceiling is Suspicious. The rule never gives Likely scam and never lowers an 
 **Result.** Full suite on the unset head: 4686 passed, 1 skipped (missing local KronoDroid freeze), 0 failed.
 
 **Open.** `python src/textprep_drift.py`, run as a script, still calls `git show` for `06f402e`. The old project folder is kept outside the repo at `~/scam-backups/scam-project-archive`.
+
+### D58 — URL head not loosened (pool what-if) (2026-12-16)
+
+**Question.** If the URL head were allowed to flag more, would the router do better on the real phone pool (985 rows, 87 scams)? Report-only; nothing ships.
+
+**Why only a few messages can change.** The shipped URL head cannot change whether an English message of 3 or more words is flagged: D45 erases the link rating when the text head finds nothing, and when the text head already flags the message the link can only raise it to Likely scam. The URL head adds flags only on bare links and non-English messages.
+
+**Settings tested (one run each, fixed in advance).** S0 shipped. S1: D45 off, threshold 0.662. S2: D45 off, threshold 0.537.
+
+| | S0 | S1 | S2 |
+|---|---|---|---|
+| Recall | 0.471 | 0.471 | 0.494 |
+| False-alarm rate | 0.099 | 0.143 | 0.165 |
+| Precision | 0.315 | 0.243 | 0.225 |
+| F1 | 0.378 | 0.320 | 0.309 |
+| Scams caught / false alarms | 41 / 89 | 41 / 128 | 43 / 148 |
+
+S1 added 39 flags (0 scams). S2 added 61 flags (2 scams). The bar for new flags to help F1 was a precision of 0.189. Both settings are "not shown": the F1 intervals lie wholly below 0.
+
+**Link headroom.** 69 of the 87 scams have links. Of the 40 of those that are not flagged: none scores 0.662 or more, 2 score 0.537 to 0.662, 33 score below 0.537, and 5 have only shortened links. Meanwhile 68 genuine messages with links score 0.662 or more. At most 35 of the 46 missed scams have a link a URL model can read at all.
+
+**Decision.** Do not loosen the URL head. This says nothing about a full-URL model (D8).
+
+**Limits.** 87 scams, one annotator, a pool that earlier analyses have seen. The URLhaus list was out of date during the run. Live link checks were off.
+
+**Report.** `reports/pool_url_whatif_v1.md` (pre-registration `reports/pool_url_whatif_v1_prereg.md`). Merged from branch `pool-url-whatif-v1`.
+
+### D59 — RoBERTa on real_test_v1, same-code comparison (2026-12-16)
+
+**What was run.** The RoBERTa head scored on `real_test_v1` (988 rows, 98 scams) with MuRIL scored in the same run on the same code, so the two are comparable. This was the first score of the RoBERTa head on this file. The file stays TEST ONLY (rules 1 and 12); nothing was chosen or tuned from it.
+
+| Router | F1 | Recall | False alarms | Text AUROC |
+|---|---|---|---|---|
+| MuRIL | 0.210 | 0.806 | 0.648 | 0.642 |
+| RoBERTa | 0.300 | 0.388 | 0.131 | 0.685 |
+
+**Reading.** RoBERTa wins on false alarms, but it catches about 4 in 10 of the 98 real scams. This supersedes the earlier "recall not measured" note for RoBERTa on this file. D54's own limit stays: the gate v2 batch had only 4 scam template groups.
+
+**Report.** `reports/real_eval_v1_roberta.md`; one line added to `reports/real_eval_ledger.md`.
+
+### D60 — Pool cross-validation for RoBERTa (report-only) (2026-12-16)
+
+**What was run.** A 5-fold grouped cross-validation on the real phone pool (87 scams, 579 merged groups), pre-registered. Arms: A0 the shipped head; A1 the cut-off re-chosen by the app's rule; A2 the head fine-tuned in each fold on the pool plus an equal number of random public rows. Scores are out-of-fold.
+
+| | A0 | A1 | A2 |
+|---|---|---|---|
+| AUROC | 0.813 | 0.813 | 0.872 |
+| Recall at 10% false alarms | 0.471 | 0.471 | 0.655 |
+| F1 at own cut-off | 0.368 | 0.201 | 0.255 |
+
+A1 has the same weights as A0, so its ranking numbers equal A0's by construction.
+
+**Paired differences, A2 minus A0 (95% interval).** Recall at 10% false alarms +0.184 [+0.024, +0.369]. AUROC +0.059 [+0.010, +0.111]. F1 at own cut-off -0.113 [-0.211, -0.012].
+
+**Reading.** The gain is in the ranking, not at the cut-off the app's rule picks: at their own cut-offs, A1 and A2 flag 73% and 48% of genuine messages. Nothing ships. A fresh batch from new phones is required before any change.
+
+**Limits.** 87 scams, one annotator, one seed, a pool earlier analyses have seen. The lower interval bound for recall is barely above 0.
+
+**Report.** `reports/pool_cv_roberta_v1.md`.
