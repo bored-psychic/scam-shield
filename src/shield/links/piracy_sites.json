@@ -46,5 +46,34 @@
   {"name": "GogoAnime", "category": "global_streaming", "own_domains": [], "stems": [{"stem": "gogoanime", "mode": "normal"}]},
   {"name": "FlixHQ", "category": "global_streaming", "own_domains": [], "stems": [{"stem": "flixhq", "mode": "normal"}]}
  ],
- "allow": []
+ "allow_note": "UNVERIFIED. The allowlist was written from memory on 2026-12-17 and never looked up. Each entry covers the domain and its subdomains and always wins over the catalog. Approved by the project owner.",
+ "allow": [
+  {"domain": "archive.org", "why": "Internet Archive: public-domain films, music and torrents"},
+  {"domain": "jamendo.com", "why": "Music released under free licences"},
+  {"domain": "publicdomaintorrents.info", "why": "Public-domain films offered as torrents"},
+  {"domain": "academictorrents.com", "why": "Research datasets and papers shared as torrents"},
+  {"domain": "fosstorrents.com", "why": "Torrents of free and open-source software"},
+  {"domain": "linuxtracker.org", "why": "Torrents of Linux distributions"},
+  {"domain": "distrowatch.com", "why": "Linux news site that lists distribution torrents"},
+  {"domain": "ubuntu.com", "why": "Linux distribution with official torrents"},
+  {"domain": "debian.org", "why": "Linux distribution with official torrents"},
+  {"domain": "fedoraproject.org", "why": "Linux distribution with official torrents"},
+  {"domain": "archlinux.org", "why": "Linux distribution with official torrents"},
+  {"domain": "linuxmint.com", "why": "Linux distribution with official torrents"},
+  {"domain": "kali.org", "why": "Linux distribution with official torrents"},
+  {"domain": "libreoffice.org", "why": "Open-source office suite with official torrents"},
+  {"domain": "qbittorrent.org", "why": "Open-source torrent program"},
+  {"domain": "transmissionbt.com", "why": "Open-source torrent program"},
+  {"domain": "bittorrent.com", "why": "Maker of the BitTorrent program"},
+  {"domain": "utorrent.com", "why": "Maker of the uTorrent program"},
+  {"domain": "sky.com", "why": "Sky, the owner of the former Sky Movies channels (collides with SkymoviesHD)"},
+  {"domain": "sonyliv.com", "why": "Legal streaming service of the series Tamil Rockerz (collides with TamilRockers)"},
+  {"domain": "hotstar.com", "why": "Legal streaming service that carries Star channels such as Jalsha Movies (collides with Jalshamoviez)"},
+  {"domain": "jiohotstar.com", "why": "The same service under its current name"},
+  {"domain": "zee5.com", "why": "Legal Indian streaming service"},
+  {"domain": "sunnxt.com", "why": "Legal South Indian streaming service"},
+  {"domain": "aha.video", "why": "Legal Telugu and Tamil streaming service"},
+  {"domain": "hoichoi.tv", "why": "Legal Bengali streaming service"},
+  {"domain": "erosnow.com", "why": "Legal Indian film streaming service"}
+ ]
 }

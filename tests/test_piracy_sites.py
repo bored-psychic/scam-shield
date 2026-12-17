@@ -105,3 +105,12 @@ def test_only_the_host_is_read():
         assert piracy_site(url, Ranks()) is None, url
     for host in ("127.0.0.1", "movierulz.gov.in", "movierulz.sbi"):   # an IP address; names only a government or a brand can register
         assert name(host) is None, host
+
+
+def test_the_allowlist_always_wins():
+    assert "UNVERIFIED" in DATA["allow_note"]
+    assert len(DATA["allow"]) == 27
+    for entry in DATA["allow"]:
+        domain = entry["domain"]
+        assert name(domain) is None and name(f"movierulz.{domain}") is None and name(f"www.yts.{domain}") is None, domain
+        assert name(f"movierulz.not{domain}") == "Movierulz", domain   # the domain or a subdomain of it, not a longer name
