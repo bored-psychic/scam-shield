@@ -28,7 +28,7 @@ async function setup(t, openPanel = true, shortcut = "Alt+Shift+K", settings = {
   let active = first, onCheck;
   let apiReport = () => ({level: "suspicious", reasons: [], advice: [], evidence: []});
   const elements = new Map(), requests = [], responses = [], bodies = [];
-  const menus = [], opens = [], injections = [], unreadable = new Set(), documents = new Map();
+  const menus = [], opens = [], injections = [], unreadable = new Set(), documents = new Map(), ungranted = new Set();
   function element(id) {
     if (!elements.has(id)) elements.set(id, {
       ...node(), classes: new Set(),
@@ -65,7 +65,7 @@ async function setup(t, openPanel = true, shortcut = "Alt+Shift+K", settings = {
   globalThis.document = {getElementById: element, createElement: node};
   globalThis.chrome = {
     windows: {getCurrent: async () => ({id: windowId})},
-    tabs: {onActivated, onUpdated, query: async () => [active]},
+    tabs: {onActivated, onUpdated, query: async () => [ungranted.has(active.id) ? {id: active.id, windowId: active.windowId} : active]},
     action: {onClicked: event()},
     sidePanel: {open: async options => { opens.push(options); }},
     contextMenus: {onClicked: onClick, create: options => menus.push(options)},
@@ -78,7 +78,7 @@ async function setup(t, openPanel = true, shortcut = "Alt+Shift+K", settings = {
     scripting: {async executeScript({target, func, args, injectImmediately}) {
       const {tabId} = target;
       injections.push({tabId, mode: args[0], injectImmediately});
-      if (unreadable.has(tabId)) throw new Error("Cannot access contents of the page.");
+      if (unreadable.has(tabId) || ungranted.has(tabId)) throw new Error("Cannot access contents of the page.");
       return [{result: func(...args, documents.get(tabId), () => ({display: "block"}))}];
     }},
     runtime: {
@@ -112,6 +112,22 @@ async function setup(t, openPanel = true, shortcut = "Alt+Shift+K", settings = {
       onActivated.emit({tabId: tab.id, windowId: tab.windowId});
     },
     update: (tab, change) => onUpdated.emit(tab.id, change, tab),
+    // Chrome's activeTab rule: a tab shows its address and accepts a script only after a gesture on it.
+    // A toolbar click grants it and tells the panel nothing; a cross-site navigation takes it away.
+    grant: tab => { ungranted.delete(tab.id); },
+    revoke: tab => { ungranted.add(tab.id); },
+    // A disabled button never fires a click.
+    press: id => element(id).disabled ? undefined : element(id).onclick(),
+    navigate(tab, url, html = "<p>Moved shop text.</p>") {
+      const moved = {...tab, url};
+      if (active.id === tab.id) active = moved;
+      setPage(moved, html, "Moved shop");
+      ungranted.add(tab.id);
+      onUpdated.emit(tab.id, {status: "loading"}, moved);
+      onUpdated.emit(tab.id, {url}, moved);
+      onUpdated.emit(tab.id, {status: "complete"}, moved);
+      return moved;
+    },
     contextMenu: (info, tab) => onClick.emit(info, tab),
     command: (tab, name = "check-page") => onCommand.emit(name, tab),
     delayCheck() {
@@ -433,7 +449,7 @@ test("the stale action shows the assigned shortcut when the current tab has no g
   assert.equal(element("page-access").textContent,
     "To check this page, right-click it and choose Check this page with Scam Shield, or press Alt+Shift+K.");
   assert.equal(element("stale").hidden, false);
-  assert.equal(element("check-current").disabled, true);
+  assert.equal(element("check-current").disabled, false);
   assert.equal(requests.length, 1);
   activate(second);
   await tick();
@@ -527,9 +543,9 @@ test("Chrome refusing injection preserves the stale result and a successful page
   assert.equal(element("page-access").textContent,
     "To check this page, right-click it and choose Check this page with Scam Shield, or press Ctrl+Shift+Y.");
   assert.match(element("page-how-to").textContent, /or press Ctrl\+Shift\+Y\.$/);
-  assert.equal(element("check-current").disabled, true);
+  assert.equal(element("check-current").disabled, false);
   await check("check-current");
-  assert.equal(injections.length, 2);
+  assert.equal(injections.length, 3);
   unreadable.delete(otherShop.id);
   command(otherShop);
   await tick();
@@ -549,7 +565,7 @@ test("without an assigned shortcut the stale hint and empty state show only the 
   assert.equal(element("page-access").textContent,
     "To check this page, right-click it and choose Check this page with Scam Shield.");
   assert.equal(element("page-how-to").textContent, "Right-click any page, then Check this page with Scam Shield.");
-  assert.equal(element("check-current").disabled, true);
+  assert.equal(element("check-current").disabled, false);
 });
 
 for (const [name, trigger] of [
@@ -890,3 +906,118 @@ for (const [kind, label] of [["page", "Open site check"], ["message", "Open full
     assert.equal(button.title, label);
   });
 }
+
+const newShop = {id: 11, windowId, url: "https://new-shop.invalid/cart"};
+const siteBodies = bodies => bodies.filter(body => body.kind === "link").map(body => new URL(body.text).hostname);
+
+test("a site checked, then another opened in a new tab: after the tab is granted, Check this page runs a fresh check", async t => {
+  const {element, check, activate, setPage, revoke, grant, press, requests, bodies} = await setup(t);
+  setPage(newShop, "<p>New shop terms.</p>", "New shop");
+  await check();
+  revoke(newShop);
+  activate(newShop);
+  await tick();
+  await press("check-current");
+  assert.equal(element("page-access").hidden, false);
+  assert.equal(requests.length, 1);
+  grant(newShop);
+  await press("check-current");
+  assert.deepEqual(requests.at(-1), {mode: "page", tabId: newShop.id});
+  assert.deepEqual(siteBodies(bodies), ["shop.invalid", "new-shop.invalid"]);
+  assert.equal(element("checked-on").textContent, "Checked on new-shop.invalid");
+  assert.equal(element("stale").hidden, true);
+});
+
+test("a site checked, then the same tab navigated to another site: Check this page runs a fresh check once it is granted", async t => {
+  const {element, check, navigate, grant, press, requests, bodies} = await setup(t);
+  await check();
+  const moved = navigate(first, "https://moved-shop.invalid/cart");
+  await tick();
+  assert.equal(element("stale").hidden, false);
+  await press("check-current");
+  assert.equal(element("page-access").hidden, false);
+  assert.equal(requests.length, 1);
+  const again = navigate(moved, "https://moved-shop.invalid/cart/step-2");
+  grant(again);
+  await tick();
+  await press("check-current");
+  assert.deepEqual(requests.at(-1), {mode: "page", tabId: first.id});
+  assert.deepEqual(siteBodies(bodies), ["shop.invalid", "moved-shop.invalid"]);
+  assert.equal(element("checked-on").textContent, "Checked on moved-shop.invalid");
+  assert.equal(element("stale").hidden, true);
+});
+
+test("switching between two open tabs: Check this page rechecks each one in turn", async t => {
+  const {element, check, activate, setPage, revoke, grant, press, requests, bodies} = await setup(t);
+  setPage(otherShop, "<p>Other shop terms.</p>", "Other shop");
+  await check();
+  revoke(otherShop);
+  activate(otherShop);
+  await tick();
+  await press("check-current");
+  assert.equal(requests.length, 1);
+  activate(first);
+  await tick();
+  activate(otherShop);
+  await tick();
+  grant(otherShop);
+  await press("check-current");
+  assert.equal(element("checked-on").textContent, "Checked on other-shop.invalid");
+  activate(first);
+  await tick();
+  await press("check-current");
+  assert.deepEqual(requests.at(-1), {mode: "page", tabId: first.id});
+  assert.deepEqual(siteBodies(bodies), ["shop.invalid", "other-shop.invalid", "shop.invalid"]);
+  assert.equal(element("stale").hidden, true);
+});
+
+test("readable tabs: a site checked, then a different site in a new tab, gets a fresh check", async t => {
+  const {element, check, activate, setPage, grant, requests, bodies} = await setup(t);
+  setPage(newShop, "<p>New shop terms.</p>", "New shop");
+  await check();
+  activate(newShop);
+  await tick();
+  assert.equal(element("check-current").disabled, false);
+  await check("check-current");
+  assert.deepEqual(requests.at(-1), {mode: "page", tabId: newShop.id});
+  assert.deepEqual(siteBodies(bodies), ["shop.invalid", "new-shop.invalid"]);
+  assert.equal(element("checked-on").textContent, "Checked on new-shop.invalid");
+  assert.equal(element("stale").hidden, true);
+});
+
+test("readable tabs: the same tab navigated twice gets a fresh check for each new site", async t => {
+  const {element, check, navigate, grant, requests, bodies} = await setup(t);
+  await check();
+  const moved = navigate(first, "https://moved-shop.invalid/cart");
+  grant(moved);
+  await tick();
+  assert.equal(element("stale").hidden, false);
+  assert.equal(element("check-current").disabled, false);
+  await check("check-current");
+  assert.deepEqual(requests.at(-1), {mode: "page", tabId: moved.id});
+  assert.equal(element("checked-on").textContent, "Checked on moved-shop.invalid");
+  assert.equal(element("stale").hidden, true);
+  const third = navigate(moved, "https://third-shop.invalid/");
+  grant(third);
+  await tick();
+  await check("check-current");
+  assert.deepEqual(siteBodies(bodies), ["shop.invalid", "moved-shop.invalid", "third-shop.invalid"]);
+  assert.equal(element("checked-on").textContent, "Checked on third-shop.invalid");
+});
+
+test("readable tabs: switching between two open tabs rechecks each one in turn", async t => {
+  const {element, check, activate, setPage, requests, bodies} = await setup(t);
+  setPage(otherShop, "<p>Other shop terms.</p>", "Other shop");
+  await check();
+  activate(otherShop);
+  await tick();
+  await check("check-current");
+  assert.equal(element("checked-on").textContent, "Checked on other-shop.invalid");
+  activate(first);
+  await tick();
+  assert.equal(element("check-current").disabled, false);
+  await check("check-current");
+  assert.deepEqual(requests.at(-1), {mode: "page", tabId: first.id});
+  assert.deepEqual(siteBodies(bodies), ["shop.invalid", "other-shop.invalid", "shop.invalid"]);
+  assert.equal(element("stale").hidden, true);
+});

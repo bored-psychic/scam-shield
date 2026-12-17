@@ -38,7 +38,7 @@ function line(tag, value, parent = el("details")) {
 function renderPageAccess() {
   const denied = deniedTabId !== undefined && deniedTabId === activeTabId;
   el("page-access").hidden = el("stale").hidden || !denied;
-  el("page").disabled = el("check-current").disabled = activeTabId === undefined || denied ||
+  el("page").disabled = el("check-current").disabled = activeTabId === undefined ||
     pendingPage?.tabId === activeTabId;
 }
 function denyPageAccess(tabId) {
