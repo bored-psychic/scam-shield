@@ -68,6 +68,8 @@ D1-D18 are all decided (2026-10-28) and `docs/ARCHITECTURE.md` was updated once 
 | D53 | Owner-approved design exception: 12 px for the v3 labels | 2026-12-11 | [Decision below](#d53--owner-approved-design-exception-12-px-for-the-v3-labels-2026-12-11) |
 | D54 | Real-gate v2 result: RoBERTa stays default | 2026-12-12 | [Decision below](#d54--real-gate-v2-result-roberta-stays-default-the-gate-run) |
 | D55 | Web reviews withdrawn from the project's claims | 2026-12-15 | [Decision below](#d55--web-reviews-withdrawn-from-the-projects-claims-2026-12-15) |
+| D56 | Cracked or modified app wording rule (App tab) | 2026-12-17 | [Decision below](#d56--cracked-or-modified-app-wording-rule-app-tab-2026-12-17) |
+| D57 | Frozen copies replace tests that read lost commits | 2026-12-17 | [Decision below](#d57--frozen-copies-replace-tests-that-read-lost-commits-2026-12-17) |
 
 ---
 
@@ -1104,3 +1106,40 @@ Web reviews (D39) are no longer claimed as part of detecting scam shops or scam 
 **Reason.** The check gave 0 false warnings but caught almost no scam shops: 1 of 21 on 6 Dec ([evaluation](../../reports/web_reviews_eval_v1.md)) and 0 of 22 in a later blind repeat on 15 Dec. Even the one shop caught was not stable. The repeat has no report file in this repository.
 
 **What stays.** The code and tests are kept. The check is off by default, and D39 still describes how it behaves when it is switched on. D40's rules are not changed by this decision.
+
+### D56 — Cracked or modified app wording rule (App tab) (2026-12-17)
+
+In the App tab, a typed app name, package or Play Store link that contains cracked or modified app wording now gets a warning, capped at Suspicious.
+
+**Decision.** The rule applies in the App tab to typed names, packages and Play Store links only. It matches whole-word phrases: `mod apk`, `modapk`, `premium unlocked`, `unlimited coins`, `unlimited gems`, `free premium`, `modded`, `cracked`, `hack`. The last three do not count if the text also says `guide`, `guides`, `tutorial`, `tutorials` or `wiki`. A short allowlist covers cases such as cracked screen, life hack, Hack Club, hackathon spellings and premium calculator.
+
+The ceiling is Suspicious. The rule never gives Likely scam and never lowers an existing verdict. It makes no network call and does no APK handling. Uploaded APK files are not covered, because that would change the locked count of 70 evidence IDs.
+
+**Related changes.**
+- The upload and questionnaire buttons stay visible when the name is not in our lists. Gambling wording still hides them.
+- A name lookup at Suspicious now says "This app name shows warning signs." instead of questionnaire wording. This also fixes gambling names.
+- Likely scam name lookups through the takedown-list path still use questionnaire wording. This is an open follow-up.
+
+**Evidence (17 Dec 2026, false alarms only).**
+- 2,312,944 Google Play listings (June 2021 snapshot), with name and package ID checked.
+- 357 matches (0.0154%, about 15.4 per 100,000). 284 fired on the name, 73 on the package ID only.
+- By phrase: `hack` 261, `free premium` 46, `cracked` 44, `unlimited coins` 3, `modded` 2, `unlimited gems` 1. `mod apk`, `modapk` and `premium unlocked` 0.
+- Of the first 60 matches read by hand: 57 false alarms, 1 real cheat-style name, 2 borderline.
+
+**What the evidence does not show.**
+- It measures false alarms only. It does not measure how many real mod apps the rule catches, because removed cheat apps are not in an official-store list.
+- It misses hacked, mods, unlimited money, and cracked apps that keep their original name.
+- Package-only matches are mostly developer names. Whether to keep them is a design question left open.
+- About 60 matches could be removed with allowlist entries. They were not added: the entries would be chosen from the same data (optimistic), and the gain is small.
+
+**Commits.** `52ff9fe` (rule), `a2d6e24` (docs), `c015bec` (buttons), `98c7118` (headline copy), merged into master in `90da02d`. Evidence and limits: `docs/apk_checks.md`, "Modified-app wording".
+
+### D57 — Frozen copies replace tests that read lost commits (2026-12-17)
+
+**Context.** The history reset removed commits `41ab106` and `06f402e`. Nine tests (eight in `test_apk_lv4c`, one in `test_loso`) read them with `git show`, so they could not run.
+
+**Decision.** The tests first skipped (`7a7216d`, an owner exception to the rule against skipping tests). That was then replaced by byte-identical frozen copies of the four source files under `tests/fixtures/`. Their SHA-256 hashes are recorded, and `tests/test_legacy_fixtures.py` checks them (`3a54e85`). No test is skipped for this reason now.
+
+**Result.** Full suite on the unset head: 4686 passed, 1 skipped (missing local KronoDroid freeze), 0 failed.
+
+**Open.** `python src/textprep_drift.py`, run as a script, still calls `git show` for `06f402e`. The old project folder is kept outside the repo at `~/scam-backups/scam-project-archive`.
