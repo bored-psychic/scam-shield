@@ -1213,31 +1213,41 @@ The standalone Link check and the extension's page check now warn when the addre
 
 **Decision.** The big piracy sites change address all the time, so the rule reads the name inside the address and keeps no domain list. The catalog (`src/shield/links/piracy_sites.json`) has 43 sites and 52 name stems: 29 Indian film and TV sites, 8 torrent sites, 6 streaming sites. The owner approved every name. The matcher is `src/shield/links/piracy.py`.
 
-- **Normal stems (42).** A whole part of the host, or one whole hyphen-separated piece of it, is the name. Digits and mirror filler (`www`, `ww`, `new`, `official`, `proxy`, `mirror`, `unblock`, `unblocked`) may be added. Examples: `7movierulz.ms`, `ww4.movierulz.vip`, `movierulz-telugu`.
-- **Strict stems (10: `yts`, `yify`, `1337x`, `x1337x`, `123movies`, `piratebay`, `katcr`, `eztv`, `eztvx`, `skymovieshd`).** The whole part must be the name, with only digits or separate filler pieces added. A site in the Tranco top 100k never matches unless it is in `own_domains`. Without the Tranco list, only `own_domains` match.
-- **Allowlist (27 domains).** It always wins. It changes nothing today, because none of the 27 carries a catalog name. `own_domains` and the allowlist were written from memory and are marked UNVERIFIED in the file.
+- **Normal stems (42).** A whole part of the host, or one whole hyphen-separated piece of it, is the name. Digits and mirror filler (`www`, `ww`, `new`, `official`, `proxy`, `mirror`, `unblock`, `unblocked`) may be added, and so may `hd` when it is joined to the name (`movierulzhd`, `hdmovierulz`). Examples: `7movierulz.ms`, `ww4.movierulz.vip`, `movierulz-telugu`.
+- **Strict stems (10: `yts`, `yify`, `1337x`, `x1337x`, `123movies`, `piratebay`, `katcr`, `eztv`, `eztvx`, `skymovieshd`).** The whole part must be the name, with only digits or separate filler pieces added, never `hd`. A site in the Tranco top 100k never matches unless it is in `own_domains`. Without the Tranco list, only `own_domains` match.
+- **Allowlist (28 domains).** It always wins. Only one entry changes a result today: `yts.co.jp`, added after the first Tranco run. `own_domains` and the allowlist were written from memory, apart from the six entries added after that run. All are marked UNVERIFIED in the file.
 
 **What the user sees.** Evidence `link.piracy_site`, tag "Piracy site", title "This address matches Movierulz, a well-known piracy site." Detail: "Such sites often carry malicious ads, fake download buttons and harmful app files. This is a warning sign, not proof that the page is harmful."
 
-**Ceiling and scope.** The rule never gives Likely scam and never lowers a verdict. A higher verdict is kept and the match is added as a reason. It runs only when `/api/check` gets one whole address and nothing else (kind `link` or `auto`). A bare address pasted in the Message tab also counts, because both tabs send `auto`. Messages, emails, `/api/analyse`, the text head and the URL model are unchanged. It makes no network call.
+**Ceiling and scope.** The rule never gives Likely scam and never lowers a verdict. A higher verdict is kept and the match is added as a reason. It runs only when `/api/check` gets one whole address and nothing else (kind `link` or `auto`). Messages, emails, `/api/analyse`, the text head and the URL model are unchanged. It makes no network call.
+
+**Known scope (accepted by the owner).** A bare address pasted in the Message tab gets the link warning too, because both tabs send `auto`. Text with words around a link is unaffected.
 
 **Evidence (17 Dec 2026, `reports/piracy_site_check.md`, strings only).**
 
 | Check | Result |
 |---|---|
-| Made-up mirror addresses, shapes the rule was written for | 542 of 542 matched |
-| Harder variants (a word glued to the name, a doubled last letter) | 0 of 208 matched |
+| Made-up mirror addresses, shapes the rule was written for | 626 of 626 matched (542 of 542 before `hd`) |
+| Harder variants (another word glued to the name, a doubled last letter, `hd` on a strict name) | 0 of 166 matched (0 of 208 before `hd`) |
 | Near-miss addresses, ordinary names and brands | 0 of 172 flagged |
 | Near-miss addresses, deliberate risk cases | 19 of 65 flagged |
-| Tranco top 1M | 460 matches (0.046%), 112 in the top 100k |
+| **Tranco top 1M, first run (headline)** | **460 matches (0.046%), 112 in the top 100k: 1 false alarm, 7 unclear** |
 
-Verdicts on the 460, read from the address alone: 426 mirrors, 26 addresses the sites themselves have used, 7 unclear, 1 false alarm (`yts.co.jp`). Nobody opened a site, so these are judgements. The catalog and the allowlist were not changed after the run.
+Verdicts on the 460, read from the address alone: 426 mirrors, 26 addresses the sites themselves have used, 7 unclear, 1 false alarm (`yts.co.jp`). Nobody opened a site, so these are judgements. The catalog and the allowlist were not changed until that result was reported.
+
+**Owner's changes after the first run, and the rerun (tuned after seeing Tranco).** The rerun gives 477 matches (0.0477%), 117 in the top 100k: 0 false alarms, 7 unclear. Do not quote it as the false-alarm rate. The first two changes were picked from the first run's own results, so on the same list they can only look better.
+
+| Change | Effect on matches |
+|---|---|
+| `yts.co.jp` added to the allowlist | -1 |
+| `1337x.la`, `1337x.tw`, `x1337x.cc`, `katcr.to`, `skymovieshd.clinic` added to `own_domains`, unverified | +5 |
+| `hd` joined to a normal name, before or after it like the other fillers | +13 (7 after, 6 before) |
+
+`hd` came from a known miss in the mirror test, not from the list, but its 13 matches had been seen before the rule was settled on both sides of the name. All 13 read as mirrors from the address alone.
 
 **Limits.**
-- Names only. A piracy site with a new name is not caught, and neither is a name with a word glued to it (`movierulzhd`).
-- 542 of 542 shows the code follows its rule. It is not a catch rate on real mirrors, which was not measured.
+- Names only. A piracy site with a new name is not caught, and neither is a name with another word glued to it (`movierulzfree`). `hd` on a strict name (`123movieshd`) is also missed.
+- 626 of 626 shows the code follows its rule. It is not a catch rate on real mirrors, which was not measured.
 - A genuine site with one of these names would be flagged: a yoga teacher at `tamilyogi.in`, a company at `yts.co.in`, `movies-da.dk`, `vegamovies.in`. So would a site that only writes about a piracy site (`what-is-movierulz.com`).
-- The strict rule holds back 7 likely mirrors in the top 100k: `yts.gg`, `1337x.la`, `yts.pw`, `x1337x.cc`, `katcr.to`, `skymovieshd.clinic`, `1337x.tw`.
+- The strict rule still holds back `yts.gg` (#9,078) and `yts.pw` (#24,076). The owner left them out on purpose.
 - Only the host is read, not the path. The destination of an expanded short link is not checked for these names.
-
-**Open for the owner.** Whether to add the 7 held-back addresses to `own_domains`, and `yts.co.jp` to the allowlist.
