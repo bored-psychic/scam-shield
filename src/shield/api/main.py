@@ -46,7 +46,7 @@ from shield.apps import apk as apk_analysis
 from shield.apps.context import Answers, AppContext, DeliverySource, FileName, LoanAccess, INVALID_APP_FIELDS, INVALID_LOOKUP
 from shield.apps.pool import ApkPool, CRASH, EMPTY_STATUS, MEMORY, PoolConfig, failure_report
 from shield.links.gambling import load_gambling
-from shield.links import web_reviews
+from shield.links import piracy, web_reviews
 from shield.links.lexical import load_url_model
 from shield.links.lists import warm as warm_lists
 from shield.links.platforms import SHORTENERS, suffix_match
@@ -223,13 +223,16 @@ def _review_access(request: Request) -> bool:
     return os.getenv("SHIELD_REVIEW_UNVERIFIED_PROXY") != "1"
 
 
-def _run(request, text, input_of, sender, live, expand, *, email=None, review_link=False):
+def _run(request, text, input_of, sender, live, expand, *, email=None, review_link=False, link_check=False):
     """Analyse `text` and build the Report. input_of(text) names the Report's input (called inside the try, so a failure there is as silent as one in the
-    analysis). Nothing the user sent may reach a log: the exception is dropped with `from None`."""
+    analysis). Nothing the user sent may reach a log: the exception is dropped with `from None`.
+    link_check: the caller is the Link check (/api/check, kind auto or link); only then, and only for one whole URL, are the piracy site names read (D61)."""
     t0 = time.perf_counter()
     try:
         rep = to_report(text, analyse(text, request.app.state.text_model, request.app.state.url_model, sender=sender, live=live, expand=tuple(expand), email=email),
                         input=input_of(text))
+        if link_check and rep.input == "link" and _whole_url(text):
+            piracy.apply(rep)
         if review_link and rep.input == "link" and web_reviews.enabled() and _whole_url(text):
             web_reviews.apply(rep, allowed=_review_access(request))
     except Exception:
@@ -343,8 +346,8 @@ def check(body: CheckRequest, request: Request):
             raise HTTPException(status_code=500, detail="The analysis failed.") from None
         if not is_link:
             raise HTTPException(status_code=422, detail=NOT_A_LINK)
-        return _run(request, text, lambda _: "link", body.sender, body.live, body.expand, review_link=review_link)
-    return _run(request, text, _message_or_link, body.sender, body.live, body.expand, review_link=review_link)
+        return _run(request, text, lambda _: "link", body.sender, body.live, body.expand, review_link=review_link, link_check=True)
+    return _run(request, text, _message_or_link, body.sender, body.live, body.expand, review_link=review_link, link_check=body.kind == "auto")
 
 
 async def _client_gone(receive):

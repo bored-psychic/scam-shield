@@ -15,9 +15,18 @@ import json, re
 from functools import lru_cache
 
 from shield.config import PIRACY_SITES_PATH
-from shield.links.lists import TOP_LOOKALIKE_EXEMPT
+from shield.contracts import Effect, Evidence, Level, Report
+from shield.core.advice import advice_for
+from shield.core.risk import BANDS
+from shield.links.lists import TOP_LOOKALIKE_EXEMPT, load_lists
 from shield.links.lookalike import brand_tld, link_domain, raw_ip, restricted_zone, skeleton, unicode_host
 from shield.links.platforms import suffix_match
+
+EVIDENCE_ID = "link.piracy_site"
+TITLE = "This address matches {}, a well-known piracy site."
+DETAIL = ("Such sites often carry malicious ads, fake download buttons and harmful app files. "
+          "This is a warning sign, not proof that the page is harmful.")
+TAG = "Piracy site"
 
 FILLER = r"(?:www|ww|new|official|proxy|mirror|unblocked|unblock)"
 _FILLER_PIECE = re.compile(rf"{FILLER}?\d*")
@@ -68,3 +77,33 @@ def piracy_site(url, lists):
             if any(pattern.fullmatch(text) for text in (whole if mode == "strict" else whole.union(pieces))):
                 return {"name": site["name"], "category": site["category"], "label": label}
     return None
+
+
+def apply(report: Report):
+    """Add the warning to the finished Report of a standalone link (shield.api.main calls it for nothing else, so no message score can change).
+    Raises to Suspicious at most: a higher verdict is kept and the match becomes one more reason. Nothing is ever lowered."""
+    child, = report.children
+    hit = child.link and piracy_site(child.link.url, load_lists())
+    if not hit:
+        return
+    title = TITLE.format(hit["name"])
+    for e in child.evidence:   # "a well-known website" is no reassurance here
+        if e.id == "link.popular":
+            e.effect = Effect.NEUTRAL
+    for fact in child.link.facts:
+        if fact.key == "popularity" and fact.effect == Effect.REASSURING:
+            fact.effect = Effect.NEUTRAL
+    quoted = next((e for e in child.evidence if e.quote), None)
+    child.evidence.append(Evidence(id=EVIDENCE_ID, module="links", effect=Effect.CAUTION, title=title, detail=DETAIL, tag=TAG,
+                                   quote=quoted and quoted.quote, span=quoted and quoted.span))
+    warned = (Level.SUSPICIOUS, Level.LIKELY_SCAM)
+    if child.level not in warned:
+        child.level = Level.SUSPICIOUS
+    if report.level in warned:
+        report.reasons = report.reasons[:2] + [title]   # at most 3 reasons, and this one is always shown
+        return
+    # A Can't-judge Report's reasons only say why nothing was judged.
+    report.reasons = [title] + ([] if report.level == Level.CANT_JUDGE else report.reasons[:2])
+    report.level = Level.SUSPICIOUS
+    report.risk_score = max(report.risk_score or 0, BANDS[Level.SUSPICIOUS][0])
+    report.advice = advice_for(report.level, report.category, input=report.input)

@@ -8,8 +8,15 @@ os.environ.setdefault("TLDEXTRACT_CACHE", "")
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests")]
 import pytest
+from fastapi.testclient import TestClient
+from shield.api import main as api
 from shield.config import PIRACY_SITES_PATH
+from shield.contracts import LEVEL_RANK, Effect, Evidence, Level, LinkInfo, Report
+from shield.core.report import to_report
+from shield.core.router import analyse
+from shield.links import piracy
 from shield.links.piracy import piracy_site
+from test_api import network_gate
 
 DATA = json.loads(PIRACY_SITES_PATH.read_text(encoding="utf-8"))
 STEMS = [(site["name"], s["stem"], s["mode"]) for site in DATA["sites"] for s in site["stems"]]
@@ -114,3 +121,110 @@ def test_the_allowlist_always_wins():
         domain = entry["domain"]
         assert name(domain) is None and name(f"movierulz.{domain}") is None and name(f"www.yts.{domain}") is None, domain
         assert name(f"movierulz.not{domain}") == "Movierulz", domain   # the domain or a subdomain of it, not a longer name
+
+
+# ------------------------------------------------------------ the Link check and the extension page check
+TITLE = "This address matches Movierulz, a well-known piracy site."
+
+
+@pytest.fixture(scope="module")
+def client():
+    with TestClient(api.app, client=("127.0.0.1", 50000)) as c:
+        yield c
+
+
+def check(c, kind, text, **extra):
+    with network_gate() as attempts:
+        response = c.post("/api/check", json={"kind": kind, "text": text, **extra})
+    assert attempts == [] and response.status_code == 200, response.text
+    report = response.json()
+    report["meta"].pop("ms")
+    return report
+
+
+def found(report):
+    return [e for child in report["children"] for e in child["evidence"] if e["id"] == piracy.EVIDENCE_ID]
+
+
+@pytest.mark.parametrize("address", ["https://7movierulz.ms/", "ww4.movierulz.vip", "https://movierulz.pages.dev/film?id=2", "hxxps://movierulz[.]foo"])
+def test_the_link_check_warns_and_names_the_site(client, address):
+    report = check(client, "auto", address)   # what the Link tab sends
+    assert report["input"] == "link" and report["level"] == "suspicious" and report["children"][0]["level"] == "suspicious"
+    assert TITLE in report["reasons"] and 30 <= report["risk_score"] <= 69
+    (e,) = found(report)
+    assert (e["title"], e["tag"], e["effect"], e["module"]) == (TITLE, "Piracy site", "caution", "links")
+    assert e["detail"] == ("Such sites often carry malicious ads, fake download buttons and harmful app files. "
+                           "This is a warning sign, not proof that the page is harmful.")
+    assert "illegal" not in (e["title"] + e["detail"]).lower()
+
+
+def test_every_site_name_fits_the_title():
+    for site in DATA["sites"]:
+        Evidence(id=piracy.EVIDENCE_ID, module="links", effect=Effect.CAUTION, title=piracy.TITLE.format(site["name"]), tag=piracy.TAG)
+
+
+def test_the_extension_page_check_gets_the_link_checks_answer(client):
+    page = check(client, "link", "https://7movierulz.ms/")   # extension/worker.js checkPage: link(`https://${hostname}/`)
+    assert page == check(client, "auto", "https://7movierulz.ms/")
+    assert TITLE in page["reasons"] and page["level"] == "suspicious"
+
+
+def test_a_higher_verdict_is_kept_and_the_match_is_an_extra_reason(client):
+    report = check(client, "link", "https://movierulz-sbi.top/")
+    assert report["level"] == "likely_scam" == report["children"][0]["level"] and report["risk_score"] >= 70
+    assert len(report["reasons"]) == 3 and report["reasons"][-1] == TITLE and "SBI" in report["reasons"][0]
+
+
+def bare(level, reasons=(), evidence=(), risk=None, url="https://movierulz.com/"):
+    link = LinkInfo(url=url, host="movierulz.com", shown_host="movierulz.com", owner="movierulz.com", shortener=False, expandable=False)
+    return Report(module="messages", input="link", level=level, reasons=list(reasons), risk_score=risk,
+                  children=[Report(module="links", level=level, evidence=list(evidence), link=link)])
+
+
+@pytest.mark.parametrize("level,risk", [(Level.CANT_JUDGE, None), (Level.NO_WARNING_SIGNS, 0), (Level.PROMOTIONAL, 12), (Level.SUSPICIOUS, 44), (Level.LIKELY_SCAM, 81)])
+def test_suspicious_is_the_ceiling_and_nothing_is_lowered(level, risk):
+    report = bare(level, ["first", "second", "third"], risk=risk)
+    piracy.apply(report)
+    want = Level.LIKELY_SCAM if level == Level.LIKELY_SCAM else Level.SUSPICIOUS
+    assert report.level == want == report.children[0].level
+    assert report.risk_score == (risk if level in (Level.SUSPICIOUS, Level.LIKELY_SCAM) else 30)
+    assert TITLE in report.reasons and len(report.reasons) <= 3
+    assert LEVEL_RANK[report.level] >= LEVEL_RANK.get(level, 0)
+    Report.model_validate(report.model_dump())
+
+
+def test_popularity_does_not_reassure_on_a_match():
+    popular = Evidence(id="link.popular", module="links", effect=Effect.REASSURING, title="A well-known website", tag="Well-known site")
+    report = bare(Level.NO_WARNING_SIGNS, evidence=[popular], risk=0)
+    piracy.apply(report)
+    assert report.children[0].evidence[0].effect == Effect.NEUTRAL
+
+
+def test_an_ordinary_or_allowlisted_link_is_untouched(client, monkeypatch):
+    addresses = ("https://archive.org/", "https://example.com/movierulz", "https://movies.com/")
+    with_rule = [check(client, "link", a) for a in addresses]
+    monkeypatch.setattr(piracy, "apply", lambda report: None)
+    assert with_rule == [check(client, "link", a) for a in addresses]
+    assert not any(found(r) for r in with_rule)
+
+
+MESSAGES = ("I watched the new film on https://7movierulz.ms/ last night and it was good",
+            "Dear customer, share your OTP now to avoid account block: https://movierulz.com/login", "Visit https://movierulz.com now")
+
+
+@pytest.mark.parametrize("text", MESSAGES)
+def test_a_message_with_a_piracy_address_scores_as_before(client, monkeypatch, text):
+    def never(report):
+        raise AssertionError("the piracy rule ran on a message")
+    monkeypatch.setattr(piracy, "apply", never)
+    state = client.app.state
+    for kind in ("message", "auto"):
+        report = check(client, kind, text)
+        want = to_report(text, analyse(text, state.text_model, state.url_model), input=report["input"]).model_dump(mode="json")
+        want["meta"].pop("ms")
+        assert report == want and not found(report)
+    assert client.post("/api/analyse", json={"text": text}).status_code == 200
+    assert client.post("/api/analyse", json={"text": "https://movierulz.com/"}).status_code == 200   # the message endpoint, even for a bare link
+    assert check(client, "message", "https://movierulz.com/")["level"] != "likely_scam"
+    email = client.post("/api/check", json={"kind": "email", "subject": "Film night", "body": text})
+    assert email.status_code == 200 and not found(email.json())
