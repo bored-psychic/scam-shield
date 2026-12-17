@@ -15,6 +15,7 @@ BRAND_TLDS_PATH = _LINKS_DIR / "brand_tlds.json"           # verified by update_
 EXACT_BRANDS_PATH = _LINKS_DIR / "exact_brands.json"         # R10: brand label -> its official registered domains (decision C3)
 BRANDS_INDIA_PATH = _LINKS_DIR / "brands_india.json"       # brand -> name tokens, registered domains it owns, its brand TLDs
 RESTRICTED_ZONES_PATH = _LINKS_DIR / "restricted_zones.json"   # .bank.in (P1), .gov.in / .nic.in (display only)
+PIRACY_SITES_PATH = _LINKS_DIR / "piracy_sites.json"       # well-known piracy sites by name + the allowlist (decision D61)
 ABUSE_TLDS_PATH = _LINKS_DIR / "abuse_tlds.json"           # cited high-abuse TLD names (display only)
 # Live link checks (D23, D2: on by default). SHIELD_LIVE_CHECKS=0 turns off D23 network checks and D39 review lookups.
 # The Safe Browsing key is read from the environment at call time (shield.links.live), never stored here.
