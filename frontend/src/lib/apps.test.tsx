@@ -128,6 +128,33 @@ describe("B2a backend results and internal destinations", () => {
     for (const label of ["Answer the questionnaire", "Upload the file"]) expect(html).toMatch(new RegExp(`<button[^>]*type="button"[^>]*>${label}</button>`));
     expect(html).not.toContain('href="https://'); // no submitted link action
   });
+  describe("modified-app wording on an unlisted app (apps.piracy_wording)", () => {
+    const miss = fixtures.find((f) => f.label === "miss")!.report;
+    const missEv = miss.evidence[0];
+    const PIRACY = "The app name or package contains cracked or modified app wording.";
+    const GAMBLING = "The app name or package contains gambling wording.";
+    const ev = (id: string, title: string) => ({ ...missEv, id, title, effect: "caution" as const });
+    const piracyEv = ev("apps.piracy_wording", PIRACY), gamblingEv = ev("apps.gambling_keywords", GAMBLING);
+    const rbiEv = ev("apps.rbi_unlisted_lending", "Not found in RBI's directory of digital lending apps.");
+    const variant = (level: Report["level"], reasons: string[], evidence: Report["evidence"]): Report => ({ ...miss, level, reasons, evidence });
+    const buttons = (r: Report) => { const html = page(r); return ["Answer the questionnaire", "Upload the file"].map((label) => new RegExp(`<button[^>]*type="button"[^>]*>${label}</button>`).test(html)); };
+    test("buttons show for an unlisted app with modified wording rated Suspicious", () => {
+      const r = variant("suspicious", [PIRACY], [piracyEv, missEv]);
+      expect(buttons(r)).toEqual([true, true]);
+      expect(plain(page(r))).toContain("Suspicious");
+    });
+    test("buttons stay hidden for a modified loan-app name rated Likely scam", () => {
+      const r = variant("likely_scam", [rbiEv.title, PIRACY], [rbiEv, piracyEv, missEv]);
+      expect(buttons(r)).toEqual([false, false]);
+    });
+    test("buttons stay hidden whenever gambling wording is present, with or without modified wording", () => {
+      expect(buttons(variant("suspicious", [GAMBLING], [gamblingEv, missEv]))).toEqual([false, false]);
+      expect(buttons(variant("suspicious", [GAMBLING, PIRACY], [gamblingEv, piracyEv, missEv]))).toEqual([false, false]);
+    });
+    test("modified wording on a listed package (no catalogue miss) shows no buttons", () => {
+      expect(buttons(variant("suspicious", [PIRACY], [piracyEv]))).toEqual([false, false]);
+    });
+  });
   test.each(["rbi-listed", "rbi-unlisted", "rbi-dated"])("%s displays the neutral RBI fact and retains next steps", (label) => {
     const report = fixtures.find((f) => f.label === label)!.report;
     const text = plain(page(report));
