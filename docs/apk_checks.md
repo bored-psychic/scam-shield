@@ -225,6 +225,62 @@ scores. The separate empty app catalogue still says **Not in our list yet**,
 with source **This app is not in the list held on this device**. The limitation
 explains that names can be copied and no file was analysed.
 
+## Modified-app wording (typed lookup, 16 December 2026)
+
+Cracked and modded app files are a well-known way malware is spread. The App tab
+name lookup therefore warns when the typed name, package or supported Play Store
+string contains such wording. It is a risk warning, not a scam verdict. The rule
+is in `src/shield/apps/piracy.py`: static phrases only, with no list download,
+network call or file read. **The App file check (uploads) does not use it.**
+
+| Item | Value |
+|---|---|
+| Evidence ID | `apps.piracy_wording` (tag **Modified-app wording**, effect caution, source **Supplied lookup string**) |
+| Reason | **The app name or package contains cracked or modified app wording.** |
+| Detail | **Pirated, cracked or modified software is a common way malware is spread. Install apps only from the official app store. This wording is a warning sign, not proof that the app is harmful.** |
+| Level | Can't judge or No warning signs found becomes **Suspicious**. It never gives Likely scam on its own and never lowers a level. |
+
+The D38 lending rule and the D50 takedown list can still raise the same lookup to
+**Likely scam**. A package listed in the RBI copy is also raised to Suspicious,
+and keeps its directory fact. A match replaces the **Not in our list yet**
+reason, as gambling wording does, so the result page does not offer its
+lookup-miss buttons.
+
+Matching uses whole words after NFKC and case folding, with camel case, digits,
+punctuation and package segments split.
+
+| Phrases | Effect of guide wording (`guide`, `guides`, `tutorial`, `tutorials`, `wiki`) |
+|---|---|
+| `mod apk`, `modapk`, `premium unlocked`, `unlimited coins`, `unlimited gems`, `free premium` | Still match |
+| `modded`, `cracked`, `hack` | Do not match |
+
+A phrase does not count when it shares a word with an allowed phrase. Other words
+in the same string still count.
+
+| Allowed phrases | Reason |
+|---|---|
+| `cracked screen`, `cracked glass` | Prank and screen-repair apps |
+| `hack and slash`, `hack n slash`, `hack slash` | A game genre |
+| `life hack`, `growth hack` | Everyday tips; a marketing term |
+| `hack the box`, `hack club` | Security-learning and coding groups |
+| `ethical hack`, `anti hack` | Security training and protection |
+| `hack a thon`, `hack athon` | Split spellings of "hackathon" |
+| `premium calculator` | Insurance premium calculators |
+| `ad free premium`, `ads free premium` | An ordinary paid tier |
+
+Limits:
+
+- A cracked app often keeps the original name and package, so most cracked copies
+  have no such wording. No match says nothing about the app.
+- Other forms (`hacked`, `hacking`, `hacks`, `crack`, `mods`, `unlimited money`,
+  run-together package words such as `premiumunlocked`) are not matched.
+- An ordinary app can use one of these words in its own name and will be shown as
+  Suspicious.
+- The rule cannot tell which store an app came from.
+
+The phrases and allowances have not been measured on real app names. Tests
+(`tests/test_piracy_wording.py`) use synthetic strings only.
+
 ## Scope differences from older plans
 
 The cooperative content-scan and DEX deadlines preserve partial analysis. Lv4a adds a separate wall-clock deadline from dispatch to the worker result. Multipart intake retains its file and body limits.

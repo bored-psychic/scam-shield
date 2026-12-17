@@ -26,6 +26,13 @@ import { hasNoCode, hasProtectedCode } from "../lib/apkCopy";
 import Light from "./Light";
 import "../styles/result.css";
 
+// The modified-app wording rule replaces the "Not in our list yet" reason with its own, so the reason no longer shows an unlisted app.
+// The evidence still does: Suspicious with both piracy wording and the catalogue miss (and no gambling wording) is still an unlisted app.
+const piracyMiss = (report: Report) => {
+  const ids = new Set(report.evidence.map((e) => e.id));
+  return report.level === "suspicious" && ids.has("apps.piracy_wording") && ids.has("apps.catalog_miss") && !ids.has("apps.gambling_keywords");
+};
+
 type Props = {
   report: Report;
   text: string;            // exactly what was sent, which the spans index
@@ -119,7 +126,7 @@ export default function Result({ report, text, onAgain, raised = false, onExpand
                                 appProtected={app && hasProtectedCode(report)} appNoCode={app && hasNoCode(report)}
                                 note={raised ? "Raised after the website checks." : null}
                                 appLookup={app && report.input === "app"} rbi={rbiHeadline(report)} appFile={appFile} score={resultRiskScore(report)} lowered={report.lowered?.text ?? null} noun={noun}>
-    {app && report.input === "app" && report.reasons.includes(API_MISS) && <div className="app-result-actions" role="group" aria-label="Lookup next steps">
+    {app && report.input === "app" && (report.reasons.includes(API_MISS) || piracyMiss(report)) && <div className="app-result-actions" role="group" aria-label="Lookup next steps">
       <button type="button" className="go" onClick={() => onAppNavigate?.("questionnaire")}>Answer the questionnaire</button>
       <button type="button" className="ghost" onClick={() => onAppNavigate?.("upload")}>Upload the file</button>
     </div>}
