@@ -2,11 +2,11 @@
 
 These sites change address all the time (movierulz.com, 7movierulz.ms, ww4.movierulz.vip), so the catalog (piracy_sites.json) holds names, not domains.
 The host is lowercased, punycode is decoded, and each label is read on its own; the public suffix is left out. "Filler" is what mirrors add around a
-name: digits, www / ww, new, official, proxy, mirror, unblock(ed).
+name: digits, www / ww, new, official, proxy, mirror, unblock(ed). "hd" is filler too, but only joined to a normal name (movierulzhd).
 
-  normal  a whole label, or one whole hyphen-separated piece of it, is the name with only filler added: 7movierulz, newmovierulz, tamil-mv,
-          thepiratebay-proxy, movierulz-telugu, watch-movierulz
-  strict  the whole label is the name with only digits or separate filler pieces added (yts2, yts-proxy; not newyts, not yts-telugu), and the site is
+  normal  a whole label, or one whole hyphen-separated piece of it, is the name with only filler added: 7movierulz, newmovierulz, movierulzhd,
+          tamil-mv, thepiratebay-proxy, movierulz-telugu, watch-movierulz
+  strict  the whole label is the name with only digits or separate filler pieces added (yts2, yts-proxy; not newyts, ytshd or yts-telugu), and the site is
           not in the Tranco top 100k unless it is one of the brand's own domains. Without the Tranco list only the own domains match.
 
 Neither mode matches inside a longer word. A stem's own digits are part of the name: 1337x is never read as "x", nor 123movies as "movies".
@@ -37,7 +37,7 @@ def catalog():
     """(stems, allowlist): stems are (site, mode, pattern) in catalog order."""
     with open(PIRACY_SITES_PATH, encoding="utf-8") as f:
         data = json.load(f)
-    edge = {"normal": rf"(?:{FILLER}|\d)*", "strict": r"\d*"}
+    edge = {"normal": rf"(?:{FILLER}|hd|\d)*", "strict": r"\d*"}
     stems = [(site, s["mode"], re.compile(edge[s["mode"]] + re.escape(s["stem"]) + edge[s["mode"]])) for site in data["sites"] for s in site["stems"]]
     return stems, frozenset(a["domain"] for a in data["allow"])
 

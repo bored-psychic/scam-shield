@@ -66,6 +66,25 @@ def test_strict_stems_are_exact(site, stem):
         assert name(host) is None, host
 
 
+@pytest.mark.parametrize("site,stem", NORMAL)
+def test_normal_stems_accept_hd_joined_to_the_name(site, stem):
+    for host in (f"{stem}hd.com", f"hd{stem}.in", f"7{stem}hd.vip", f"{stem}hd2.lol", f"new{stem}hd.ink", f"{stem}hd-telugu.com", f"ww4.{stem}hd.foo"):
+        assert name(host) == site, host
+    for host in (f"{stem}hdfans.com", f"my{stem}hd.com", f"{stem}hds.com"):   # still no match inside a longer word
+        assert name(host) is None, host
+
+
+@pytest.mark.parametrize("site,stem", STRICT)
+def test_strict_stems_do_not_accept_hd(site, stem):
+    for host in (f"{stem}hd.com", f"hd{stem}.com", f"{stem}hd2.com", f"{stem}-hd.com", f"hd-{stem}.com", f"www.{stem}hd.org"):
+        assert name(host) is None, host
+
+
+def test_hd_alone_or_beside_an_ordinary_word_is_no_match():
+    for host in ("hd.com", "movieshd.com", "hdmovies.com", "tamilhd.com", "filmyhd.com", "ytshd.com", "jalshamovieshd.com"):
+        assert name(host) is None, host
+
+
 @pytest.mark.parametrize("site,stem,mode", STEMS)
 def test_no_match_inside_a_longer_word(site, stem, mode):
     for host in (f"a{stem}.com", f"{stem}a.com", f"my{stem}fans.com", f"www.a{stem}a.org"):
@@ -84,6 +103,15 @@ def test_own_domains_match_whatever_their_rank():
         for domain in site["own_domains"]:
             assert name(domain, ranks={domain: 500}) == site["name"], domain
             assert name(domain, has_tranco=False) == site["name"], domain
+
+
+def test_the_owners_choices_after_the_first_tranco_run():
+    added = {"1337x.la": "1337x", "1337x.tw": "1337x", "x1337x.cc": "1337x", "katcr.to": "Kickass Torrents", "skymovieshd.clinic": "SkymoviesHD"}
+    for domain, site in added.items():
+        assert name(domain, ranks={domain: 500}) == site, domain
+    for domain in ("yts.gg", "yts.pw"):   # left out on purpose: three letters, and popular
+        assert name(domain, ranks={domain: 500}) is None, domain
+    assert name("yts.co.jp") is None and name("yts.co.in") == "YTS/YIFY"
 
 
 def test_normal_stems_ignore_popularity():
@@ -116,7 +144,7 @@ def test_only_the_host_is_read():
 
 def test_the_allowlist_always_wins():
     assert "UNVERIFIED" in DATA["allow_note"]
-    assert len(DATA["allow"]) == 27
+    assert len(DATA["allow"]) == 28
     for entry in DATA["allow"]:
         domain = entry["domain"]
         assert name(domain) is None and name(f"movierulz.{domain}") is None and name(f"www.yts.{domain}") is None, domain
@@ -156,6 +184,12 @@ def test_the_link_check_warns_and_names_the_site(client, address):
     assert e["detail"] == ("Such sites often carry malicious ads, fake download buttons and harmful app files. "
                            "This is a warning sign, not proof that the page is harmful.")
     assert "illegal" not in (e["title"] + e["detail"]).lower()
+
+
+def test_the_link_check_warns_on_an_hd_mirror_but_not_for_a_strict_name(client):
+    report = check(client, "auto", "https://movierulzhd.foo/")
+    assert report["level"] == "suspicious" and TITLE in report["reasons"] and len(found(report)) == 1
+    assert not found(check(client, "auto", "https://ytshd.foo/"))
 
 
 def test_every_site_name_fits_the_title():

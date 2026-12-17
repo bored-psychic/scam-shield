@@ -1,6 +1,6 @@
 {
- "about": "Well-known piracy sites, matched by NAME inside an address and never by a domain list (the sites change address all the time). Written by hand from well-known names approved by the project owner; no page, mirror list or proxy list was opened. 'normal': a whole host label, or one whole hyphen-separated piece of it, is the stem, with only digits or mirror filler added (7movierulz, tamilmv-new, movierulz-telugu). 'strict': the whole label is the stem, with only digits or hyphen-separated filler added (yts2, yts-proxy; not newyts, not yts-telugu), and never on a Tranco top-100k site unless it is in own_domains. There is no match inside a longer word in either mode. The matcher is piracy.py.",
- "own_domains_note": "UNVERIFIED. own_domains was written from memory on 2026-12-17 and never looked up (no piracy address may be opened or resolved). It is only read for strict stems, where it lets a brand's own domain match although it is in the Tranco top 100k. A wrong or missing entry can only change the result for a site in the top 100k.",
+ "about": "Well-known piracy sites, matched by NAME inside an address and never by a domain list (the sites change address all the time). Written by hand from well-known names approved by the project owner; no page, mirror list or proxy list was opened. 'normal': a whole host label, or one whole hyphen-separated piece of it, is the stem, with only digits or mirror filler added (7movierulz, tamilmv-new, movierulzhd, movierulz-telugu). 'strict': the whole label is the stem, with only digits or hyphen-separated filler added (yts2, yts-proxy; not newyts, ytshd or yts-telugu), and never on a Tranco top-100k site unless it is in own_domains. There is no match inside a longer word in either mode. The matcher is piracy.py.",
+ "own_domains_note": "UNVERIFIED. own_domains was written from memory on 2026-12-17 and never looked up (no piracy address may be opened or resolved). It is only read for strict stems, where it lets a brand's own domain match although it is in the Tranco top 100k. A wrong or missing entry can only change the result for a site in the top 100k. Five entries were added later the same day by the project owner, picked from the addresses the first Tranco run held back, and are just as unverified: 1337x.la, 1337x.tw, x1337x.cc, katcr.to, skymovieshd.clinic.",
  "sites": [
   {"name": "Movierulz", "category": "indian", "own_domains": [], "stems": [{"stem": "movierulz", "mode": "normal"}]},
   {"name": "TamilRockers", "category": "indian", "own_domains": [], "stems": [{"stem": "tamilrockers", "mode": "normal"}]},
@@ -21,7 +21,7 @@
   {"name": "Mp4moviez", "category": "indian", "own_domains": [], "stems": [{"stem": "mp4moviez", "mode": "normal"}]},
   {"name": "Khatrimaza", "category": "indian", "own_domains": [], "stems": [{"stem": "khatrimaza", "mode": "normal"}, {"stem": "khatrimazafull", "mode": "normal"}]},
   {"name": "Filmy4wap", "category": "indian", "own_domains": [], "stems": [{"stem": "filmy4wap", "mode": "normal"}]},
-  {"name": "SkymoviesHD", "category": "indian", "own_domains": [], "stems": [{"stem": "skymovieshd", "mode": "strict"}]},
+  {"name": "SkymoviesHD", "category": "indian", "own_domains": ["skymovieshd.clinic"], "stems": [{"stem": "skymovieshd", "mode": "strict"}]},
   {"name": "TamilGun", "category": "indian", "own_domains": [], "stems": [{"stem": "tamilgun", "mode": "normal"}]},
   {"name": "Kuttymovies", "category": "indian", "own_domains": [], "stems": [{"stem": "kuttymovies", "mode": "normal"}]},
   {"name": "Worldfree4u", "category": "indian", "own_domains": [], "stems": [{"stem": "worldfree4u", "mode": "normal"}]},
@@ -32,10 +32,10 @@
   {"name": "FilmyHit", "category": "indian", "own_domains": [], "stems": [{"stem": "filmyhit", "mode": "normal"}]},
   {"name": "PagalMovies", "category": "indian", "own_domains": [], "stems": [{"stem": "pagalmovies", "mode": "normal"}]},
   {"name": "The Pirate Bay", "category": "global_torrent", "own_domains": [], "stems": [{"stem": "thepiratebay", "mode": "normal"}, {"stem": "piratebay", "mode": "strict"}]},
-  {"name": "1337x", "category": "global_torrent", "own_domains": ["1337x.to", "1337x.st", "x1337x.ws", "x1337x.eu", "x1337x.se"], "stems": [{"stem": "1337x", "mode": "strict"}, {"stem": "x1337x", "mode": "strict"}]},
+  {"name": "1337x", "category": "global_torrent", "own_domains": ["1337x.to", "1337x.st", "x1337x.ws", "x1337x.eu", "x1337x.se", "1337x.la", "1337x.tw", "x1337x.cc"], "stems": [{"stem": "1337x", "mode": "strict"}, {"stem": "x1337x", "mode": "strict"}]},
   {"name": "YTS/YIFY", "category": "global_torrent", "own_domains": ["yts.mx", "yts.am", "yts.ag", "yts.lt"], "stems": [{"stem": "yts", "mode": "strict"}, {"stem": "yify", "mode": "strict"}]},
   {"name": "TorrentGalaxy", "category": "global_torrent", "own_domains": [], "stems": [{"stem": "torrentgalaxy", "mode": "normal"}]},
-  {"name": "Kickass Torrents", "category": "global_torrent", "own_domains": ["katcr.co"], "stems": [{"stem": "kickasstorrents", "mode": "normal"}, {"stem": "kickasstorrent", "mode": "normal"}, {"stem": "katcr", "mode": "strict"}]},
+  {"name": "Kickass Torrents", "category": "global_torrent", "own_domains": ["katcr.co", "katcr.to"], "stems": [{"stem": "kickasstorrents", "mode": "normal"}, {"stem": "kickasstorrent", "mode": "normal"}, {"stem": "katcr", "mode": "strict"}]},
   {"name": "LimeTorrents", "category": "global_torrent", "own_domains": [], "stems": [{"stem": "limetorrents", "mode": "normal"}]},
   {"name": "RARBG", "category": "global_torrent", "own_domains": [], "stems": [{"stem": "rarbg", "mode": "normal"}]},
   {"name": "EZTV", "category": "global_torrent", "own_domains": ["eztv.re", "eztv.ag", "eztv.io", "eztvx.to"], "stems": [{"stem": "eztv", "mode": "strict"}, {"stem": "eztvx", "mode": "strict"}]},
@@ -46,7 +46,7 @@
   {"name": "GogoAnime", "category": "global_streaming", "own_domains": [], "stems": [{"stem": "gogoanime", "mode": "normal"}]},
   {"name": "FlixHQ", "category": "global_streaming", "own_domains": [], "stems": [{"stem": "flixhq", "mode": "normal"}]}
  ],
- "allow_note": "UNVERIFIED. The allowlist was written from memory on 2026-12-17 and never looked up. Each entry covers the domain and its subdomains and always wins over the catalog. Approved by the project owner.",
+ "allow_note": "UNVERIFIED. The allowlist was written from memory on 2026-12-17 and never looked up. Each entry covers the domain and its subdomains and always wins over the catalog. Approved by the project owner. yts.co.jp was added after the first Tranco run flagged it.",
  "allow": [
   {"domain": "archive.org", "why": "Internet Archive: public-domain films, music and torrents"},
   {"domain": "jamendo.com", "why": "Music released under free licences"},
@@ -74,6 +74,7 @@
   {"domain": "sunnxt.com", "why": "Legal South Indian streaming service"},
   {"domain": "aha.video", "why": "Legal Telugu and Tamil streaming service"},
   {"domain": "hoichoi.tv", "why": "Legal Bengali streaming service"},
-  {"domain": "erosnow.com", "why": "Legal Indian film streaming service"}
+  {"domain": "erosnow.com", "why": "Legal Indian film streaming service"},
+  {"domain": "yts.co.jp", "why": "Only a company registered in Japan can hold a .co.jp name (collides with YTS/YIFY)"}
  ]
 }
