@@ -22,12 +22,15 @@ async function refresh() {
   const gmail = tab?.url && new URL(tab.url).hostname === "mail.google.com";
   el("page").textContent = gmail ? "Check this email" : "Check this page";
   const shortcut = commands?.find(command => command.name === "check-page")?.shortcut;
-  el("page-access").textContent = "To check this page, right-click it and choose Check this page with Scam Shield" +
-    (shortcut ? `, or press ${shortcut}.` : ".");
+  el("page-access").textContent = "Access to this page has not been granted. To allow it, select the Scam Shield icon in the toolbar " +
+    "while viewing the page, " + (shortcut ? "right-click the page and choose Check this page with Scam Shield, " +
+    `or press ${shortcut}.` : "or right-click the page and choose Check this page with Scam Shield.");
   el("page-how-to").textContent = "Right-click any page, then Check this page with Scam Shield" +
     (shortcut ? `, or press ${shortcut}.` : ".");
   renderContext();
-  if (tab) return {tabId: tab.id, mode: gmail ? "email" : "page", canRead: Boolean(tab.url)};
+  // An unreadable address may belong to a web page, so only a known non-web address rules out asking for access.
+  if (tab) return {tabId: tab.id, mode: gmail ? "email" : "page", canRead: Boolean(tab.url),
+    web: !tab.url || /^https?:/i.test(tab.url)};
 }
 function line(tag, value, parent = el("details")) {
   const node = document.createElement(tag);
@@ -218,7 +221,10 @@ async function show(request) {
     response = await requestCheck(input, tabId);
     if (current !== version) return;
     pendingPage = undefined;
-    if (response.accessDenied) return denyPageAccess(tabId);
+    if (response.accessDenied) {
+      denyPageAccess(tabId);
+      return "denied";
+    }
   }
   el("retry").hidden = true;
   el("retry").onclick = null;
@@ -252,7 +258,7 @@ async function show(request) {
     el("exhibit").hidden = true;
     el("retry").onclick = input.mode ? () => show({mode: input.mode, tabId}) : () => show(request);
     el("retry").hidden = false;
-    return;
+    return response.accessDenied ? "denied" : undefined;
   }
   exhibit(payload?.subject || title, payload?.from_address || hostname,
     kind === "page" ? "" : payload?.body || payload?.text || input.body?.text);
@@ -304,13 +310,39 @@ async function show(request) {
   const initial = await answer(chat);
   if (current === version) turn("Scam Shield", initial.text);
 }
+// Optional access to web pages. It is requested only here, from a press of the page-check button after
+// a refusal, and never at install, on open, or for a check that began outside the panel.
+const WEB_ORIGINS = ["http://*/*", "https://*/*"];
+let asking = false;
+async function askForWebAccess() {
+  try {
+    if (!chrome.permissions || await chrome.permissions.contains({origins: WEB_ORIGINS})) return false;
+    return await chrome.permissions.request({origins: WEB_ORIGINS}) === true;
+  } catch {
+    return false;
+  }
+}
 async function checkPage() {
+  if (asking) return;
   const target = await refresh();
   if (!target) return;
-  const {tabId, mode, canRead} = target;
+  const {tabId, mode, canRead, web} = target;
   if (el("check-current").disabled) return;
-  if (!canRead) return denyPageAccess(tabId);
-  return show({tabId, mode});
+  let refused = !canRead;
+  if (canRead) refused = await show({tabId, mode}) === "denied";
+  else denyPageAccess(tabId);
+  if (!refused || !web) return;
+  // One prompt per press. If Chrome grants it, the check runs once more; a second refusal ends with the hint.
+  asking = true;
+  let granted;
+  try {
+    granted = await askForWebAccess();
+  } finally {
+    asking = false;
+  }
+  if (!granted) return;
+  const again = await refresh();
+  if (again?.tabId === tabId && again.canRead) return show({tabId, mode: again.mode});
 }
 el("page").onclick = el("check-current").onclick = checkPage;
 el("show-anyway").onclick = () => {

@@ -10,8 +10,10 @@ the side panel for the current tab. Use **Check this email** on Gmail, **Check
 this page** on a shop, or paste text directly. To check a new tab with the panel
 open, right-click the page and choose **Check this page with Scam Shield**, or
 press **Alt+Shift+K** (Option+Shift+K on Mac). Chrome grants `activeTab` only
-after a browser gesture on that tab. A button in the side panel cannot grant
-access. Chrome restricts injection on internal pages.
+after a browser gesture on that tab, and a click inside the side panel is not
+one. If **Check this page** is refused for that reason, the button can ask
+Chrome for the optional access described under **Permissions**. Chrome restricts
+injection on internal pages.
 
 If the suggested shortcut is unassigned because of a conflict, or you want to
 change it, open `chrome://extensions/shortcuts`. Under **Scam Shield**, click the
@@ -22,6 +24,29 @@ Choose **Open full result** within 15 seconds of the verdict to run the same
 input through the web app. For page checks, the web app re-checks the site
 address. Shop-rule findings appear only in the panel. **Extension options** sets the web app address.
 It defaults to `http://127.0.0.1:5173` and accepts HTTP loopback addresses.
+
+## Permissions
+
+The extension holds `activeTab`, `scripting`, `contextMenus`, `sidePanel` and
+`storage`, plus host access to `127.0.0.1` and `localhost` for the local API.
+Access to web pages (`http://*/*` and `https://*/*`) is declared as optional
+(`optional_host_permissions`). Chrome does not grant it at install.
+
+Why it exists: Chrome grants `activeTab` only after a gesture on the page itself
+(toolbar icon, right-click menu or shortcut). A click inside the side panel is
+not such a gesture, so **Check this page** and **Check this email** would
+otherwise be refused on a tab that has had none. When that happens, the button
+asks Chrome for the optional access, once per press and only because you
+clicked it. If you allow it, the check runs at once. If you decline, nothing
+changes and the panel shows the instructions for the other routes. The
+extension never asks at install, when the panel opens, or for a check started
+from the menu or the shortcut.
+
+Nothing is read or sent before a press. The optional access changes neither
+what a page check reads, as described below, nor where it goes: only the local
+API on 127.0.0.1. No page content or result is stored. You can withdraw the
+access at any time under **Site access** on this extension's page at
+`chrome://extensions`.
 
 ## What is read
 

@@ -29,6 +29,8 @@ async function setup(t, openPanel = true, shortcut = "Alt+Shift+K", settings = {
   let apiReport = () => ({level: "suspicious", reasons: [], advice: [], evidence: []});
   const elements = new Map(), requests = [], responses = [], bodies = [];
   const menus = [], opens = [], injections = [], unreadable = new Set(), documents = new Map(), ungranted = new Set();
+  // Optional host access, off unless a test installs a chrome.permissions mock and it is granted.
+  const hostAccess = {on: false};
   function element(id) {
     if (!elements.has(id)) elements.set(id, {
       ...node(), classes: new Set(),
@@ -65,7 +67,7 @@ async function setup(t, openPanel = true, shortcut = "Alt+Shift+K", settings = {
   globalThis.document = {getElementById: element, createElement: node};
   globalThis.chrome = {
     windows: {getCurrent: async () => ({id: windowId})},
-    tabs: {onActivated, onUpdated, query: async () => [ungranted.has(active.id) ? {id: active.id, windowId: active.windowId} : active]},
+    tabs: {onActivated, onUpdated, query: async () => [ungranted.has(active.id) && !hostAccess.on ? {id: active.id, windowId: active.windowId} : active]},
     action: {onClicked: event()},
     sidePanel: {open: async options => { opens.push(options); }},
     contextMenus: {onClicked: onClick, create: options => menus.push(options)},
@@ -78,7 +80,7 @@ async function setup(t, openPanel = true, shortcut = "Alt+Shift+K", settings = {
     scripting: {async executeScript({target, func, args, injectImmediately}) {
       const {tabId} = target;
       injections.push({tabId, mode: args[0], injectImmediately});
-      if (unreadable.has(tabId) || ungranted.has(tabId)) throw new Error("Cannot access contents of the page.");
+      if (unreadable.has(tabId) || (ungranted.has(tabId) && !hostAccess.on)) throw new Error("Cannot access contents of the page.");
       return [{result: func(...args, documents.get(tabId), () => ({display: "block"}))}];
     }},
     runtime: {
@@ -104,8 +106,22 @@ async function setup(t, openPanel = true, shortcut = "Alt+Shift+K", settings = {
   onInstalled.emit();
   if (openPanel) await open();
   return {
-    element, open, requests, responses, bodies, menus, opens, injections, unreadable, setPage,
+    element, open, requests, responses, hostAccess, bodies, menus, opens, injections, unreadable, setPage,
     respondWith(fn) { apiReport = fn; },
+    // Installs a chrome.permissions mock. A grant gives host access to every tab, as the real request does.
+    permissions({granted = false, answer = true} = {}) {
+      const calls = {contains: 0, request: []};
+      hostAccess.on = granted;
+      globalThis.chrome.permissions = {
+        contains: async () => { calls.contains++; return hostAccess.on; },
+        request: async details => {
+          calls.request.push(details);
+          if (answer) hostAccess.on = true;
+          return answer;
+        }
+      };
+      return calls;
+    },
     check: (id = "page") => element(id).onclick(),
     activate(tab) {
       if (tab.windowId === windowId) active = tab;
@@ -447,7 +463,7 @@ test("the stale action shows the assigned shortcut when the current tab has no g
   await check("check-current");
   assert.equal(element("page-access").hidden, false);
   assert.equal(element("page-access").textContent,
-    "To check this page, right-click it and choose Check this page with Scam Shield, or press Alt+Shift+K.");
+    "Access to this page has not been granted. To allow it, select the Scam Shield icon in the toolbar while viewing the page, right-click the page and choose Check this page with Scam Shield, or press Alt+Shift+K.");
   assert.equal(element("stale").hidden, false);
   assert.equal(element("check-current").disabled, false);
   assert.equal(requests.length, 1);
@@ -541,7 +557,7 @@ test("Chrome refusing injection preserves the stale result and a successful page
   assert.equal(element("stale").hidden, false);
   assert.equal(element("page-access").hidden, false);
   assert.equal(element("page-access").textContent,
-    "To check this page, right-click it and choose Check this page with Scam Shield, or press Ctrl+Shift+Y.");
+    "Access to this page has not been granted. To allow it, select the Scam Shield icon in the toolbar while viewing the page, right-click the page and choose Check this page with Scam Shield, or press Ctrl+Shift+Y.");
   assert.match(element("page-how-to").textContent, /or press Ctrl\+Shift\+Y\.$/);
   assert.equal(element("check-current").disabled, false);
   await check("check-current");
@@ -563,7 +579,7 @@ test("without an assigned shortcut the stale hint and empty state show only the 
   await check("check-current");
   assert.equal(element("page-access").hidden, false);
   assert.equal(element("page-access").textContent,
-    "To check this page, right-click it and choose Check this page with Scam Shield.");
+    "Access to this page has not been granted. To allow it, select the Scam Shield icon in the toolbar while viewing the page, or right-click the page and choose Check this page with Scam Shield.");
   assert.equal(element("page-how-to").textContent, "Right-click any page, then Check this page with Scam Shield.");
   assert.equal(element("check-current").disabled, false);
 });
@@ -1020,4 +1036,152 @@ test("readable tabs: switching between two open tabs rechecks each one in turn",
   assert.deepEqual(requests.at(-1), {mode: "page", tabId: first.id});
   assert.deepEqual(siteBodies(bodies), ["shop.invalid", "other-shop.invalid", "shop.invalid"]);
   assert.equal(element("stale").hidden, true);
+});
+
+// Optional access to web pages: asked for once, from a press of the page-check button, after a refusal.
+const WEB = ["http://*/*", "https://*/*"];
+const staleHint = "Access to this page has not been granted. To allow it, select the Scam Shield icon in the toolbar while viewing the page, right-click the page and choose Check this page with Scam Shield, or press Alt+Shift+K.";
+
+test("optional access: a refused page check asks once from the click and, once granted, the check runs", async t => {
+  const {element, check, activate, setPage, revoke, permissions, press, bodies, hostAccess} = await setup(t);
+  setPage(newShop, "<p>New shop terms.</p>", "New shop");
+  await check();
+  revoke(newShop);
+  activate(newShop);
+  await tick();
+  const calls = permissions({answer: true});
+  assert.deepEqual(calls.request, [], "nothing is asked before a press");
+  await press("check-current");
+  assert.deepEqual(calls.request, [{origins: WEB}]);
+  assert.equal(hostAccess.on, true);
+  assert.deepEqual(siteBodies(bodies), ["shop.invalid", "new-shop.invalid"]);
+  assert.equal(element("checked-on").textContent, "Checked on new-shop.invalid");
+  assert.equal(element("stale").hidden, true);
+  assert.equal(element("page-access").hidden, true);
+});
+
+test("optional access: the first check on a tab that has no grant is also fixed by one prompt", async t => {
+  const {element, revoke, permissions, press, bodies} = await setup(t);
+  revoke(first);
+  const calls = permissions({answer: true});
+  await press("page");
+  assert.equal(calls.request.length, 1);
+  assert.deepEqual(siteBodies(bodies), ["shop.invalid"]);
+  assert.equal(element("checked-on").textContent, "Checked on shop.invalid");
+});
+
+test("optional access: when the user declines, the hint stays and the same press does not prompt again", async t => {
+  const {element, check, activate, setPage, revoke, permissions, press, requests, bodies, hostAccess} = await setup(t);
+  setPage(newShop, "<p>New shop terms.</p>", "New shop");
+  await check();
+  revoke(newShop);
+  activate(newShop);
+  await tick();
+  const calls = permissions({answer: false});
+  await press("check-current");
+  assert.equal(calls.request.length, 1);
+  assert.equal(hostAccess.on, false);
+  assert.equal(element("page-access").hidden, false);
+  assert.equal(element("page-access").textContent, staleHint);
+  assert.equal(element("stale").hidden, false);
+  assert.equal(requests.length, 1, "no check was sent for the other tab");
+  assert.deepEqual(siteBodies(bodies), ["shop.invalid"]);
+  assert.equal(element("check-current").disabled, false);
+});
+
+test("optional access: a page still refused after a grant is retried once and never prompts a second time", async t => {
+  const {element, check, activate, setPage, permissions, press, unreadable, injections} = await setup(t);
+  setPage(otherShop, "<p>Other shop terms.</p>", "Other shop");
+  await check();
+  unreadable.add(otherShop.id);
+  activate(otherShop);
+  await tick();
+  const calls = permissions({answer: true});
+  await press("check-current");
+  assert.equal(calls.request.length, 1);
+  assert.equal(injections.filter(entry => entry.tabId === otherShop.id).length, 2, "one attempt, one retry");
+  assert.equal(element("page-access").hidden, false);
+  assert.equal(element("page-access").textContent, staleHint);
+  assert.equal(element("stale").hidden, false);
+});
+
+test("optional access: when access is already granted the prompt is skipped and the hint shows", async t => {
+  const {element, check, activate, setPage, permissions, press, unreadable, injections} = await setup(t);
+  setPage(otherShop, "<p>Other shop terms.</p>", "Other shop");
+  await check();
+  unreadable.add(otherShop.id);
+  activate(otherShop);
+  await tick();
+  const calls = permissions({granted: true, answer: true});
+  await press("check-current");
+  assert.deepEqual(calls.request, []);
+  assert.equal(calls.contains, 1);
+  assert.equal(injections.filter(entry => entry.tabId === otherShop.id).length, 1, "no retry without a new grant");
+  assert.equal(element("page-access").hidden, false);
+  assert.equal(element("page-access").textContent, staleHint);
+});
+
+test("optional access: an internal Chrome page is never offered the prompt", async t => {
+  const {element, check, activate, setPage, permissions, press, unreadable} = await setup(t);
+  const internal = {id: 12, windowId, url: "chrome://extensions/"};
+  setPage(internal, "<p>Extensions.</p>", "Extensions");
+  await check();
+  unreadable.add(internal.id);
+  activate(internal);
+  await tick();
+  const calls = permissions({answer: true});
+  await press("check-current");
+  assert.deepEqual(calls.request, []);
+  assert.equal(calls.contains, 0);
+  assert.equal(element("page-access").hidden, false);
+});
+
+test("optional access: without the permissions API the hint behaves as before", async t => {
+  const {element, check, activate, revoke, setPage, press} = await setup(t);
+  setPage(newShop, "<p>New shop terms.</p>", "New shop");
+  await check();
+  revoke(newShop);
+  activate(newShop);
+  await tick();
+  assert.equal(globalThis.chrome.permissions, undefined);
+  await press("check-current");
+  assert.equal(element("page-access").hidden, false);
+  assert.equal(element("page-access").textContent, staleHint);
+});
+
+test("optional access: nothing is requested without a press, whether at install, on open, from the menu, the shortcut or navigation", async t => {
+  const {element, activate, setPage, revoke, permissions, contextMenu, command, update, navigate, check, open} = await setup(t, false);
+  // The mock goes in before the panel opens, so install and open are covered too.
+  const calls = permissions({answer: true});
+  await open();
+  setPage(newShop, "<p>New shop terms.</p>", "New shop");
+  await check();
+  revoke(newShop);
+  activate(newShop);
+  await tick();
+  contextMenu({menuItemId: "page"}, newShop);
+  await tick();
+  command(newShop);
+  await tick();
+  const moved = navigate(first, "https://moved-shop.invalid/cart");
+  update(moved, {status: "complete"});
+  await tick();
+  assert.equal(element("page-access").hidden, true, "no refusal shown from a check that began outside the panel");
+  assert.deepEqual(calls.request, []);
+  assert.equal(calls.contains, 0);
+});
+
+test("optional access: the manifest asks for web pages only as optional, the code requests only from the panel button", () => {
+  const manifest = JSON.parse(readFileSync(new URL("../manifest.json", import.meta.url), "utf8"));
+  assert.deepEqual(manifest.host_permissions, ["http://127.0.0.1/*", "http://localhost/*"]);
+  assert.deepEqual(manifest.optional_host_permissions, WEB);
+  assert.deepEqual(manifest.permissions, ["activeTab", "scripting", "contextMenus", "sidePanel", "storage"]);
+  assert.equal(manifest.content_security_policy.extension_pages,
+    "default-src 'none'; script-src 'self'; style-src 'self'; connect-src http://127.0.0.1:*/api/check http://127.0.0.1:*/chat; object-src 'none'; base-uri 'none'; form-action 'none'");
+  const source = name => readFileSync(new URL("../" + name, import.meta.url), "utf8");
+  for (const name of ["worker.js", "options.js", "src/request.mjs", "src/extract.mjs", "src/handoff.mjs"])
+    assert.doesNotMatch(source(name), /permissions\s*\./, name + " must not touch chrome.permissions");
+  assert.equal(source("panel.js").match(/permissions\.request/g).length, 1);
+  // The single request sits in the function that only checkPage calls, after a refusal.
+  assert.equal(source("panel.js").match(/askForWebAccess\(/g).length, 2);
 });
