@@ -749,6 +749,7 @@ def m1_tables(res):
     for r in res:
         by.setdefault((r["family"], r["name"]), []).append(r)
     base = {r["brand"]: r for r in res if r["name"] == "0 plain brand name"}
+    by = dict(sorted(by.items(), key=lambda kv: kv[0][1]))   # 0 rows first, then a1 .. d4
     t_rows, fam_pool = [], {}
     for (fam, name), rs in by.items():
         n = len(rs)
@@ -803,15 +804,31 @@ def m1_tables(res):
     return t_rows, f_rows, a_rows, [h for _, h in rule_names]
 
 
+# Transforms that change the registered domain itself: an attacker can do this only on a domain they own, not on a hosting platform, free host
+# or shortener (dune-wave.pages.dev cannot become pages.dev). Those hosts are skipped for these two and counted in the report.
+OWN_DOMAIN_ONLY = ("c4 hyphens removed", "d4 subdomains stripped")
+
+
+def hosted(url):
+    """True when the host is on a user-content platform, a free host or a shortener (the registered domain is not the attacker's)."""
+    from shield.links.platforms import FREE_HOSTING, SHORTENERS, platform_of, suffix_match
+    from url_features import parse_url
+    host = parse_url(url)[0].rstrip(".")
+    return bool(host) and bool(platform_of(host) or suffix_match(host, FREE_HOSTING) or suffix_match(host, SHORTENERS))
+
+
 def m2_rows(chk, bad):
     """{(source, transform): (pairs summary dict, pairs)}"""
     out = {}
     for src, rows in bad.items():
         accepted = [(u, g) for u, g in rows if chk.link(u)[0] == "ok"]
         out[(src, "_accepted")] = (len(rows), len(accepted))
+        out[(src, "_hosted")] = sum(hosted(u) for u, _ in accepted)
         for name, (fam, fn, _) in M2_TRANSFORMS.items():
             pairs, groups = [], []
             for u, g in accepted:
+                if name in OWN_DOMAIN_ONLY and hosted(u):
+                    continue
                 a = fn(u)
                 if a is not None and a != u:
                     pairs.append((u, a))
@@ -994,7 +1011,9 @@ def write_sections(L, chk, R):
              f"OpenPhish file (never trained on; the second row keeps only registered domains that never occur in the training split) and the saved "
              f"URLhaus file (malware, mostly raw IPs: a different class from the head's phishing task, shown for completeness). Only addresses the "
              f"Link check accepts as one link before the change are used ({acc}). Each transform is applied only where it makes sense (n differs); "
-             f"before and after are the same addresses. *lost / gained* = flagged before and not after / the reverse.\n")
+             f"before and after are the same addresses. *lost / gained* = flagged before and not after / the reverse. c4 and d4 change the registered "
+             f"domain, so they skip hosts on a hosting platform, free host or shortener (an attacker cannot own pages.dev): "
+             + "; ".join(f"{s}: {R['m2'][(s, '_hosted')]} skipped" for s in bad_src) + ".\n")
     L.append("### M2, URL head alone\n")
     L.append(m2_table(R["m2"], bad_src, "head"))
     L.append("\n### M2, full Link check\n")
@@ -1028,9 +1047,122 @@ def write_sections(L, chk, R):
     L.extend(findings(chk, R))
 
 
+def _share(rows, pred):
+    k = sum(1 for r in rows if pred(r))
+    return k, len(rows)
+
+
+def _cell(k, n):
+    lo, hi = wilson(k, n)
+    return f"{k}/{n} ({pct(k / n if n else float('nan'))}%, CI {pct(lo)}-{pct(hi)})"
+
+
+def _m(R, table, src, name, key):
+    p, _ = R[table][(src, name)]
+    return summarise(p, key, mode="drop" if table == "m2" else "fa")
+
+
 def findings(chk, R):
-    """Hand-written reading of the numbers above (filled in after the first run; every number in it is computed here)."""
-    return []
+    """The reading of the tables above. Every number is computed from the same results; the wording was written after the first run."""
+    from shield.config import BRANDS_INDIA_PATH
+    c, m = R["m1_cheap"], R["m1_com"]
+    flag = lambda r: r["link"][1] in FLAGGED
+    named = lambda rows, n: [r for r in rows if r["name"] == n]
+    fam = lambda rows, f: [r for r in rows if r["family"] == f]
+    ctrl_c, ctrl_m = named(c, "0 made-up name, no brand (control)"), named(m, "0 made-up name, no brand (control)")
+    plain_c, plain_m = named(c, "0 plain brand name"), named(m, "0 plain brand name")
+    a_m = fam(m, "a")
+    india = {t for b in json.loads(Path(BRANDS_INDIA_PATH).read_text(encoding="utf-8"))["brands"] for t in b["tokens"]}
+    a_m_r4 = [r for r in a_m if r["brand"] in india and len(r["brand"]) >= 5]
+    a_m_other = [r for r in a_m if not (r["brand"] in india and len(r["brand"]) >= 5)]
+    path_c = named(c, "d3 real domain in path")
+    path_m = named(m, "d3 real domain in path")
+    E, O, U = "ealvaradob val phishing", "OpenPhish 2026-10-05 (all)", "URLhaus 2026-10-05 (malware)"
+    T, B = "Tranco val benign", "ealvaradob val benign"
+    d4 = {s: (_m(R, "m2", s, "d4 subdomains stripped", "head"), _m(R, "m2", s, "d4 subdomains stripped", "link")) for s in (E, O)}
+    c4 = _m(R, "m2", E, "c4 hyphens removed", "link")
+    www_h, www_l = _m(R, "m3", T, "h1 www added", "head"), _m(R, "m3", T, "h1 www added", "link")
+    www_bh, www_bl = _m(R, "m3", B, "h1 www added", "head"), _m(R, "m3", B, "h1 www added", "link")
+    dot_h = _m(R, "m3", T, "x1 trailing dot (control)", "head")
+    mixed = R["m2"][(E, "f4 mixed case")][0]
+    hom = [r for r in c if r["family"] == "b"]
+    hom_m = [r for r in m if r["family"] == "b"]
+    n_listed = {s: sum("link.listed" in chk.link(u)[2] for u, _ in R["bad"][s]) for s in (E, O, U)}
+    op_n, op_hosted = R["m2"][(O, "_accepted")][1], R["m2"][(O, "_hosted")]
+    head_only_e = [_m(R, "m2", E, t, "head") for t in ("e1 long path token", "e2 long query", "f1 path percent-encoded", "f3 upper case", "f6 default port",
+                                                       "f7 user@host", "f8 scheme swapped")]
+    lost_noop = sum(s["lost"] for s in head_only_e)
+    pp = lambda s: f"{100 * s['kb'] / s['n']:.1f}% -> {100 * s['ka'] / s['n']:.1f}%"
+
+    L = ["\n## Findings\n"]
+    L.append("**Where it holds.**\n")
+    L.append(f"- *Homoglyphs (family b).* The Link check flagged {_cell(*_share(hom, flag))} Cyrillic / Greek look-alikes, raw or xn--, on a cheap TLD "
+             f"and {_cell(*_share(hom_m, flag))} on .com: R3 (letters from another alphabet) fires on every one, whatever the TLD. The URL head alone, "
+             f"on .com: {_cell(*_share([r for r in hom_m if 'xn--' in r['url']], lambda r: r['head']))} in the xn-- form, "
+             f"{_cell(*_share([r for r in hom_m if 'xn--' not in r['url']], lambda r: r['head']))} raw; on its own it would miss most of them.")
+    L.append(f"- *Path, query, case, port, scheme, user@ (families e, f).* The URL head reads the host only, so these never change its score: across "
+             f"e1, e2, f1, f3, f6, f7 and f8 on ealvaradob val, {lost_noop} flags were lost. Padding the path cannot hide a bad host. The https "
+             "scheme is not a shortcut (f8, x2: no change), because `url_head.py` never used it.")
+    L.append("- *Adding things to the host* (brand or real domain as a subdomain, filler words, extra subdomain levels) raises flags (negative drops, "
+             "'gained' column). This is not robustness by itself: it is the same subdomain shortcut that breaks below, working in the defender's favour.\n")
+    L.append("**Where it breaks.**\n")
+    L.append(f"- *The bare registered domain (d4 subdomains stripped).* On the attacker's own domain, cutting the host down to the registered domain "
+             f"takes the URL head on ealvaradob val from {pp(d4[E][0])} (n {d4[E][0]['n']}, drop {-100 * d4[E][0]['change']:.1f} points) and on "
+             f"OpenPhish from {pp(d4[O][0])} (n {d4[O][0]['n']}); the Link check from {pp(d4[E][1])} and {pp(d4[O][1])}. The features that moved for "
+             "every lost address are host_len, n_labels, subdomain_depth and host_entropy (shortcut table above); the registered domain and TLD "
+             "never changed.")
+    L.append(f"- *The same shortcut gives false alarms (M3 h1).* Writing www. in front of a good bare domain raises the URL head's false-alarm "
+             f"rate on Tranco val from {pp(www_h)} (n {www_h['n']}, {www_h['gained']} new) and the Link check's from {pp(www_l)} "
+             f"({www_l['gained']} new); on ealvaradob benign {pp(www_bh)} / {pp(www_bl)}. A trailing dot (x1, the same site to a browser) "
+             f"adds one empty label and does the same to the head: {pp(dot_h)}. **Reading:** the head learned \"has a subdomain\" as a sign of "
+             "phishing. Its benign Tranco rows are all bare registered domains (`build_urls.py` writes `https://<domain>`), so subdomain depth "
+             "partly identifies the *source*, not the risk (rule 3 shortcut; `url_head.py` already removed has_path for the same reason).")
+    L.append(f"- *The TLD (probe table above).* A made-up word with no brand at all is flagged by the URL head {_cell(*_share(ctrl_c, lambda r: r['head']))} "
+             f"of the time on a cheap TLD and {_cell(*_share(ctrl_m, lambda r: r['head']))} on .com. The plain brand name: "
+             f"{_cell(*_share(plain_c, lambda r: r['head']))} vs {_cell(*_share(plain_m, lambda r: r['head']))}. So the head's M1 flags on cheap TLDs "
+             "come mostly from the TLD (tld_code is its strongest feature, permutation AUROC drop 0.128 in `reports/url_head.md`), not from the brand. "
+             "On .com the brand look-alike work is done by the rules alone.")
+    L.append(f"- *Typos and digit swaps on .com (family a).* Link check {_cell(*_share(a_m, flag))}. For Indian-brand tokens of 5+ letters "
+             f"(R4's near-miss rule applies) {_cell(*_share(a_m_r4, flag))}; for every other brand (exact_brands.json labels, which R10 matches only "
+             f"exactly, and short tokens such as sbi / hdfc / jio, which R4 never matches fuzzily) {_cell(*_share(a_m_other, flag))}.")
+    L.append(f"- *Brand in the path (M1 d3).* `<made-up>.xyz/<real domain>/` is flagged {_cell(*_share(path_c, flag))} by the Link check, exactly the "
+             f"no-brand control, and {_cell(*_share(path_m, flag))} on .com: no brand rule reads the path.")
+    L.append(f"- *Hyphens removed (c4).* Ealvaradob val, own domains: Link check {pp(c4)} (drop {-100 * c4['change']:.1f} points, n {c4['n']}): "
+             "n_hyphens and host_len fall for every lost address.")
+    L.append(f"- *Mixed case, no scheme (f4).* {mixed['not_link']} of {len(mixed['head_b'])} ealvaradob val addresses written like `PaYtm-kyc.cOm` "
+             "are refused as \"not a link\": `textprep._is_url` rejects a bare name with a mixed-case ending, on purpose, so that a missing space "
+             "('position.You') is not read as a link. The URL head itself lowercases the host and does not care. A trailing dot on an address "
+             "without a scheme also cuts the extracted link to the host (the path is then read as words), which is why x1 shows 'not a link' rows.")
+    L.append(f"- *Blocklists (R1).* Of the untransformed bad URLs, {n_listed[E]} (ealvaradob val), {n_listed[O]} (OpenPhish, October) and "
+             f"{n_listed[U]} (URLhaus, October) are on the December lists on disk, so R1 contributes little here; any change to the host evades "
+             "an exact-host list by construction. Not a measurement of the lists.")
+    L.append(f"- *Context for OpenPhish.* The Link check flags fewer OpenPhish URLs than the URL head alone (before columns) because "
+             f"{op_hosted} of {op_n} are on hosting platforms, free hosts or shorteners, which the Link check rates by rule instead of the model.\n")
+    L.append("**Top 5 weak spots, most likely attacker move first** (possible fixes are described, none implemented):\n")
+    L.append(md_table(["#", "weak spot", "why an attacker uses it", "evidence (this report)", "possible fix (not done)"], [
+        [1, "own bare domain, no subdomain", "common and free: register one domain and use it as it is, with no subdomain",
+         f"d4: head {pp(d4[E][0])} (ealvaradob), {pp(d4[O][0])} (OpenPhish)",
+         "retrain with benign rows that have subdomains (real page URLs, not only Tranco bare domains) or normalise www (`url_features.normalise_host` "
+         "'strip_www' exists, unused); add domain age (R7 live RDAP) as evidence; re-measure M3 h1 before shipping"],
+        [2, "an ordinary TLD (.com, .in) instead of a cheap one", "costs a little more and removes the head's strongest signal",
+         f"control: head {_cell(*_share(ctrl_c, lambda r: r['head']))} cheap vs {_cell(*_share(ctrl_m, lambda r: r['head']))} .com",
+         "report and weigh the 'host-only, no TLD' view (`url_head.py` fits it already); never let TLD alone reach Suspicious"],
+        [3, "typo or digit swap of a brand R4 does not fuzz", "g00gle-style names on .com; short Indian brands (sbi, hdfc)",
+         f"family a on .com, brands outside R4's near-miss: {_cell(*_share(a_m_other, flag))}",
+         "near-miss matching for exact_brands.json labels (5+ letters), folded digits for short tokens only as a whole label (sb1, hdfc8ank)"],
+        [4, "brand or real domain in the path", "the visible text reads like the brand; the host is clean",
+         f"M1 d3: {_cell(*_share(path_c, flag))} = the no-brand control",
+         "a caution note when a path segment is a brand's official domain or token on a host the brand does not own"],
+        [5, "formatting quirks: hyphens removed, mixed-case bare name, trailing dot", "free to try; changes parsing, not the site",
+         f"c4 drop {-100 * c4['change']:.1f} points (Link check); f4 {mixed['not_link']} refused as not a link; x1 head false alarms {pp(dot_h)}",
+         "strip one trailing dot before featurising (the link checks already do); accept a mixed-case ending when the name has a hyphen or a "
+         "brand token; n_hyphens is a weak feature to rely on"],
+    ]))
+    L.append("\n**Limits.** Synthetic transforms of real addresses: a real attacker changes the site too, and live checks (registration age, DNS, Safe "
+             "Browsing) were off, so the Link check here is weaker than with live checks on. M1 addresses are invented and may collide with real "
+             "registrations; nothing was looked up. Ealvaradob val and OpenPhish are older public feeds. Groups are registered domains (brands in M1), "
+             "so the drop intervals allow for clustering; the Wilson intervals do not.\n")
+    return L
 
 
 if __name__ == "__main__":
