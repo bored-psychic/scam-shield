@@ -74,6 +74,7 @@ D1-D18 are all decided (2026-10-28) and `docs/ARCHITECTURE.md` was updated once 
 | D59 | RoBERTa on real_test_v1, same-code comparison | 2026-12-16 | [Decision below](#d59--roberta-on-real_test_v1-same-code-comparison-2026-12-16) |
 | D60 | Pool cross-validation for RoBERTa (report-only) | 2026-12-16 | [Decision below](#d60--pool-cross-validation-for-roberta-report-only-2026-12-16) |
 | D61 | Piracy site names in the Link check | 2026-12-17 | [Decision below](#d61--piracy-site-names-in-the-link-check-2026-12-17) |
+| D62 | URL evasion measured (report only) | 2026-12-18 | [Decision below](#d62--url-evasion-measured-report-only-2026-12-18) |
 
 ---
 
@@ -1251,3 +1252,40 @@ Verdicts on the 460, read from the address alone: 426 mirrors, 26 addresses the 
 - A genuine site with one of these names would be flagged: a yoga teacher at `tamilyogi.in`, a company at `yts.co.in`, `movies-da.dk`, `vegamovies.in`. So would a site that only writes about a piracy site (`what-is-movierulz.com`).
 - The strict rule still holds back `yts.gg` (#9,078) and `yts.pw` (#24,076). The owner left them out on purpose.
 - Only the host is read, not the path. The destination of an expanded short link is not checked for these names.
+
+### D62 — URL evasion measured (report only) (2026-12-18)
+
+**Question.** When an attacker changes a bad address, does the URL head or the Link check still flag it? Report only: **the URL head was not changed.** Its features, its thresholds (0.662 / 0.903), the Link check rules, the catalogs and the lists were not changed either, and nothing was retrained. D58 stands.
+
+**Method.** `src/eval_url_evasion.py` applies deterministic string transforms (seed 0) in six families: a) digit swaps, doubled, dropped and swapped letters; b) Cyrillic / Greek homoglyphs, raw and xn--; c) hyphens and filler words; d) subdomain tricks; e) padding; f) encoding and case. It calls the shipped Link check exactly as `POST /api/check` kind `link` does. Live checks are off, the blocklist clock is pinned to the list download time, and an audit hook blocks network calls and any access to `data/real/` and `data/collected/phones/` (0 attempts). Flagged = Suspicious or Likely scam. Wilson 95% intervals for each share, and a group bootstrap (registered domain, or brand in M1) for each change. The verdict rule was fixed before the run: holds if the drop is at most 5 points, weakens up to 20, breaks above 20. For false alarms: holds if the rise is at most 1 point, weakens up to 5, breaks above 5.
+- **M1.** 83 brand names from `brands_india.json`, `exact_brands.json` and `url_features.BRANDS`, written as made-up addresses on cheap TLDs, plus a .com copy as a TLD probe.
+- **M2.** Bad URLs: ealvaradob val phishing (1,665), the saved OpenPhish file (300) and the saved URLhaus file (1,000), both from 2026-10-05 and never trained on.
+- **M3.** Good URLs: Tranco val (2,033) and ealvaradob val benign (2,162).
+- The public TEST split was not used.
+
+**Results (`reports/url_evasion_v1.md`).**
+
+| Finding | URL head alone | Link check |
+|---|---|---|
+| Homoglyphs, M1 family b (338) | cheap TLD 87.9%; .com 3.0% raw, 30.8% xn-- | 100% on both TLDs (R3) |
+| Path / query / case / port / scheme / user@, M2 e and f on ealvaradob val | 0 flags lost (the head reads the host only) | 0 lost, except mixed case (below) |
+| Subdomains stripped to the attacker's own registered domain (M2 d4) | ealvaradob 80.7% -> 40.1% (n 745): **breaks**; OpenPhish own domains 34.1% -> 13.4% (n 82): breaks, interval crosses 20 | 80.8% -> 40.3%: **breaks**; 65.9% -> 48.8%: weakens, interval crosses 20 |
+| www. added to good bare domains (M3 h1, Tranco val) | false alarms 4.2% -> 23.3%: **breaks** | 3.9% -> 13.5%: **breaks** |
+| TLD probe: made-up name, no brand (M1 control) | cheap TLD 63.9%, .com 0.0% | same |
+| Digit swaps / typos on .com (M1 family a) | 5.2% | 48.0%: 97.2% for R4 near-miss brands (5+ letter Indian tokens), 8.1% for the rest |
+| Brand's real domain in the path (M1 d3) | = the no-brand control | 63.9% cheap TLD, 0% .com: no rule reads the path |
+| Hyphens removed (M2 c4, ealvaradob own domains) | 82.2% -> 70.3% | 82.7% -> 71.1%: weakens |
+| Mixed case (M2 f4, ealvaradob val) | no change (the host is lowercased) | 53.3% -> 44.4%: weakens; 338 of 1,648 bare names refused as "not a link" by design (`textprep._is_url`) |
+
+Shortcut check: for every address that lost the flag under d4, host_len, n_labels, subdomain_depth and host_entropy changed, and the registered domain and TLD did not. The head learned "has a subdomain" as a sign of phishing, which is partly a source artifact: its benign Tranco rows are bare domains. It also leans on the TLD (tld_code, permutation AUROC drop 0.128). Rule 3 flags both.
+
+**Top 5 weak spots (possible fixes, none done).**
+1. Own bare domain, no subdomain: train with benign URLs that have subdomains, or use the existing unused `strip_www` normalisation; use domain age (R7) as evidence; re-measure M3 h1.
+2. An ordinary TLD: weigh the "host-only, no TLD" view; never let the TLD alone reach Suspicious.
+3. Typos of brands outside R4's near-miss rule: near-miss matching for `exact_brands.json` labels of 5+ letters.
+4. A brand or real domain in the path: a caution note when a path segment names a brand on a host it does not own.
+5. Formatting quirks (hyphens removed, mixed-case bare name, trailing dot): strip one trailing dot before featurising, as the link checks already do; reconsider the mixed-case guard for names with a hyphen or a brand token.
+
+**Limits.** Synthetic transforms of public-feed addresses; live checks off; the M1 addresses are invented and were not looked up; the October feeds are older than the December lists. The drop intervals allow for clustering by domain; the Wilson intervals do not. A fresh run and a cached rerun of the same code gave the same report apart from the wall time.
+
+**Report.** `reports/url_evasion_v1.md`; script `src/eval_url_evasion.py`; tests `tests/test_eval_url_evasion.py` (transforms only). Branch `url-evasion-v1`, not merged.
