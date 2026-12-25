@@ -75,6 +75,7 @@ D1-D18 are all decided (2026-10-28) and `docs/ARCHITECTURE.md` was updated once 
 | D60 | Pool cross-validation for RoBERTa (report-only) | 2026-12-16 | [Decision below](#d60--pool-cross-validation-for-roberta-report-only-2026-12-16) |
 | D61 | Piracy site names in the Link check | 2026-12-17 | [Decision below](#d61--piracy-site-names-in-the-link-check-2026-12-17) |
 | D62 | URL evasion measured (report only) | 2026-12-18 | [Decision below](#d62--url-evasion-measured-report-only-2026-12-18) |
+| D63 | The URL model ignores a leading www. | 2026-12-26 | [Decision below](#d63--the-url-model-ignores-a-leading-www-2026-12-26) |
 
 ---
 
@@ -1289,3 +1290,37 @@ Shortcut check: for every address that lost the flag under d4, host_len, n_label
 **Limits.** Synthetic transforms of public-feed addresses; live checks off; the M1 addresses are invented and were not looked up; the October feeds are older than the December lists. The drop intervals allow for clustering by domain; the Wilson intervals do not. A fresh run and a cached rerun of the same code gave the same report apart from the wall time.
 
 **Report.** `reports/url_evasion_v1.md`; script `src/eval_url_evasion.py`; tests `tests/test_eval_url_evasion.py` (transforms only). Branch `url-evasion-v1`, not merged.
+
+### D63 — The URL model ignores a leading www. (2026-12-26)
+
+**Decision.** The URL model now scores `www.goodsite.in` exactly as it scores `goodsite.in`. This applies everywhere the model scores an address: the Link check, links in messages and links in emails.
+
+**Why.** D62 found that adding `www.` to good Tranco addresses raised false alarms from 4.2% to 23.3% (URL head) and from 3.9% to 13.5% (Link check). The good Tranco training rows are bare domains, so the model had learned "has a subdomain" as a sign of phishing.
+
+**What changed.** `UrlScorer.score_many` (`src/shield/links/lexical.py`) passes the existing `strip_www` option to `host_row`. Only the model's input changes. The model file, the thresholds (0.662 / 0.903), the address shown, the blocklists, the brand rules and RDAP are unchanged, and nothing was retrained. A registered domain that is itself `www.<tld>` is left alone.
+
+**Rollback.** `SHIELD_URL_STRIP_WWW=0` restores the old scores exactly. With it set, the golden test fails on the 37 rows recorded below, because the locks now hold the new behaviour. A permanent rollback must also revert those records.
+
+**www1. to www9.** `strip_www` also removes one leading `www1.` to `www9.` label. The owner kept this existing option as it is, because such addresses are rare: 27 of 1,677 bad and 1 of 2,162 good ealvaradob validation addresses, and none in OpenPhish, URLhaus or Tranco.
+
+**Acceptance (limits fixed before the run; all passed).** (a) compares X with www.X, switch on. (b) compares the same untouched addresses, switch off against on.
+
+| Limit | URL head | Link check |
+|---|---|---|
+| (a) False-alarm rise when `www.` is added, Tranco val: at most 1.0 point | 0.0 (86 of 2,033 both ways) | 0.0 (79 of 2,033 both ways) |
+| (b) Detection drop, ealvaradob val: at most 2.0 points | 1.92 (893 -> 861 of 1,665) | 1.92 (895 -> 863 of 1,665) |
+| (b) OpenPhish | 0.33 (194 -> 193 of 300) | 0.0 (89 of 300) |
+| (b) URLhaus | 0.0 (924 of 1,000) | 0.0 (928 of 1,000) |
+| (b) Pooled | 1.11 (2,011 -> 1,978 of 2,965) | 1.08 (1,912 -> 1,880 of 2,965) |
+
+**ealvaradob passed narrowly.** The drop is 1.92 against a limit of 2.0, and its 95% interval reaches 2.72, so the true drop may be above the limit.
+
+**Cost.** Bad addresses that start with `www.` (or `www1.` to `www9.`) are flagged less often, because the label itself used to count against them. Over the 317 in the three sources, the flagged share falls from 63.4% to 53.0% (URL head) and from 67.8% to 58.0% (Link check).
+
+**Locks.** The owner read the 37 changed golden rows and approved recording them on each of the three heads, as a one-time exception for those rows. They are 19 different messages, with 0 level changes and 3 wording changes (`val-9f28a52e` in both cap groups, and `demo / d10`). CT08 had 0 changed rows and was not touched.
+
+**Still open.** Good addresses with another subdomain still raise false alarms. With `mail.`, `blog.`, `support.`, `app.`, `m.`, `docs.`, `shop.` or `news.` added, the URL head flags 19.1% (`m.`) to 49.8% (`support.`) of the Tranco addresses, and the Link check 11.7% to 28.4%. This change does not affect them. The fix suggested in D62 is to retrain with good addresses that have subdomains.
+
+**Limits.** The good `www.` addresses are Tranco domains with `www.` added, not a sample of real pages. Live checks were off. `src/eval_url_evasion.py` now runs only with `SHIELD_URL_STRIP_WWW=0`, because it describes the old behaviour, and `reports/url_evasion_v1.md` was not regenerated.
+
+**Report.** `reports/url_www_v1.md`; script `src/eval_url_www.py`; tests `tests/test_url_strip_www.py`. Branch `url-www-fix`.

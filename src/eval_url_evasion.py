@@ -14,7 +14,7 @@ openphish_2026-10-05.csv, data/raw/urlhaus_2026-10-05.csv, models/url_head.jobli
 pinned to their download time, so the run does not depend on the day), the brand files beside src/shield/links/lookalike.py. The public TEST
 split is not read for anything.
 
-  .venv/bin/python src/eval_url_evasion.py [--cache PATH]      -> reports/url_evasion_v1.md
+  SHIELD_LIVE_CHECKS=0 SHIELD_URL_STRIP_WWW=0 .venv/bin/python src/eval_url_evasion.py [--cache PATH]      -> reports/url_evasion_v1.md
 
 Transforms are pure functions of the URL string (and, where a choice is made, of SEED through random.Random(f"{SEED}|name|url"), which is
 the same in every process). tests/test_eval_url_evasion.py checks them.
@@ -1175,4 +1175,6 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if os.environ.get("SHIELD_LIVE_CHECKS") != "0":
         raise SystemExit("run with SHIELD_LIVE_CHECKS=0")
+    if os.environ.get("SHIELD_URL_STRIP_WWW") != "0":   # D63: feature_shift() reads the host with its www label, so the scores must too
+        raise SystemExit("run with SHIELD_URL_STRIP_WWW=0: this report describes the URL model before D63 (reports/url_www_v1.md has the new behaviour)")
     run(a.cache)
