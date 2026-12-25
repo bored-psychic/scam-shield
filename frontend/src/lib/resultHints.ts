@@ -18,6 +18,8 @@ const hints: Record<string, string> = {
 };
 
 export function reasonHint(reason: string, target: Evidence | null) {
+  // The wording check's own detail is a raw score with its cut-offs, which means nothing to a reader.
+  if (target?.id === "model.text") return "Checked against known scam messages.";
   if (reason.startsWith("Uses the name ") && reason.includes("but the site")) return "Check the owner in the website details.";
   return hints[reason] ?? target?.detail ?? "See the details of this check.";
 }
