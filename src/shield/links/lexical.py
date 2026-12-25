@@ -36,8 +36,10 @@ class UrlScorer:
         return "." + self.top_tld[int(code)] if int(code) < len(self.top_tld) else "(other)"
 
     def score_many(self, urls):
-        """One row per scoreable URL: url, host, score, level. URLs without a parseable host are dropped."""
-        rows = [(u, host_row(u, self.top_tld)) for u in urls]
+        """One row per scoreable URL: url, host, score, level. URLs without a parseable host are dropped. The model reads the host without a leading
+        www label (config.URL_STRIP_WWW); the host column keeps it."""
+        norm = "strip_www" if config.URL_STRIP_WWW else "none"
+        rows = [(u, host_row(u, self.top_tld, host_norm=norm)) for u in urls]
         rows = [(u, f) for u, f in rows if f is not None]
         if not rows:
             return pd.DataFrame(columns=["url", "host", "score", "level"]), []

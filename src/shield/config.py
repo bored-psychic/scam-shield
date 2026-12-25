@@ -48,6 +48,10 @@ URL_ALONE_MAX_LEVEL = int(os.environ.get("SHIELD_URL_ALONE_MAX", "1"))
 # evaluation it cut benign false alarms from 29 to 16 of 200. SHIELD_URL_FLAG=0.537 restores the model file's threshold (any number is accepted; "bundle" = the file's).
 _url_flag = os.environ.get("SHIELD_URL_FLAG", "0.662")
 URL_FLAG_THRESHOLD = None if _url_flag == "bundle" else float(_url_flag)
+# The host-only URL model ignores one leading www. / www1. .. www9. label (url_features.normalise_host "strip_www"; reports/url_www_v1.md): its benign training
+# rows were bare domains, so it read "www." as a sign of phishing. Scoring only: the address shown and every other link check keep the full host. Read at call
+# time by UrlScorer.score_many. SHIELD_URL_STRIP_WWW=0 restores the old scores.
+URL_STRIP_WWW = os.environ.get("SHIELD_URL_STRIP_WWW", "1") != "0"
 # R10, the exact-brand-name rule (decision C3, shield.links.lookalike.exact_brand): SHIELD_EXACT_BRAND=0 switches it off.
 EXACT_BRAND_CHECK = os.environ.get("SHIELD_EXACT_BRAND", "1") != "0"
 

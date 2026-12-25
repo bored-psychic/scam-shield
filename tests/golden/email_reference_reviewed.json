@@ -8,16 +8,16 @@
      "change": "2026-12-08 ablation fixes (reports/ablation_v1.md): delivery hand-over PIN is not an OTP request"
     },
     "val-d4da8b74": {
-     "digest": "5a407cd6d8e5cadb0b8d7fe03804171a250848b2d2aa5e6b6de5a7599dc4caa1",
-     "change": "2026-12-08 ablation fixes (reports/ablation_v1.md): URL model alone no longer raises a message the text head cleared"
+     "digest": "7f967d4d2937fd8e1f5ead0668d8e0cc2a42b1ebaef9f8734c5a9bfbd90dc275",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
     },
     "val-95be2ec0": {
      "digest": "c5bcccd3abed39f49b62afe5f44083ce736e89fad29ae57880de8aa20a343fad",
      "change": "2026-12-08 ablation fixes (reports/ablation_v1.md): delivery hand-over PIN is not an OTP request"
     },
     "val-9f28a52e": {
-     "digest": "6b7581e2f66b1afa07ff2547cdb7b9b555c3c707b7119bfe19cec6c056a82a73",
-     "change": "2026-12-08 ablation fixes (reports/ablation_v1.md): URL model alone no longer raises a message the text head cleared"
+     "digest": "0f18a396a3437580b7e4186a11c5471e62c76b71f8678da3a517d7a89ac40b5e",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
     },
     "otp-alert-do-not-share": {
      "digest": "34a769c2a29882cded8e6e6e6f3f32e3bb18dc29eeeb332f505913091005d068",
@@ -142,6 +142,70 @@
     "extra-1": {
      "digest": "7dfc8df6f18ad96759afc37e61e223c6efd8ef5ea451652daef16ca38c8d5b21",
      "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "val-f6c31e10": {
+     "digest": "f1fab8f843a87f016604056b4634ab372d4e059dc608a7b962f9ed8a77547d08",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-8f9229cb": {
+     "digest": "01bfec7f451db535e074581af82cc4835d420650b1e1d77919abfdec18337390",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-8f51424a": {
+     "digest": "eae112f7acf64a38070f89e484d42d0cc491e95b0ddcbafbce21ec9e00aa0588",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-9be78b88": {
+     "digest": "57ad5957c9878f0ee22c95297200a8882b2ce0237d36ba0cec74790e77acfb49",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-f6fd1d22": {
+     "digest": "55c12e4bd6ae5e793728000ae310897cc881c2ba4b8d0de2b777c57aaa837d09",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-8969cc5a": {
+     "digest": "4c66b82bdc5c8e8a6a9a55c64f763bad21d82add7f470400899410ca8a0c1812",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-1cc8ad50": {
+     "digest": "e74b11f8c19dae2c0c38186a207c624854bddc852b21a75ee47c4edc436a6ffd",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-e443724d": {
+     "digest": "3c0a31be6948c2c44a3b7cebf12f6fa58e7315d813936f75cf91eb21ec0b02e7",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-adabb8e1": {
+     "digest": "e982d7dbaef9455dd0d6e52a39c7c46e899d37b25d8e4e72df7b59976e6d9fa1",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-ef18c893": {
+     "digest": "619039ed9c90d699a95c583a518c6a15dda8f90c949032cf9e67d708b8a80b55",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-4f5cbf9a": {
+     "digest": "6fceaee48cf3b68974f5d060a753108d00c1c0cf2e133a2e723b93e50b6a7ec6",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-929ad1e5": {
+     "digest": "756fa17ba977128db585b5be1ed13a5de1329388d9d1e0c15e96d9ee8119b67a",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-ff11cf87": {
+     "digest": "2836d37ed17029a95b30d154d0b9377cfaf414260446da559a26ed8128d118e0",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-e254fd39": {
+     "digest": "68c94bd7145b3fd37d0cb30f4e14cdbed1406b470bd4fdb7201060589eaca387",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-4d3de477": {
+     "digest": "0486494e3c02a16914d33309336d5e9ea1ca67e9dc65af32104b4028f7c27bf3",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-a0befef7": {
+     "digest": "cba53f6b27b714623bc1cd76c145c3374cd0b283dfb9ed9f714205c6ee89c1b3",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
     }
    },
    "contract_cap_True": {
@@ -150,16 +214,16 @@
      "change": "2026-12-08 ablation fixes (reports/ablation_v1.md): delivery hand-over PIN is not an OTP request"
     },
     "val-d4da8b74": {
-     "digest": "5a407cd6d8e5cadb0b8d7fe03804171a250848b2d2aa5e6b6de5a7599dc4caa1",
-     "change": "2026-12-08 ablation fixes (reports/ablation_v1.md): URL model alone no longer raises a message the text head cleared"
+     "digest": "7f967d4d2937fd8e1f5ead0668d8e0cc2a42b1ebaef9f8734c5a9bfbd90dc275",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
     },
     "val-95be2ec0": {
      "digest": "c5bcccd3abed39f49b62afe5f44083ce736e89fad29ae57880de8aa20a343fad",
      "change": "2026-12-08 ablation fixes (reports/ablation_v1.md): delivery hand-over PIN is not an OTP request"
     },
     "val-9f28a52e": {
-     "digest": "6b7581e2f66b1afa07ff2547cdb7b9b555c3c707b7119bfe19cec6c056a82a73",
-     "change": "2026-12-08 ablation fixes (reports/ablation_v1.md): URL model alone no longer raises a message the text head cleared"
+     "digest": "0f18a396a3437580b7e4186a11c5471e62c76b71f8678da3a517d7a89ac40b5e",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
     },
     "otp-alert-do-not-share": {
      "digest": "34a769c2a29882cded8e6e6e6f3f32e3bb18dc29eeeb332f505913091005d068",
@@ -284,6 +348,70 @@
     "extra-1": {
      "digest": "7dfc8df6f18ad96759afc37e61e223c6efd8ef5ea451652daef16ca38c8d5b21",
      "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "val-f6c31e10": {
+     "digest": "f1fab8f843a87f016604056b4634ab372d4e059dc608a7b962f9ed8a77547d08",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-8f9229cb": {
+     "digest": "01bfec7f451db535e074581af82cc4835d420650b1e1d77919abfdec18337390",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-8f51424a": {
+     "digest": "eae112f7acf64a38070f89e484d42d0cc491e95b0ddcbafbce21ec9e00aa0588",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-9be78b88": {
+     "digest": "57ad5957c9878f0ee22c95297200a8882b2ce0237d36ba0cec74790e77acfb49",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-f6fd1d22": {
+     "digest": "55c12e4bd6ae5e793728000ae310897cc881c2ba4b8d0de2b777c57aaa837d09",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-8969cc5a": {
+     "digest": "4c66b82bdc5c8e8a6a9a55c64f763bad21d82add7f470400899410ca8a0c1812",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-1cc8ad50": {
+     "digest": "e74b11f8c19dae2c0c38186a207c624854bddc852b21a75ee47c4edc436a6ffd",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-e443724d": {
+     "digest": "3c0a31be6948c2c44a3b7cebf12f6fa58e7315d813936f75cf91eb21ec0b02e7",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-adabb8e1": {
+     "digest": "e982d7dbaef9455dd0d6e52a39c7c46e899d37b25d8e4e72df7b59976e6d9fa1",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-ef18c893": {
+     "digest": "619039ed9c90d699a95c583a518c6a15dda8f90c949032cf9e67d708b8a80b55",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-4f5cbf9a": {
+     "digest": "6fceaee48cf3b68974f5d060a753108d00c1c0cf2e133a2e723b93e50b6a7ec6",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-929ad1e5": {
+     "digest": "756fa17ba977128db585b5be1ed13a5de1329388d9d1e0c15e96d9ee8119b67a",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-ff11cf87": {
+     "digest": "2836d37ed17029a95b30d154d0b9377cfaf414260446da559a26ed8128d118e0",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-e254fd39": {
+     "digest": "68c94bd7145b3fd37d0cb30f4e14cdbed1406b470bd4fdb7201060589eaca387",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-4d3de477": {
+     "digest": "0486494e3c02a16914d33309336d5e9ea1ca67e9dc65af32104b4028f7c27bf3",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-a0befef7": {
+     "digest": "cba53f6b27b714623bc1cd76c145c3374cd0b283dfb9ed9f714205c6ee89c1b3",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
     }
    },
    "demo": {
@@ -306,6 +434,10 @@
     "d16": {
      "digest": "0e2d02d7371713bf689692559f54036ccae750c5b72baae309a52c9e41cea941",
      "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "d10": {
+     "digest": "1de71877da24d29f955939ec414d6d12d7c654ddc766a25ec8e1f1e8d3e15daa",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
     }
    }
   },
@@ -316,16 +448,16 @@
      "change": "2026-12-08 D45 false-alarm fixes"
     },
     "val-d4da8b74": {
-     "digest": "2c9c7c093bbfe88d412882a4cfdba4fe2f320a10cb3df9c6d11c6df4c6e8d3a4",
-     "change": "2026-12-08 D45 false-alarm fixes"
+     "digest": "f6e02ffd3c75456b59c959ec7d1142cbc0974757e1e953d36e0b96e908acd59e",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
     },
     "val-95be2ec0": {
      "digest": "9549f528fdf032e7f1a3f7e7be7737449962e5947494c281e4f1d096bda25c68",
      "change": "2026-12-08 D45 false-alarm fixes"
     },
     "val-9f28a52e": {
-     "digest": "d8feb2323886cc63fc47b5d152e82d55f84d456037d97afcd747956f436eaf81",
-     "change": "2026-12-08 D45 false-alarm fixes"
+     "digest": "7beeedf4a106553cca3283947c12f8ed9967cb002036af0ef73e985b02074de9",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
     },
     "otp-alert-do-not-share": {
      "digest": "276c38591bbd6633969acd231aecd2eb05beb076fac5eaa9a6b2a5b74d3d6224",
@@ -450,6 +582,70 @@
     "extra-1": {
      "digest": "8237898aac899ed0ebb03339a4b61ec7a446d92c4983c528a782cdbe18e1f432",
      "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "val-f6c31e10": {
+     "digest": "eda6bb2fe22b1809a9b40d24ced5c5a9aa9fedb4a4cc597edda16bcccc1643aa",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-8f9229cb": {
+     "digest": "4412f344397bf98aa9af914425e10968cbf52d62f0729d0bab912c75cff897fb",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-8f51424a": {
+     "digest": "914e890cf363798aa4f87812e4adc5783024fa623b026525993a54baa9126ce8",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-9be78b88": {
+     "digest": "d73107e5a5c5d7d216a1edbd7284d13acef449ec6213bd304bde29afcbddbe7c",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-f6fd1d22": {
+     "digest": "1df81ab7fef3d99828c52ba27145a011e230da426a4754604c73e0629b9ce8f1",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-8969cc5a": {
+     "digest": "aa2f5e87407100c63147ce040c8204a413478e17bd931ec6b8b6908d2f41223a",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-1cc8ad50": {
+     "digest": "eeb7d5f50025ab99a986c4bb26991306a9d1232da14cfbeec12c9e4328a8bd12",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-e443724d": {
+     "digest": "b54b0f06a8b486cbdbc98abaedfe4253308c855c309c194488b91642f31b8a43",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-adabb8e1": {
+     "digest": "78cfb011588fd2d19de34fcae6902651ac0c374e4623c7851210f70d5676dd40",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-ef18c893": {
+     "digest": "c0bab540c80caef0139ee9ed492af05a28c6caab4595f2ebaee198a3d8b8bc39",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-4f5cbf9a": {
+     "digest": "34312f972caf53a8ad9ea7a0518f6b58085ffcbcab6892c3a5b02562f6004ecc",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-929ad1e5": {
+     "digest": "d839cb15235b976b930bb9370e858e2dacbe95c79a00bdbae674e7af4703ad85",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-ff11cf87": {
+     "digest": "2484f33ca2f9723e5ed97951cb96cc9109e1644373c1f8d89a4a0eaead8cf699",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-e254fd39": {
+     "digest": "d7d16719e16167a4cd47e1a4c48bca297c9d33568ac4927196a2fc2ce96040d5",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-4d3de477": {
+     "digest": "029a08eda3ec34097097bdfae13bdfe8fc8abc850f08e78f9e5cd2eee629d1e0",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-a0befef7": {
+     "digest": "a8ba96b859dc4f5f9cd03eb8af13031b903db5c10a95ad3be0bddef2b8a4db87",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
     }
    },
    "contract_cap_True": {
@@ -458,16 +654,16 @@
      "change": "2026-12-08 D45 false-alarm fixes"
     },
     "val-d4da8b74": {
-     "digest": "2c9c7c093bbfe88d412882a4cfdba4fe2f320a10cb3df9c6d11c6df4c6e8d3a4",
-     "change": "2026-12-08 D45 false-alarm fixes"
+     "digest": "f6e02ffd3c75456b59c959ec7d1142cbc0974757e1e953d36e0b96e908acd59e",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
     },
     "val-95be2ec0": {
      "digest": "9549f528fdf032e7f1a3f7e7be7737449962e5947494c281e4f1d096bda25c68",
      "change": "2026-12-08 D45 false-alarm fixes"
     },
     "val-9f28a52e": {
-     "digest": "d8feb2323886cc63fc47b5d152e82d55f84d456037d97afcd747956f436eaf81",
-     "change": "2026-12-08 D45 false-alarm fixes"
+     "digest": "7beeedf4a106553cca3283947c12f8ed9967cb002036af0ef73e985b02074de9",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
     },
     "otp-alert-do-not-share": {
      "digest": "276c38591bbd6633969acd231aecd2eb05beb076fac5eaa9a6b2a5b74d3d6224",
@@ -592,6 +788,70 @@
     "extra-1": {
      "digest": "8237898aac899ed0ebb03339a4b61ec7a446d92c4983c528a782cdbe18e1f432",
      "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "val-f6c31e10": {
+     "digest": "eda6bb2fe22b1809a9b40d24ced5c5a9aa9fedb4a4cc597edda16bcccc1643aa",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-8f9229cb": {
+     "digest": "4412f344397bf98aa9af914425e10968cbf52d62f0729d0bab912c75cff897fb",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-8f51424a": {
+     "digest": "914e890cf363798aa4f87812e4adc5783024fa623b026525993a54baa9126ce8",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-9be78b88": {
+     "digest": "d73107e5a5c5d7d216a1edbd7284d13acef449ec6213bd304bde29afcbddbe7c",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-f6fd1d22": {
+     "digest": "1df81ab7fef3d99828c52ba27145a011e230da426a4754604c73e0629b9ce8f1",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-8969cc5a": {
+     "digest": "aa2f5e87407100c63147ce040c8204a413478e17bd931ec6b8b6908d2f41223a",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-1cc8ad50": {
+     "digest": "eeb7d5f50025ab99a986c4bb26991306a9d1232da14cfbeec12c9e4328a8bd12",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-e443724d": {
+     "digest": "b54b0f06a8b486cbdbc98abaedfe4253308c855c309c194488b91642f31b8a43",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-adabb8e1": {
+     "digest": "78cfb011588fd2d19de34fcae6902651ac0c374e4623c7851210f70d5676dd40",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-ef18c893": {
+     "digest": "c0bab540c80caef0139ee9ed492af05a28c6caab4595f2ebaee198a3d8b8bc39",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-4f5cbf9a": {
+     "digest": "34312f972caf53a8ad9ea7a0518f6b58085ffcbcab6892c3a5b02562f6004ecc",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-929ad1e5": {
+     "digest": "d839cb15235b976b930bb9370e858e2dacbe95c79a00bdbae674e7af4703ad85",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-ff11cf87": {
+     "digest": "2484f33ca2f9723e5ed97951cb96cc9109e1644373c1f8d89a4a0eaead8cf699",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-e254fd39": {
+     "digest": "d7d16719e16167a4cd47e1a4c48bca297c9d33568ac4927196a2fc2ce96040d5",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-4d3de477": {
+     "digest": "029a08eda3ec34097097bdfae13bdfe8fc8abc850f08e78f9e5cd2eee629d1e0",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-a0befef7": {
+     "digest": "a8ba96b859dc4f5f9cd03eb8af13031b903db5c10a95ad3be0bddef2b8a4db87",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
     }
    },
    "demo": {
@@ -614,6 +874,10 @@
     "d16": {
      "digest": "f9dcc93f15501e6ab959b4e494d96462b89676bce4ae9238df85a1225e02af04",
      "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "d10": {
+     "digest": "7862dfb3a8f95cefe9e3c8623948de46057db39842475631ad5244aa8f2c91ff",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
     }
    }
   },
@@ -742,6 +1006,78 @@
     "extra-1": {
      "digest": "3f3687c44270ae896a2ca074ee0b7d41c76a4a6dbd3658d6deac68486be4d929",
      "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "val-f6c31e10": {
+     "digest": "f9f4edd43dec621d1b129fb2e609f5d4629c840215f8070f4b63cfe532090aed",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-d4da8b74": {
+     "digest": "9ef9ca0267e4d70e2d1dbb1d7900c7922b69b2363bb58d1309b5c11ed949e8b5",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-8f9229cb": {
+     "digest": "8f5a1bcb696a37605032d85fbca2848c27f9c299e54ff5dbe8a9f501a34b6cd1",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-8f51424a": {
+     "digest": "1ecfeb9b001002654d7f59b2f69ec3ba8edf2ab23d4a0acbfefce6c02e498be4",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-9be78b88": {
+     "digest": "240082edc585088254c3e26d1c04248231b26122dd1d2c3458b1aa7e30ed556f",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-f6fd1d22": {
+     "digest": "46dadfd3d0ba584b898ea78a84e58dacc79c94fc1d3d15baf936dba63142c5de",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-8969cc5a": {
+     "digest": "97cfa792dbb211aba0b4fd51847dc548e424b1c031547defdbfa02223bc5e7e2",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-1cc8ad50": {
+     "digest": "7d1108fc85ca4dc02f20087a8dc3bdfd2c7b59bc4d06069769bb992d77405f18",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-e443724d": {
+     "digest": "d78ba4c984618d38caac5a379ba751db4f8c76b1c8d5a1113b0159606347321c",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-9f28a52e": {
+     "digest": "91bc0f9df6734a216e71549024ef19abf2c3d3ae4eff8947d02a6587ffb6141a",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-adabb8e1": {
+     "digest": "62cd68da18db83d1c306676c1f38a9ddf2d19ce13be3f1119635730e5297e7d8",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-ef18c893": {
+     "digest": "389d772d34c9f84fa758f5b170ee5848828f7ea430e0ea102e1396051fda1e52",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-4f5cbf9a": {
+     "digest": "e051b885e9f2e5ac9951026ffae1c36bda6dc926f16db0a1be3df7ea1d6ea641",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-929ad1e5": {
+     "digest": "2ac03eb9c27aaee586e96116996ed7bc893f9b829a2065fdd3066fdd32653401",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-ff11cf87": {
+     "digest": "512f731593d18a3c05d6d66d1ffc730b9bcbfdfbf973a497fbc950baab7a4267",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-e254fd39": {
+     "digest": "81f5cfe48e711f5bb09586400c4c73d697588705a105dddffffd534bfa7396a4",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-4d3de477": {
+     "digest": "97c3cb302f8f7a43e22f2e7dbd4cd4328287026177441c952e203165766e858c",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-a0befef7": {
+     "digest": "a28164debd8ba1f792f3e6e6258f87225d3ce8ce8734240c6213defbe33c68ff",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
     }
    },
    "contract_cap_True": {
@@ -868,6 +1204,78 @@
     "extra-1": {
      "digest": "3f3687c44270ae896a2ca074ee0b7d41c76a4a6dbd3658d6deac68486be4d929",
      "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "val-f6c31e10": {
+     "digest": "f9f4edd43dec621d1b129fb2e609f5d4629c840215f8070f4b63cfe532090aed",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-d4da8b74": {
+     "digest": "9ef9ca0267e4d70e2d1dbb1d7900c7922b69b2363bb58d1309b5c11ed949e8b5",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-8f9229cb": {
+     "digest": "8f5a1bcb696a37605032d85fbca2848c27f9c299e54ff5dbe8a9f501a34b6cd1",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-8f51424a": {
+     "digest": "1ecfeb9b001002654d7f59b2f69ec3ba8edf2ab23d4a0acbfefce6c02e498be4",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-9be78b88": {
+     "digest": "240082edc585088254c3e26d1c04248231b26122dd1d2c3458b1aa7e30ed556f",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-f6fd1d22": {
+     "digest": "46dadfd3d0ba584b898ea78a84e58dacc79c94fc1d3d15baf936dba63142c5de",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-8969cc5a": {
+     "digest": "97cfa792dbb211aba0b4fd51847dc548e424b1c031547defdbfa02223bc5e7e2",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-1cc8ad50": {
+     "digest": "7d1108fc85ca4dc02f20087a8dc3bdfd2c7b59bc4d06069769bb992d77405f18",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-e443724d": {
+     "digest": "d78ba4c984618d38caac5a379ba751db4f8c76b1c8d5a1113b0159606347321c",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-9f28a52e": {
+     "digest": "91bc0f9df6734a216e71549024ef19abf2c3d3ae4eff8947d02a6587ffb6141a",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-adabb8e1": {
+     "digest": "62cd68da18db83d1c306676c1f38a9ddf2d19ce13be3f1119635730e5297e7d8",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-ef18c893": {
+     "digest": "389d772d34c9f84fa758f5b170ee5848828f7ea430e0ea102e1396051fda1e52",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-4f5cbf9a": {
+     "digest": "e051b885e9f2e5ac9951026ffae1c36bda6dc926f16db0a1be3df7ea1d6ea641",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-929ad1e5": {
+     "digest": "2ac03eb9c27aaee586e96116996ed7bc893f9b829a2065fdd3066fdd32653401",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-ff11cf87": {
+     "digest": "512f731593d18a3c05d6d66d1ffc730b9bcbfdfbf973a497fbc950baab7a4267",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-e254fd39": {
+     "digest": "81f5cfe48e711f5bb09586400c4c73d697588705a105dddffffd534bfa7396a4",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-4d3de477": {
+     "digest": "97c3cb302f8f7a43e22f2e7dbd4cd4328287026177441c952e203165766e858c",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
+    },
+    "val-a0befef7": {
+     "digest": "a28164debd8ba1f792f3e6e6258f87225d3ce8ce8734240c6213defbe33c68ff",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
     }
    },
    "demo": {
@@ -890,6 +1298,10 @@
     "d16": {
      "digest": "5575d28ac2b18cd7d1d37ccdfd83b70f40518076264ecd6f87a6b29bf9818b61",
      "change": "D49: OTP and booking numbers are not payment cues (no level change)"
+    },
+    "d10": {
+     "digest": "a2f39d4d359be44db5a501652318cb6dbbd928e4120cdcb023df75ff0e58059f",
+     "change": "D63: URL model ignores a leading www. (reports/url_www_v1.md)"
     }
    }
   }
