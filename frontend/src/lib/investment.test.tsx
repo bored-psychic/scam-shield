@@ -1,7 +1,8 @@
 import { describe, expect, test } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { Report } from "../types/report";
-import { INVEST_ADVICE, INVEST_HEADING, INVEST_PREFIX, INVEST_REASONS, INVEST_TAGS, isInvestAdvice } from "./investment";
+import { INVEST_ADVICE, INVEST_HEADING, INVEST_PREFIX, INVEST_REASONS, INVEST_STEP, INVEST_TAGS, isInvestAdvice, tileSteps } from "./investment";
+import Result from "../components/Result";
 import { reasonTargets } from "./evidence";
 import WhatToDo from "../components/WhatToDo";
 import WhyPanel from "../components/WhyPanel";
@@ -110,6 +111,30 @@ describe("N2 the investment card", () => {
     for (const label of ["invest-sebi-valid-template", "invest-valid-id-pay"]) {
       expect(fx(label).evidence.filter((e) => e.id.startsWith(INVEST_PREFIX)), label).toEqual([]);
     }
+  });
+});
+
+describe("N2b the What to do tile", () => {
+  const CALL = "If you paid or shared details, call 1930 now.";
+  test("Likely scam: the immediate steps first, then the short SEBI step, then 1930", () => {
+    expect(tileSteps(fx("demo-d07").advice)).toEqual(["Don't reply, click the link or call back.",
+      "Never share an OTP, PIN or CVV. No bank, police or company will ask for it.", INVEST_STEP, CALL]);
+  });
+  test("without a 1930 step the short SEBI step is last", () => {
+    const { advice } = fx("invest-ipo-preallotment");
+    expect(advice.some((a) => a.includes("1930"))).toBe(false);
+    expect(tileSteps(advice)).toEqual([...advice.slice(1), INVEST_STEP]);
+  });
+  test("advice without the SEBI line is unchanged", () => {
+    for (const f of FIXTURES) if (!f.report.advice.some(isInvestAdvice)) expect(tileSteps(f.report.advice), f.label).toEqual(f.report.advice);
+  });
+  test("the page: the tile has the short step, the opened tile still has the full SEBI text", () => {
+    const f = FIXTURES.find((x) => x.label === "demo-d07")!;
+    const html = renderToStaticMarkup(<Result report={f.report} text={f.text} onAgain={() => {}} />);
+    const tile = html.match(/What to do<\/h2><ol class="rv-steps">([\s\S]*?)<\/ol>/)![1];
+    expect(tile).toContain(INVEST_STEP);
+    expect(tile).not.toContain("@valid handle");
+    expect(html).toContain(SEBI_LINE);
   });
 });
 

@@ -6,6 +6,7 @@ import { nounOfInput, TAB_NAME, TABS, type Noun, type TabKey } from "../lib/tabs
 import { routingNotice } from "../lib/routing";
 import { resultRiskScore } from "../lib/risk";
 import { reasonHint } from "../lib/resultHints";
+import { tileSteps } from "../lib/investment";
 import { canGetHelp, CALL_URL, CYBERCRIME_URL, HELP_COPY } from "../lib/helpline";
 import { SENDER_TIP, showSenderTip } from "../lib/sender";
 import { appFindingText } from "../lib/appFindings";
@@ -177,7 +178,7 @@ export default function Result({ report, text, onAgain, raised = false, onExpand
         </section>
         <div className={`rv-lower ${warning ? "with-help" : ""}`}>
           <ResultTile title={inputTitle} order={targets.length+1} detail={inputDetails} describedBy={cue ? cueId : undefined}><h2 className="rv-label">{inputTitle}</h2>{showText ? marked : summaryFacts}{linkTile && linkPreview}{payPreview}{reviewPreview && <div className="note" role="status">{reviewPreview}</div>}<small>{privacy}</small>{cue && <span className="rv-cue" id={cueId}>{cue} <span aria-hidden="true">›</span></span>}</ResultTile>
-          <ResultTile title="What to do" order={targets.length+2} detail={<>{advice}{warning && actions}</>}><h2 className="rv-label">What to do</h2><ol className="rv-steps">{report.advice.map((a,i) => <li key={i}>{a}</li>)}</ol></ResultTile>
+          <ResultTile title="What to do" order={targets.length+2} detail={<>{advice}{warning && actions}</>}><h2 className="rv-label">What to do</h2><ol className="rv-steps">{tileSteps(report.advice).map((a,i) => <li key={i}>{a}</li>)}</ol></ResultTile>
           {warning && <ResultTile title="If you already acted" className="rv-help" order={targets.length+3} detail={<><h2>If you already acted</h2><strong>1930</strong><p>If you paid money or shared an OTP, PIN or card details, call the national cyber crime helpline now.</p>{actions}</>}>
             <h2 className="rv-label" ref={helpHeading} tabIndex={-1}>If you already acted</h2><strong>1930</strong><p>Call the cyber crime helpline.</p>{actions}</ResultTile>}
         </div>

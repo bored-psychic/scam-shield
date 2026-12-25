@@ -32,3 +32,15 @@ export const INVEST_HEADING = "Before you invest";
 
 /** Whether this advice line is the investment card's. */
 export const isInvestAdvice = (line: string): boolean => line === INVEST_ADVICE;
+
+/** The SEBI line cut down for the What to do tile; the opened tile shows the full card. */
+export const INVEST_STEP = "Check any adviser at sebi.gov.in before paying. Registered advisers never promise guaranteed returns.";
+
+/** The What to do tile's steps: the SEBI line in its short form, after the immediate steps and before the "call 1930" one. Other advice is as sent. */
+export function tileSteps(advice: string[]): string[] {
+  if (!advice.some(isInvestAdvice)) return advice;
+  const steps = advice.filter((a) => !isInvestAdvice(a));
+  const call = steps.findIndex((a) => a.includes("1930"));
+  steps.splice(call < 0 ? steps.length : call, 0, INVEST_STEP);
+  return steps;
+}
