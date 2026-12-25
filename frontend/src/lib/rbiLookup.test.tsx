@@ -53,6 +53,25 @@ describe("lookup page wording", () => {
   });
 });
 
+describe("D50 a package on the takedown list", () => {
+  const SENTENCE = "Named in a takedown direction by I4C (30 Mar 2026).";
+  const hit = { ...by("rbi-unlisted").evidence[0], id: "apps.takedown_package", title: SENTENCE, detail: "", effect: "danger", tag: "Takedown list" };
+  const listed = (label: string) => ({ ...by(label), level: "likely_scam", evidence: [...by(label).evidence, hit] }) as Report;
+  const h1 = (r: Report) => plain(page(r).match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1]);
+  test("the headline names the list, with no questionnaire or file wording", () => {
+    for (const label of ["rbi-unlisted", "miss"]) {
+      const r = { ...listed(label), reasons: [SENTENCE] };
+      expect(h1(r), label).toBe("This app is named in a takedown direction.");
+      const text = plain(page(r));
+      expect(text, label).toContain(SENTENCE);
+      expect(text, label).not.toMatch(/supplied answers|app-file scam/i);
+    }
+  });
+  test("with an RBI miss as well, the RBI headline stays", () => {
+    expect(h1(listed("rbi-unlisted-lending"))).toBe("This loan app was not found in RBI's directory of digital lending apps.");
+  });
+});
+
 describe("D38 a loan app that is not in RBI's directory", () => {
   const REASON = "Not found in RBI's directory of digital lending apps.";
   const DETAIL = "RBI asks borrowers to check this directory before using a loan app; an unlisted loan app is a major warning sign.";

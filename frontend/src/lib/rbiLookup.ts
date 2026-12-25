@@ -20,7 +20,7 @@ export function rbiLookupState(report: Report): RbiState | null {
   return null;
 }
 
-/** Headline (and quiet line) for the Can't judge lookup and for the D38 Likely scam lookup; null = keep the existing copy. */
+/** Headline (and quiet line) for the Can't judge lookup and for the D38 and D50 Likely scam lookups; null = keep the existing copy. */
 export const RBI_HEADLINES: Record<"listed_name" | "not_listed" | "not_listed_lending" | "unchecked", { headline: string; sub: string | null }> = {
   listed_name: { headline: "RBI's directory lists this name. A name alone cannot confirm the app.", sub: null },
   not_listed: {
@@ -34,8 +34,16 @@ export const RBI_HEADLINES: Record<"listed_name" | "not_listed" | "not_listed_le
   unchecked: { headline: "RBI's directory could not be checked for this app.", sub: null },
 };
 
+// D50: a package on the takedown list. No questionnaire was answered and no file was read, so the headline names the list instead.
+export const TAKEDOWN_HEADLINE = {
+  headline: "This app is named in a takedown direction.",
+  sub: "Do not install it, borrow through it or share documents with it.",
+};
+
 export function rbiHeadline(report: Report) {
   const s = rbiLookupState(report);
+  // With an RBI miss as well, the first reason is the RBI one, so its headline stays.
+  if (s && s !== "not_listed_lending" && report.level === "likely_scam" && report.evidence.some((e) => e.id === "apps.takedown_package")) return TAKEDOWN_HEADLINE;
   if (s === "not_listed_lending") return report.level === "likely_scam" ? RBI_HEADLINES[s] : null;
   return report.level === "cant_judge" && s && s !== "listed_package" ? RBI_HEADLINES[s] : null;
 }
