@@ -181,6 +181,14 @@ STEPS = {"tranco": pull_tranco, "openphish": pull_openphish, "urlhaus": pull_url
          "shorteners": pull_shorteners}
 
 
+def write_manifest(manifest):
+    """Replaced in one step, so a stop while writing cannot leave half a file."""
+    LINKLISTS_DIR.mkdir(parents=True, exist_ok=True)
+    tmp = LINKLISTS_DIR / "manifest.json.tmp"
+    tmp.write_text(json.dumps(manifest, indent=1) + "\n")
+    os.replace(tmp, LINKLISTS_DIR / "manifest.json")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="+", choices=[*STEPS, "brand_tlds"])
@@ -195,8 +203,9 @@ def main():
         except net.NetError as e:
             print(f"  {name}: failed ({e.status})")
             failed.append(name)
-    LINKLISTS_DIR.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(manifest, indent=1) + "\n")
+        # After every list, not once at the end: run.sh stops this script after 2 minutes, and a new list with its old date is ignored by the
+        # app as "out of date" (blocklists: 7 days).
+        write_manifest(manifest)
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 
