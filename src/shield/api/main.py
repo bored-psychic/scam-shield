@@ -239,7 +239,7 @@ def _run(request, text, input_of, sender, live, expand, *, email=None, review_li
     try:
         rep = to_report(text, analyse(text, request.app.state.text_model, request.app.state.url_model, sender=sender, live=live, expand=tuple(expand), email=email),
                         input=input_of(text))
-        if link_check and rep.input == "link" and _whole_url(text):
+        if link_check and rep.input == "link" and _lone_link(text):   # a final dot changes nothing here; the paid review lookup below keeps _whole_url
             piracy.apply(rep)
         if review_link and rep.input == "link" and web_reviews.enabled() and _whole_url(text):
             web_reviews.apply(rep, allowed=_review_access(request))
