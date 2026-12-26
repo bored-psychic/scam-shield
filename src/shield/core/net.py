@@ -63,6 +63,7 @@ class NetError(Exception):
         super().__init__(status)
         self.status = status
         self.http_status = http_status
+        self.partial = b""   # kind "update" only: what arrived before the connection was lost
 
 
 class Response:
@@ -213,12 +214,13 @@ def request(url: str, kind: str = "check", *, method: str = "GET", params=None, 
         raise NetError("timeout")
     hdrs = {"User-Agent": USER_AGENT, "Accept": "*/*"}
     hdrs.update(headers or {})
+    body, ok = bytearray(), False
     try:
         if kind == "web_reviews":
             return _review_request(url, host, hdrs, json, timeout, max_bytes, before_review_send)
         with httpx.Client(transport=_transport, follow_redirects=False, trust_env=False, timeout=timeout, cookies=None) as client:
             with client.stream(method, url, params=params, headers=hdrs, json=json) as r:
-                body = bytearray()
+                ok = r.status_code == 200
                 if method != "HEAD":
                     for chunk in r.iter_bytes():
                         body += chunk
@@ -228,4 +230,7 @@ def request(url: str, kind: str = "check", *, method: str = "GET", params=None, 
     except NetError:
         raise
     except Exception as exc:
-        raise _transport_error(exc) from None
+        err = _transport_error(exc)
+        if kind == "update" and ok:
+            err.partial = bytes(body)
+        raise err from None

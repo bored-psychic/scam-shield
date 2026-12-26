@@ -47,12 +47,11 @@ free_port $API_PORT
 free_port $WEB_PORT
 
 # ---- 2. link lists
-# file per step; URLhaus needs a key at download time, without it that list is skipped and kept as it is (and does not count as stale)
+# file per step. URLhaus is updated on its own below: it is 60+ MB from a slow server, longer than UPDATE_TIMEOUT. It needs a key at download time;
+# without it the list is kept as it is.
 steps=(tranco openphish rdap_bootstrap ip2asn)
 files=(tranco_top1m.csv openphish.txt rdap_dns.json ip2asn-v4.tsv.gz)
-if [ -n "${URLHAUS_AUTH_KEY:-}" ]; then
-  steps+=(urlhaus); files+=(urlhaus_recent.csv)
-else
+if [ -z "${URLHAUS_AUTH_KEY:-}" ]; then
   echo "[run] warning: URLHAUS_AUTH_KEY is not set, the URLhaus list is not refreshed (the existing file is kept)"
 fi
 stale=0
@@ -75,6 +74,14 @@ elif [ "$mode" = force ] || [ "$stale" = 1 ]; then
   fi
 else
   echo "[run] link lists are less than 24 h old, not refreshed"
+fi
+# After the others, so only one process writes at a time. It keeps running if this script stops, and the app reads the new list at its next start.
+if [ "$mode" != skip ] && [ -n "${URLHAUS_AUTH_KEY:-}" ] && ! pgrep -f "update_link_lists.py --only urlhaus" >/dev/null 2>&1; then
+  if [ "$mode" = force ] || [ $(( now - $(mtime "$LISTS/urlhaus_recent.csv") )) -gt $MAX_AGE ]; then
+    ( trap '' INT HUP; exec .venv/bin/python src/update_link_lists.py --only urlhaus ) >"$LISTS/urlhaus_update.log" 2>&1 &
+    disown
+    echo "[run] refreshing the URLhaus list in the background (a few minutes); it is used from the next start"
+  fi
 fi
 
 # ---- 3. start both, prefixed; Ctrl+C stops both

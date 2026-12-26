@@ -14,7 +14,7 @@ owner, its affiliates and trademark licensees may register), its contract is not
 contains the expected owner, and IANA's root zone database page names the same manager and IANA's TLD list contains it. The result is
 written to the TRACKED file src/shield/links/brand_tlds.json, so the app needs no download to recognise t.jio.
 """
-import argparse, datetime as dt, gzip, hashlib, io, json, os, re, sys, zipfile
+import argparse, csv, datetime as dt, gzip, hashlib, io, json, os, re, sys, zipfile
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -61,7 +61,7 @@ DOMAIN_RX = re.compile(r"^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9-]{2
 def now_utc():
     return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
 
-def get(url, max_bytes=300_000_000):
+def get(url, max_bytes=300_000_000, keep_partial=False):
     """The body of url. A redirect is followed (at most 3) only to a host that is itself on net.UPDATE_HOSTS: tranco-list.eu sends the
     daily file from its own /download/ path, openphish.com's feed.txt points at OpenPhish's own GitHub mirror (openphish/public_feed)."""
     retried = False
@@ -69,7 +69,7 @@ def get(url, max_bytes=300_000_000):
         try:
             r = net.request(url, "update", timeout=net.UPDATE_TIMEOUT, max_bytes=max_bytes)
         except net.NetError as e:
-            if e.status not in ("bad_response", "timeout") or retried:   # a dropped connection mid-download (iptoasn's 7 MB file): once more
+            if e.status not in ("bad_response", "timeout") or retried or (keep_partial and e.partial):   # a dropped connection mid-download (iptoasn's 7 MB file): once more
                 raise
             retried = True
             continue
@@ -83,7 +83,9 @@ def get(url, max_bytes=300_000_000):
 
 def save(name, filename, data: bytes, url_shown, rows, manifest):
     LINKLISTS_DIR.mkdir(parents=True, exist_ok=True)
-    (LINKLISTS_DIR / filename).write_bytes(data)
+    tmp = LINKLISTS_DIR / (filename + ".tmp")   # replaced in one step: the app may be starting and reading the old file
+    tmp.write_bytes(data)
+    os.replace(tmp, LINKLISTS_DIR / filename)
     manifest[name] = {"file": filename, "url": url_shown, "licence": LICENCE[name], "downloaded_utc": now_utc(),
                       "sha256": hashlib.sha256(data).hexdigest(), "rows": rows}
     print(f"  {name}: {rows:,} rows -> {filename}")
@@ -98,6 +100,18 @@ def pull_openphish(manifest):
     data = get(OPENPHISH_URL, max_bytes=50_000_000)
     save("openphish", "openphish.txt", data, OPENPHISH_URL, sum(1 for l in data.splitlines() if l.strip()), manifest)
 
+URLHAUS_MIN_PARTIAL = 20_000   # rows; a cut-off download shorter than this is not used
+
+def whole_rows(data):
+    """(data up to its last complete line, rows, date of the oldest row) of a cut-off URLhaus file, or (b"", 0, None). The export lists the newest
+    links first, so a cut-off file lacks only the oldest ones; a file in another order is refused."""
+    data = data[:data.rfind(b"\n") + 1]
+    lines = [l for l in data.splitlines() if l.strip() and not l.startswith(b"#")]
+    dates = [r[1] for r in csv.reader(l.decode("utf-8", "replace") for l in lines) if len(r) > 2]
+    if not dates or any(a < b for a, b in zip(dates, dates[1:])):
+        return b"", 0, None
+    return data, len(lines), dates[-1]
+
 def pull_urlhaus(manifest):
     key = os.environ.get("URLHAUS_AUTH_KEY", "").strip()
     if not key:
@@ -105,9 +119,15 @@ def pull_urlhaus(manifest):
         manifest.pop("urlhaus", None)
         return
     try:
-        data = get(URLHAUS_URL.format(key=key))
-    except net.NetError as e:
-        print(f"  urlhaus: failed ({e.status})")   # the status word only: the URL holds the key
+        data = get(URLHAUS_URL.format(key=key), keep_partial=True)
+    except net.NetError as e:   # their server drops the 60+ MB file part way (26 Dec 2026: at 41 of 67 MB)
+        data, rows, oldest = whole_rows(e.partial)
+        if rows < URLHAUS_MIN_PARTIAL:
+            print(f"  urlhaus: failed ({e.status})")   # the status word only: the URL holds the key
+            return
+        save("urlhaus", "urlhaus_recent.csv", data, URLHAUS_URL.format(key="<URLHAUS_AUTH_KEY>"), rows, manifest)
+        manifest["urlhaus"].update(partial=True, oldest_row=oldest)
+        print(f"  urlhaus: the download was cut off; kept every link added since {oldest} UTC")
         return
     finally:
         key = None
@@ -181,12 +201,18 @@ STEPS = {"tranco": pull_tranco, "openphish": pull_openphish, "urlhaus": pull_url
          "shorteners": pull_shorteners}
 
 
-def write_manifest(manifest):
-    """Replaced in one step, so a stop while writing cannot leave half a file."""
+def write_manifest(name, entry):
+    """Record one list. The other entries are read again first: run.sh updates URLhaus in a process of its own. Replaced in one step, so a stop
+    while writing cannot leave half a file."""
     LINKLISTS_DIR.mkdir(parents=True, exist_ok=True)
+    path = LINKLISTS_DIR / "manifest.json"
+    manifest = json.loads(path.read_text()) if path.exists() else {}
+    manifest.pop(name, None)
+    if entry is not None:
+        manifest[name] = entry
     tmp = LINKLISTS_DIR / "manifest.json.tmp"
     tmp.write_text(json.dumps(manifest, indent=1) + "\n")
-    os.replace(tmp, LINKLISTS_DIR / "manifest.json")
+    os.replace(tmp, path)
 
 
 def main():
@@ -205,7 +231,8 @@ def main():
             failed.append(name)
         # After every list, not once at the end: run.sh stops this script after 2 minutes, and a new list with its old date is ignored by the
         # app as "out of date" (blocklists: 7 days).
-        write_manifest(manifest)
+        if name != "brand_tlds":
+            write_manifest(name, manifest.get(name))
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 
