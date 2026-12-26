@@ -21,5 +21,7 @@ export function reasonHint(reason: string, target: Evidence | null) {
   // The wording check's own detail is a raw score with its cut-offs, which means nothing to a reader.
   if (target?.id === "model.text") return "Checked against known scam messages.";
   if (reason.startsWith("Uses the name ") && reason.includes("but the site")) return "Check the owner in the website details.";
-  return hints[reason] ?? target?.detail ?? "See the details of this check.";
+  // The API marks names in a link's detail with backticks (`vercel.app`). They are not part of the text to read.
+  const detail = target?.module === "links" ? target.detail.replace(/`([^`]*)`/g, "$1") : target?.detail;
+  return hints[reason] ?? detail ?? "See the details of this check.";
 }
