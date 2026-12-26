@@ -92,6 +92,8 @@ def platform_of(host):
     return suffix_match(host, SHORTENERS) or suffix_match(host, FREE_HOSTING) or suffix_match(host, USER_CONTENT)
 
 def suffix_match(host, domains):
+    """The domain in domains that host is or is under, or None. A trailing dot (bit.ly., the full DNS form of the same name) changes nothing."""
+    host = host.rstrip(".")
     return next((d for d in domains if host == d or host.endswith("." + d)), None)
 
 def _tokens(s):
@@ -110,7 +112,7 @@ def brand_hits(s):
 def assess_link(url):
     """None for an ordinary host (the URL model scores it); otherwise the dict for a shortened or free-hosted link:
     kind, verdict, level (None = not judged, 1 = Suspicious), note."""
-    host, _ = parse_url(url)
+    host = parse_url(url)[0].rstrip(".")   # "x.pages.dev." opens the same page as "x.pages.dev"
     if (d := suffix_match(host, SHORTENERS)):
         s = urlsplit(url if "://" in url else "http://" + url)
         hits = keyword_hits(unquote(s.path + " " + s.query))

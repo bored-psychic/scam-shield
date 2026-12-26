@@ -197,8 +197,9 @@ def expand(url, deadline):
     cur, hops, sent = url if "://" in url else "https://" + url, [], []
     for _ in range(MAX_HOPS):
         s = urlsplit(cur)
-        cur = urlunsplit(("https", s.netloc, s.path, s.query, ""))   # shorteners answer on https; never a fragment
-        host = (s.hostname or "").lower()
+        host = (s.hostname or "").lower().rstrip(".")   # "bit.ly." is bit.ly, and the allowlist knows only the second form
+        dotted = (s.hostname or "").endswith(".")
+        cur = urlunsplit(("https", host + (f":{s.port}" if s.port else "") if dotted else s.netloc, s.path, s.query, ""))   # shorteners answer on https; never a fragment
         sent.append(f"short link {host}{s.path} → {host}")
         try:
             r = net.request(cur, "expand", method="HEAD", timeout=_left(deadline))
