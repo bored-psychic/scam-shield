@@ -159,8 +159,26 @@ def sb_expressions(host, reg):
         names.append(host)
     return [h + "/" for h in names]
 
+# Entries that are not a warning about the page itself. This rests on the documented meaning of the two attributes (CANARY: the threat type is not to be enforced;
+# FRAME_ONLY: to be enforced on frames only) and is UNTESTED against the real service.
+SB_NOT_A_MATCH = {"CANARY", "FRAME_ONLY"}
+
+def sb_threats(body, full):
+    """The threat types a 200 reply gives for the full hashes in `full`. Raises ValueError when the reply is not the JSON object we asked for, so that
+    an empty or binary (protobuf, the service's default) reply can never read as "not listed". "{}" and an empty list are a real "no match"."""
+    j = json.loads(body)          # b"" and binary raise here (UnicodeDecodeError is a ValueError)
+    if not isinstance(j, dict) or "error" in j or not isinstance(j.get("fullHashes", []), list):
+        raise ValueError
+    threats = set()
+    for fh in j.get("fullHashes", []):
+        if base64.b64decode(fh["fullHash"], validate=True) not in full:
+            continue              # another address that shares the 4-byte prefix
+        threats |= {d.get("threatType", "UNSPECIFIED") for d in fh.get("fullHashDetails", [{}]) if not SB_NOT_A_MATCH & set(d.get("attributes", ()))}
+    return sorted(threats)
+
 def safe_browsing(host, reg, deadline):
-    """{"status": ok | skipped | failed, threats, sent}. Skipped (no row shown) when SAFE_BROWSING_KEY is not set."""
+    """{"status": ok | skipped | failed, threats, sent}. Skipped (no row shown) when SAFE_BROWSING_KEY is not set. alt=json: v5 answers in binary
+    protobuf by default, whatever the Accept header says."""
     key = os.environ.get("SAFE_BROWSING_KEY", "").strip()
     if not key:
         return {"status": "skipped", "sent": None}
@@ -170,16 +188,14 @@ def safe_browsing(host, reg, deadline):
     prefixes = [base64.b64encode(h[:4]).decode() for h in full]
     sent = f"{len(prefixes)} hash prefixes of {host} → safebrowsing.googleapis.com"
     try:
-        r = net.request(SB_URL, params=[("key", key)] + [("hashPrefixes", p) for p in prefixes], headers={"Accept": "application/json"},
+        r = net.request(SB_URL, params=[("key", key), ("alt", "json")] + [("hashPrefixes", p) for p in prefixes], headers={"Accept": "application/json"},
                         timeout=_left(deadline), max_bytes=500_000)
         if r.status != 200:
             return _failed(net.NetError(f"http_{r.status}"), sent)
-        j = json.loads(r.body or b"{}")
-        threats = sorted({d.get("threatType", "UNSPECIFIED") for fh in j.get("fullHashes", [])
-                          if base64.b64decode(fh.get("fullHash", "")) in full for d in fh.get("fullHashDetails", [{}])})
+        threats = sb_threats(r.body, full)
     except net.NetError as e:
         return _failed(e, sent)
-    except (ValueError, TypeError, AttributeError):
+    except (ValueError, KeyError, TypeError, AttributeError):
         return _failed(None, sent)
     finally:
         key = None

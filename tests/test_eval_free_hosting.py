@@ -160,7 +160,7 @@ def test_match_by_host_and_by_path_and_nothing_private_is_printed_or_sent(google
     assert code == 0 and "3 pages; listed by host 1, listed by host or path 2" in out
     assert not any(x in out for x in (KEY, "evil", "quiet", "pages.dev"))
     for req in g.asked:
-        assert set(req.url.params.keys()) == {"key", "hashPrefixes"} and not req.content
+        assert set(req.url.params.keys()) == {"key", "alt", "hashPrefixes"} and not req.content
         assert all(len(base64.b64decode(p, validate=True)) == 4 for p in req.url.params.get_list("hashPrefixes"))
         assert not any(x in str(req.url) + str(req.headers) for x in ("evil", "quiet", "pages.dev"))
 
@@ -195,18 +195,18 @@ def test_bad_reply_stops_the_run(google, capsys, reply):
     assert code == 4 and out.startswith("Stopped:") and KEY not in out
 
 
-def test_the_app_reads_an_empty_binary_reply_as_not_listed(google):
-    """The doubt written up in the report: with an empty protobuf body live.safe_browsing says ok / no threat, so it could be blind without anyone noticing."""
+def test_the_app_reads_an_empty_binary_reply_as_failed(google):
+    """The doubt written up in the report, now fixed: with an empty protobuf body live.safe_browsing says failed, never ok / no threat."""
     google(script=[httpx.Response(200, content=b"", headers={"content-type": "application/x-protobuf"})])
     live.CACHE.clear()
     r = live.safe_browsing("evil-one.pages.dev", "pages.dev", live.time.monotonic() + 2)
-    assert r["status"] == "ok" and r["threats"] == []
+    assert r["status"] == "failed"
 
 
-def test_the_app_counts_a_canary_entry_as_a_threat(google):
+def test_the_app_does_not_count_a_canary_entry_as_a_threat(google):
     google(listed=["evil-one.pages.dev/"], attributes=["CANARY"])
     live.CACHE.clear()
-    assert live.safe_browsing("evil-one.pages.dev", "pages.dev", live.time.monotonic() + 2)["threats"] == ["SOCIAL_ENGINEERING"]
+    assert live.safe_browsing("evil-one.pages.dev", "pages.dev", live.time.monotonic() + 2)["threats"] == []
 
 
 def test_rate_limit_waits_and_goes_on(google, capsys):

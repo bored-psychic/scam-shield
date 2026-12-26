@@ -5,7 +5,7 @@
     .venv/bin/python scripts/eval_safe_browsing_platforms.py                  the self-test, then the totals
 
 What is sent, and where: only to https://safebrowsing.googleapis.com, through shield.core.net (https, allowlist, no redirects, 2 s per call). Each request holds the
-key and 4-byte SHA-256 prefixes, never an address, a name or a path in clear. As with any request, Google also sees this computer's IP address and the app's fixed
+key, alt=json (the reply format) and 4-byte SHA-256 prefixes, never an address, a name or a path in clear. As with any request, Google also sees this computer's IP address and the app's fixed
 User-Agent. No page in the list is ever opened.
 
 What is printed: totals only. No address, no prefix and no key is printed, logged or written.
@@ -71,11 +71,11 @@ def prefix(d):
 
 
 def read_reply(status, headers, body):
-    """[(full hash, threat type, attributes)] from one 200 reply. Raises Stop when the reply is not the JSON we expect. The app reads an empty body as "not listed";
-    here it stops the run, because an empty binary (protobuf) reply looks the same."""
+    """[(full hash, threat type, attributes)] from one 200 reply. Raises Stop when the reply is not the JSON we expect (alt=json asks for it; the service's
+    default is binary protobuf). The app says "couldn't verify" in the same cases (live.sb_threats)."""
     kind = headers.get("content-type", "").split(";")[0].strip().lower()
     if "json" not in kind:
-        raise Stop(f"the reply is not JSON (content type {kind or 'missing'}, {len(body)} bytes); the app would misread it")
+        raise Stop(f"the reply is not JSON (content type {kind or 'missing'}, {len(body)} bytes); the app would say \"couldn't verify\"")
     try:
         out = []
         for h in json.loads(body).get("fullHashes", []):
@@ -90,7 +90,7 @@ def ask(prefixes, key, sleep=time.sleep):
     """One request, retried after a rate limit or an overload. Returns (read_reply's list, retries used)."""
     for tries, wait in enumerate((*WAITS, None)):
         try:
-            r = net.request(live.SB_URL, params=[("key", key)] + [("hashPrefixes", p) for p in prefixes], headers={"Accept": "application/json"}, max_bytes=2_000_000)
+            r = net.request(live.SB_URL, params=[("key", key), ("alt", "json")] + [("hashPrefixes", p) for p in prefixes], headers={"Accept": "application/json"}, max_bytes=2_000_000)
         except net.NetError as e:
             if e.status != "timeout" or wait is None:
                 raise Stop(f"the call failed: {e.status}") from None
