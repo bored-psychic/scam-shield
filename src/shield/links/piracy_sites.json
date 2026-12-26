@@ -31,6 +31,9 @@
   {"name": "7StarHD", "category": "indian", "own_domains": [], "stems": [{"stem": "7starhd", "mode": "normal"}]},
   {"name": "FilmyHit", "category": "indian", "own_domains": [], "stems": [{"stem": "filmyhit", "mode": "normal"}]},
   {"name": "PagalMovies", "category": "indian", "own_domains": [], "stems": [{"stem": "pagalmovies", "mode": "normal"}]},
+  {"name": "BollyFlix", "category": "indian", "own_domains": [], "stems": [{"stem": "bollyflix", "mode": "normal"}]},
+  {"name": "9xflix", "category": "indian", "own_domains": [], "stems": [{"stem": "9xflix", "mode": "normal"}]},
+  {"name": "MoviesFlix", "category": "indian", "own_domains": [], "stems": [{"stem": "moviesflix", "mode": "normal"}, {"stem": "themoviesflix", "mode": "normal"}]},
   {"name": "The Pirate Bay", "category": "global_torrent", "own_domains": [], "stems": [{"stem": "thepiratebay", "mode": "normal"}, {"stem": "piratebay", "mode": "strict"}]},
   {"name": "1337x", "category": "global_torrent", "own_domains": ["1337x.to", "1337x.st", "x1337x.ws", "x1337x.eu", "x1337x.se", "1337x.la", "1337x.tw", "x1337x.cc"], "stems": [{"stem": "1337x", "mode": "strict"}, {"stem": "x1337x", "mode": "strict"}]},
   {"name": "YTS/YIFY", "category": "global_torrent", "own_domains": ["yts.mx", "yts.am", "yts.ag", "yts.lt"], "stems": [{"stem": "yts", "mode": "strict"}, {"stem": "yify", "mode": "strict"}]},
@@ -44,7 +47,13 @@
   {"name": "Soap2day", "category": "global_streaming", "own_domains": [], "stems": [{"stem": "soap2day", "mode": "normal"}]},
   {"name": "Putlocker", "category": "global_streaming", "own_domains": [], "stems": [{"stem": "putlocker", "mode": "normal"}, {"stem": "putlockers", "mode": "normal"}]},
   {"name": "GogoAnime", "category": "global_streaming", "own_domains": [], "stems": [{"stem": "gogoanime", "mode": "normal"}]},
-  {"name": "FlixHQ", "category": "global_streaming", "own_domains": [], "stems": [{"stem": "flixhq", "mode": "normal"}]}
+  {"name": "FlixHQ", "category": "global_streaming", "own_domains": [], "stems": [{"stem": "flixhq", "mode": "normal"}]},
+  {"name": "PelisFlix", "category": "global_streaming", "own_domains": [], "stems": [{"stem": "pelisflix", "mode": "normal"}]},
+  {"name": "MyFlixer", "category": "global_streaming", "own_domains": [], "stems": [{"stem": "myflixer", "mode": "normal"}, {"stem": "myflixerz", "mode": "normal"}]},
+  {"name": "Flixtor", "category": "global_streaming", "own_domains": [], "stems": [{"stem": "flixtor", "mode": "normal"}]},
+  {"name": "Braflix", "category": "global_streaming", "own_domains": [], "stems": [{"stem": "braflix", "mode": "normal"}]},
+  {"name": "SFlix", "category": "global_streaming", "own_domains": [], "stems": [{"stem": "sflix", "mode": "strict"}]},
+  {"name": "BFlix", "category": "global_streaming", "own_domains": [], "stems": [{"stem": "bflix", "mode": "strict"}]}
  ],
  "allow_note": "UNVERIFIED. The allowlist was written from memory on 2026-12-17 and never looked up. Each entry covers the domain and its subdomains and always wins over the catalog. Approved by the project owner. yts.co.jp was added after the first Tranco run flagged it.",
  "allow": [

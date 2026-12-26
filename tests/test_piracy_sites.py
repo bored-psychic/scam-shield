@@ -192,6 +192,42 @@ def test_the_link_check_warns_on_an_hd_mirror_but_not_for_a_strict_name(client):
     assert not found(check(client, "auto", "https://ytshd.foo/"))
 
 
+# ------------------------------------------------------------ the "flix" names (decision D66): nine named sites, no general "ends in flix" rule
+FLIX = [("BollyFlix", "bollyflix", "normal"), ("9xflix", "9xflix", "normal"), ("MoviesFlix", "moviesflix", "normal"), ("MoviesFlix", "themoviesflix", "normal"),
+        ("PelisFlix", "pelisflix", "normal"), ("MyFlixer", "myflixer", "normal"), ("MyFlixer", "myflixerz", "normal"), ("Flixtor", "flixtor", "normal"),
+        ("Braflix", "braflix", "normal"), ("SFlix", "sflix", "strict"), ("BFlix", "bflix", "strict")]
+FLIX_MIRRORS = [("https://bollyflix.vote", "BollyFlix"), ("https://9xflix.foo/", "9xflix"), ("https://moviesflix-hub.ink/", "MoviesFlix"),
+                ("https://themoviesflix.rsvp/", "MoviesFlix"), ("https://pelisflix2.lol/", "PelisFlix"), ("https://ww4.myflixer.cyou/", "MyFlixer"),
+                ("https://myflixerz.wiki/film?id=2", "MyFlixer"), ("https://flixtor-proxy.ink/", "Flixtor"), ("https://braflix2.cyou/", "Braflix"),
+                ("https://sflix2.rsvp/", "SFlix"), ("https://ww4.bflix.rsvp/", "BFlix")]
+FLIX_ORDINARY = """netflix.com netflix.net flix.com flixbus.com flixcart.com flixster.com flix360.com studyflix.de shopflix.gr ertflix.gr iflix.com pureflix.com
+passionflix.com popcornflix.com indieflix.com hireflix.com stlflix.com cineflix.com.br newsflix.at news-flix.com newbflix.com""".split()
+FLIX_LEFT_OUT = ["pobreflix.sale", "wiflix.tv", "theflixer.sx"]   # on purpose: no solid public record was found
+
+
+def test_the_flix_names_are_the_nine_the_owner_picked():
+    sites = [site for site in DATA["sites"] if "flix" in site["name"].lower() and site["name"] != "FlixHQ"]
+    assert [(site["name"], s["stem"], s["mode"]) for site in sites for s in site["stems"]] == FLIX
+    assert all(site["own_domains"] == [] for site in sites)
+
+
+@pytest.mark.parametrize("address,site", FLIX_MIRRORS)
+def test_the_link_check_warns_on_a_flix_mirror(client, address, site):
+    report = check(client, "auto", address)
+    title = piracy.TITLE.format(site)
+    assert report["level"] == "suspicious" == report["children"][0]["level"] and 30 <= report["risk_score"] <= 69
+    assert title in report["reasons"] and [e["title"] for e in found(report)] == [title]
+
+
+@pytest.mark.parametrize("host", FLIX_ORDINARY + FLIX_LEFT_OUT)
+def test_ordinary_flix_names_are_not_matched(client, monkeypatch, host):
+    for shown in (host, f"www.{host}"):
+        assert name(shown) is None, shown   # no rank given, so the strict top-100k rule is not what holds it back
+    with_rule = check(client, "auto", f"https://{host}/")
+    monkeypatch.setattr(piracy, "apply", lambda report: None)
+    assert with_rule == check(client, "auto", f"https://{host}/") and not found(with_rule)
+
+
 def test_every_site_name_fits_the_title():
     for site in DATA["sites"]:
         Evidence(id=piracy.EVIDENCE_ID, module="links", effect=Effect.CAUTION, title=piracy.TITLE.format(site["name"]), tag=piracy.TAG)
