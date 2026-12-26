@@ -76,6 +76,7 @@ D1-D18 are all decided (2026-10-28) and `docs/ARCHITECTURE.md` was updated once 
 | D61 | Piracy site names in the Link check | 2026-12-17 | [Decision below](#d61--piracy-site-names-in-the-link-check-2026-12-17) |
 | D62 | URL evasion measured (report only) | 2026-12-18 | [Decision below](#d62--url-evasion-measured-report-only-2026-12-18) |
 | D63 | The URL model ignores a leading www. | 2026-12-26 | [Decision below](#d63--the-url-model-ignores-a-leading-www-2026-12-26) |
+| D64 | URL head retrain for subdomains stopped after stage 1 | 2026-12-26 | [Decision below](#d64--url-head-retrain-for-subdomains-stopped-after-stage-1-2026-12-26) |
 
 ---
 
@@ -1324,3 +1325,31 @@ Shortcut check: for every address that lost the flag under d4, host_len, n_label
 **Limits.** The good `www.` addresses are Tranco domains with `www.` added, not a sample of real pages. Live checks were off. `src/eval_url_evasion.py` now runs only with `SHIELD_URL_STRIP_WWW=0`, because it describes the old behaviour, and `reports/url_evasion_v1.md` was not regenerated.
 
 **Report.** `reports/url_www_v1.md`; script `src/eval_url_www.py`; tests `tests/test_url_strip_www.py`. Branch `url-www-fix`.
+
+### D64 — URL head retrain for subdomains stopped after stage 1 (2026-12-26)
+
+**Question.** Can the host-only URL head be retrained so that it stops flagging good addresses because they have a subdomain (`mail.`, `support.`), without catching fewer bad ones? D63 left this open, and D58 was reopened for this narrow purpose only.
+
+**Decision (owner).** Stop after stage 1, which only measured and planned. Leave the URL head as it is. Nothing was trained or downloaded, and the app, the model file and the thresholds (0.662 / 0.903) are unchanged.
+
+**Main numbers** (ealvaradob validation, leading `www.` ignored, share flagged).
+
+| Real addresses | URL head | Link check |
+|---|---|---|
+| Good, no subdomain | 27 of 1,725 (1.6%) | 30 of 1,725 (1.7%) |
+| Good, with a subdomain | 62 of 437 (14.2%) | 54 of 437 (12.4%) |
+| Bad, with a subdomain | 535 of 615 (87.0%) | 534 of 615 (86.8%) |
+
+**Why we stopped.**
+
+- **Low chance of passing.** About 1 in 10 with the owner's limits as written. This is a judgement, not a measurement: no candidate was trained.
+- **`.com` is limited by the features.** Training already has 2,162 good `.com` rows with a subdomain, yet inside `.com` the head separates good from bad much less well (AUROC 0.813, against 0.935 over all endings). More good rows are unlikely to help much there (inference). Other endings do lack good examples, but only 19 of the 62 false alarms are on them, and the limit needed 21 fewer.
+- **Cost of the locks.** A new model file changes its hash in every Report, so all 2,325 golden rows (775 on each of three heads) would change and need checking.
+
+**Still open.** Small genuine sites still pay for this. Outside the Tranco top 10,000, the Link check flags 54 of 247 real good addresses with a subdomain (21.9%, 95% interval 12.0 to 37.1). Inside the top 10,000 it flags 0 of 190. The URL model alone can only reach Suspicious (C2).
+
+**What would reopen it.** Work on the full-URL model (D8), which would replace this head. The baseline and the data audit from stage 1 can be reused then.
+
+**Limits.** Validation was already used for 0.662, D62 and D63, so it is not fresh. TEST rows were dropped. The Link check numbers use the link lists on disk on 26 December.
+
+**Report.** `reports/url_subdomains_stage1.md`; unused pre-registration `reports/url_subdomains_prereg.md`; script `src/eval_url_subdomains.py`; tests `tests/test_eval_url_subdomains.py`. Branch `url-subdomains-v1`, not merged.
