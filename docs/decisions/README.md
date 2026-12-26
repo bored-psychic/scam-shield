@@ -77,6 +77,7 @@ D1-D18 are all decided (2026-10-28) and `docs/ARCHITECTURE.md` was updated once 
 | D62 | URL evasion measured (report only) | 2026-12-18 | [Decision below](#d62--url-evasion-measured-report-only-2026-12-18) |
 | D63 | The URL model ignores a leading www. | 2026-12-26 | [Decision below](#d63--the-url-model-ignores-a-leading-www-2026-12-26) |
 | D64 | URL head retrain for subdomains stopped after stage 1 | 2026-12-26 | [Decision below](#d64--url-head-retrain-for-subdomains-stopped-after-stage-1-2026-12-26) |
+| D65 | Free-hosted links: clearer wording, no name rule | 2026-12-26 | [Decision below](#d65--free-hosted-links-clearer-wording-no-name-rule-2026-12-26) |
 
 ---
 
@@ -1353,3 +1354,48 @@ Shortcut check: for every address that lost the flag under d4, host_len, n_label
 **Limits.** Validation was already used for 0.662, D62 and D63, so it is not fresh. TEST rows were dropped. The Link check numbers use the link lists on disk on 26 December.
 
 **Report.** `reports/url_subdomains_stage1.md`; unused pre-registration `reports/url_subdomains_prereg.md`; script `src/eval_url_subdomains.py`; tests `tests/test_eval_url_subdomains.py`. Branch `url-subdomains-v1`, not merged.
+
+### D65 — Free-hosted links: clearer wording, no name rule (2026-12-26)
+
+**Question.** How can the app warn about scam pages on free hosting (vercel.app, pages.dev, netlify.app and similar) without accusing the honest people who use the same services?
+
+**Baseline** (blocklists off, because the December feed is also the app's own OpenPhish list; links raised to Suspicious or higher).
+
+| Free-hosted links | Raised today |
+|---|---|
+| Scam, OpenPhish 5 October | 13 of 140 (9.3%) |
+| Scam, OpenPhish 26 December | 25 of 129 (19.4%) |
+| Good, ealvaradob | 2 of 524 (0.4%) |
+| Good, Play developers 2021 | 592 of 71,763 (0.8%) |
+
+The rest get "Can't judge", and the advice on that result was "Paste the whole message, including any link.", which does not help with a lone link.
+
+**Decision (owner).**
+
+- **Option E: build clearer wording.** The level stays "Can't judge". The page says that the address does not show who runs it, and tells the user what not to enter. The approved text is in section 5 of the report.
+- **Option A: Google Safe Browsing, only if its test passes.** The owner runs `scripts/eval_safe_browsing_platforms.py` with their own key, after the reply format is fixed.
+- **No name rules.** No collection of good pages.dev and vercel.app names, because nothing would use it now.
+
+**Why name rules were rejected** (share of the 96 December scam names that get "Can't judge" today, against all good Play names).
+
+| Rule | Scam names newly raised | Good names newly raised |
+|---|---|---|
+| Longer brand list with misspellings | 5 of 96 (5.2%) | 0.2% |
+| Naming patterns seen in October | 13 of 96 (13.5%) | 0 |
+| Random-looking names | 18 of 96 (18.8%) | 4.2% |
+| The URL model, switched on | 83 of 96 (86.5%) | 34.7%, and all 49 on vercel.app |
+
+None reaches 25% without accusing honest people. Most scam names carry no brand, and a scammer can change a pattern at no cost.
+
+**Limits for any future name rule.** F1: at least 25% of the scam names that get "Can't judge" today are raised, counted by name, with the lower end of the 95% interval at 15% or more, on a feed that did not supply the rule. F2: at most 2 extra false alarms per 100 good pages, no platform above 5, with at least 150 good names each from pages.dev and vercel.app and at most 2 of them raised. F3: no change for links that are not on a hosting platform. F4: a name alone never gives Likely scam. F4 covers free hosting only for now.
+
+**Still open.**
+
+- What Safe Browsing catches on these pages. It has never been run against the real service.
+- On user-content platforms an address alone can reach Likely scam (the made-up `hdfc-offers.edgeone.dev`), which F4 does not cover.
+- wasmer.app and several dynamic-DNS suffixes are not on the platform lists.
+- Indian brand names are not checked on free hosting (`hdfc-offers.pages.dev` gets "Can't judge"). Adding them caught none of the 1,546 unjudged names in the OpenPhish files and ealvaradob.
+
+**Limits.** No page was opened. The good Play names are a 2021 snapshot of app developers, and there is only 1 on pages.dev. TEST rows were dropped.
+
+**Report.** `reports/free_hosting_stage1.md`; scripts `src/eval_free_hosting.py` and `scripts/eval_safe_browsing_platforms.py`; tests `tests/test_eval_free_hosting.py`. Branch `free-hosting-v1`.
