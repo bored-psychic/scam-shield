@@ -1391,11 +1391,22 @@ None reaches 25% without accusing honest people. Most scam names carry no brand,
 
 **Still open.**
 
-- What Safe Browsing catches on these pages. It has never been run against the real service.
 - On user-content platforms an address alone can reach Likely scam (the made-up `hdfc-offers.edgeone.dev`), which F4 does not cover.
 - wasmer.app and several dynamic-DNS suffixes are not on the platform lists.
 - Indian brand names are not checked on free hosting (`hdfc-offers.pages.dev` gets "Can't judge"). Adding them caught none of the 1,546 unjudged names in the OpenPhish files and ealvaradob.
 
 **Limits.** No page was opened. The good Play names are a 2021 snapshot of app developers, and there is only 1 on pages.dev. TEST rows were dropped.
+
+**Result of the Safe Browsing test (option A), 2026-12-26: failed, not switched on.** The owner ran `scripts/eval_safe_browsing_platforms.py` with their own key, on the OpenPhish feed saved about two hours earlier. The self-test passed: the service answers in JSON and the reply is read correctly. The pass mark was set before the run: at least 25% of the scam pages that get "Can't judge" today listed by host, and at most 6 of 300 good pages.
+
+| Group | Pages | Listed by host (what the app sends) | Listed by host or path |
+|---|---|---|---|
+| Scam, "Can't judge" today | 96 | 7 (7.3%, 95% interval 3.6 to 14.3) | 9 (9.4%, 5.0 to 16.9) |
+| Scam, already Suspicious by name | 19 | 7 (36.8%) | 7 |
+| Good, ealvaradob | 300 | 0 (0%, up to 1.3) | 0 |
+
+- It accuses nobody wrongly here, but it misses more than 9 in 10 of the pages it was meant to catch. Sending path hashes adds only 2 pages, so D23 (no path) stays.
+- The app stays as it is: the option E wording covers these pages, and Safe Browsing stays off unless `SAFE_BROWSING_KEY` is set.
+- Limits: one feed, one moment, soon after the pages were reported. Google may list some of them later; that was not measured. The same pages were not counted again.
 
 **Report.** `reports/free_hosting_stage1.md`; scripts `src/eval_free_hosting.py` and `scripts/eval_safe_browsing_platforms.py`; tests `tests/test_eval_free_hosting.py`. Branch `free-hosting-v1`.

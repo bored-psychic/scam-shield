@@ -232,6 +232,8 @@ Good Play developer names (platforms with at least 80 names, plus vercel.app and
 
 ### Option A: Google Safe Browsing
 
+**Update, 2026-12-26:** run by the owner after the reply fix, and it missed its pass mark (7 of 96 unjudged scam pages listed, 0 of 300 good pages). Numbers are in D65, `docs/decisions/README.md`. The text below is as written in stage 1.
+
 Not run. These doubts come from reading the code against what is known of version 5. No documentation was opened, so all are unverified.
 
 1. The reply may be binary (protobuf) by default, not JSON. The app reads an **empty body as "not listed"**, so a format mismatch could look like a clean result.
