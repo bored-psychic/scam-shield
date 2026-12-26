@@ -266,7 +266,10 @@ async function show(request) {
   el("level").textContent = levels[report.level] || "Unknown level";
   const sentences = {likely_scam: "This looks like a scam.", suspicious: "Some signs need a second look.",
     no_warning_signs: "No warning signs found."};
-  el("sentence").textContent = sentences[report.level] || el("level").textContent;
+  // D65: a lone free-hosted link that nothing raised brings its own line.
+  const freeHosting = report.level === "cant_judge" &&
+    (report.children || []).flatMap(child => child.evidence).find(entry => entry.id === "link.free_hosting_headline")?.title;
+  el("sentence").textContent = freeHosting || sentences[report.level] || el("level").textContent;
   el("page-scope").hidden = kind !== "page";
   el("registration-age").hidden = kind !== "page" || !report.children?.some(child =>
     child.link?.facts?.some(fact => fact.key === "age" && fact.status === "ok"));

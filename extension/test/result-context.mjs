@@ -1199,3 +1199,29 @@ test("optional access: the manifest asks for web pages only as optional, the cod
   // The single request sits in the function that only checkPage calls, after a refusal.
   assert.equal(source("panel.js").match(/askForWebAccess\(/g).length, 2);
 });
+
+test("a lone free-hosted link shows its own headline, reason and advice (D65)", async t => {
+  const {check, respondWith, responses, element} = await setup(t);
+  const reason = "Free hosting: anyone can publish on vercel.app without proving who they are";
+  const headline = "This address does not show who runs the page.";
+  const advice = ["Do not enter a password, OTP, PIN, card number or bank details on this page.",
+    "If the page claims to be a bank, government office, courier or known brand, close it and type the official address yourself.",
+    "Do not install any app or file offered by this page."];
+  const child = {evidence: [{id: "link.free_hosting", title: reason}, {id: "link.free_hosting_headline", title: headline}]};
+  respondWith(() => ({level: "cant_judge", evidence: [], advice, reasons: [reason], children: [child]}));
+  element("paste").value = "https://calm-otter.vercel.app/";
+  await check("submit");
+  assert.equal(element("sentence").textContent, headline);
+  const {report, chat} = responses.at(-1);
+  assert.deepEqual(report.reasons, [reason]);
+  assert.deepEqual(report.advice, advice);
+  assert.equal(chat.advice.length, 3);
+  for (const sentence of [...chat.reasons, ...chat.advice]) assert.equal(guard(sentence, chat), null, sentence);
+  // Another level keeps its own line, and Can't judge without the entry keeps today's.
+  respondWith(() => ({level: "suspicious", risk_score: 50, evidence: [], advice, reasons: [reason], children: [child]}));
+  await check("submit");
+  assert.notEqual(element("sentence").textContent, headline);
+  respondWith(() => ({level: "cant_judge", evidence: [], advice: [], reasons: [], children: [{evidence: []}]}));
+  await check("submit");
+  assert.equal(element("sentence").textContent, "Cannot judge");
+});

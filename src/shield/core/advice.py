@@ -35,6 +35,14 @@ PAYMENT_PROOF_ADVICE = ["A screenshot cannot prove a payment. Check your own ban
 APP_ADVICE = "Install apps only from the Play Store, and check the publisher's name before you install."
 APP_WARNING_ADVICE = "Do not install this file. If you already did, disconnect from the internet, uninstall it and call your bank and 1930."
 EMAIL_ADVICE = "Do not open attachments or links you were not expecting. Contact the company through its official website or app."
+# A check of ONE free-hosted link that nothing raised (D65, option E). The level stays Can't judge; only the words change. Applied by
+# shield.core.report.free_hosting_wording(), which picks the case by evidence id; the frontend and the extension show the headline as sent.
+FREE_HOSTING_HEADLINE = "This address does not show who runs the page."
+FREE_HOSTING_REASON = "Free hosting: anyone can publish on {} without proving who they are"   # {} = the platform, e.g. vercel.app
+FREE_HOSTING_ADVICE = ["Do not enter a password, OTP, PIN, card number or bank details on this page.",
+                       "If the page claims to be a bank, government office, courier or known brand, close it and type the official address yourself.",
+                       "Do not install any app or file offered by this page."]
+FREE_HOSTING_LISTS_NOTE = "New pages are often not listed yet."   # after "Not on OpenPhish or URLhaus."
 PAYMENT_INPUTS = ("upi_id", "payment_request", "qr")
 APP_INPUTS = ("app", "apk")
 

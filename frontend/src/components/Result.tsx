@@ -123,7 +123,7 @@ export default function Result({ report, text, onAgain, raised = false, onExpand
     target.focus({ preventScroll: true });
     target.parentElement?.scrollIntoView({ block: "nearest" });
   }
-  const verdict = <VerdictPanel level={report.level} headingRef={heading}
+  const verdict = <VerdictPanel level={report.level} headingRef={heading} headline={evidence.find(e => e.id === "link.free_hosting_headline")?.title}
                                 appProtected={app && hasProtectedCode(report)} appNoCode={app && hasNoCode(report)}
                                 note={raised ? "Raised after the website checks." : null}
                                 appLookup={app && report.input === "app"} rbi={rbiHeadline(report)} appFile={appFile} score={resultRiskScore(report)} lowered={report.lowered?.text ?? null} noun={noun}>

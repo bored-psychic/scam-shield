@@ -37,7 +37,7 @@ from shield.contracts import Level, SCHEMA_VERSION
 from shield.core import net
 from shield.core.advice import advice_for
 from shield.core.intake import classify
-from shield.core.report import to_report
+from shield.core.report import free_hosting_wording, to_report
 from shield.core.router import analyse
 from shield.email.metadata import EMAIL_FIELDS, INVALID_EMAIL_FIELDS, EmailFields
 from shield import transactions
@@ -204,6 +204,13 @@ def _whole_url(text):
     return url.count("://") <= 1 and extract_urls(token) == [url]
 
 
+def _lone_link(text):
+    """The whole text is one link and nothing else. Unlike _whole_url, a final dot (x.pages.dev.) is allowed: it does not change the address."""
+    token = text.strip()
+    url = refang(token)
+    return not any(char.isspace() for char in token) and url.count("://") <= 1 and extract_urls(token) == [url.rstrip(".")]
+
+
 _REVIEW_LOOPBACK = frozenset(("127.0.0.1", "::1", "::ffff:127.0.0.1"))
 
 
@@ -223,10 +230,11 @@ def _review_access(request: Request) -> bool:
     return os.getenv("SHIELD_REVIEW_UNVERIFIED_PROXY") != "1"
 
 
-def _run(request, text, input_of, sender, live, expand, *, email=None, review_link=False, link_check=False):
+def _run(request, text, input_of, sender, live, expand, *, email=None, review_link=False, link_check=False, lone_link=False):
     """Analyse `text` and build the Report. input_of(text) names the Report's input (called inside the try, so a failure there is as silent as one in the
     analysis). Nothing the user sent may reach a log: the exception is dropped with `from None`.
-    link_check: the caller is the Link check (/api/check, kind auto or link); only then, and only for one whole URL, are the piracy site names read (D61)."""
+    link_check: the caller is the Link check (/api/check, kind auto or link); only then, and only for one whole URL, are the piracy site names read (D61).
+    lone_link: the caller is the Link or Message check; one free-hosted link on its own then gets the D65 wording."""
     t0 = time.perf_counter()
     try:
         rep = to_report(text, analyse(text, request.app.state.text_model, request.app.state.url_model, sender=sender, live=live, expand=tuple(expand), email=email),
@@ -235,6 +243,8 @@ def _run(request, text, input_of, sender, live, expand, *, email=None, review_li
             piracy.apply(rep)
         if review_link and rep.input == "link" and web_reviews.enabled() and _whole_url(text):
             web_reviews.apply(rep, allowed=_review_access(request))
+        if lone_link and rep.input == "link" and _lone_link(text):   # last: the piracy rule and the web reviews may raise the level
+            free_hosting_wording(rep)
     except Exception:
         # `from None`: an exception raised while reading the text can carry that text in its message (a pydantic error prints its input),
         # and uvicorn would write the chained traceback to the log. Nothing the user pasted may reach a log.
@@ -346,8 +356,8 @@ def check(body: CheckRequest, request: Request):
             raise HTTPException(status_code=500, detail="The analysis failed.") from None
         if not is_link:
             raise HTTPException(status_code=422, detail=NOT_A_LINK)
-        return _run(request, text, lambda _: "link", body.sender, body.live, body.expand, review_link=review_link, link_check=True)
-    return _run(request, text, _message_or_link, body.sender, body.live, body.expand, review_link=review_link, link_check=body.kind == "auto")
+        return _run(request, text, lambda _: "link", body.sender, body.live, body.expand, review_link=review_link, link_check=True, lone_link=True)
+    return _run(request, text, _message_or_link, body.sender, body.live, body.expand, review_link=review_link, link_check=body.kind == "auto", lone_link=True)
 
 
 async def _client_gone(receive):

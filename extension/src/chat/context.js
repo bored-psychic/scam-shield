@@ -32,7 +32,10 @@ const advice = new Map([
   ["If you're unsure, verify with the sender through an official channel.", "Contact the sender through an official channel."],
   ["Do not pay any advance for a cash-on-delivery order.", "Do not pay in advance for a cash-on-delivery order."],
   ["Do not open attachments or links you were not expecting. Contact the company through its official website or app.", "Contact the company through its official website or app before opening unexpected attachments or links."],
-  ["Never share an OTP or PIN, even with a registered sender.", "Keep your one-time password and PIN private."]
+  ["Never share an OTP or PIN, even with a registered sender.", "Keep your one-time password and PIN private."],
+  ["Do not enter a password, OTP, PIN, card number or bank details on this page.", "Do not enter a password, OTP, PIN, card number or bank details on the page."],
+  ["If the page claims to be a bank, government office, courier or known brand, close it and type the official address yourself.", "If the page claims to be a bank, government office, courier or known brand, close it and type the official address yourself."],
+  ["Do not install any app or file offered by this page.", "Do not install any app or file offered by the page."]
 ]);
 const ids = new Set(["shop.prepaid_only", "shop.whatsapp_contact", "shop.no_seller_identity", "rule.otp_request", "rule.pin_to_receive", "model.text", "model.url", "link.shortener", "tactic.urgency", "tactic.payment", "tactic.isolation", "rule.shop_cod_advance", "rule.shop_no_refund", "rule.email_sender_homograph", "rule.email_display_mismatch"]);
 export const levels = {likely_scam: "Likely scam", suspicious: "Suspicious", promotional: "Promotional", cant_judge: "Cannot judge", no_warning_signs: "No warning signs found"};

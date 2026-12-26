@@ -1,7 +1,7 @@
 import re
 from shield.config import model_versions
 from shield.contracts import Evidence, Effect, Fact, InputKind, Level, LinkInfo, Lowered, Meta, Report, Sender
-from shield.core.advice import advice_for
+from shield.core.advice import (FREE_HOSTING_ADVICE, FREE_HOSTING_HEADLINE, FREE_HOSTING_LISTS_NOTE, FREE_HOSTING_REASON, advice_for)
 from shield.core.fold import FOLD_LINE, FOLD_TAG
 from shield.core.lang import ENGLISH_ONLY_LINE, LANG_CAP_LINE
 from shield.core.risk import risk_score
@@ -10,6 +10,7 @@ from shield.messages.invest_rules import RULES as INVEST_RULES, SEBI_ADVICE
 from shield.messages.shop_rules import SHOP_RULE_TAGS
 from shield.messages.job_rules import JOB_RULE_TAGS
 from shield.core.verdict import PROMOTIONAL
+from shield.links.platforms import FREE_HOSTING, suffix_match
 from shield.messages.sender import SUFFIX_NAME
 
 # Adapter: the loose dict that router.analyse() returns -> the typed Report (shield.contracts). No per-call I/O (model_versions() reads the
@@ -261,3 +262,22 @@ def to_report(text: str, r: dict, input: InputKind | None = None) -> Report:
                                                                   cod_advance=any(h["code"] == "S2" for h in shop_hits)), children=children,
                   pending=["links"] if any(c.pending for c in children) else [], risk_score=risk_score(level, r["text_score"], r.get("text_thresholds"), r.get("text_meter_ends")),
                   lowered=lowered, details=r.get("email_details") if input == "email" else None, meta=meta)
+
+def free_hosting_wording(report: Report):
+    """D65, option E: the clearer words for a check of one free-hosted link that nothing raised. shield.api.main calls it for a lone link only, after every
+    other rule, so no message, email, payment or app Report changes. Only words change: the level, score, flags and facts' status stay as they were.
+    The case is picked by the evidence id, never by a displayed sentence. The headline travels as the child's "link.free_hosting_headline" evidence."""
+    if report.level != Level.CANT_JUDGE or len(report.children) != 1:
+        return
+    child, = report.children
+    e = next((e for e in child.evidence if e.id == "link.free_hosting"), None)
+    platform = child.link and suffix_match(child.link.host, FREE_HOSTING)
+    if e is None or not platform:
+        return
+    old, e.title = e.title, FREE_HOSTING_REASON.format(platform)
+    report.reasons = [e.title if r == old else r for r in report.reasons]
+    report.advice = list(FREE_HOSTING_ADVICE)
+    child.evidence.append(Evidence(id="link.free_hosting_headline", module="links", effect=Effect.UNKNOWN, title=FREE_HOSTING_HEADLINE, quote=e.quote, span=e.span, tag=_TAGS["link.free_hosting"]))
+    for f in child.link.facts:
+        if f.key == "lists" and f.status == "ok":   # not when no list could be read: that row says so itself
+            f.value = f"{f.value}. {FREE_HOSTING_LISTS_NOTE}"

@@ -16,6 +16,7 @@ type Props = {
   appProtected?: boolean;
   appNoCode?: boolean;       // Lv1c V-NOCODE: the file has no code files (the neutral apps.code_visibility record)
   appLookup?: boolean;
+  headline?: string | null;  // D65: the API's own line for a lone free-hosted link, in place of the level's fixed line (Can't judge only)
   rbi?: { headline: string; sub: string | null } | null;
   children?: ReactNode;
 };
@@ -28,13 +29,13 @@ function LoweredText({ text }: { text: string }) {
 
 // The verdict: icon, word and colour (D4: always all three), the fixed one-line summary for the level, the "Lowered from..." line when a brand-owned
 // link lowered it, and the optional score gauge.
-export default function VerdictPanel({ level, headingRef, note = null, score = null, lowered = null, noun = "message", appFile = false, appProtected = false, appNoCode = false, appLookup = false, rbi = null, children }: Props) {
+export default function VerdictPanel({ level, headingRef, note = null, score = null, lowered = null, noun = "message", appFile = false, appProtected = false, appNoCode = false, appLookup = false, headline = null, rbi = null, children }: Props) {
   const lv = LEVELS[level];
   const warning = level === "likely_scam" || level === "suspicious";
   const reassurance = noun === "payment" ? "No money moves unless you approve it in your payment app."
     : noun === "app" ? "Nothing is installed unless you install it. Do not install this file."
     : "Nothing happens unless you act on it. Do not reply, open links or share any code.";
-  let summary = levelSummary(level, noun);
+  let summary = (level === "cant_judge" && headline) || levelSummary(level, noun);
   let sub: string | null = warning ? reassurance : null;
   if (appFile) {
     const copy = APP_FILE_COPY[level];
