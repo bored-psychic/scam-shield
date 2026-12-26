@@ -89,6 +89,7 @@ class LinkLists:
         self.hosts = {n: set() for n in BLOCKLISTS}          # listed hosts that are nobody else's (not a platform root)
         self.prefixes = {n: {} for n in BLOCKLISTS}          # platform root host -> listed paths (a page on docs.google.com, a bit.ly link)
         self.bad_ips = set()                                 # IPs that are the host of a listed URL
+        self._page_only = {}                                 # host -> list only the page; URLhaus repeats a few hosts in most of its 260k rows
         for name, filename in (("openphish", "openphish.txt"), ("urlhaus", "urlhaus_recent.csv")):
             path = self._file(name, filename, BLOCKLIST_MAX_AGE)
             if path is None:
@@ -110,9 +111,11 @@ class LinkLists:
         # Only that page is listed, not the whole host, when the host is a platform's own root (docs.google.com, bit.ly) or is itself a popular
         # site (a Tranco top-100k registered domain, or its www.): such an entry is a compromised page or a test entry, and matching the host
         # would flag the whole site (URLhaus has http://example.com/test_drop_check). A popular site listed without a path is not used at all.
-        reg = parse_url("http://" + host)[1]
-        popular = host in (reg, "www." + reg) and (rank := self.tranco_rank(reg)) is not None and rank <= TOP_LOOKALIKE_EXEMPT
-        if platform_of(host) == host or popular:
+        if host not in self._page_only:
+            reg = parse_url("http://" + host)[1]
+            popular = host in (reg, "www." + reg) and (rank := self.tranco_rank(reg)) is not None and rank <= TOP_LOOKALIKE_EXEMPT
+            self._page_only[host] = platform_of(host) == host or popular
+        if self._page_only[host]:
             path = urlsplit(url if "://" in url else "http://" + url).path.rstrip("/")
             if path:
                 self.prefixes[name].setdefault(host.removeprefix("www."), set()).add(path)
