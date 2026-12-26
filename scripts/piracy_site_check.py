@@ -1,14 +1,16 @@
-"""Measure the piracy site name matcher (decision D61) -> reports/piracy_site_check.md
+"""Measure the piracy site name matcher (decisions D61 and D66) -> reports/piracy_site_check.md
 
   1. made-up mirror addresses built from every approved stem (hits wanted), and a harder set of variants the rule does not cover (misses expected)
   2. hand-written near-miss addresses that look legitimate (no hits wanted)
-  3. the first run over the Tranco list the repo keeps: the headline result, a fixed record that this script copies unchanged
-  4. the same list again with the owner's later changes: what appeared and what went (verdicts read by hand, piracy_site_verdicts.json)
+  3. the first run over the Tranco list of 17 December: the headline result, a fixed record that this script copies unchanged
+  4. the same list again with the owner's later changes: also a fixed record now, because that list has since been refreshed on disk
+  5. the refreshed list, before and after the nine "flix" names of D66 (verdicts read by hand, piracy_site_verdicts.json)
 
 Strings only: no address is opened, resolved or looked up.    .venv/bin/python scripts/piracy_site_check.py
 """
 import csv, hashlib, json, re, sys
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,9 +28,12 @@ SHAPES = [("number prefix", "7{s}.{e}"), ("number suffix", "{s}2.{e}"), ("new en
 NORMAL_SHAPES = [("word beside the name", "{s}-telugu.{e}"), ("word beside the name", "watch-{s}.{e}"), ("filler glued on", "new{s}.{e}"),
                  ("hd joined after the name", "{s}hd.{e}"), ("hd joined before the name", "hd{s}.{e}")]
 HARD = ["{s}hd.{e}", "{s}free.{e}", "my{s}.{e}", "{d}.{e}"]   # words glued on, and a doubled last letter; hd is hard for strict names only
-# The first run is only comparable with a rerun on the same list, and its section of the report must never change.
-TRANCO_SHA256 = "8871bc75f6b400dd7556cf11b408a192670b942c361b19493e24251ac20aae40"
-FIRST_RUN_SHA256 = "2ede205ab34e7650849a9130c01878a3510f9a8bc8fea8cb14c51ccfc4eb4d5a"
+# Sections 3 and 4 were measured on the list of 17 December (SHA-256 8871bc75f6b4...), which is no longer on disk. They must never change.
+FROZEN_SHA256 = {3: "2ede205ab34e7650849a9130c01878a3510f9a8bc8fea8cb14c51ccfc4eb4d5a", 4: "a402571506dc6ae5b5999670d8b287cc19158e530820eeaf407e02757992e56a"}
+# Section 5 is a before/after on one list, so the script stops if the list has been refreshed again.
+TRANCO_SHA256 = "9d7a549ce68a4a437ff522a05c938b1e8013762f87f5ca30fc1f9a8628ca93ab"
+FLIX = ("BollyFlix", "9xflix", "MoviesFlix", "PelisFlix", "MyFlixer", "Flixtor", "Braflix", "SFlix", "BFlix")   # D66
+WORKERS = 4
 
 RISK = """tamilyogi.in tamilyogi.org tamil-yogi.com tamilyogi-classes.com tamilyogastudio.com yogitamil.com tamilyogis.com tamilyogini.com
 piratebay.golf piratebay-resort.com piratebay-minigolf.com piratebayresort.com piratebaygolf.com pirate-bay.club piratesbay.com piratesbaywaterpark.com thepiratesbay.com
@@ -54,19 +59,21 @@ flix.com flixbus.com flixhqq.com netflix.com hqflix.com hotstar.com jiohotstar.c
 youtube.com bookmyshow.com imdb.com pvrcinemas.com inoxmovies.com ubuntu.com debian.org archive.org jamendo.com linuxmint.com qbittorrent.org bittorrent.com utorrent.com
 unblocked.com mirror.com proxy.com official.com mirror.co.uk newproxy.com sbi.co.in amazon.in""".split()
 
-def first_run():
-    """Section 3 of the report as it stands, and its domains."""
-    text = re.search(r"^## 3\..*?(?=^## 4\.|\Z)", OUT.read_text(encoding="utf-8"), re.S | re.M).group().rstrip()
-    assert hashlib.sha256(text.encode()).hexdigest() == FIRST_RUN_SHA256, "the first run's section was changed"
-    return text, re.findall(r"^\| [\d,]+ \| `([^`]+)`", text, re.M)
+def frozen(n):
+    """Section n of the report as it stands."""
+    text = re.search(rf"^## {n}\..*?(?=^## {n + 1}\.|\Z)", OUT.read_text(encoding="utf-8"), re.S | re.M).group().rstrip()
+    assert hashlib.sha256(text.encode()).hexdigest() == FROZEN_SHA256[n], f"section {n} is a fixed record and was changed"
+    return text
 
 
 def verdicts():
-    """(first run, rerun), read by hand from the address alone (piracy_site_verdicts.json). First run: domain -> (verdict, why).
-    Rerun: the change that made a match appear -> {domain: verdict}. A match that is in neither makes the script fail."""
+    """(domains read for D61, {domain: (verdict, why)} for the matches the D66 names added), read by hand from the address alone
+    (piracy_site_verdicts.json). A D66 match without a verdict, or a verdict without a match, makes the script fail."""
     v = json.loads((ROOT / "scripts" / "piracy_site_verdicts.json").read_text(encoding="utf-8"))
-    return {**{d: ("real piracy site", "") for d in v["real"]}, **{d: ("mirror", "") for d in v["mirror"]},
-            **{d: ("unclear", why) for d, why in v["unclear"].items()}, **{d: ("false alarm", why) for d, why in v["false_alarm"].items()}}, v["rerun"]
+    d61 = {d for part in (v["real"], v["mirror"], v["unclear"], v["false_alarm"], *v["rerun"].values()) for d in part}
+    f = v["flix"]
+    return d61, {**{d: ("mirror", "") for d in f["mirror"]}, **{d: ("unclear", why) for d, why in f["unclear"].items()},
+                 **{d: ("false alarm", why) for d, why in f["false_alarm"].items()}}
 
 
 class Unranked:
@@ -75,6 +82,17 @@ class Unranked:
 
     def tranco_rank(self, reg):
         return None
+
+
+def scan(rows):
+    """[(rank, domain, matched site or None, site it would match if it were not popular)] for the rows that have either."""
+    lists, out = load_lists(), []
+    for r, d in rows:
+        site = piracy_site(f"https://{d}/", lists)
+        loose = site or (piracy_site(f"https://{d}/", Unranked()) if r <= 100_000 else None)
+        if loose:
+            out.append((r, d, site and site["name"], loose["name"]))
+    return out
 
 
 def mirrors():
@@ -94,7 +112,7 @@ def main():
     lists = load_lists()
     assert lists.has_tranco, "the Tranco list is missing: run src/update_link_lists.py"
     hit = lambda host: (piracy_site(f"https://{host}/", lists) or {}).get("name")
-    out = ["# Piracy site names in an address: mirror hits and false alarms (D61)", "",
+    out = ["# Piracy site names in an address: mirror hits and false alarms (D61, D66)", "",
            "Made by `scripts/piracy_site_check.py`. Strings only: no address was opened, resolved or looked up.", ""]
 
     made, hard = mirrors()
@@ -127,38 +145,41 @@ def main():
     out += ["", "Risk cases not flagged: " + ", ".join(f"`{h}`" for h in RISK if not hit(h)) + "."]
 
     tranco = LINKLISTS_DIR / "tranco_top1m.csv"
-    assert hashlib.sha256(tranco.read_bytes()).hexdigest() == TRANCO_SHA256, "the Tranco list is not the one the first run used"
+    assert hashlib.sha256(tranco.read_bytes()).hexdigest() == TRANCO_SHA256, "the Tranco list was refreshed since the D66 run"
     with open(tranco, encoding="utf-8", newline="") as f:
         ranks = [(int(r), d) for r, d in csv.reader(f)]
-    matches = {d: (r, n) for r, d in ranks if (n := hit(d))}
-    text, first = first_run()
-    read, rerun = verdicts()
-    assert set(first) == set(read)
-    gone = [d for d in first if d not in matches]
-    new = {d: (why, v) for why, rows in rerun.items() for d, v in rows.items()}
-    unread = [d for d in matches if d not in read and d not in new] + [d for d in new if d not in matches]
-    tally = Counter(read[d][0] if d in read else new[d][1] for d in matches if d in read or d in new)
-    held = [(r, d, h["name"]) for r, d in ranks[:100_000] if d not in matches and (h := piracy_site(f"https://{d}/", Unranked()))]
-    out += ["", text, "", "## 4. Rerun after the owner's changes (tuned after seeing Tranco)", "",
-            "**Do not quote this as the false-alarm rate.** The allowlist entry and the five own domains were picked from the first run's own results, so on the same list this run can only "
-            "look better. `hd` was asked for because of section 1, but its matches here had been seen before the rule was settled on both sides of the name. Section 3 stays the headline "
-            "result.", "",
-            f"Same list, {len(ranks):,} domains: **{len(matches)} matches ({100 * len(matches) / len(ranks):.4f}%)**, {sum(r <= 100_000 for r, _ in matches.values())} of them in the top 100k. "
-            "Verdicts: " + ", ".join(f"{k} {v}" for k, v in tally.most_common()) + f", false alarm {tally['false alarm']}" * (not tally["false alarm"]) + ".", "",
-            "| Change | Chosen after seeing Tranco | Effect on the first run's matches |", "|---|---|---|",
-            f"| `yts.co.jp` added to the allowlist | yes | {-len(gone)} ({', '.join(f'`{d}`' for d in gone)}) |",
-            f"| Five held-back addresses added to `own_domains` | yes | +{len(rerun['own_domains'])} |",
-            f"| `hd` joined to a normal name | no: it was a known miss in section 1 | +{len(rerun['hd'])} |", "",
-            f"Still held back by the strict rule ({len(held)}): " + ", ".join(f"`{d}` (#{r:,})" for r, d, _ in held) + ". The owner left these out on purpose.", "",
-            "Every new match, with a verdict read from the address alone:", "", "| Rank | Domain | Matched site | Verdict | Because of |", "|---|---|---|---|---|"]
-    label = {"own_domains": "own domain added", "hd": "`hd` joined to the name"}
-    out += [f"| {r:,} | `{d}` | {n} | {new[d][1]} | {label[new[d][0]]} |" for d, (r, n) in matches.items() if d in new]
+    size = -(-len(ranks) // (3 * WORKERS))
+    with ProcessPoolExecutor(WORKERS) as pool:
+        rows = [row for part in pool.map(scan, [ranks[i:i + size] for i in range(0, len(ranks), size)]) for row in part]
+    after = {d: (r, n) for r, d, n, _ in rows if n}
+    before = {d: v for d, v in after.items() if v[1] not in FLIX}   # no name belongs to two sites, so this is the catalog without the nine
+    held = [(r, d) for r, d, n, _ in rows if not n]
+    d61, read = verdicts()
+    new = {d: v for d, v in after.items() if d not in before}
+    assert set(new) == set(read), f"verdicts and matches differ: {sorted(set(new) ^ set(read))}"
+    came = [d for d in before if d not in d61]
+    tally = Counter(v for v, _ in read.values())
+    sites = Counter(n for _, n in new.values())
+    top = lambda m: sum(r <= 100_000 for r, _ in m.values())
+    out += ["", frozen(3), "", frozen(4), "", "## 5. The nine flix names (D66), on the refreshed list (tuned after seeing Tranco)", "",
+            "**Do not quote this as a false-alarm rate.** The nine names were picked from this same list, so the run can only look good. Section 3 stays the headline result.", "",
+            f"Tranco list as refreshed after D61, {len(ranks):,} domains (SHA-256 `{TRANCO_SHA256[:12]}...`). Every number below is tuned after seeing Tranco.", "",
+            "| Tuned after seeing Tranco | Before | After | New | Lost |", "|---|---|---|---|---|",
+            f"| Matches, top 1M | {len(before)} ({100 * len(before) / len(ranks):.4f}%) | {len(after)} ({100 * len(after) / len(ranks):.4f}%) | {len(new)} | 0 |",
+            f"| Matches, top 100k | {top(before)} | {top(after)} | {top(new)} | 0 |", "",
+            "This script takes \"before\" as the matches of the other 43 sites. On 2026-12-26 the list was also scanned with the old catalog, before the change: the same 482 "
+            "matches, none lost and none read as another site.", "",
+            f"The \"before\" is {len(before)} and not the 477 of section 4 because the list changed, not the catalog: {len(came)} matches came in with the refresh and "
+            f"{len(d61) - 1 - (len(before) - len(came))} dropped out. The {len(came)} have not been given a verdict: " + ", ".join(f"`{d}`" for d in came) + ".", "",
+            "Verdicts on the new matches, read from the address alone: " + ", ".join(f"{k} {tally[k]}" for k in ("mirror", "unclear", "false alarm")) + ". Nobody opened a "
+            "site. New matches by site: " + ", ".join(f"{k} {v}" for k, v in sites.most_common()) + ".", "",
+            f"Held back by the strict rule ({len(held)}): " + ", ".join(f"`{d}` (#{r:,})" for r, d in held) + ".", "",
+            "| Rank | Domain | Matched site | Verdict | Why |", "|---|---|---|---|---|"]
+    out += [f"| {r:,} | `{d}` | {n} | {read[d][0]} | {read[d][1]} |" for d, (r, n) in new.items()]
     OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"mirrors {len(made) - len(missed)}/{len(made)}; hard {len(caught)}/{len(hard)}; near-miss flagged {len(flagged)}/{len(near)} (risk {len(risk)}/{len(RISK)}); "
-          f"Tranco first run {len(first)}, rerun {len(matches)}/{len(ranks)}; new {len(new)}, gone {gone}; unread {len(unread)}")
+          f"Tranco before {len(before)} (top 100k {top(before)}), after {len(after)} ({top(after)}), new {len(new)}, came in with the refresh {len(came)}")
     print("verdicts:", dict(tally), "| held back:", held)
-    if unread:
-        sys.exit(f"verdicts and matches differ: {unread}")
 
 
 if __name__ == "__main__":

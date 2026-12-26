@@ -78,6 +78,7 @@ D1-D18 are all decided (2026-10-28) and `docs/ARCHITECTURE.md` was updated once 
 | D63 | The URL model ignores a leading www. | 2026-12-26 | [Decision below](#d63--the-url-model-ignores-a-leading-www-2026-12-26) |
 | D64 | URL head retrain for subdomains stopped after stage 1 | 2026-12-26 | [Decision below](#d64--url-head-retrain-for-subdomains-stopped-after-stage-1-2026-12-26) |
 | D65 | Free-hosted links: clearer wording, no name rule | 2026-12-26 | [Decision below](#d65--free-hosted-links-clearer-wording-no-name-rule-2026-12-26) |
+| D66 | Nine "flix" piracy names, no general rule | 2026-12-26 | [Decision below](#d66--nine-flix-piracy-names-no-general-rule-2026-12-26) |
 
 ---
 
@@ -1410,3 +1411,58 @@ None reaches 25% without accusing honest people. Most scam names carry no brand,
 - Limits: one feed, one moment, soon after the pages were reported. Google may list some of them later; that was not measured. The same pages were not counted again.
 
 **Report.** `reports/free_hosting_stage1.md`; scripts `src/eval_free_hosting.py` and `scripts/eval_safe_browsing_platforms.py`; tests `tests/test_eval_free_hosting.py`. Branch `free-hosting-v1`.
+
+### D66 — Nine "flix" piracy names, no general rule (2026-12-26)
+
+**Question.** The piracy catalog (D61) had only FlixHQ from the "flix" family. How should the Link check warn about the others (`bollyflix.vote`) without accusing Netflix, FlixBus and other ordinary names?
+
+**Decision (owner).** Add nine named sites to `src/shield/links/piracy_sites.json`. The matcher, the warning wording, the Suspicious ceiling, the allowlist and all older entries are unchanged. `own_domains` is empty for all nine. The catalog now has 52 sites and 63 stems (51 normal, 12 strict).
+
+| Site | Category | Stems | Mode |
+|---|---|---|---|
+| BollyFlix | indian | `bollyflix` | normal |
+| 9xflix | indian | `9xflix` | normal |
+| MoviesFlix | indian | `moviesflix`, `themoviesflix` | normal |
+| PelisFlix | global_streaming | `pelisflix` | normal |
+| MyFlixer | global_streaming | `myflixer`, `myflixerz` | normal |
+| Flixtor | global_streaming | `flixtor` | normal |
+| Braflix | global_streaming | `braflix` | normal |
+| SFlix | global_streaming | `sflix` | strict |
+| BFlix | global_streaming | `bflix` | strict |
+
+**Why there is no general "ends in flix" rule.** Hundreds of names in the Tranco top 1M end in "flix": about 420 in the owner's review, 384 when only the registered name is counted. They include Netflix's own domains, real businesses and adult sites, so "a well-known piracy site" would often be false.
+
+**Why two are strict.** `new` is filler in normal mode, so a normal `sflix` would read `newsflix.at` as "new" + "sflix", and a normal `bflix` would read `newbflix.com` the same way. Strict mode accepts only digits or separate filler pieces, and skips the Tranco top 100k.
+
+**Left out on purpose.** `pobreflix`, `wiflix` and `theflixer`: no solid public record was found. Tests check that `pobreflix.sale`, `wiflix.tv` and `theflixer.sx` stay unmatched.
+
+**Public records** (found by the owner's reviewer; not opened by CC).
+
+- BollyFlix: Delhi High Court suit against DEMBED2.COM, DoT blocking letter, April 2025.
+- 9xflix: Delhi High Court order reported by TorrentFreak.
+- MoviesFlix: Delhi High Court, CS(COMM) 457/2019.
+- PelisFlix: Delhi High Court order of 18 December 2025, reported by TorrentFreak.
+- MyFlixer, BFlix: UK High Court blocking order, reported by TorrentFreak.
+- SFlix: MPA blocking complaint in the Philippines, 2024, reported by TorrentFreak.
+- Flixtor: UK blocking action, 2022, reported by TorrentFreak.
+- Braflix: shutdown reported by TorrentFreak, November 2024.
+
+**Counts (tuned after seeing Tranco).** The names were picked from this same list, so this is not a false-alarm rate. The first run of D61 (460 matches, 1 false alarm, 7 unclear) stays the one to quote.
+
+| Tranco list as refreshed after D61 | Before | After | New | Lost |
+|---|---|---|---|---|
+| Matches, top 1M | 482 | 578 | 96 | 0 |
+| Matches, top 100k | 116 | 135 | 19 | 0 |
+
+- The "before" is 482 and not D61's 477 because the list was refreshed: 26 matches came in and 21 dropped out. The 26 are listed in the report without a verdict.
+- The 96, read from the address alone: 91 mirrors, 5 unclear (`bollyflix.co.za`, `bollyflix.nz`, `braflix.uk`, `sflix.film`, `bflix.mx`), 0 false alarms. Nothing was dropped or allowlisted because of them.
+- Made-up mirrors: 759 of 759 matched (626 of 626 before). Near-miss addresses: 19 of 237 flagged, the same 19 as before.
+
+**Limits.**
+
+- A word glued to the name is still missed (`bollyflixpro`, `mybollyflix`), and so is `hd` on a strict name (`sflixhd`).
+- A genuine site with one of these names would be flagged. The five unclear ones could be such sites; nobody opened them.
+- Any other "flix" piracy site is not caught.
+- `sflix` and `bflix` do not match without the Tranco list, or on a site in its top 100k.
+
+**Report.** `reports/piracy_site_check.md`, section 5. Sections 3 and 4 are now fixed records, because the 17 December list is no longer on disk. Script `scripts/piracy_site_check.py`, verdicts `scripts/piracy_site_verdicts.json`, tests `tests/test_piracy_sites.py`. Branch `piracy-flix`.

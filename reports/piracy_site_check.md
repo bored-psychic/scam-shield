@@ -1,27 +1,27 @@
-# Piracy site names in an address: mirror hits and false alarms (D61)
+# Piracy site names in an address: mirror hits and false alarms (D61, D66)
 
 Made by `scripts/piracy_site_check.py`. Strings only: no address was opened, resolved or looked up.
 
 ## 1. Made-up mirror addresses
 
-**626 of 626 matched the right site; 0 missed.** The shapes are the ones the rule was written for, so this checks the code against its specification. It is not a catch rate on real mirrors.
+**759 of 759 matched the right site; 0 missed.** The shapes are the ones the rule was written for, so this checks the code against its specification. It is not a catch rate on real mirrors.
 
 | Shape | Matched | Total |
 |---|---|---|
-| number prefix | 52 | 52 |
-| number suffix | 52 | 52 |
-| new ending | 52 | 52 |
-| ww4 subdomain | 52 | 52 |
-| new / proxy subdomain | 52 | 52 |
-| filler piece | 52 | 52 |
-| hyphen inside the name | 52 | 52 |
-| number and subdomain | 52 | 52 |
-| word beside the name | 84 | 84 |
-| filler glued on | 42 | 42 |
-| hd joined after the name | 42 | 42 |
-| hd joined before the name | 42 | 42 |
+| number prefix | 63 | 63 |
+| number suffix | 63 | 63 |
+| new ending | 63 | 63 |
+| ww4 subdomain | 63 | 63 |
+| new / proxy subdomain | 63 | 63 |
+| filler piece | 63 | 63 |
+| hyphen inside the name | 63 | 63 |
+| number and subdomain | 63 | 63 |
+| word beside the name | 102 | 102 |
+| filler glued on | 51 | 51 |
+| hd joined after the name | 51 | 51 |
+| hd joined before the name | 51 | 51 |
 
-**Harder variants: 0 of 166 matched.** A word glued to the name (`movierulzfree`, `mymovierulz`), a doubled last letter, or `hd` joined to a strict name (`123movieshd`) is not covered, by design: the rule never matches inside a longer word. Real mirrors do use such names, so these are known misses.
+**Harder variants: 0 of 201 matched.** A word glued to the name (`movierulzfree`, `mymovierulz`), a doubled last letter, or `hd` joined to a strict name (`123movieshd`) is not covered, by design: the rule never matches inside a longer word. Real mirrors do use such names, so these are known misses.
 
 Before `hd` became a joined filler for normal names, the same test gave 542 of 542 and 0 of 208. The 42 `hd` addresses of normal names moved from the second set to the first, and 42 with `hd` before the name were added.
 
@@ -565,3 +565,121 @@ Every new match, with a verdict read from the address alone:
 | 899,538 | `hdsoap2day.site` | Soap2day | mirror | `hd` joined to the name |
 | 964,305 | `soap2dayhd.fyi` | Soap2day | mirror | `hd` joined to the name |
 | 983,513 | `hdbolly4u.lat` | Bolly4u | mirror | `hd` joined to the name |
+
+## 5. The nine flix names (D66), on the refreshed list (tuned after seeing Tranco)
+
+**Do not quote this as a false-alarm rate.** The nine names were picked from this same list, so the run can only look good. Section 3 stays the headline result.
+
+Tranco list as refreshed after D61, 1,000,000 domains (SHA-256 `9d7a549ce68a...`). Every number below is tuned after seeing Tranco.
+
+| Tuned after seeing Tranco | Before | After | New | Lost |
+|---|---|---|---|---|
+| Matches, top 1M | 482 (0.0482%) | 578 (0.0578%) | 96 | 0 |
+| Matches, top 100k | 116 | 135 | 19 | 0 |
+
+This script takes "before" as the matches of the other 43 sites. On 2026-12-26 the list was also scanned with the old catalog, before the change: the same 482 matches, none lost and none read as another site.
+
+The "before" is 482 and not the 477 of section 4 because the list changed, not the catalog: 26 matches came in with the refresh and 21 dropped out. The 26 have not been given a verdict: `fmoviesz.gratis`, `moviesda37.com`, `soap2day.cafe`, `1tamilmv.de`, `5movierulz.training`, `ww7-fmovies.com`, `fmoviesz.autos`, `hdhub4u.eat`, `fmovieshd-to.site`, `023yts.com`, `5movierulz.boutique`, `soap2day2.dev`, `5movierulz.mortgage`, `best-putlocker.pw`, `fmovies1.org`, `fmovies24.fun`, `thepiratebay10.org`, `123movies9.food`, `torrentgalaxy.net`, `123movies9.living`, `free-putlockers.com`, `movierulz7.live`, `fmovies11.world`, `mp4moviez.eat`, `putlocker.bz`, `123movies.im`.
+
+Verdicts on the new matches, read from the address alone: mirror 91, unclear 5, false alarm 0. Nobody opened a site. New matches by site: PelisFlix 26, SFlix 13, BollyFlix 12, MoviesFlix 11, MyFlixer 11, Flixtor 9, 9xflix 8, Braflix 3, BFlix 3.
+
+Held back by the strict rule (2): `yts.gg` (#9,353), `yts.pw` (#13,782).
+
+| Rank | Domain | Matched site | Verdict | Why |
+|---|---|---|---|---|
+| 15,047 | `bollyflix.church` | BollyFlix | mirror |  |
+| 15,502 | `bollyflix.tours` | BollyFlix | mirror |  |
+| 20,256 | `flixtor.to` | Flixtor | mirror |  |
+| 22,943 | `bollyflix.co.za` | BollyFlix | unclear | Could be a local business: a South African company ending on a name that reads as Bollywood + flix |
+| 23,852 | `bollyflix.vote` | BollyFlix | mirror |  |
+| 34,145 | `9xflix.futbol` | 9xflix | mirror |  |
+| 34,996 | `bollyflix.deal` | BollyFlix | mirror |  |
+| 35,189 | `9xflix.review` | 9xflix | mirror |  |
+| 36,173 | `9xflix.tokyo` | 9xflix | mirror |  |
+| 36,184 | `themoviesflix.surf` | MoviesFlix | mirror |  |
+| 53,126 | `9xflix.esq` | 9xflix | mirror |  |
+| 53,138 | `bollyflix.bi` | BollyFlix | mirror |  |
+| 53,139 | `bollyflix.photo` | BollyFlix | mirror |  |
+| 53,140 | `bollyflix1.lol` | BollyFlix | mirror |  |
+| 68,687 | `flixtor.li` | Flixtor | mirror |  |
+| 70,361 | `myflixerz.day` | MyFlixer | mirror |  |
+| 75,830 | `flixtor.vip` | Flixtor | mirror |  |
+| 77,062 | `myflixer.win` | MyFlixer | mirror |  |
+| 92,468 | `bollyflix.nz` | BollyFlix | unclear | Could be a local business: a New Zealand ending on a name that reads as Bollywood + flix |
+| 104,246 | `sflix.rocks` | SFlix | mirror |  |
+| 134,701 | `themoviesflix.xin` | MoviesFlix | mirror |  |
+| 136,043 | `sflix.today` | SFlix | mirror |  |
+| 147,039 | `themoviesflix.here` | MoviesFlix | mirror |  |
+| 147,811 | `bolly-flix.club` | BollyFlix | mirror |  |
+| 147,897 | `themoviesflix.fly` | MoviesFlix | mirror |  |
+| 149,385 | `pelisflix1.kim` | PelisFlix | mirror |  |
+| 178,461 | `sflix.run` | SFlix | mirror |  |
+| 201,150 | `pelisflixhd.love` | PelisFlix | mirror |  |
+| 201,250 | `sflix.win` | SFlix | mirror |  |
+| 214,424 | `9xflix.fi` | 9xflix | mirror |  |
+| 214,425 | `9xflix.now` | 9xflix | mirror |  |
+| 214,426 | `9xflix.tools` | 9xflix | mirror |  |
+| 215,323 | `pelisflix1.cool` | PelisFlix | mirror |  |
+| 215,324 | `pelisflix1.dog` | PelisFlix | mirror |  |
+| 215,325 | `pelisflix200.dog` | PelisFlix | mirror |  |
+| 215,624 | `themoviesflix.ceo` | MoviesFlix | mirror |  |
+| 215,625 | `themoviesflix.fast` | MoviesFlix | mirror |  |
+| 292,214 | `pelisflix200.team` | PelisFlix | mirror |  |
+| 294,020 | `braflix.help` | Braflix | mirror |  |
+| 300,710 | `myflixer.art` | MyFlixer | mirror |  |
+| 314,636 | `pelisflix200.food` | PelisFlix | mirror |  |
+| 314,637 | `themoviesflix.com.cv` | MoviesFlix | mirror |  |
+| 316,009 | `pelisflix200.men` | PelisFlix | mirror |  |
+| 318,634 | `pelisflix1.team` | PelisFlix | mirror |  |
+| 323,548 | `pelisflix1.guru` | PelisFlix | mirror |  |
+| 326,088 | `myflixer.sc` | MyFlixer | mirror |  |
+| 328,704 | `pelisflix1.center` | PelisFlix | mirror |  |
+| 328,705 | `pelisflix200.date` | PelisFlix | mirror |  |
+| 330,349 | `pelisflix200.loan` | PelisFlix | mirror |  |
+| 338,224 | `1moviesflix.lol` | MoviesFlix | mirror |  |
+| 339,256 | `pelisflix200.rest` | PelisFlix | mirror |  |
+| 346,136 | `sflix.direct` | SFlix | mirror |  |
+| 367,932 | `themoviesflix.sarl` | MoviesFlix | mirror |  |
+| 412,463 | `sflix.blue` | SFlix | mirror |  |
+| 421,807 | `sflix.to` | SFlix | mirror |  |
+| 439,649 | `sflix.film` | SFlix | unclear | One letter + flix, and an ending a film company could use |
+| 440,133 | `pelisflixhd.win` | PelisFlix | mirror |  |
+| 450,839 | `pelisflix.best` | PelisFlix | mirror |  |
+| 472,168 | `myflixerhd.buzz` | MyFlixer | mirror |  |
+| 481,406 | `bollyflix.autos` | BollyFlix | mirror |  |
+| 485,237 | `9xflix.li` | 9xflix | mirror |  |
+| 485,437 | `bollyflix.mobi` | BollyFlix | mirror |  |
+| 486,489 | `pelisflix1.tech` | PelisFlix | mirror |  |
+| 486,490 | `pelisflix1.today` | PelisFlix | mirror |  |
+| 486,491 | `pelisflix200.city` | PelisFlix | mirror |  |
+| 486,492 | `pelisflix200.dev` | PelisFlix | mirror |  |
+| 486,493 | `pelisflix200.store` | PelisFlix | mirror |  |
+| 486,934 | `themoviesflix.garden` | MoviesFlix | mirror |  |
+| 549,852 | `flixtor.nu` | Flixtor | mirror |  |
+| 583,949 | `sflix.ws` | SFlix | mirror |  |
+| 630,307 | `braflix.me` | Braflix | mirror |  |
+| 650,054 | `myflixerz.stream` | MyFlixer | mirror |  |
+| 671,546 | `sflix.icu` | SFlix | mirror |  |
+| 699,140 | `flixtor.guru` | Flixtor | mirror |  |
+| 718,829 | `flixtor.it` | Flixtor | mirror |  |
+| 740,018 | `flixtor.ch` | Flixtor | mirror |  |
+| 740,555 | `bflix.mx` | BFlix | unclear | One letter + flix, and a Mexican ending a local business could use |
+| 745,566 | `bflix.gold` | BFlix | mirror |  |
+| 768,561 | `braflix.uk` | Braflix | unclear | Could be an ordinary shop or service: a UK ending on a short name |
+| 786,423 | `flixtor.fi` | Flixtor | mirror |  |
+| 786,424 | `flixtor.info` | Flixtor | mirror |  |
+| 815,341 | `myflixerz.page` | MyFlixer | mirror |  |
+| 823,117 | `pelisflix.im` | PelisFlix | mirror |  |
+| 823,118 | `pelisflix1.love` | PelisFlix | mirror |  |
+| 834,925 | `sflix2.me` | SFlix | mirror |  |
+| 858,354 | `myflixer.vg` | MyFlixer | mirror |  |
+| 868,410 | `pelisflix1.gold` | PelisFlix | mirror |  |
+| 871,845 | `myflixerz.to` | MyFlixer | mirror |  |
+| 872,236 | `moviesflix.boo` | MoviesFlix | mirror |  |
+| 919,426 | `myflixer.men` | MyFlixer | mirror |  |
+| 960,905 | `myflixerz.app` | MyFlixer | mirror |  |
+| 966,235 | `sflix.gd` | SFlix | mirror |  |
+| 987,331 | `pelisflix200.bond` | PelisFlix | mirror |  |
+| 991,938 | `bflix.vg` | BFlix | mirror |  |
+| 996,495 | `sflix3.com` | SFlix | mirror |  |
+| 999,533 | `pelisflix1.forum` | PelisFlix | mirror |  |
