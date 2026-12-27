@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FILES = ("textprep.py", "pii.py", "url_features.py")
 OUT = ROOT / "reports/eval_preds/loso_muril/textprep_drift.json"
 OLD_COMMIT = "06f402e"   # the shipped bundle's git_commit
+FROZEN = ROOT / "tests/fixtures"
 
 CHILD = '''
 import hashlib, json, sys
@@ -30,12 +31,23 @@ def git(*a):
     return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout
 
 
+def old_source(ref, f):
+    """src/<f> at commit `ref`. The default commit is not in this repository (history reset 2026-12-16), so its byte-identical frozen copy is read instead
+    (tests/fixtures, hashes checked by tests/test_legacy_fixtures.py). Any other commit git does not know still fails."""
+    try:
+        return git("show", f"{ref}:src/{f}")
+    except subprocess.CalledProcessError:
+        if ref != OLD_COMMIT:
+            raise
+        return (FROZEN / f"legacy_{Path(f).stem}_{OLD_COMMIT}.py").read_text(encoding="utf-8")
+
+
 def old_hashes(texts, ref, tmp):
     """SHA-256 of model_text(t) under the code of commit `ref`, one entry per text."""
     code = Path(tmp) / "old"
     code.mkdir()
     for f in FILES:
-        (code / f).write_text(git("show", f"{ref}:src/{f}"), encoding="utf-8")
+        (code / f).write_text(old_source(ref, f), encoding="utf-8")
     (code / "child.py").write_text(CHILD, encoding="utf-8")
     (Path(tmp) / "in.json").write_text(json.dumps(list(texts)), encoding="utf-8")
     subprocess.run([sys.executable, "-I", str(code / "child.py"), str(Path(tmp) / "in.json"), str(Path(tmp) / "out.json")], check=True, cwd=tmp)

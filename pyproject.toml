@@ -48,3 +48,6 @@ include = ["shield*"]
 
 [tool.setuptools.package-data]
 "shield.apps" = ["sdk_namespaces.json", "apk_lv7_schedule.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]   # plain `pytest` must not collect _old-local/ (old copies that no longer import)
